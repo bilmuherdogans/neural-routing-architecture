@@ -56,6 +56,8 @@ python server.py            # sekiz sayı  -> http://localhost:8765
 
 ## 3. First teaching session (step by step, 8766)
 
+On 8766, three cards under "Ne yapmak istiyorsun?" (What do you want to do?) choose what the page does: **"Öğret"** (Teach) saves examples only when you press the button; **"Tanı"** (Recognise) keeps naming whatever comes into view and saves nothing; **"Kendi kendine öğren"** (Learn by itself) also saves what it does not recognise. A label in the top-right corner of the camera image shows the current mode, and the line below the cards explains it. Learn by itself always starts off when the page opens. For the steps below, keep the **Öğret** card selected.
+
 1. Press "Kamerayı aç" (Open camera) and grant the browser camera permission. If there is more than one camera, choose one with "Kamerayı değiştir" (Switch camera).
 2. Use steady lighting and a plain, single-colour background.
 3. Clear the frame. Press "Boş arka planı kaydet" (Save empty background). The page finds the object by looking at how the image differs from this empty view.
@@ -74,7 +76,7 @@ Notes:
 
 ## 4. Recognition and testing
 
-- "Bu ne?" (What is this?) (and, on 8766, also "Şimdi tanımayı dene" (Try recognising now)) only asks; it teaches nothing.
+- "Bu ne?" (What is this?) only asks; it teaches nothing. On 8766 it sits under the **Öğret** card; the **Tanı** card does the same without a button.
 - Do not test with "Göster ve öğret" (Show and teach): every question would also become a lesson and contaminate the result.
 - Possible answers:
 
@@ -99,24 +101,24 @@ To make the test repeatable, ask each question three times and note "how many co
 
 | | On the 8766 page | On the 8765 page |
 |---|---|---|
-| Continuous recognition box | "Sürekli tanı" (Recognise continuously) | "Sürekli bak" (Watch continuously) |
-| Self-learning box | "Tanımadıklarını otomatik öğren" (Automatically learn what you don't recognise) | "Tanımadığını kendiliğinden öğren" (Learn what you don't recognise on your own) |
+| Continuous recognition | the **"Tanı"** (Recognise) card | the "Sürekli bak" (Watch continuously) box |
+| Self-learning | the **"Kendi kendine öğren"** (Learn by itself) card | the "Tanımadığını kendiliğinden öğren" (Learn what you don't recognise on your own) box |
 
 **Continuous recognition:**
 
-1. Tick the box. An object that enters the frame gets a label within about one second, without pressing any button.
+1. Select the card (8766) or tick the box (8765). An object that enters the frame gets a label within about one second, without pressing any button.
 2. A green label means recognised, amber means "not sure", dark means "I don't recognise this".
 3. This mode only asks; it teaches nothing.
 
 **Self-learning** (only while continuous recognition is on):
 
-1. The box starts unticked every time the page opens; you turn it on yourself.
+1. It starts off every time the page opens; you turn it on yourself. On 8766 the corner label turns amber and reads "Kendi kendine öğreniyor" (Learning by itself) while it is on; "Durdur ve öğretmeye dön" (Stop and go back to teaching) switches it off.
 2. If the answer is "I don't recognise this" and the object is holding still, at most 3 examples are recorded each time it enters the frame.
 3. To continue, take the object out of the frame and show it again. The scene closes when the object leaves.
 4. It does not touch anything it recognises or is unsure about. For an undecided result, type the correct name and teach it by hand.
 5. It does not learn while the object is moving, while the blue region is larger than a quarter of the frame, or while the waiting area or the candidate slots are full. It writes the reason in parentheses on the label.
 6. **It cannot be undone and it is not selective.** It may record anything that enters the frame and is not recognised (your hand, your arm). Check what was recorded in the strip of recent showings.
-7. Keep this box off while you are testing something without teaching it.
+7. Keep it off while you are testing something without teaching it: on 8766 use the **Tanı** card or "Bu ne?".
 
 Self-learning worked with a real camera (8765, one pen, 32 showings), but two concepts were born from the same pen; 12 of the showings were recognised. In simulation, an object took 10–15 entries to become recognisable with the real eye (4–7 with the eight-number eye). Source: `docs/guides/webcam-trial-guide.tr.md`, the "Takılırsanız" (If you get stuck) and "Deneme: gerçek göz" (Trial: real eye) sections.
 

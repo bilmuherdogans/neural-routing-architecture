@@ -50,6 +50,8 @@ python server.py            # sekiz sayı  -> http://localhost:8765
 
 ## 3. İlk öğretim (adım adım, 8766)
 
+8766'da **Ne yapmak istiyorsun?** başlığının altındaki üç kart sayfanın ne yapacağını seçer: **Öğret** yalnızca siz düğmeye basınca örnek kaydeder; **Tanı** kadraja gireni sürekli söyler ve hiçbir şey kaydetmez; **Kendi kendine öğren** tanımadıklarını da kendisi kaydeder. Kamera görüntüsünün sağ üst köşesindeki etiket geçerli kipi gösterir, kartların altındaki satır da açıklar. Kendi kendine öğren her açılışta kapalı başlar. Aşağıdaki adımlarda **Öğret** kartı seçili kalsın.
+
 1. **Kamerayı aç**'a basın ve tarayıcının kamera iznini verin. Birden fazla kamera varsa **Kamerayı değiştir** ile seçin.
 2. Sabit ışık ve sade, tek renk bir arka plan kullanın.
 3. Kadrajı boşaltın. **Boş arka planı kaydet**'e basın. Sayfa nesneyi bu boş görüntüden farka bakarak bulur.
@@ -68,7 +70,7 @@ Notlar:
 
 ## 4. Tanıma ve sınama
 
-- **Bu ne?** (8766'da ayrıca **Şimdi tanımayı dene**) yalnızca sorar; hiçbir şey öğretmez.
+- **Bu ne?** yalnızca sorar; hiçbir şey öğretmez. 8766'da **Öğret** kartının altındadır; **Tanı** kartı aynı işi düğmesiz yapar.
 - **Göster ve öğret** ile sınamayın: her soru aynı zamanda bir ders olur ve sonucu kirletir.
 - Olası cevaplar:
 
@@ -93,24 +95,24 @@ Sınavı tekrarlanabilir kılmak için her soruyu üçer kez sorun ve "3'te kaç
 
 | | 8766 sayfasında | 8765 sayfasında |
 |---|---|---|
-| Sürekli tanıma kutusu | **Sürekli tanı** | **Sürekli bak** |
-| Kendiliğinden öğrenme kutusu | **Tanımadıklarını otomatik öğren** | **Tanımadığını kendiliğinden öğren** |
+| Sürekli tanıma | **Tanı** kartı | **Sürekli bak** kutusu |
+| Kendiliğinden öğrenme | **Kendi kendine öğren** kartı | **Tanımadığını kendiliğinden öğren** kutusu |
 
 **Sürekli tanıma:**
 
-1. Kutuyu işaretleyin. Kadraja giren nesneye yaklaşık bir saniye içinde, düğmesiz bir etiket yazılır.
+1. Kartı seçin (8766) ya da kutuyu işaretleyin (8765). Kadraja giren nesneye yaklaşık bir saniye içinde, düğmesiz bir etiket yazılır.
 2. Yeşil etiket tanıdı, kehribar "emin değilim", koyu "tanımıyorum" demektir.
 3. Bu kip yalnızca sorar; hiçbir şey öğretmez.
 
 **Kendiliğinden öğrenme** (yalnızca sürekli tanıma açıkken):
 
-1. Kutu her açılışta kapalı başlar; siz açarsınız.
+1. Her açılışta kapalı başlar; siz açarsınız. 8766'da açıkken kamera görüntüsünün köşesindeki etiket turuncu olur ve **Kendi kendine öğreniyor** yazar; **Durdur ve öğretmeye dön** düğmesi kapatır.
 2. Cevap "tanımıyorum" ise ve nesne duruyorsa, her kadraja girişte en çok 3 örnek kaydedilir.
 3. Devam etmek için nesneyi kadrajdan çıkarıp yeniden gösterin. Nesne çıkınca sahne kapanır.
 4. Tanıdığı ya da emin olmadığı şeye dokunmaz. Kararsız sonuçta doğru adı yazıp elle öğretin.
 5. Nesne hareket ederken, mavi bölge karenin dörtte birinden büyükken ya da bekleme alanı veya aday yuvaları doluyken öğrenmez. Nedenini etiketin parantez içinde yazar.
 6. **Geri alınamaz ve seçici değildir.** Kadraja giren ve tanınmayan her şeyi (elinizi, kolunuzu) yazabilir. Neyin yazıldığını son gösterimler şeridinden denetleyin.
-7. Bir şeyi tanımadan sınarken bu kutuyu kapalı tutun.
+7. Bir şeyi öğretmeden sınarken bunu kapalı tutun: 8766'da **Tanı** kartını ya da **Bu ne?** düğmesini kullanın.
 
 Kendiliğinden öğrenme gerçek kamerada çalıştı (8765, bir kalem, 32 gösterim), ama aynı kalemden iki kavram doğdu; gösterimlerin 12'si tanındı. Benzetimde gerçek gözle bir nesnenin tanınır olması 10–15 giriş sürdü (sekiz sayılık gözde 4–7). Kaynak: `docs/guides/webcam-trial-guide.tr.md`, "Takılırsanız" ve "Deneme: gerçek göz" bölümleri.
 

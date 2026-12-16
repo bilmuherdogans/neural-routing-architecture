@@ -170,7 +170,7 @@ Tres ejemplos son el mínimo, no una garantía de reconocimiento desde cualquier
 
 ## 6. Reconocer y probar
 
-- **Bu ne?** («¿Qué es esto?») y, en 8766, también **Şimdi tanımayı dene** («Intentar reconocer ahora») solo preguntan; no enseñan nada.
+- **Bu ne?** («¿Qué es esto?») solo pregunta; no enseña nada. En 8766 está bajo la tarjeta **Öğret** («Enseñar»).
 - **No** pruebe con **Göster ve öğret**: cada pregunta sería también una lección y contaminaría el resultado.
 
 | Respuesta | Significado |
@@ -185,7 +185,7 @@ Para que las pruebas sean repetibles, haga cada pregunta tres veces y anote «cu
 
 **Poner nombre:** en 8766, el nombre escrito llega a NRA como señal de «la misma cosa» (extensión 0.2 P2); las imágenes enseñadas con el mismo nombre se reúnen en un solo concepto. Sin nombre, las imágenes parecidas se agrupan solas y pueden nombrarse después en **Öğrettiğin nesneler** («Objetos que has enseñado»). Se midió: en la prueba sintética de 48 objetos, la exactitud de NRA pasó de 0,333 a 0,875 con nombre, y sin nombre no mejoró.
 
-**Reconocimiento continuo y aprendizaje autónomo:** con la casilla **Sürekli tanı** («Reconocer de forma continua»; en 8765, **Sürekli bak**), un objeto que entra en el encuadre recibe una etiqueta en aproximadamente un segundo (verde = reconocido, ámbar = no está seguro, oscuro = no reconocido); este modo no enseña nada. La casilla **Tanımadıklarını otomatik öğren** («Aprender automáticamente lo que no reconoce») empieza desactivada cada vez. Activada, guarda como máximo 3 ejemplos por entrada en el encuadre cuando la respuesta es «Tanımıyorum». **No se puede deshacer y no es selectiva:** puede aprender todo lo que no reconozca, incluida su mano o su brazo. Manténgala desactivada al hacer pruebas.
+**Reconocimiento continuo y aprendizaje autónomo:** en 8766, tres tarjetas bajo **Ne yapmak istiyorsun?** («¿Qué quieres hacer?») eligen lo que hace la página: **Öğret** («Enseñar»), **Tanı** («Reconocer») y **Kendi kendine öğren** («Aprender solo»); una etiqueta en la esquina superior derecha de la imagen muestra el modo actual. Con la tarjeta **Tanı** (en 8765, la casilla **Sürekli bak**), un objeto que entra en el encuadre recibe una etiqueta en aproximadamente un segundo (verde = reconocido, ámbar = no está seguro, oscuro = no reconocido); este modo no enseña nada. La tarjeta **Kendi kendine öğren** («Aprender solo») empieza desactivada cada vez; **Durdur ve öğretmeye dön** («Detener y volver a enseñar») la apaga. Activada, guarda como máximo 3 ejemplos por entrada en el encuadre cuando la respuesta es «Tanımıyorum». **No se puede deshacer y no es selectiva:** puede aprender todo lo que no reconozca, incluida su mano o su brazo. Para hacer pruebas, use la tarjeta **Tanı**.
 
 **Modo experimento (solo 8766):** el botón **Deney modu** («Modo experimento») inicia una prueba guiada por grupos (KOLAY – «fácil», ÇİFT A–D – «pareja», BENZER YABANCI – «extraño parecido», FARKLI YABANCI – «extraño distinto»): 12 objetos enseñados en dos rondas (72 aprendizajes) y después 48 preguntas durante las que no se aprende nada. Los resultados se guardan **solo en local**, en JSON, en `apps/webcam-demo/deney_kayitlari/`.
 

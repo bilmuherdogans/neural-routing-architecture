@@ -170,7 +170,7 @@ Drei Beispiele sind eine Untergrenze, keine Garantie für Erkennung aus jedem Wi
 
 ## 6. Erkennen und testen
 
-- **Bu ne?** („Was ist das?“) – auf 8766 zusätzlich **Şimdi tanımayı dene** („Jetzt erkennen versuchen“) – fragt nur und lernt nichts.
+- **Bu ne?** („Was ist das?“) – fragt nur und lernt nichts. Auf 8766 steht die Schaltfläche unter der Karte **Öğret** („Beibringen“).
 - Testen Sie **nicht** mit **Göster ve öğret**: Jede Frage wäre zugleich eine Lektion und verfälscht das Ergebnis.
 
 | Antwort | Bedeutung |
@@ -185,7 +185,7 @@ Fragen Sie für reproduzierbare Tests jede Frage dreimal und notieren Sie „wie
 
 **Namen vergeben:** Auf 8766 geht der Name als Signal „dasselbe Ding“ an NRA (0.2-Erweiterung P2); unter demselben Namen gelernte Bilder werden in einem Konzept gesammelt. Ohne Namen werden ähnliche Bilder selbstständig gruppiert und können später unter **Öğrettiğin nesneler** („Deine gelernten Objekte“) benannt werden. Gemessen wurde: Im synthetischen Test mit 48 Objekten stieg die Genauigkeit von NRA mit Namen von 0,333 auf 0,875, ohne Namen nicht.
 
-**Dauererkennung und selbstständiges Lernen:** Mit dem Kästchen **Sürekli tanı** („Fortlaufend erkennen“; auf 8765 **Sürekli bak**) erhält ein Objekt im Bild nach etwa einer Sekunde ein Etikett (grün = erkannt, bernsteinfarben = unsicher, dunkel = nicht erkannt); dieser Modus lernt nichts. **Tanımadıklarını otomatik öğren** („Nicht Erkanntes automatisch lernen“) ist bei jedem Öffnen aus. Eingeschaltet speichert es bei „Tanımıyorum“ pro Eintritt ins Bild höchstens 3 Beispiele. **Es ist nicht rückgängig zu machen und nicht wählerisch:** Es kann alles Unerkannte im Bild lernen, auch Hand oder Arm. Lassen Sie es beim Testen aus.
+**Dauererkennung und selbstständiges Lernen:** Auf 8766 wählen drei Karten unter **Ne yapmak istiyorsun?** („Was möchtest du tun?“), was die Seite tut: **Öğret** („Beibringen“), **Tanı** („Erkennen“) und **Kendi kendine öğren** („Selbst lernen“); ein Etikett oben rechts im Kamerabild zeigt den aktuellen Modus. Mit der Karte **Tanı** (auf 8765 dem Kästchen **Sürekli bak**) erhält ein Objekt im Bild nach etwa einer Sekunde ein Etikett (grün = erkannt, bernsteinfarben = unsicher, dunkel = nicht erkannt); dieser Modus lernt nichts. Die Karte **Kendi kendine öğren** („Selbst lernen“) ist bei jedem Öffnen aus; **Durdur ve öğretmeye dön** („Stoppen und zurück zum Beibringen“) schaltet sie ab. Eingeschaltet speichert es bei „Tanımıyorum“ pro Eintritt ins Bild höchstens 3 Beispiele. **Es ist nicht rückgängig zu machen und nicht wählerisch:** Es kann alles Unerkannte im Bild lernen, auch Hand oder Arm. Verwenden Sie zum Testen die Karte **Tanı**.
 
 **Versuchsmodus (nur 8766):** Die Schaltfläche **Deney modu** („Versuchsmodus“) startet einen geführten Test mit Gruppen (KOLAY – „leicht“, ÇİFT A–D – „Paar“, BENZER YABANCI – „ähnlich fremd“, FARKLI YABANCI – „anders fremd“): 12 gelernte Objekte in zwei Runden (72 Lernvorgänge), danach 48 Fragen, bei denen nichts gelernt wird. Ergebnisse werden **nur lokal** als JSON unter `apps/webcam-demo/deney_kayitlari/` gespeichert.
 

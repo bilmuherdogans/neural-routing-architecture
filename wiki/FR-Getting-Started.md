@@ -170,7 +170,7 @@ Trois exemples constituent un minimum, pas une garantie de reconnaissance sous t
 
 ## 6. Reconnaître et tester
 
-- **Bu ne?** (« Qu’est-ce que c’est ? ») – et, sur 8766, **Şimdi tanımayı dene** (« Essayer de reconnaître maintenant ») – ne fait qu’interroger, sans rien apprendre.
+- **Bu ne?** (« Qu’est-ce que c’est ? ») ne fait qu’interroger, sans rien apprendre. Sur 8766, ce bouton se trouve sous la carte **Öğret** (« Apprendre »).
 - Ne testez **pas** avec **Göster ve öğret** : chaque question deviendrait aussi une leçon et fausserait le résultat.
 
 | Réponse | Signification |
@@ -185,7 +185,7 @@ Pour des tests reproductibles, posez chaque question trois fois et notez « comb
 
 **Donner un nom :** sur 8766, le nom saisi est transmis à NRA comme signal « même chose » (extension 0.2 P2) ; les images apprises sous le même nom sont regroupées dans un seul concept. Sans nom, les images semblables sont regroupées automatiquement et peuvent être nommées ensuite dans **Öğrettiğin nesneler** (« Objets que tu as appris »). Mesure : sur le test synthétique de 48 objets, l’exactitude de NRA est passée de 0,333 à 0,875 avec des noms, sans progresser sans nom.
 
-**Reconnaissance continue et apprentissage autonome :** avec la case **Sürekli tanı** (« Reconnaître en continu » ; sur 8765, **Sürekli bak**), un objet entrant dans le champ reçoit une étiquette au bout d’environ une seconde (vert = reconnu, ambre = pas sûr, sombre = non reconnu) ; ce mode n’apprend rien. La case **Tanımadıklarını otomatik öğren** (« Apprendre automatiquement ce qui n’est pas reconnu ») est décochée à chaque ouverture. Cochée, elle enregistre au plus 3 exemples par entrée dans le champ lorsque la réponse est « Tanımıyorum ». **Elle est irréversible et non sélective :** elle peut apprendre tout ce qui n’est pas reconnu, y compris votre main ou votre bras. Laissez-la décochée pendant les tests.
+**Reconnaissance continue et apprentissage autonome :** sur 8766, trois cartes sous **Ne yapmak istiyorsun?** (« Que veux-tu faire ? ») choisissent ce que fait la page : **Öğret** (« Apprendre »), **Tanı** (« Reconnaître ») et **Kendi kendine öğren** (« Apprendre seul ») ; une étiquette en haut à droite de l’image indique le mode courant. Avec la carte **Tanı** (sur 8765, la case **Sürekli bak**), un objet entrant dans le champ reçoit une étiquette au bout d’environ une seconde (vert = reconnu, ambre = pas sûr, sombre = non reconnu) ; ce mode n’apprend rien. La carte **Kendi kendine öğren** (« Apprendre seul ») est désactivée à chaque ouverture ; **Durdur ve öğretmeye dön** (« Arrêter et revenir à l’apprentissage ») l’arrête. Activée, elle enregistre au plus 3 exemples par entrée dans le champ lorsque la réponse est « Tanımıyorum ». **Elle est irréversible et non sélective :** elle peut apprendre tout ce qui n’est pas reconnu, y compris votre main ou votre bras. Pour tester, utilisez la carte **Tanı**.
 
 **Mode expérience (8766 uniquement) :** le bouton **Deney modu** (« Mode expérience ») lance un test guidé par groupes (KOLAY – « facile », ÇİFT A–D – « paire », BENZER YABANCI – « étranger semblable », FARKLI YABANCI – « étranger différent ») : 12 objets appris en deux tours (72 apprentissages), puis 48 questions pendant lesquelles rien n’est appris. Les résultats sont écrits **uniquement en local**, au format JSON, dans `apps/webcam-demo/deney_kayitlari/`.
 
