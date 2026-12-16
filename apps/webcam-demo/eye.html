@@ -36,7 +36,8 @@
   button:hover:not(:disabled) { border-color:var(--accent); }
   button:disabled { opacity:.45; cursor:not-allowed; }
   button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
-  button.danger { color:var(--bad); margin-top:14px; }
+  button.danger { color:var(--bad); border-color:color-mix(in srgb, var(--bad) 45%, var(--line)); }
+  button.danger:hover:not(:disabled) { background:var(--bad); color:#fff; border-color:var(--bad); }
   button.small { padding:3px 9px; font-size:13px; }
   label.check, label.slider { display:flex; align-items:center; gap:8px; margin-top:10px; color:var(--mute); font-size:14px; }
   label.slider input { flex:1; max-width:220px; }
@@ -121,7 +122,9 @@
   .object-actions details { width:100%; margin:0; padding:0; border:0; }
   .empty-state { padding:26px 16px; text-align:center; border:1px dashed var(--line); border-radius:12px; color:var(--mute); }
   .empty-state strong { display:block; color:var(--ink); margin-bottom:6px; }
-  .danger-area { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
+  .object-actions .delete { margin-left:auto; }
+  .reset-area { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:6px 0 18px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; }
+  .reset-area p { margin:3px 0 0; font-size:13px; }
   .modes { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:10px; }
   .mode { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; padding:12px; min-height:0; border-radius:12px; background:var(--panel); }
   .mode svg { width:24px; height:24px; color:var(--mute); }
@@ -266,6 +269,10 @@
     <div class="section-heading"><h2>Öğrettiğin nesneler</h2><span id="objectCount" class="badge">0 nesne</span></div>
     <div id="stats" class="stats">Sunucuya bağlanılıyor…</div>
     <div id="objects" class="muted">Henüz nesne yok.</div>
+    <div id="resetArea" class="reset-area" hidden>
+      <div><strong>Baştan başla</strong><p class="muted">Tüm nesneler, örnekler ve resimler silinir. Tek bir nesneyi silmek için o nesnenin kartındaki sil düğmesini kullan.</p></div>
+      <button id="btnReset" class="danger" type="button">Tüm öğrenilenleri sil</button>
+    </div>
     <h2>Son kaydedilen örnekler</h2>
     <div id="recent" class="muted">Henüz resim yok.</div>
     <details>
@@ -289,7 +296,6 @@
     <h2>Olanlar</h2>
     <ul id="log"></ul>
     <div class="row"><button id="dnyStart" class="small" title="Nesneleri grup ve sıra numarasıyla isteyen kılavuzlu deney">Deney modu</button></div>
-    <div class="danger-area"><p class="muted">Sıfırlama, öğrettiğin nesneleri ve kayıtlı örnekleri siler.</p><button id="btnReset" class="danger">Tüm öğrenilenleri sil</button></div>
     </details>
     <details class="help">
       <summary>Nasıl kullanılır?</summary>
@@ -723,7 +729,8 @@ function render(s) {
   featMeta = s.features || featMeta;
   renderObjects(s.objects || []);
   const st = $("stats"); st.replaceChildren();
-  [["Kaydedilen örnek", s.encounters], ["Saklama", "Bu bilgisayar"]]
+  $("resetArea").hidden = !s.encounters;
+  [["Kaydedilen örnek", (s.objects || []).reduce((a, o) => a + o.samples, 0)], ["Saklama", "Bu bilgisayar"]]
     .forEach(([k, v]) => { const sp = document.createElement("span"), b = document.createElement("b"); b.textContent = v; sp.append(k + ": ", b); st.appendChild(sp); });
   const box = $("concepts"); box.replaceChildren();
   if (!s.concepts.length) { box.textContent = "Henüz kavram yok."; box.className = "muted"; } else box.className = "";
@@ -806,7 +813,20 @@ function renderObjects(objects) {
     const teach = document.createElement("button"); teach.className = "small"; teach.textContent = "Bu nesneye örnek ekle";
     teach.addEventListener("click", () => { $("teachName").value = o.name || o.label; updateTeachFeedback(); $("teachName").focus(); $("teachName").scrollIntoView({ block: "center", behavior: "smooth" }); });
     const rename = document.createElement("details"), summary = document.createElement("summary"); summary.textContent = "Adını değiştir";
-    rename.append(summary, inp); actions.append(teach, rename); div.appendChild(actions);
+    const del = document.createElement("button"); del.type = "button"; del.className = "small danger delete"; del.textContent = "Bu nesneyi sil";
+    del.addEventListener("click", async () => {
+      if (!confirm("“" + o.label + "” ve kayıtlı resimleri silinecek; bu geri alınamaz. Emin misin?")) return;
+      try {
+        const r = await api("/api/object_delete", { object: o.id });
+        if (!r.ok) { say(r.message, "warn"); return; }
+        if (lastTaughtId === o.id) lastTaughtId = null;
+        if (autoApp.object === o.id) autoApp.object = null;
+        if (o.name && $("teachName").value === o.name) $("teachName").value = "";
+        render(r); say(r.message, "good");
+      }
+      catch (e) { say("Silinemedi; sunucu bağlantısını kontrol edin.", "warn"); }
+    });
+    rename.append(summary, inp); actions.append(teach, del, rename); div.appendChild(actions);
     box.appendChild(div);
   });
   updateTeachFeedback();
@@ -1012,7 +1032,7 @@ $("btnShow").addEventListener("click", () => act(true));
 $("btnAsk").addEventListener("click", () => act(false));
 $("btnScene").addEventListener("click", async () => { const r = await api("/api/close_scene", {}); say(r.message); render(r); });
 $("btnReset").addEventListener("click", async () => {
-  if (!confirm("Öğrenilen her şey silinecek. Emin misin?")) return;
+  if (!confirm("Öğrettiğin her şey silinecek: " + learnedObjects.length + " nesne ve kayıtlı tüm resimler. Bu geri alınamaz. Emin misin?")) return;
   const r = await api("/api/reset", {}); say(r.message); showEvents([]); render(r);
 });
 $("thresh").addEventListener("input", e => { $("threshVal").textContent = e.target.value; });

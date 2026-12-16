@@ -146,7 +146,7 @@ What you need to know:
 - The state files are in `pickle` format [M-02]. Load only files you created yourself.
 - The real limit is not the disk but the **candidate slots**. On 8765, at most 8 candidates are tested at the same time; once all eight are full, new things cannot become concepts. In a measurement with synthetic data this happened somewhere between 30 and 96 objects (`docs/guides/webcam-trial-guide.tr.md`, the "Bellek" (Memory) item). On 8766 there are 64 slots.
 - In the real eye, the old state is backed up automatically the first time it starts (`goz_durum.pkl.before-v02-*.bak`).
-- "Tüm öğrenilenleri sil" (Delete everything learned) (8766) or "Her şeyi sil ve baştan başla" (Delete everything and start over) (8765) deletes the memory, the log and the concept images. This cannot be undone.
+- "Tüm öğrenilenleri sil" (Delete everything learned) (8766) or "Her şeyi sil ve baştan başla" (Delete everything and start over) (8765) deletes the memory, the log and the concept images. This cannot be undone. On 8766 it sits under the object list, in the "Baştan başla" (Start over) box. To delete a single object, press "Bu nesneyi sil" (Delete this object) on its card: its samples and images are deleted, the NRA concepts that came mostly from it stop answering, and the other objects stay. This cannot be undone either.
 
 ## 9. Experiment mode (8766 only)
 

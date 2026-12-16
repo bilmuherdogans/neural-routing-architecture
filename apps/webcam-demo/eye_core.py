@@ -182,6 +182,10 @@ class GozBrain(DemoBrain):
         match = self.visual_memory.match(embedding)
         oid = match["object"]
         if match["tone"] == "unknown":
+            if self._forgotten_answer(out):        # silinen bir nesneden doğan kavram artık cevap vermez
+                out.update(tone="unknown", best=None, reported=None, provisional=None, status="NO_MATCH",
+                           message="Bunu tanımıyorum.")
+                out["nra"] = self._nra_answer(out)
             return out
         label = self.visual_memory.label(oid)
         known = match["tone"] == "known"
@@ -229,6 +233,60 @@ class GozBrain(DemoBrain):
         if count < memory.MIN_SAMPLES:
             out["message"] = f'“{memory.label(oid)}” için örnek kaydedildi ({count}/{memory.MIN_SAMPLES}). Biraz farklı açıdan tekrar gösterin.'
         return out
+
+    def _forgotten_answer(self, out) -> bool:
+        gone = getattr(self, "forgotten", None)
+        if not gone:
+            return False
+        st = self.system.state
+        for cid in (out.get("reported"), out.get("best")):
+            if cid is not None:
+                cid = st.ids.resolve(cid) if cid in st.ids.status else cid
+                if cid in gone:
+                    return True
+        return False
+
+    def forget_object(self, oid):
+        """Kullanıcının sildiği nesneyi unutur.
+
+        NRA kavramları silinemez (şartname: kavram unutma yoktur); bu yüzden gösterimlerinin en az yarısı bu
+        nesneden gelen kavramlar susturulur: artık cevap olarak bildirilmez ve listede görünmez. Nesnenin ve
+        susturulan kavramların kayıtlı resimleri de silinir.
+        """
+        record = self.visual_memory.forget(str(oid))
+        mine = set(int(o) for o in record["observations"])
+        st, aud = self.system.state, self.system.state.audit
+        per, own = {}, {}
+        for i in range(aud.n):
+            o, cid = int(aud.obs[i]), aud.assign[i]
+            per[cid] = per.get(cid, 0) + 1
+            if o in mine:
+                own[cid] = own.get(cid, 0) + 1
+        for d in st.decisions:                      # doğum anındaki üyeler de sayılır
+            if d["op"] == "birth" and mine & set(d.get("members", [])):
+                cid = st.ids.resolve(d["concept"]) if d["concept"] in st.ids.status else d["concept"]
+                own.setdefault(cid, 1); per.setdefault(cid, 1)
+        silenced = {cid for cid, k in own.items() if cid in st.nodes and cid != st.entry.id and 2 * k >= per[cid]}
+        self.forgotten = getattr(self, "forgotten", set()) | silenced
+        for cid in silenced:
+            self.names.pop(cid, None)
+        removed = 0
+        store = getattr(self, "thumb_store", None)
+        if store is not None:
+            drop = set(mine)
+            for i in range(aud.n):
+                if aud.assign[i] in silenced:
+                    drop.add(int(aud.obs[i]))
+            for d in st.decisions:
+                if d["op"] == "birth" and (st.ids.resolve(d["concept"]) if d["concept"] in st.ids.status else d["concept"]) in silenced:
+                    drop |= set(int(o) for o in d.get("members", []))
+            have = store.ids()
+            for o in drop & have:
+                store.remove(o)
+                removed += 1
+        name = record["name"] or str(oid).replace("OBJECT_", "nesne ")
+        self.log.append(f"“{name}” silindi ({len(mine)} örnek, {removed} resim).")
+        return {"ok": True, "message": f"“{name}” silindi.", **self.status()}
 
     def set_object_name(self, oid, name):
         self.visual_memory.rename(oid, name)
@@ -279,6 +337,9 @@ class GozBrain(DemoBrain):
         s["params"] = {"demo": {k: GOZ_PARAMS[k] for k in SPEC_PARAMS}, "spec": SPEC_PARAMS}
         s["eye"] = {"kind": "resnet50", "dim": self.dim, "calibration": self.calib_id}
         s["objects"] = self.visual_memory.status() if hasattr(self, "visual_memory") else []
+        gone = getattr(self, "forgotten", None)
+        if gone:
+            s["concepts"] = [c for c in s["concepts"] if c["id"] not in gone]
         return s
 
     def memory(self) -> dict:

@@ -204,7 +204,7 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 - 记忆在每次教学后写入磁盘，关闭服务器、浏览器或计算机都不会删除它。空背景记录不是永久的，每次打开页面都要重新保存。
 - 状态文件为 `pickle` 格式，只加载自己生成的文件。
-- **Tüm öğrenilenleri sil**（删除所有已学内容，8766）或 **Her şeyi sil ve baştan başla**（全部删除并重新开始，8765）会删除记忆、日志和概念图片，不可撤销。
+- **Tüm öğrenilenleri sil**（删除所有已学内容，8766）或 **Her şeyi sil ve baştan başla**（全部删除并重新开始，8765）会删除记忆、日志和概念图片，不可撤销。在 8766 中，该按钮位于物体列表下方的 **Baştan başla**（重新开始）框中。只删除一个物体时，请按该物体卡片上的 **Bu nesneyi sil**（删除此物体）；其他物体保留。
 - 在自己的程序中使用：在 **Başka bir sistemde kullan**（在其他系统中使用）中可把教过的内容下载为文件；见 [Integration Guide](EN-Integration-Guide)（英文）。
 - 8766 的 **Teknik ayrıntılar ve bellek** 部分中的 **Deney modu**（实验模式）按钮会启动引导式测试，按组和序号（而非名称）要求展示物体；完整流程见英文页面 [Webcam Demo Guide](EN-Webcam-Demo-Guide)。
 

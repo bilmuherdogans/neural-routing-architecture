@@ -204,7 +204,7 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 - 記憶は教示のたびにディスクへ書き込まれ、サーバ・ブラウザ・コンピュータを閉じても消えません。空の背景の保存は恒久的ではないので、ページを開くたびに保存し直してください。
 - 状態ファイルは `pickle` 形式です。自分で作ったファイルだけを読み込んでください。
-- **Tüm öğrenilenleri sil**（学習したものをすべて削除、8766）または **Her şeyi sil ve baştan başla**（すべて削除して最初から、8765）は、記憶・ログ・概念画像を削除します。元に戻せません。
+- **Tüm öğrenilenleri sil**（学習したものをすべて削除、8766）または **Her şeyi sil ve baştan başla**（すべて削除して最初から、8765）は、記憶・ログ・概念画像を削除します。元に戻せません。8766 では、このボタンは物のリストの下にある **Baştan başla**（最初からやり直す）の枠にあります。1 つの物だけを削除するには、そのカードの **Bu nesneyi sil**（この物を削除）を押します。ほかの物は残ります。
 - 自分のプログラムで使う：**Başka bir sistemde kullan**（ほかのシステムで使う）から、教えた内容をファイルとしてダウンロードできます。[Integration Guide](EN-Integration-Guide)（英語）を参照してください。
 - 8766 の **Teknik ayrıntılar ve bellek** にある **Deney modu**（実験モード）ボタンは、物体を名前ではなくグループと番号で指定するガイド付きテストを開始します。手順の詳細は英語ページ [Webcam Demo Guide](EN-Webcam-Demo-Guide) を参照してください。
 

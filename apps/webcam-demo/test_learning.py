@@ -66,6 +66,27 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(len(memory.objects[oid]["vectors"]), memory.MAX_SAMPLES)
         self.assertEqual(memory.objects[oid]["observations"][0], 1)
 
+    def test_deleting_one_object_keeps_the_others(self):
+        eye = Calibration()
+        b = GozBrain(64, eye.calib_id)
+        b.thumb_store = None
+        for scene in range(3):
+            for i in range(3):
+                for k, name in ((0, "telefon"), (10, "kupa")):
+                    emb = feature(k, (scene * 3 + i) * .01)
+                    b.observe_image(eye.reduce(emb), emb, name=name)
+            b.close_scene()
+        ids = {o["name"]: o["id"] for o in b.status()["objects"]}
+        out = b.forget_object(ids["telefon"])
+        self.assertTrue(out["ok"])
+        self.assertEqual([o["name"] for o in out["objects"]], ["kupa"])
+        self.assertEqual(b.recognize_image(eye.reduce(feature(0)), feature(0))["tone"], "unknown")
+        self.assertEqual(b.recognize_image(eye.reduce(feature(10)), feature(10))["tone"], "known")
+        self.assertTrue(b.forgotten)
+        self.assertFalse(set(c["id"] for c in b.status()["concepts"]) & b.forgotten)
+        with self.assertRaises(ValueError):
+            b.forget_object(ids["telefon"])
+
     def test_teach_response_persistence_and_read_only_recognition(self):
         eye = Calibration()
         b = GozBrain(64, eye.calib_id)

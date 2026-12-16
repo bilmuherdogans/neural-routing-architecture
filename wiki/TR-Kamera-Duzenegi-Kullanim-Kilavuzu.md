@@ -140,7 +140,7 @@ Bilmeniz gerekenler:
 - Durum dosyaları `pickle` biçimindedir [M-02]. Yalnızca kendi oluşturduğunuz dosyaları yükleyin.
 - Asıl sınır disk değil, **aday yuvalarıdır**. 8765'te aynı anda en çok 8 aday sınanır; sekizi dolunca yeni şeyler kavram olamaz. Sahte veriyle ölçümde bu, 30–96 nesne arasında oldu (`docs/guides/webcam-trial-guide.tr.md`, "Bellek" maddesi). 8766'da yuva sayısı 64'tür.
 - Gerçek gözde ilk açılışta eski durum otomatik yedeklenir (`goz_durum.pkl.before-v02-*.bak`).
-- **Tüm öğrenilenleri sil** (8766) ya da **Her şeyi sil ve baştan başla** (8765) belleği, günlüğü ve kavram resimlerini siler. Geri alınamaz.
+- **Tüm öğrenilenleri sil** (8766) ya da **Her şeyi sil ve baştan başla** (8765) belleği, günlüğü ve kavram resimlerini siler. Geri alınamaz. 8766'da nesne listesinin altındaki **Baştan başla** kutusundadır. Tek bir nesneyi silmek için kartındaki **Bu nesneyi sil** düğmesine basın: örnekleri ve resimleri silinir, çoğunlukla ondan doğan NRA kavramları artık cevap vermez, öteki nesneler kalır. Bu da geri alınamaz.
 
 ## 9. Deney modu (yalnızca 8766)
 

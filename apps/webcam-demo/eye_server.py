@@ -233,6 +233,10 @@ class Handler(BaseHTTPRequestHandler):
                         out = brain.set_object_name(str(data.get("object", "")), data.get("name", ""))
                         brain.save()
                         out["memory"] = brain.memory()
+                    elif path == "/api/object_delete":
+                        out = brain.forget_object(str(data.get("object", "")))
+                        brain.save()
+                        out["memory"] = brain.memory()
                     elif path == "/api/exam_log":           # deney modunun sonuç kaydı (yalnızca sayılar ve adlar)
                         folder = os.path.join(HERE, "deney_kayitlari")
                         os.makedirs(folder, exist_ok=True)

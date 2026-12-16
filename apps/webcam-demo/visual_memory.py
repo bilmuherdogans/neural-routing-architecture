@@ -103,6 +103,12 @@ class VisualMemory:
             raise ValueError("Bu ad başka bir nesnede kullanılıyor")
         self.objects[oid]["name"] = name
 
+    def forget(self, oid):
+        """Removes one object and returns its record (vectors, observations) so callers can clean up after it."""
+        if oid not in self.objects:
+            raise ValueError("Böyle bir nesne yok")
+        return self.objects.pop(oid)
+
     def label(self, oid):
         return self.objects[oid]["name"] or oid.replace("OBJECT_", "nesne ")
 
