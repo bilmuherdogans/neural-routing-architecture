@@ -1,0 +1,231 @@
+🌐 [Türkçe](TR-Ana-Sayfa) · [English](EN-Home) · [Deutsch](DE-Home) · **Français** · [Español](ES-Home) · [中文](ZH-Home) · [العربية](AR-Home) · [日本語](JA-Home)
+
+# Prise en main
+
+Cette page résume l’installation, les tests et l’utilisation du dispositif caméra. Elle s’appuie sur les pages turques [TR-Kurulum-ve-Testler](TR-Kurulum-ve-Testler) et [TR-Kamera-Duzenegi-Kullanim-Kilavuzu](TR-Kamera-Duzenegi-Kullanim-Kilavuzu) ; versions plus détaillées en anglais : [Installation and Testing](EN-Installation-and-Testing) et [Webcam Demo Guide](EN-Webcam-Demo-Guide).
+
+Le dépôt est un prototype de recherche (TRL 3). Les dépendances figurent dans `requirements.txt` (cœur) et `requirements-demo.txt` (dispositif caméra) ; il n’y a ni `pyproject.toml` ni intégration continue, et le code s’exécute depuis la racine du dépôt. L’interface du dispositif caméra est en turc ; les boutons sont cités ci-dessous dans l’original turc, suivi d’une traduction française entre parenthèses.
+
+## 1. Prérequis
+
+| Composant | Pour quoi faire | Remarque |
+|---|---|---|
+| Python 3.11 ou plus récent | Tout | Développé et testé avec Python 3.13 ; les commandes de cette page ont été essayées avec Python 3.13.7 |
+| `numpy`, `scipy` | Cœur `nra/`, méthodes de comparaison, cœur des dispositifs caméra | Obligatoire |
+| `pytest` | `tests/` et `karsilastirma/sinamalar/` | Pour les tests |
+| `matplotlib` | Générateurs de figures et d’article | Uniquement pour les figures |
+| `torch`, `torchvision`, `Pillow` | Œil ResNet-50 (`demo_webcam/goz.py`, `goz_server.py`, port 8766) et scripts de mesure produisant des images | Uniquement pour le dispositif avec œil ; la version CPU suffit (essayé avec `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu`) |
+| `resnet50-0676ba61.pth` | Poids de ResNet-50 | Absent du dépôt ; téléchargement ci-dessous |
+| `concept_formation==0.3.9`, `faiss-cpu==1.16.0` | Uniquement la vérification croisée des méthodes de comparaison (`karsilastirma/capraz/`) | Facultatif ; installé dans `karsilastirma/_paketler/` |
+
+L’ancien dispositif à huit caractéristiques (`demo_webcam/server.py`, port 8765) ne requiert aucune dépendance externe hormis la bibliothèque standard, numpy, scipy et le paquet `nra` du dépôt.
+
+## 2. Installation
+
+PowerShell (Windows) :
+
+```powershell
+git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
+cd neural-routing-architecture
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+# Uniquement pour le dispositif avec l'œil ResNet-50 :
+python -m pip install -r requirements-demo.txt
+```
+
+bash (Linux, macOS, Git Bash) :
+
+```bash
+git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
+cd neural-routing-architecture
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+# Uniquement pour le dispositif avec l'œil ResNet-50 :
+python -m pip install -r requirements-demo.txt
+```
+
+Aucun paquet n’est installé ; `nra` et `karsilastirma` sont importés depuis la racine du dépôt. Lancez les commandes depuis celle-ci (`python -m nra.…`, `python -m pytest tests`).
+
+Si la console Windows renvoie une erreur de page de code sur les caractères turcs, passez la sortie en UTF-8 :
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+```
+
+```bash
+export PYTHONIOENCODING=utf-8
+```
+
+Les exécutions de comparaison ont été faites avec `PYTHONDONTWRITEBYTECODE=1` (pour ne rien écrire dans `nra/__pycache__`) ; définissez aussi cette variable si vous voulez les reproduire à l’identique.
+
+### Télécharger les poids de ResNet-50
+
+Le dispositif attend les poids dans `demo_webcam/goz_modeli/resnet50-0676ba61.pth`. Il s’agit des poids ResNet-50 de torchvision (environ 97,8 Mo ; source `download.pytorch.org`). `goz.py` les lit uniquement avec `torch.load(..., weights_only=True)` et ne réentraîne pas ResNet.
+
+PowerShell :
+
+```powershell
+New-Item -ItemType Directory -Force demo_webcam\goz_modeli | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile demo_webcam\goz_modeli\resnet50-0676ba61.pth
+Get-FileHash demo_webcam\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+```
+
+bash :
+
+```bash
+mkdir -p demo_webcam/goz_modeli
+curl -L -o demo_webcam/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum demo_webcam/goz_modeli/resnet50-0676ba61.pth
+```
+
+torchvision inscrit les huit premiers caractères de l’empreinte SHA-256 dans le nom du fichier ; l’empreinte du fichier téléchargé doit commencer par `0676ba61`. Le fichier de calibration `demo_webcam/goz_kalibrasyon_v1.npz` (projection 64×2048, centre et échelle) se trouve dans le dépôt.
+
+### Facultatif : paquets de vérification croisée
+
+Les méthodes de comparaison (COBWEB/CLASSIT et HNSW) sont implémentées dans le projet ; les deux paquets tiers servent seulement à vérifier que cette implémentation n’est pas affaiblie.
+
+```bash
+python -m pip install --target karsilastirma/_paketler --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
+python karsilastirma/capraz/capraz_cobweb.py
+python karsilastirma/capraz/capraz_hnsw.py
+```
+
+## 3. Lancer les tests
+
+Tests du cœur :
+
+```bash
+python -m pytest tests
+```
+
+- 107 tests : 95 issus de 0.1.0 et 12 pour les extensions 0.2 (`tests/test_ext_v02.py`). Résultat attendu : `107 passed`. Durée variable selon la machine, environ 2,5 minutes (367 secondes dans un autre relevé).
+- Ajoutez `-q` pour une sortie plus courte. Un seul fichier : `python -m pytest tests/test_invariants.py -q` (INV-1 … INV-15).
+
+Tests unitaires des méthodes de comparaison (22 tests, environ 20 secondes) :
+
+```bash
+python -m pytest karsilastirma/sinamalar -q
+```
+
+Tests du dispositif caméra :
+
+```bash
+cd demo_webcam
+python -m unittest test_learning test_api
+```
+
+Avec les fichiers du dépôt, le résultat attendu est :
+
+```text
+Ran 9 tests
+OK (skipped=5)
+```
+
+Quatre tests de `test_learning.py` sont ignorés sans l’enregistrement caméra privé `test_data/phone_regression.npz`, et celui de `test_api.py` sans la photo privée `test_data/phone.jpg`. Les tests ne modifient pas la mémoire de l’utilisateur ; les apprentissages sont écrits dans des dossiers temporaires.
+
+## 4. Démarrer le dispositif caméra
+
+```bash
+cd demo_webcam
+python goz_server.py      # œil ResNet-50 : http://localhost:8766
+python server.py          # ancien dispositif à huit caractéristiques : http://localhost:8765
+```
+
+Sous Windows, `demo_webcam\baslat.cmd` (double-clic) lance le serveur avec œil. Le **port 8766** est recommandé.
+
+| | Œil à huit nombres | Vrai œil (recommandé) |
+|---|---|---|
+| Adresse | `http://localhost:8765` | `http://localhost:8766` |
+| Œil | Le navigateur réduit l’objet à 8 nombres (couleur, luminosité, taille…) | ResNet-50 produit 2048 nombres, réduits à 64 par le dispositif |
+| Qui répond | NRA | La réponse principale à l’écran vient de la **mémoire d’exemples** ; la réponse de NRA s’affiche à côté sous forme de note `[NRA: …]` |
+| Fichier de mémoire | `demo_webcam/durum.pkl` | `demo_webcam/goz_durum.pkl` |
+| Candidats évalués simultanément | 8 au plus | 64 au plus |
+
+- Les deux serveurs sont indépendants ; ce qui est appris dans l’un n’existe pas dans l’autre. Ils peuvent fonctionner en même temps.
+- Les serveurs ne sont accessibles que depuis l’ordinateur local (`127.0.0.1` / `::1`) ; le port peut être changé via la variable d’environnement `PORT`.
+- Ouvrez la page quand le serveur est prêt ; le chargement du modèle prend quelques secondes. Laissez la fenêtre du serveur ouverte. **N’ouvrez pas le fichier HTML directement** ; passez toujours par l’adresse `localhost`.
+
+## 5. Premier apprentissage (port 8766)
+
+1. Cliquez sur **Kamerayı aç** (« Ouvrir la caméra ») et autorisez l’accès à la caméra. S’il y en a plusieurs, choisissez avec **Kamerayı değiştir** (« Changer de caméra »).
+2. Prévoyez un éclairage stable et un fond simple et uni.
+3. Videz le champ et cliquez sur **Boş arka planı kaydet** (« Enregistrer le fond vide »). La page trouve l’objet par différence avec cette image vide.
+4. Montrez l’objet. La **zone colorée en bleu** doit le recouvrir ; votre bras et votre ombre doivent rester en dehors.
+5. Si la zone bleue ne couvre pas l’objet ou déborde sur le support, ajustez le curseur **Ayırma hassasiyeti** (« Sensibilité de séparation »).
+6. Saisissez un nom dans le champ **Nesnenin adı** (« Nom de l’objet »), par exemple `kupa`.
+7. Cliquez au moins trois fois sur **Göster ve öğret** (« Montrer et apprendre »), en tournant ou déplaçant légèrement l’objet à chaque fois. Il est recommandé d’enseigner 6 à 10 angles, distances et aspects différents sous le même nom.
+8. Pour passer à un autre objet, changez le nom. Pour améliorer un objet existant, saisissez de nouveau son nom ou utilisez le bouton **Bu nesneye örnek ekle** (« Ajouter un exemple à cet objet ») sur sa fiche.
+
+Trois exemples constituent un minimum, pas une garantie de reconnaissance sous tous les angles. Dans **Kamera ve otomatik öğrenme ayarları** (« Réglages de la caméra et de l’apprentissage automatique »), on peut choisir entre 1 et 30 apprentissages par scène (3 par défaut). Utilisez une seule caméra par leçon : le même objet produit des nombres différents selon la caméra.
+
+## 6. Reconnaître et tester
+
+- **Bu ne?** (« Qu’est-ce que c’est ? ») – et, sur 8766, **Şimdi tanımayı dene** (« Essayer de reconnaître maintenant ») – ne fait qu’interroger, sans rien apprendre.
+- Ne testez **pas** avec **Göster ve öğret** : chaque question deviendrait aussi une leçon et fausserait le résultat.
+
+| Réponse | Signification |
+|---|---|
+| « Tanıyorum: kupa » (« Je reconnais : tasse ») | Une correspondance unique et nette |
+| « Emin değilim: A olabilir, ama B de yakın » (« Je ne suis pas sûr : peut-être A, mais B est proche ») | Hésitation entre deux concepts ; pour ne pas apprendre de travers, la rencontre n’est attribuée à aucun |
+| « Tanımıyorum » (« Je ne reconnais pas ») | Ne ressemble suffisamment à aucun concept ; normal en début de leçon |
+| Note `[NRA: …]` (8766) | La réponse propre de NRA ; la réponse principale vient de la mémoire d’exemples |
+| « tanıyorum (geçici) » (« je reconnais (provisoire) », 8766) | Extension 0.2 P3 : NRA signale un concept provisoire après trois présentations cohérentes ; quelques présentations de plus le rendent permanent |
+
+Pour des tests reproductibles, posez chaque question trois fois et notez « combien de bonnes réponses sur 3 ».
+
+**Donner un nom :** sur 8766, le nom saisi est transmis à NRA comme signal « même chose » (extension 0.2 P2) ; les images apprises sous le même nom sont regroupées dans un seul concept. Sans nom, les images semblables sont regroupées automatiquement et peuvent être nommées ensuite dans **Öğrettiğin nesneler** (« Objets que tu as appris »). Mesure : sur le test synthétique de 48 objets, l’exactitude de NRA est passée de 0,333 à 0,875 avec des noms, sans progresser sans nom.
+
+**Reconnaissance continue et apprentissage autonome :** avec la case **Sürekli tanı** (« Reconnaître en continu » ; sur 8765, **Sürekli bak**), un objet entrant dans le champ reçoit une étiquette au bout d’environ une seconde (vert = reconnu, ambre = pas sûr, sombre = non reconnu) ; ce mode n’apprend rien. La case **Tanımadıklarını otomatik öğren** (« Apprendre automatiquement ce qui n’est pas reconnu ») est décochée à chaque ouverture. Cochée, elle enregistre au plus 3 exemples par entrée dans le champ lorsque la réponse est « Tanımıyorum ». **Elle est irréversible et non sélective :** elle peut apprendre tout ce qui n’est pas reconnu, y compris votre main ou votre bras. Laissez-la décochée pendant les tests.
+
+**Mode expérience (8766 uniquement) :** le bouton **Deney modu** (« Mode expérience ») lance un test guidé par groupes (KOLAY – « facile », ÇİFT A–D – « paire », BENZER YABANCI – « étranger semblable », FARKLI YABANCI – « étranger différent ») : 12 objets appris en deux tours (72 apprentissages), puis 48 questions pendant lesquelles rien n’est appris. Les résultats sont écrits **uniquement en local**, au format JSON, dans `demo_webcam/deney_kayitlari/`.
+
+**Mémoire :** la mémoire est écrite sur le disque après chaque apprentissage et survit à la fermeture du serveur, du navigateur ou de l’ordinateur. En revanche, le fond vide enregistré n’est pas persistant : enregistrez-le à chaque ouverture de la page. **Tüm öğrenilenleri sil** (« Effacer tout ce qui a été appris », 8766) ou **Her şeyi sil ve baştan başla** (« Tout effacer et recommencer », 8765) supprime la mémoire, le journal et les images de concepts – **de façon irréversible**. Les fichiers d’état sont au format `pickle` ; ne chargez que des fichiers que vous avez créés vous-même.
+
+## 7. Conseils pratiques
+
+- **Gardez un éclairage stable.** La lumière changeante d’une fenêtre fait varier les mesures ; ce qui a été appris le soir peut ne pas être reconnu en journée.
+- **Utilisez un fond simple :** table nue, feuille de papier ou mur.
+- **Gardez la main hors de la zone bleue.** Lors de l’essai avec une vraie caméra, quand le stylo était dans le poing ou la main bien visible, les deux yeux ne l’ont presque jamais reconnu (1 à 2 bonnes réponses sur 56 questions).
+- **Ne commencez pas avec un seul objet.** Montrez en alternance au moins 2 ou 3 objets différents. Reconnaître, c’est distinguer : dans une leçon où seule la main était montrée, 7 présentations sur 24 étaient reconnues ; après l’apprentissage d’un stylo, 19 des mêmes 24 l’étaient (8765).
+- **Éloignez les gros objets de la caméra.** Si la zone bleue dépasse le quart de l’image, la page avertit. Dans une leçon où elle couvrait 29 à 60 % de l’image, aucun concept n’est né.
+- **Montrez l’objet un peu différemment à chaque fois :** autre angle, autre position, autre distance. Le système reconnaît aussi largement que la diversité qu’il a vue.
+- **Les objets fins et brillants sont difficiles.** Un stylo n’occupe qu’une petite part du recadrage (médiane 5,5 %).
+- **N’attendez pas de distinction entre objets semblables.** Si l’œil ne voit pas deux objets comme des nombres différents, NRA ne peut pas les séparer.
+
+Limites connues : il n’existe pas de bouton « faux » pour corriger ; une erreur d’apprentissage ne se corrige qu’en effaçant puis en réapprenant. L’œil à huit nombres n’est pas une véritable reconnaissance d’objets. Dans le dispositif à huit nombres, les paramètres sont réduits pour les essais en direct (6 présentations pour un candidat, 8 pour l’épreuve ; valeurs gelées de la spécification : 10 et 30), son comportement n’est donc pas directement comparable aux expériences des rapports.
+
+## 8. Confidentialité
+
+- L’image de la caméra **ne quitte pas votre ordinateur** ; rien n’est envoyé sur Internet.
+- Les serveurs ne sont accessibles que via `localhost`.
+- Avec le vrai œil, le recadrage 224×224 transmis au modèle n’est pas écrit sur le disque.
+- Sont écrits sur le disque : le fichier de mémoire (des nombres), les images de concepts (petits recadrages ; `demo_webcam/resimler/` ou `demo_webcam/goz_resimler/`), sur 8766 les 2048 caractéristiques brutes de chaque présentation (`demo_webcam/goz_ornekler.f32`, pas une image) et les journaux d’expérience – le tout en local sous `demo_webcam/`.
+- Si votre visage est entré dans la zone bleue, il figure aussi sur l’image du concept. Vérifiez `resimler/`, `goz_resimler/`, `deney_kayitlari/` et les fichiers `*.pkl` avant tout partage.
+
+## 9. Fichiers absents du dépôt
+
+Les fichiers suivants **ne sont volontairement pas distribués** (données caméra privées, états de mémoire en cours, gros états intermédiaires, paquets installés de l’extérieur) :
+
+| Fichier ou dossier | Contenu | Conséquence |
+|---|---|---|
+| `demo_webcam/test_data/phone_regression.npz` | Caractéristiques ResNet d’une séquence de téléphone enregistrée (24 apprentissages + 1 requête) | 4 tests caméra ignorés ; certaines mesures « téléphone » de `iyilestirme_onerisi/` ne s’exécutent pas |
+| `demo_webcam/test_data/phone.jpg` | Photo d’un objet unique | `test_api.py` ignoré |
+| `goz_durum.pkl`, `durum.pkl`, `*.bak` | États de mémoire en cours | Les dispositifs démarrent avec une mémoire vide |
+| `goz_ornekler.f32`, `goz_ornekler.jsonl` | 2048 caractéristiques brutes enregistrées par présentation | Se recréent à l’usage |
+| `resimler/`, `goz_resimler/` | Petites images des présentations | Se recréent à l’usage |
+| `deney_kayitlari/` | Journaux du mode expérience | — |
+| `demo_webcam/goz_modeli/resnet50-0676ba61.pth` | Poids de ResNet-50 | Téléchargement comme ci-dessus |
+| `iyilestirme_onerisi/cok_nesne.npz`, `cok_nesne_sinama.npz` | Caractéristiques ResNet de 48 + 12 objets synthétiques | Certains scripts de mesure ne s’exécutent pas ; régénérables avec `cok_nesne_uret.py` (poids ResNet requis) |
+| `results/karsilastirma/<étape>/durum/*.pkl` | États NRA enregistrés par les exécutions de comparaison | Il faut d’abord relancer le travail d’apprentissage |
+| `karsilastirma/_paketler/` | `faiss-cpu` et `concept_formation` | Seule la vérification croisée est concernée |
+
+Les résultats d’expériences conservés (fichiers JSON, journaux et résumés sous `results/`) sont en revanche dans le dépôt ; les chiffres des rapports peuvent y être relus. Pour reproduire les expériences : [Reproducing Experiments](EN-Reproducing-Experiments) (en anglais).
+
+## Voir aussi
+
+- [Accueil](FR-Home) · [Architecture](FR-Architecture) · [NRA et réseaux de neurones](FR-NRA-vs-Neural-Networks) · [Résultats et limites](FR-Results-and-Limitations)
+- En anglais : [Installation and Testing](EN-Installation-and-Testing) · [Webcam Demo Guide](EN-Webcam-Demo-Guide) · [Code Guide](EN-Code-Guide) · [FAQ](EN-FAQ)

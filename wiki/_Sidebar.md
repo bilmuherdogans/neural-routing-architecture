@@ -1,0 +1,41 @@
+**🌐 [Languages / Diller](Home)**
+
+**🇹🇷 Türkçe**
+- [Ana Sayfa](TR-Ana-Sayfa)
+- [Ağ Temelleri](TR-Ag-Temelleri)
+- [Beyin Benzetmesi](TR-Beyin-ve-Yonlendirme-Benzetmesi)
+- [Mimari](TR-Mimari)
+- [NRA ve Sinir Ağları](TR-NRA-ve-Yapay-Sinir-Aglari)
+- [Göz: ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek)
+- [Kullanım Alanları](TR-Kullanim-Alanlari)
+- [Kurulum ve Testler](TR-Kurulum-ve-Testler)
+- [Kamera Kılavuzu](TR-Kamera-Duzenegi-Kullanim-Kilavuzu)
+- [Kod Rehberi](TR-Kod-Rehberi)
+- [Deneyleri Yeniden Üretme](TR-Deneyleri-Yeniden-Uretme)
+- [Şartname ve Değişmezler](TR-Sartname-ve-Degismezler)
+- [Sonuçlar](TR-Sonuclar-ve-Degerlendirme)
+- [Durum ve Sınırlılıklar](TR-Durum-ve-Sinirliliklar)
+- [Yol Haritası ve Katkı](TR-Yol-Haritasi-ve-Katki)
+- [Sözlük](TR-Sozluk) · [SSS](TR-SSS) · [Kaynaklar](TR-Kaynaklar)
+
+**🇬🇧 English**
+- [Home](EN-Home)
+- [Networking Primer](EN-Networking-Primer)
+- [Brain Analogy](EN-Brain-and-Routing-Analogy)
+- [Architecture](EN-Architecture)
+- [NRA vs Neural Networks](EN-NRA-vs-Neural-Networks)
+- [Eye: ResNet and Memory](EN-Vision-Eye-and-Memory)
+- [Use Cases](EN-Use-Cases)
+- [Installation and Testing](EN-Installation-and-Testing)
+- [Webcam Demo Guide](EN-Webcam-Demo-Guide)
+- [Code Guide](EN-Code-Guide)
+- [Reproducing Experiments](EN-Reproducing-Experiments)
+- [Specification and Invariants](EN-Specification-and-Invariants)
+- [Results](EN-Results-and-Evaluation)
+- [Status and Limitations](EN-Status-and-Limitations)
+- [Roadmap and Contributing](EN-Roadmap-and-Contributing)
+- [Glossary](EN-Glossary) · [FAQ](EN-FAQ) · [References](EN-References)
+
+**Other languages**
+- 🇩🇪 [Deutsch](DE-Home) · 🇫🇷 [Français](FR-Home) · 🇪🇸 [Español](ES-Home)
+- 🇨🇳 [中文](ZH-Home) · 🇸🇦 [العربية](AR-Home) · 🇯🇵 [日本語](JA-Home)
