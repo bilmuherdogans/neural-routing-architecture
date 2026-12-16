@@ -13,6 +13,7 @@ NRA (Neural Routing Architecture) is a research prototype that carries the decen
 | Understand the idea | [Networking Primer](EN-Networking-Primer) → [Brain and Routing Analogy](EN-Brain-and-Routing-Analogy) → [Architecture](EN-Architecture) |
 | See how it differs from neural networks | [NRA vs Neural Networks](EN-NRA-vs-Neural-Networks) |
 | Try it with a camera | [Installation and Testing](EN-Installation-and-Testing) → [Webcam Demo Guide](EN-Webcam-Demo-Guide) |
+| Use what I taught in my own program | [Integration Guide](EN-Integration-Guide) |
 | Study the code | [Code Guide](EN-Code-Guide) → [Specification and Invariants](EN-Specification-and-Invariants) |
 | Evaluate the results | [Results and Evaluation](EN-Results-and-Evaluation) → [Reproducing Experiments](EN-Reproducing-Experiments) |
 | Contribute | [Roadmap and Contributing](EN-Roadmap-and-Contributing) |

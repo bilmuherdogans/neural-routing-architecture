@@ -11,6 +11,7 @@ NRA (Neural Routing Architecture), bilgisayar ağlarının merkezsiz yönlendirm
 | Fikri anlamak | [Ağ Temelleri](TR-Ag-Temelleri) → [Beyin ve Yönlendirme Benzetmesi](TR-Beyin-ve-Yonlendirme-Benzetmesi) → [Mimari](TR-Mimari) |
 | Sinir ağlarıyla farkı görmek | [NRA ve Yapay Sinir Ağları](TR-NRA-ve-Yapay-Sinir-Aglari) |
 | Kamerayla denemek | [Kurulum ve Testler](TR-Kurulum-ve-Testler) → [Kamera Düzeneği Kullanım Kılavuzu](TR-Kamera-Duzenegi-Kullanim-Kilavuzu) |
+| Öğrettiğimi kendi programımda kullanmak | [Entegrasyon Kılavuzu](TR-Entegrasyon-Kilavuzu) |
 | Kodu incelemek | [Kod Rehberi](TR-Kod-Rehberi) → [Şartname ve Değişmezler](TR-Sartname-ve-Degismezler) |
 | Sonuçları değerlendirmek | [Sonuçlar ve Değerlendirme](TR-Sonuclar-ve-Degerlendirme) → [Deneyleri Yeniden Üretme](TR-Deneyleri-Yeniden-Uretme) |
 | Katkıda bulunmak | [Yol Haritası ve Katkı](TR-Yol-Haritasi-ve-Katki) |

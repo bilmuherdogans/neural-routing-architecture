@@ -131,10 +131,24 @@
   .mode[aria-checked="true"] svg, .mode[aria-checked="true"] strong { color:var(--accent); }
   .mode[data-mode="auto"][aria-checked="true"] { border-color:var(--warn); }
   .mode[data-mode="auto"][aria-checked="true"] svg, .mode[data-mode="auto"][aria-checked="true"] strong { color:var(--warn); }
-  .mode-status { margin:10px 0 0; padding:9px 12px; border-radius:10px; background:var(--soft); font-size:14px; }
-  .mode-status.auto { border-left:4px solid var(--warn); }
-  #modePill { position:absolute; right:10px; top:10px; padding:3px 10px; border-radius:999px; background:rgba(0,0,0,.6); color:#fff; font-size:13px; font-weight:600; }
-  #modePill.recognize { background:#1d7a46; } #modePill.auto { background:#8a5700; }
+  .run { display:inline-flex; align-items:center; justify-content:center; gap:10px; border:0; color:#fff; background:#1d7a46; font-weight:700; }
+  .run.on { background:#c0392b; }
+  .run:hover:not(:disabled) { filter:brightness(1.1); }
+  .run .ico-stop, .run.on .ico-play { display:none; } .run.on .ico-stop { display:block; }
+  #btnRun { min-width:150px; min-height:56px; padding:10px 24px; border-radius:14px; font-size:19px; }
+  #btnRun svg { width:24px; height:24px; flex-shrink:0; }
+  .runbar { display:flex; align-items:center; gap:16px; margin-top:4px; padding:12px; border:1px solid var(--line); border-radius:16px; background:var(--soft); }
+  .runbar.on { border-color:#c0392b; }
+  .run-state { display:flex; flex-direction:column; min-width:0; }
+  .run-state strong { display:flex; align-items:center; gap:8px; font-size:17px; }
+  .run-state span { color:var(--mute); font-size:13px; }
+  .runbar.on .run-state strong::before, #modePill::before { content:""; width:10px; height:10px; flex-shrink:0; border-radius:50%; background:#e5483a; animation:pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.25; } }
+  @media (prefers-reduced-motion:reduce) { .runbar.on .run-state strong::before, #modePill::before { animation:none; } }
+  #modePill { position:absolute; right:10px; top:10px; display:flex; align-items:center; gap:7px; padding:4px 12px; border-radius:999px; background:rgba(0,0,0,.72); color:#fff; font-size:14px; font-weight:700; }
+  #btnRunStage { position:absolute; right:12px; bottom:12px; width:58px; height:58px; padding:0; border-radius:50%; box-shadow:0 2px 10px rgba(0,0,0,.45); }
+  #btnRunStage svg { width:28px; height:28px; }
+  .stage.has-run .stageInfo { right:82px; }
   #camName { max-width:calc(60% - 20px); }
   details.settings summary .muted { font-size:13px; }
   .setting { margin-top:12px; padding:14px; border:1px solid var(--line); border-radius:12px; }
@@ -146,7 +160,7 @@
   .setting-foot { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .setting .check { margin-top:10px; color:var(--ink); }
   @media (max-width:860px) { main { grid-template-columns:1fr; } }
-  @media (max-width:560px) { .modes { grid-template-columns:1fr; } .mode { flex-direction:row; align-items:center; flex-wrap:wrap; } .mode span { flex-basis:100%; } }
+  @media (max-width:560px) { .runbar { flex-direction:column; align-items:stretch; text-align:center; } .run-state strong { justify-content:center; } .modes { grid-template-columns:1fr; } .mode { flex-direction:row; align-items:center; flex-wrap:wrap; } .mode span { flex-basis:100%; } }
   @media (max-width:480px) { header { padding-top:18px; } section { padding:14px; } h1 span { display:block; margin-top:3px; } .steps li { padding:9px 6px; text-align:center; font-size:12px; } .camera-actions { gap:6px; } .camera-actions button { flex-basis:40%; } .header-row { align-items:start; } }
 </style>
 <script src="/i18n-strings.js"></script>
@@ -174,11 +188,12 @@
         <p>Aşağıdan kamerayı aç. Tarayıcı izin isterse kameraya erişime izin ver.</p>
       </div>
       <div id="camName" hidden></div>
-      <div id="modePill" aria-hidden="true">Öğretme</div>
+      <div id="modePill" aria-hidden="true" hidden></div>
       <div class="stageInfo">
         <div id="liveLabel" aria-live="polite" hidden></div>
         <div id="stageHint">Kamera kapalı</div>
       </div>
+      <button type="button" id="btnRunStage" class="run" aria-label="Başlat" hidden><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg class="ico-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg></button>
     </div>
     <div class="row camera-actions">
       <button id="btnCam" class="primary">Kamerayı aç</button>
@@ -191,9 +206,8 @@
       <div class="modes" role="radiogroup" aria-labelledby="modeTitle">
         <button type="button" class="mode" role="radio" data-mode="teach" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><strong>Öğret</strong><span>Nesneye ad ver, birkaç örnek kaydet. En güvenilir yol.</span></button>
         <button type="button" class="mode" role="radio" data-mode="recognize" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><strong>Tanı</strong><span>Kadraja gireni sürekli söyler. Hiçbir şey kaydetmez.</span></button>
-        <button type="button" class="mode" role="radio" data-mode="auto" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><strong>Kendi kendine öğren</strong><span>Tanımadıklarını kendisi kaydeder ve gruplar. Her açılışta kapalı başlar.</span></button>
+        <button type="button" class="mode" role="radio" data-mode="auto" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><strong>Kendi kendine öğren</strong><span>Tanımadıklarını kendisi kaydeder ve gruplar. Sen başlatmadan çalışmaz.</span></button>
       </div>
-      <p id="modeStatus" class="mode-status" aria-live="polite">Şu an: Öğretme. Sistem yalnızca sen düğmeye basınca bakar ve kaydeder.</p>
     </div>
     <div class="task-block" id="panelTeach">
       <h2>Nesne öğret</h2>
@@ -203,14 +217,16 @@
       <datalist id="objectNames"></datalist>
       <button id="btnShow" class="primary" disabled>Göster ve öğret</button>
       <div class="teach-feedback"><span id="teachHint">En az 3 örnekle başla; 6–10 farklı açı daha iyi sonuç verir.</span><progress id="teachProgress" value="0" max="3" aria-label="İlk üç öğretim örneği"></progress></div>
-    </div>
       <div class="recognize-row" style="margin-top:12px"><button id="btnAsk" disabled>Bu ne?</button><span class="muted">Öğrettikten sonra Bu ne? ile kaydetmeden sınayabilirsin.</span></div>
     </div>
     <div class="task-block" id="panelLive" hidden>
-      <h2 id="liveTitle">Tanıma açık</h2>
+      <h2 id="liveTitle">Sürekli tanıma</h2>
       <p id="recognizeHint" class="muted">Nesneyi kameraya göster ve bir saniye sabit tut. Cevap görüntünün üstünde yazar.</p>
+      <div id="runBar" class="runbar">
+        <button type="button" id="btnRun" class="run" disabled><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg class="ico-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg><span id="btnRunText">Başlat</span></button>
+        <div class="run-state" aria-live="polite"><strong id="runState">Hazır değil</strong><span id="runDetail"></span></div>
+      </div>
       <div id="autoNote" class="note" hidden></div>
-      <button id="btnBackTeach" class="small" type="button" style="margin-top:10px">Durdur ve öğretmeye dön</button>
       <span hidden><input type="checkbox" id="live"><input type="checkbox" id="autoLearn" disabled></span>
     </div>
     <div id="answer" class="answer" aria-live="polite">Sistemin cevabı burada görünecek.</div>
@@ -230,7 +246,7 @@
         <p class="muted">Sahne, art arda gösterdiğin nesnelerin birlikte sayıldığı bir gruptur. NRA aynı sahnede görülen nesneleri birlikte hatırlar. Çoğu zaman değiştirmen gerekmez.</p>
         <label class="check"><input type="checkbox" id="autoScene" checked> Sahneyi kendiliğinden kapat</label>
         <label class="range-row" for="sceneLimit"><span>Kaç öğretimde bir</span><input type="range" id="sceneLimit" min="1" max="30" step="1" value="3" aria-describedby="sceneLimitHint"><output id="sceneLimitValue" for="sceneLimit">3</output></label>
-        <p id="sceneLimitHint" class="muted">Elle öğretirken geçerlidir. Kendi kendine öğrenmede her giriş ayrı bir sahnedir.</p>
+        <p id="sceneLimitHint" class="muted">Yalnızca elle öğretirken geçerlidir. Kendi kendine öğrenmede bu sayı kullanılmaz: her gösterişte en çok 3 görüntü kaydedilir.</p>
         <div class="setting-foot"><button id="btnScene" class="small" disabled>Sahneyi şimdi kapat</button><button id="btnSceneReset" class="small" type="button">Varsayılana dön</button></div>
         <b id="sceneLimitLabel" hidden>3</b>
       </div>
@@ -244,6 +260,13 @@
     <h2>Son kaydedilen örnekler</h2>
     <div id="recent" class="muted">Henüz resim yok.</div>
     <details>
+      <summary>Başka bir sistemde kullan</summary>
+      <p class="muted">Öğrettiklerini tek bir dosya olarak indirip kendi programında kullanabilirsin. Dosyada nesne adları ve sayılar vardır; kamera görüntüsü yoktur.</p>
+      <div class="row"><button type="button" id="btnExport" disabled>Öğrettiklerimi indir (JSON)</button></div>
+      <p class="muted">Önce nesnelere ad ver; programın o adları görür. Yüz ya da kişi öğrettiysen dosyayı paylaşma: o sayılarla kişi tanınabilir.</p>
+      <p class="muted"><a id="exportGuide" href="https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Integration-Guide" target="_blank" rel="noopener">Entegrasyon kılavuzunu aç</a></p>
+    </details>
+    <details>
     <summary>Teknik ayrıntılar ve bellek</summary>
     <h2>NRA kavramları</h2>
     <div id="concepts" class="muted">Henüz kavram yok.</div>
@@ -256,6 +279,7 @@
     <table id="featTable"></table>
     <h2>Olanlar</h2>
     <ul id="log"></ul>
+    <div class="row"><button id="dnyStart" class="small" title="Nesneleri grup ve sıra numarasıyla isteyen kılavuzlu deney">Deney modu</button></div>
     <div class="danger-area"><p class="muted">Sıfırlama, öğrettiğin nesneleri ve kayıtlı örnekleri siler.</p><button id="btnReset" class="danger">Tüm öğrenilenleri sil</button></div>
     </details>
     <details class="help">
@@ -265,7 +289,7 @@
         <li>Nesneyi göster. Mavi alan yalnızca nesneyi kaplamalı; kamera ve ışık sabit kalmalı.</li>
         <li><b>Nesnenin adı</b> alanını doldur; aynı adla en az 3, tercihen 6–10 farklı görünümü <b>Göster ve öğret</b> ile kaydet.</li>
         <li>Başka nesneye geçerken adı değiştir. Önceki nesnenin yeni bir açısını öğretirken onun adını seç.</li>
-        <li>Tanı kipi öğretmeden tanır. Kendi kendine öğren kipi tanımadıklarını kendisi kaydeder ve her açılışta kapalı başlar.</li>
+        <li>Tanı kipi öğretmeden tanır. Kendi kendine öğren kipi tanımadıklarını da kaydeder. İkisi de Başlat ile çalışır, Durdur ile durur.</li>
       </ol>
       <ul>
         <li>Ad boşsa benzer görüntüler otomatik gruplanır. Öğretilen nesnelerin adını sağdaki kutulardan değiştirebilirsin.</li>
@@ -300,7 +324,6 @@
   <p class="muted" id="dnySaved"></p>
   <button id="dnyClose">Kapat</button>
 </div>
-<button id="dnyStart" title="Nesneleri grup ve sıra numarasıyla isteyen kılavuzlu deney" style="position:fixed;right:16px;bottom:16px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#0f3d8a;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)">Deney modu</button>
 <script>
 "use strict";
 const W = 160, H = 120, N = W * H;
@@ -472,7 +495,7 @@ async function previewLoop() {
 // ---------------------------------------------------------------- sürekli bakma
 // İşaretliyken sayfa, kadraja giren nesneyi düğmeye basılmadan tanımaya çalışır ve cevabı görüntünün üstüne yazar.
 // Yalnızca sorar (/api/recognize): hiçbir şey öğretmez, hiçbir sayaç değişmez. Öğretmek hâlâ "Göster ve öğret" iledir.
-const LIVE_KEY = "nra-demo-surekli-bak", LIVE_FRAMES = 7, LIVE_EVERY = 1200;
+const LIVE_FRAMES = 7, LIVE_EVERY = 1200;
 let liveRows = [], livePos = [], liveBusy = false, liveLast = 0, liveGen = 0;
 function liveShow(text, kind) { const el = $("liveLabel"); el.textContent = text; el.className = kind || ""; el.hidden = !text; }
 function liveClear() { liveRows.length = 0; livePos.length = 0; liveGen++; liveShow(""); }
@@ -496,6 +519,7 @@ const AUTO_GONE = 6;             // nesne bu kadar kare (yaklaşık bir saniye) 
 // Ölçüm oturdu mu? Son karelerde bölgenin merkezi SETTLE_MOVE pikselden, alanı SETTLE_AREA katından, sekiz sayının
 // pencerenin iki yarısındaki ortancaları SETTLE_FEAT ölçekli birimden fazla oynamamalı. Kazançlar core.FEATURES'takilerdir.
 const FEAT_GAIN = [20, 20, 4, 4, 2.5, 5, 12, 25], SETTLE_MOVE = 4, SETTLE_AREA = 1.3, SETTLE_FEAT = 1.0;
+let chosenMode = "teach";          // seçili kart: teach | recognize | auto
 let autoApp = { taken: 0, gone: 0, active: false, opened: false };
 const localAuto = [];            // eski sunucu olanlar listesine yazmaz; o zaman sayfa kendi satırını gösterir
 function centroid(mask) {
@@ -530,39 +554,50 @@ function autoGone(liveOn) {
   if (!autoApp.active) return;
   if (liveOn && ++autoApp.gone < AUTO_GONE) return;                   // kısa süreli kayıp: giriş sürüyor
   const opened = autoApp.opened;
-  autoApp = { taken: 0, gone: 0, active: false, opened: false };
+  autoApp = { taken: 0, gone: 0, active: false, opened: false }; syncMode();
   if (opened) api("/api/close_scene", {}).then(r => { if (!typingName()) render(r); }).catch(() => { });   // her kadraja giriş ayrı bir sahne
 }
 // Kullanıcı bir kavrama ad yazarken liste yeniden çizilmez (yazdığı silinmesin); bir sonraki güncellemede çizilir.
 function typingName() { const a = document.activeElement; return !!(a && a.tagName === "INPUT" && a.closest && a.closest("#concepts, #objects")); }
 function autoNote() {
-  const n = $("autoNote"), on = $("autoLearn").checked;
-  n.hidden = !on;
-  if (on) n.textContent = "Nesneyi kameraya çok yaklaştırma; elin ve kolun kadrajda az görünsün, çünkü onları da öğrenebilir. " +
-                          "Her girişte en çok 3 görüntü kaydeder. Yeni örnek için nesneyi çıkarıp yeniden göster.";
+  const n = $("autoNote"); n.hidden = chosenMode !== "auto";
+  n.textContent = "Kadrajda yalnızca nesne olsun: yüzünü, elini ve kolunu da öğrenebilir ve kaydedilen görüntü tek tek geri alınamaz. " +
+                  "Her gösterişte en çok 3 görüntü kaydeder; yeni örnek için nesneyi çıkarıp yeniden göster.";
 }
-function syncAuto() { const on = $("live").checked; $("autoLearn").disabled = !on; if (!on) $("autoLearn").checked = false; autoNote(); syncMode(); }
-// Kip seçici: Öğret (ikisi kapalı), Tanı (Sürekli tanı açık), Kendi kendine öğren (ikisi açık). Kutular asıl durumdur;
-// deney modu gibi başka kodlar onları değiştirince kartlar buradan güncellenir.
-const MODE_TEXT = {
-  teach: ["Öğretme", "Şu an: Öğretme. Sistem yalnızca sen düğmeye basınca bakar ve kaydeder."],
-  recognize: ["Tanıma", "Şu an: Tanıma. Kadraja gireni sürekli söyler, hiçbir şey kaydetmez."],
-  auto: ["Kendi kendine öğreniyor", "Şu an: Kendi kendine öğrenme. Tanımadığı her nesnenin birkaç görüntüsünü kendisi kaydeder; bunu geri alamazsın."],
-};
-function currentMode() { return !$("live").checked ? "teach" : $("autoLearn").checked ? "auto" : "recognize"; }
+function syncAuto() { const on = $("live").checked; $("autoLearn").disabled = !on; if (!on) $("autoLearn").checked = false; syncMode(); }
+// Kart yalnızca kipi seçer (chosenMode); Tanı ve Kendi kendine öğren, Başlat'a basılınca çalışır. Çalışma durumu gizli
+// iki kutudadır: "live" (sürekli tanıma) ve "autoLearn". Deney modu gibi başka kodlar onları değiştirince sayfa buradan güncellenir.
+function canRun() { return camOn && !!bg; }
 function syncMode() {
-  const m = currentMode();
+  const on = $("live").checked;
+  if (on) chosenMode = $("autoLearn").checked ? "auto" : "recognize";
+  const m = chosenMode, auto = m === "auto", ready = canRun();
   document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === m)));
-  $("modePill").textContent = MODE_TEXT[m][0]; $("modePill").className = m;
-  $("modeStatus").textContent = MODE_TEXT[m][1]; $("modeStatus").className = "mode-status" + (m === "auto" ? " auto" : "");
   $("panelTeach").hidden = m !== "teach"; $("panelLive").hidden = m === "teach";
-  $("liveTitle").textContent = m === "auto" ? "Kendi kendine öğrenme açık" : "Tanıma açık";
+  $("liveTitle").textContent = auto ? "Kendi kendine öğrenme" : "Sürekli tanıma";
+  $("modePill").hidden = !on; $("modePill").textContent = auto ? "Öğreniyor" : "Tanıyor";
+  $("btnRun").disabled = !on && (!ready || busy); $("btnRunText").textContent = on ? "Durdur" : "Başlat";
+  $("btnRunStage").hidden = m === "teach" || !ready; $("btnRunStage").disabled = $("btnRun").disabled;
+  $("btnRunStage").setAttribute("aria-label", on ? "Durdur" : "Başlat");
+  $("btnRun").classList.toggle("on", on); $("btnRunStage").classList.toggle("on", on); $("runBar").classList.toggle("on", on);
+  document.querySelector(".stage").classList.toggle("has-run", !$("btnRunStage").hidden);
+  $("runState").textContent = on ? (auto ? "Öğreniyor" : "Tanıyor") : ready ? "Hazır" : "Hazır değil";
+  $("runDetail").textContent = !on ? (ready ? "Başlat düğmesine basınca çalışır." : "Önce kamerayı aç ve boş arka planı kaydet.")
+    : auto ? "Bu gösterişte kaydedilen görüntü: " + autoApp.taken : "Hiçbir şey kaydetmez.";
+  autoNote(); syncSceneLimit();
 }
-function setMode(m) {
-  const live = m !== "teach";
-  if ($("live").checked !== live) { $("live").checked = live; $("live").dispatchEvent(new Event("change")); }
-  $("autoLearn").checked = m === "auto"; autoNote(); syncMode();
+function stopRun() {
+  if (!$("live").checked) return;
+  $("live").checked = false; $("live").dispatchEvent(new Event("change")); autoGone(false);
 }
+function startRun() {
+  const m = chosenMode;
+  if (m === "teach" || !canRun() || busy) return;
+  $("live").checked = true; $("live").dispatchEvent(new Event("change"));
+  $("autoLearn").checked = m === "auto"; syncMode();
+}
+function toggleRun() { if ($("live").checked) stopRun(); else startRun(); }
+function setMode(m) { stopRun(); chosenMode = m; syncMode(); }
 
 function liveStep(d, seg, frac) {
   if (busy) return;
@@ -590,7 +625,7 @@ function liveStep(d, seg, frac) {
     }
     const o = await api("/api/observe", { image, area: frac, thumb: thumb || undefined, auto: true });
     if (!o.ok) { liveShow("Öğrenemedim: " + (o.message || "bir sorun oldu"), "warn"); return; }
-    autoApp.taken++; autoApp.opened = true;
+    autoApp.taken++; autoApp.opened = true; syncMode();
     if (o.auto !== true) { localAuto.push("Kendiliğinden öğrenildi: " + o.encounters + ". gösterim."); if (localAuto.length > 12) localAuto.shift(); }
     lastRaw = o.vector || null; renderFeatures(lastRaw); if (!typingName()) render(o);
     if (o.events && o.events.length) showEvents(o.events);
@@ -710,6 +745,7 @@ function render(s) {
     cb.appendChild(d);
   });
   renderMemory(s);
+  $("btnExport").disabled = !(s.objects && s.objects.length);
   const rc = $("recent"); rc.replaceChildren();
   if (s.recent && s.recent.length) { rc.className = ""; rc.appendChild(thumbRow(s.recent.map(t => ({ obs: t.obs, auto: t.auto, label: t.label, caption: t.label || "kavramsız" })))); }
   else { rc.className = "muted"; rc.textContent = s.recent ? "Henüz resim yok." : "Resimler, sunucu bir kez kapatılıp açılınca saklanmaya ve görünmeye başlar."; }
@@ -886,8 +922,10 @@ function setReady() {
   $("btnShow").disabled = !ok; $("btnAsk").disabled = !ok; $("btnScene").disabled = busy; $("btnBg").disabled = !camOn || busy;
   $("btnSwitch").disabled = !camOn || busy || camCount < 2;
   $("btnSwitch").title = camOn && camCount < 2 ? "Bu cihazda başka kamera görünmüyor" : "Ön ve arka kamera ya da takılı öteki kamera arasında geçer";
-  $("btnCam").disabled = camOn || busy;
-  $("btnCam").textContent = camOn ? "Kamera açık" : "Kamerayı aç";
+  $("btnCam").disabled = busy;
+  $("btnCam").textContent = camOn ? "Kamerayı kapat" : "Kamerayı aç"; $("btnCam").classList.toggle("primary", !camOn);
+  if (!canRun() && !busy) stopRun();                  // kamera kapandı ya da değişti: yeniden hazırlanıp Başlat'a basılır
+  syncMode();
   $("btnBg").classList.toggle("primary", camOn && !bg);
   $("cameraEmpty").hidden = camOn;
   $("cameraStatus").textContent = camOn ? (bg ? "Hazır" : "Arka plan bekleniyor") : "Kapalı";
@@ -903,7 +941,11 @@ function setReady() {
 }
 
 $("btnCam").addEventListener("click", async () => {
-  if (camOn || busy) return;
+  if (busy) return;
+  if (camOn) {
+    stopCam(); camOn = false; bg = null; octx.clearRect(0, 0, W, H); eyeIdle("Kamera kapalı");
+    say("Kamera kapatıldı. Öğrettiklerin duruyor."); await refreshCams(); return;
+  }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say("Bu tarayıcı kameraya erişemiyor. Sayfayı http://localhost adresinden aç.", "bad"); return; }
   busy = true; setReady();
   try {
@@ -927,7 +969,8 @@ $("btnBg").addEventListener("click", async () => {
   const acc = new Float32Array(N * 3), K = 15;
   for (let k = 0; k < K; k++) { const d = grab(); for (let i = 0, p = 0, q = 0; i < N; i++, p += 4, q += 3) { acc[q] += d[p]; acc[q + 1] += d[p + 1]; acc[q + 2] += d[p + 2]; } await sleep(70); }
   for (let i = 0; i < acc.length; i++) acc[i] /= K;
-  bg = acc; busy = false; setReady(); say("Arka plan kaydedildi. Bir nesne koy ve “Göster ve öğret”e bas.");
+  bg = acc; busy = false; setReady();
+  say(chosenMode === "teach" ? "Arka plan kaydedildi. Bir nesne koy ve “Göster ve öğret”e bas." : "Arka plan kaydedildi. Şimdi Başlat düğmesine bas.");
 });
 
 async function act(learn) {
@@ -971,7 +1014,8 @@ try {
 function syncSceneLimit() {
   $("sceneLimitLabel").textContent = $("sceneLimit").value;
   $("sceneLimitValue").textContent = $("sceneLimit").value;
-  $("sceneLimit").disabled = !$("autoScene").checked;
+  const auto = chosenMode === "auto";                  // bu iki ayar yalnızca elle öğretirken kullanılır
+  $("autoScene").disabled = auto; $("sceneLimit").disabled = auto || !$("autoScene").checked;
 }
 $("sceneLimit").addEventListener("input", () => {
   syncSceneLimit();
@@ -979,24 +1023,31 @@ $("sceneLimit").addEventListener("input", () => {
 });
 $("autoScene").addEventListener("change", syncSceneLimit);
 syncSceneLimit();
-try { $("live").checked = localStorage.getItem(LIVE_KEY) === "1"; } catch (e) { /* depolama kapalıysa kutu her açılışta boş başlar */ }
 $("live").addEventListener("change", e => {
-  try { localStorage.setItem(LIVE_KEY, e.target.checked ? "1" : "0"); } catch (err) { /* seçim yalnızca hatırlanmaz */ }
   if (!e.target.checked) liveClear();
   syncAuto();
 });
-$("autoLearn").addEventListener("change", autoNote);
 document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
 document.querySelector(".modes").addEventListener("keydown", e => {        // ok tuşlarıyla kipler arasında gezinme
-  const ms = ["teach", "recognize", "auto"], i = ms.indexOf(currentMode());
+  const ms = ["teach", "recognize", "auto"], i = ms.indexOf(chosenMode);
   const j = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % 3 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i + 2) % 3 : -1;
   if (j < 0) return;
   e.preventDefault(); setMode(ms[j]); document.querySelector('.mode[data-mode="' + ms[j] + '"]').focus();
 });
-$("btnBackTeach").addEventListener("click", () => setMode("teach"));
+$("btnRun").addEventListener("click", toggleRun); $("btnRunStage").addEventListener("click", toggleRun);
+$("btnExport").addEventListener("click", () => {
+  const a = document.createElement("a"); a.href = "/api/export"; a.download = "nra-objects.json"; document.body.append(a); a.click(); a.remove();
+});
+$("exportGuide").addEventListener("click", e => {
+  e.currentTarget.href = "https://github.com/bilmuherdogans/neural-routing-architecture/wiki/" +
+    (document.documentElement.lang === "tr" ? "TR-Entegrasyon-Kilavuzu" : "EN-Integration-Guide");
+});
 syncAuto();
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && !["INPUT", "BUTTON", "TEXTAREA", "SUMMARY"].includes(document.activeElement.tagName)) { e.preventDefault(); act(true); }
+  if (dny || e.repeat) return;                          // deney modunun kendi Boşluk tuşu var
+  if (e.code === "Space" && !["INPUT", "BUTTON", "TEXTAREA", "SUMMARY", "SELECT", "A"].includes(document.activeElement.tagName)) {
+    e.preventDefault(); if (chosenMode === "teach") act(true); else toggleRun();
+  }
 });
 
 $("featTable").before(cropCv);

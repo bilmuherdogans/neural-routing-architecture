@@ -32,6 +32,7 @@ sys.path.insert(0, HERE)
 
 from core import MAX_THUMB_BYTES  # noqa: E402
 from eye import RAW_DIM, Eye  # noqa: E402
+from nra_objects import export_objects  # noqa: E402
 from eye_core import SAMPLES_BIN, SAMPLES_IDX, STATE_FILE, THUMBS, GozBrain  # noqa: E402
 
 PORT = int(os.environ.get("PORT", "8766"))
@@ -109,12 +110,14 @@ class Handler(BaseHTTPRequestHandler):
         return
 
     # -- yardımcılar ---------------------------------------------------------------
-    def _send(self, code: int, body: bytes, ctype: str) -> None:
+    def _send(self, code: int, body: bytes, ctype: str, filename: str = "") -> None:
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        if filename:
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()
         self.wfile.write(body)
 
@@ -165,6 +168,11 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/api/status":
             with _lock:
                 self._json({"ok": True, **brain.status()})
+        elif url.path == "/api/export":             # öğretilen nesneler başka programlar için (görüntü içermez; nra_objects.py)
+            with _lock:
+                data = export_objects(brain.visual_memory)
+            self._send(200, json.dumps(data, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8",
+                       "nra-objects.json")
         elif url.path == "/api/thumb":              # bir gösterimin küçük resmi (yalnızca bu bilgisayardaki sayfaya)
             raw = (parse_qs(url.query).get("obs") or [""])[0]
             data = THUMBS.read(int(raw)) if raw.isdigit() and len(raw) <= 9 else None

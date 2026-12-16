@@ -31,7 +31,7 @@ In NRA:
 
 ## Webcam demo
 
-A desk-top demo lets you teach objects to NRA with a webcam. A frozen, pre-trained **ResNet-50** acts as the *eye* (image → 2048 numbers → 64 numbers); **NRA learns and recognises** on top of those numbers. It runs on an ordinary CPU, images never leave the computer, and memory survives restarts (atomic state file). See the [Webcam Demo Guide](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Webcam-Demo-Guide).
+A desk-top demo lets you teach objects to NRA with a webcam. A frozen, pre-trained **ResNet-50** acts as the *eye* (image → 2048 numbers → 64 numbers); **NRA learns and recognises** on top of those numbers. It runs on an ordinary CPU, images never leave the computer, and memory survives restarts (atomic state file). See the [Webcam Demo Guide](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Webcam-Demo-Guide). To use taught objects in your own program, see the [Integration Guide](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Integration-Guide).
 
 ## Current status — honest summary
 

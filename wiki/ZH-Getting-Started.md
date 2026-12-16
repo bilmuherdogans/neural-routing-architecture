@@ -198,14 +198,15 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 ### 连续识别与自动学习
 
-在 8766 页面中，**Ne yapmak istiyorsun?**（你想做什么？）下的三张卡片决定页面的行为：**Öğret**（教）、**Tanı**（识别）和 **Kendi kendine öğren**（自主学习）；摄像头画面右上角的标签显示当前模式，**Durdur ve öğretmeye dön**（停止并返回教学）可关闭识别与自主学习；在 8765 页面中是 **Sürekli bak**（持续观察）和 **Tanımadığını kendiliğinden öğren**（自行学习不认识的东西）。连续识别只提问不教学：绿色标签表示认识，琥珀色表示“不确定”，深色表示“不认识”。自动学习每次打开都默认关闭；它**不可撤销且不加选择**，可能把进入画面的手或手臂也写进去——测试时请使用 **Tanı** 卡片。
+在 8766 页面中，**Ne yapmak istiyorsun?**（你想做什么？）下的三张卡片决定页面的行为：**Öğret**（教）、**Tanı**（识别）和 **Kendi kendine öğren**（自主学习）；选择卡片不会启动任何操作：**Başlat**（开始）启动，**Durdur**（停止）停止；在 8765 页面中是 **Sürekli bak**（持续观察）和 **Tanımadığını kendiliğinden öğren**（自行学习不认识的东西）。连续识别只提问不教学：绿色标签表示认识，琥珀色表示“不确定”，深色表示“不认识”。自动学习只有在按下 **Başlat** 后才运行；它**不可撤销且不加选择**，可能把进入画面的手或手臂也写进去——测试时请使用 **Tanı** 卡片。
 
 ### 记忆与实验模式
 
 - 记忆在每次教学后写入磁盘，关闭服务器、浏览器或计算机都不会删除它。空背景记录不是永久的，每次打开页面都要重新保存。
 - 状态文件为 `pickle` 格式，只加载自己生成的文件。
 - **Tüm öğrenilenleri sil**（删除所有已学内容，8766）或 **Her şeyi sil ve baştan başla**（全部删除并重新开始，8765）会删除记忆、日志和概念图片，不可撤销。
-- 8766 右下角的 **Deney modu**（实验模式）按钮会启动引导式测试，按组和序号（而非名称）要求展示物体；完整流程见英文页面 [Webcam Demo Guide](EN-Webcam-Demo-Guide)。
+- 在自己的程序中使用：在 **Başka bir sistemde kullan**（在其他系统中使用）中可把教过的内容下载为文件；见 [Integration Guide](EN-Integration-Guide)（英文）。
+- 8766 的 **Teknik ayrıntılar ve bellek** 部分中的 **Deney modu**（实验模式）按钮会启动引导式测试，按组和序号（而非名称）要求展示物体；完整流程见英文页面 [Webcam Demo Guide](EN-Webcam-Demo-Guide)。
 
 ## 6. 实用技巧
 

@@ -31,7 +31,7 @@ NRA'da:
 
 ## Kameralı düzenek
 
-Masa başı bir düzenekle nesneleri kamerayla NRA'ya öğretebilirsiniz. Dondurulmuş, önceden eğitilmiş **ResNet-50** *göz* görevini görür (görüntü → 2048 sayı → 64 sayı); **öğrenen ve tanıyan NRA'dır**. Sıradan bir işlemcide çalışır, görüntüler bilgisayardan çıkmaz, bellek yeniden başlatmada korunur. Bkz. [Kamera Düzeneği Kullanım Kılavuzu](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Kamera-Duzenegi-Kullanim-Kilavuzu).
+Masa başı bir düzenekle nesneleri kamerayla NRA'ya öğretebilirsiniz. Dondurulmuş, önceden eğitilmiş **ResNet-50** *göz* görevini görür (görüntü → 2048 sayı → 64 sayı); **öğrenen ve tanıyan NRA'dır**. Sıradan bir işlemcide çalışır, görüntüler bilgisayardan çıkmaz, bellek yeniden başlatmada korunur. Bkz. [Kamera Düzeneği Kullanım Kılavuzu](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Kamera-Duzenegi-Kullanim-Kilavuzu). Öğrettiğiniz nesneleri kendi programınızda kullanmak için: [Entegrasyon Kılavuzu](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Entegrasyon-Kilavuzu).
 
 ## Bugünkü durum — dürüst özet
 

@@ -56,7 +56,7 @@ python server.py            # sekiz sayı  -> http://localhost:8765
 
 ## 3. First teaching session (step by step, 8766)
 
-On 8766, three cards under "Ne yapmak istiyorsun?" (What do you want to do?) choose what the page does: **"Öğret"** (Teach) saves examples only when you press the button; **"Tanı"** (Recognise) keeps naming whatever comes into view and saves nothing; **"Kendi kendine öğren"** (Learn by itself) also saves what it does not recognise. A label in the top-right corner of the camera image shows the current mode, and the line below the cards explains it. Learn by itself always starts off when the page opens. For the steps below, keep the **Öğret** card selected.
+On 8766, three cards under "Ne yapmak istiyorsun?" (What do you want to do?) choose what the page does: **"Öğret"** (Teach) saves examples only when you press the button; **"Tanı"** (Recognise) keeps naming whatever comes into view and saves nothing; **"Kendi kendine öğren"** (Learn by itself) also saves what it does not recognise. Choosing a card starts nothing: **Tanı** and **Kendi kendine öğren** run when you press the green **"Başlat"** (Start) button and end with the red **"Durdur"** (Stop). The same button is on the camera image, and a label with a red dot shows there while one of them is running. For the steps below, keep the **Öğret** card selected.
 
 1. Press "Kamerayı aç" (Open camera) and grant the browser camera permission. If there is more than one camera, choose one with "Kamerayı değiştir" (Switch camera).
 2. Use steady lighting and a plain, single-colour background.
@@ -107,13 +107,13 @@ To make the test repeatable, ask each question three times and note "how many co
 
 **Continuous recognition:**
 
-1. Select the card (8766) or tick the box (8765). An object that enters the frame gets a label within about one second, without pressing any button.
+1. Select the card and press "Başlat" (8766) or tick the box (8765). An object that enters the frame gets a label within about one second, without pressing any button.
 2. A green label means recognised, amber means "not sure", dark means "I don't recognise this".
 3. This mode only asks; it teaches nothing.
 
 **Self-learning** (only while continuous recognition is on):
 
-1. It starts off every time the page opens; you turn it on yourself. On 8766 the corner label turns amber and reads "Kendi kendine öğreniyor" (Learning by itself) while it is on; "Durdur ve öğretmeye dön" (Stop and go back to teaching) switches it off.
+1. It starts off every time the page opens; you turn it on yourself. On 8766 press "Başlat" (Start); the corner label reads "Öğreniyor" (Learning) until you press "Durdur" (Stop). The limit of 3 images is fixed; the scene slider under "Ayarlar" (Settings) applies only to teaching by hand.
 2. If the answer is "I don't recognise this" and the object is holding still, at most 3 examples are recorded each time it enters the frame.
 3. To continue, take the object out of the frame and show it again. The scene closes when the object leaves.
 4. It does not touch anything it recognises or is unsure about. For an undecided result, type the correct name and teach it by hand.
@@ -150,7 +150,7 @@ What you need to know:
 
 ## 9. Experiment mode (8766 only)
 
-The "Deney modu" (Experiment mode) button at the bottom right starts a guided test. Objects are requested not by name but by **group and sequence number**. Source: `apps/webcam-demo/eye.html`, the "deney modu" (experiment mode) section.
+The "Deney modu" (Experiment mode) button, under "Teknik ayrıntılar ve bellek" (Technical details and memory), starts a guided test. Objects are requested not by name but by **group and sequence number**. Source: `apps/webcam-demo/eye.html`, the "deney modu" (experiment mode) section.
 
 **Groups:**
 

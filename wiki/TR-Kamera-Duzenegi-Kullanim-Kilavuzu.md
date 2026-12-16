@@ -50,7 +50,7 @@ python server.py            # sekiz sayı  -> http://localhost:8765
 
 ## 3. İlk öğretim (adım adım, 8766)
 
-8766'da **Ne yapmak istiyorsun?** başlığının altındaki üç kart sayfanın ne yapacağını seçer: **Öğret** yalnızca siz düğmeye basınca örnek kaydeder; **Tanı** kadraja gireni sürekli söyler ve hiçbir şey kaydetmez; **Kendi kendine öğren** tanımadıklarını da kendisi kaydeder. Kamera görüntüsünün sağ üst köşesindeki etiket geçerli kipi gösterir, kartların altındaki satır da açıklar. Kendi kendine öğren her açılışta kapalı başlar. Aşağıdaki adımlarda **Öğret** kartı seçili kalsın.
+8766'da **Ne yapmak istiyorsun?** başlığının altındaki üç kart sayfanın ne yapacağını seçer: **Öğret** yalnızca siz düğmeye basınca örnek kaydeder; **Tanı** kadraja gireni sürekli söyler ve hiçbir şey kaydetmez; **Kendi kendine öğren** tanımadıklarını da kendisi kaydeder. Kart seçmek bir şey başlatmaz: **Tanı** ve **Kendi kendine öğren**, yeşil **Başlat** düğmesine basınca çalışır, kırmızı **Durdur** ile durur. Aynı düğme kamera görüntüsünün üstünde de vardır; çalışırken orada kırmızı noktalı bir etiket görünür. Aşağıdaki adımlarda **Öğret** kartı seçili kalsın.
 
 1. **Kamerayı aç**'a basın ve tarayıcının kamera iznini verin. Birden fazla kamera varsa **Kamerayı değiştir** ile seçin.
 2. Sabit ışık ve sade, tek renk bir arka plan kullanın.
@@ -101,13 +101,13 @@ Sınavı tekrarlanabilir kılmak için her soruyu üçer kez sorun ve "3'te kaç
 
 **Sürekli tanıma:**
 
-1. Kartı seçin (8766) ya da kutuyu işaretleyin (8765). Kadraja giren nesneye yaklaşık bir saniye içinde, düğmesiz bir etiket yazılır.
+1. Kartı seçip **Başlat**'a basın (8766) ya da kutuyu işaretleyin (8765). Kadraja giren nesneye yaklaşık bir saniye içinde, düğmesiz bir etiket yazılır.
 2. Yeşil etiket tanıdı, kehribar "emin değilim", koyu "tanımıyorum" demektir.
 3. Bu kip yalnızca sorar; hiçbir şey öğretmez.
 
 **Kendiliğinden öğrenme** (yalnızca sürekli tanıma açıkken):
 
-1. Her açılışta kapalı başlar; siz açarsınız. 8766'da açıkken kamera görüntüsünün köşesindeki etiket turuncu olur ve **Kendi kendine öğreniyor** yazar; **Durdur ve öğretmeye dön** düğmesi kapatır.
+1. Her açılışta kapalı başlar; siz açarsınız. 8766'da **Başlat**'a basın; **Durdur**'a basana kadar köşedeki etikette **Öğreniyor** yazar. 3 görüntü sınırı sabittir; **Ayarlar** bölümündeki sahne sürgüsü yalnızca elle öğretirken geçerlidir.
 2. Cevap "tanımıyorum" ise ve nesne duruyorsa, her kadraja girişte en çok 3 örnek kaydedilir.
 3. Devam etmek için nesneyi kadrajdan çıkarıp yeniden gösterin. Nesne çıkınca sahne kapanır.
 4. Tanıdığı ya da emin olmadığı şeye dokunmaz. Kararsız sonuçta doğru adı yazıp elle öğretin.
@@ -144,7 +144,7 @@ Bilmeniz gerekenler:
 
 ## 9. Deney modu (yalnızca 8766)
 
-Sağ alttaki **Deney modu** düğmesi kılavuzlu bir sınav başlatır. Nesneler adla değil, **grup ve sıra numarasıyla** istenir. Kaynak: `apps/webcam-demo/eye.html`, "deney modu" bölümü.
+**Teknik ayrıntılar ve bellek** bölümündeki **Deney modu** düğmesi kılavuzlu bir sınav başlatır. Nesneler adla değil, **grup ve sıra numarasıyla** istenir. Kaynak: `apps/webcam-demo/eye.html`, "deney modu" bölümü.
 
 **Gruplar:**
 
