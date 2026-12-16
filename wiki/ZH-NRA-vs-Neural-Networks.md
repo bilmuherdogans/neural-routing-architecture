@@ -6,7 +6,7 @@
 
 > **别被名字误导：** 虽然名字里有“神经”二字，NRA 并不是人工神经网络。区别体现在知识**存放在哪里**以及**如何改变**这两个问题上。
 
-![图 7：在人工神经网络中，知识分散在权重里；在 NRA 中，每个概念都是一个独立节点。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
+![图 7：在人工神经网络中，知识分散在权重里；在 NRA 中，每个概念都是一个独立节点。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.png)
 
 *图 7：在人工神经网络中，知识分散在权重里；在 NRA 中，每个概念都是一个独立节点（图中标注为土耳其语）。*
 
@@ -129,7 +129,7 @@
 
 NRA 的摄像头演示用一个预训练并冻结的神经网络 **ResNet-50**（50 层，为图像识别在数百万张照片上预训练过，据代码注释是在 ImageNet 上）把图像转换为数字。这并不矛盾：**ResNet 负责感知，NRA 负责学习和识别。**
 
-![图 8：ResNet 负责感知，NRA 负责学习和识别。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
+![图 8：ResNet 负责感知，NRA 负责学习和识别。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
 
 *图 8：ResNet 负责感知，NRA 负责学习和识别（图中标注为土耳其语）。*
 
@@ -140,7 +140,7 @@ NRA 的摄像头演示用一个预训练并冻结的神经网络 **ResNet-50**�
 
 所用 ResNet 的特点：权重**冻结**，演示运行中不变；最后的分类层**已移除**，没有给物体命名的层；它不会说“这是杯子”，也不从展示的物体中学习。
 
-**从图像到 64 个数**（据 `demo_webcam/goz.py` 的注释）：裁剪后的物体图像缩放到 **224×224**；ResNet-50（去掉分类层）将其转为 **2048 个数**；向量归一化为单位长度；通过**固定投影**（分类器权重的前若干主成分，64×2048）降到 **64 个数**；再用固定的中心和尺度标准化。送入 NRA 的**只有这 64 个数**，`nra` 包本身不变。据代码注释，图像不写入磁盘，也不离开计算机。投影的校准并非基于真实摄像头数据，而是基于由本地示例图像生成的替代表示。
+**从图像到 64 个数**（据 `apps/webcam-demo/goz.py` 的注释）：裁剪后的物体图像缩放到 **224×224**；ResNet-50（去掉分类层）将其转为 **2048 个数**；向量归一化为单位长度；通过**固定投影**（分类器权重的前若干主成分，64×2048）降到 **64 个数**；再用固定的中心和尺度标准化。送入 NRA 的**只有这 64 个数**，`nra` 包本身不变。据代码注释，图像不写入磁盘，也不离开计算机。投影的校准并非基于真实摄像头数据，而是基于由本地示例图像生成的替代表示。
 
 “眼睛”是可替换的部件：最初版本没有 ResNet，只用颜色占比、亮度、大小、边缘密度等简单测量（**8 个数**）；如今的“真实眼睛”试验使用冻结的 ResNet-50 + 固定投影（**64 个数**）。眼睛的质量**直接**影响结果：**弱眼睛分辨不出的物体，NRA 也分辨不出。**
 
@@ -148,20 +148,20 @@ NRA 的摄像头演示用一个预训练并冻结的神经网络 **ResNet-50**�
 
 学到的不是一张图片，而是杯子节点自己保存的一份小小的计数与累加摘要。**系统不比较图片。** “没有中央表”的意思是：不存在一个把“这张图 = 杯子”对应起来的中央登记表，而不是“什么都不存”。
 
-![图 9：学到的不是一张图片，而是杯子节点自身保存的小摘要。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
+![图 9：学到的不是一张图片，而是杯子节点自身保存的小摘要。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
 
 *图 9：学到的不是一张图片，而是杯子节点自身保存的小摘要（图中标注为土耳其语）。*
 
 | 节点中保存的 | 用途 | 规范 / 代码字段 |
 |---|---|---|
-| **遭遇次数** | 概念被见过多少次、证据有多强 | `count`（[`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py)） |
+| **遭遇次数** | 概念被见过多少次、证据有多强 | `count`（[`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py)） |
 | **每个特征的和与平方和** | 由此算出均值和离散程度：杯子通常的样子以及外观变化有多大 | `s1`、`s2`（`exclusive_stats`、`aggregate_stats`） |
-| **诞生先验** | 概念初次形成时关于它的默认初始信息 | `birth_prior`（[`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py)） |
-| **包络** | 向父节点通告的摘要；路由依据它进行 | `envelope`（[`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py)） |
-| **本地路由表** | 只含自身子节点的摘要 | `routing_table`（[`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py)） |
-| **连接计数器** | 每条连接两个数：尝试次数、成功次数 | `LinkCounter`（[`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py)） |
-| **最多 64 个样本观测** | 以数字形式保存；概念需要分裂或合并时使用 | `active_sample`、`reservoir_quota = 64`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)） |
-| **最多 20 条情节记录** | 记录概念最近一次在何时、何场景中出现 | `episodes`、`episode_capacity = 20`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)） |
+| **诞生先验** | 概念初次形成时关于它的默认初始信息 | `birth_prior`（[`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py)） |
+| **包络** | 向父节点通告的摘要；路由依据它进行 | `envelope`（[`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py)） |
+| **本地路由表** | 只含自身子节点的摘要 | `routing_table`（[`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py)） |
+| **连接计数器** | 每条连接两个数：尝试次数、成功次数 | `LinkCounter`（[`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py)） |
+| **最多 64 个样本观测** | 以数字形式保存；概念需要分裂或合并时使用 | `active_sample`、`reservoir_quota = 64`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)） |
+| **最多 20 条情节记录** | 记录概念最近一次在何时、何场景中出现 | `episodes`、`episode_capacity = 20`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)） |
 
 这里**没有通过反向传播训练的权重**，所保存的全部是**计数器和累加和**（代码中每个维度三个整数计数器 `n`、`s1`、`s2`，因此加减顺序不影响结果）。名称（“杯子”）是附在节点身份上的**标签**。再次出示杯子时，眼睛产生一组新的 64 个数，它们按包络被路由到杯子节点；节点判断这些数是否比普通背景图像明显更符合自己的均值与离散程度——是则回答“杯子”，否则回答“我不认识这个”。系统不**记忆**单张图像，所以换个角度展示也可能被识别。
 

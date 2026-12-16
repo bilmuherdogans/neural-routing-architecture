@@ -41,7 +41,7 @@ Makale, beyin hakkında yalnızca aşağıdaki genel bilgilere dayanır. Her bir
 
 ## 3. Ağ ile beyin arasındaki ortak nokta
 
-![Şekil 5. Ağda adres, zihinde içerik hedefi belirler.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
+![Şekil 5. Ağda adres, zihinde içerik hedefi belirler.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.png)
 
 *Şekil 5. Ağda adres, zihinde içerik hedefi belirler.*
 
@@ -91,11 +91,11 @@ NRA bu soruya yanıt arayan somut bir denemedir. Ağdan alınanlar ile değişti
 | "Hedefe ulaşılamıyor" | "Tanımıyorum" yanıtı |
 | Hedef adres | **Kaldırıldı**: tanıma mesajı içeriğine göre yönlendirilir |
 
-Şartname de aynı temkini taşır: belge, mimarinin kendi içinde tanımlı ve simülasyona aktarılabilir olduğunu iddia eder; ölçeklenebilirliğin, öğrenme başarısının ya da bilimsel özgünlüğün kanıtlandığını ve **beynin böyle çalıştığını iddia etmez** (bkz. `docs/tr/NRA_v0.1_Sozlesme.md`, giriş).
+Şartname de aynı temkini taşır: belge, mimarinin kendi içinde tanımlı ve simülasyona aktarılabilir olduğunu iddia eder; ölçeklenebilirliğin, öğrenme başarısının ya da bilimsel özgünlüğün kanıtlandığını ve **beynin böyle çalıştığını iddia etmez** (bkz. `docs/spec/nra-v0.1-specification.tr.md`, giriş).
 
 ## 6. Benzeyen ilkeler ve benzemeyen mekanizmalar
 
-Proje belgelerinden `docs/tr/NRA_Makale.md` ("Beyinle ilişkisi ve önceki çalışmalar" bölümü), NRA ile beyin arasındaki benzerliğin **kuram düzeyinde** kaldığını ayrıca listeler.
+Proje belgelerinden `docs/article/nra-article-draft.tr.md` ("Beyinle ilişkisi ve önceki çalışmalar" bölümü), NRA ile beyin arasındaki benzerliğin **kuram düzeyinde** kaldığını ayrıca listeler.
 
 ### Benzeyen ilkeler
 

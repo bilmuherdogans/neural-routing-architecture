@@ -2,7 +2,7 @@
 
 # 入门指南
 
-本页说明如何安装 NRA 仓库、下载 ResNet-50 权重、运行测试、启动摄像头演示并完成第一次教学。仓库是研究原型（TRL 3）：依赖项写在 `requirements.txt`（核心）和 `requirements-demo.txt`（摄像头演示）中；没有 `pyproject.toml`，也没有持续集成，代码从仓库根目录运行。有些文件刻意不随仓库分发（见文末“仓库中不包含的文件”）。
+本页说明如何安装 NRA 仓库、下载 ResNet-50 权重、运行测试、启动摄像头演示并完成第一次教学。仓库是研究原型（TRL 3）：依赖项写在 `requirements.txt`（核心）和 `requirements-demo.txt`（摄像头演示）中；代码位于 `src/` 下，通过 `pyproject.toml` 作为包安装；没有持续集成。有些文件刻意不随仓库分发（见文末“仓库中不包含的文件”）。
 
 演示界面是土耳其语的。下文引用按钮和选项时，先给出土耳其语原文，括号内为中文译文。完整的英文版演示指南见 [Webcam Demo Guide](EN-Webcam-Demo-Guide)（英文），完整的安装与测试说明见 [Installation and Testing](EN-Installation-and-Testing)（英文）。
 
@@ -11,14 +11,14 @@
 | 组件 | 用途 | 说明 |
 |---|---|---|
 | Python 3.11 或更高 | 全部 | 项目用 Python 3.13 开发和测试；本页命令在 Python 3.13.7 上试过 |
-| `numpy`、`scipy` | `nra/` 核心、比较基线、演示核心 | 必需 |
-| `pytest` | `tests/` 与 `karsilastirma/sinamalar/` | 运行测试需要 |
+| `numpy`、`scipy` | `src/nra/` 核心、比较基线、演示核心 | 必需 |
+| `pytest` | `tests/` 与 `src/comparison/tests/` | 运行测试需要 |
 | `matplotlib` | 图表与论文生成脚本 | 仅生成图表时需要 |
-| `torch`、`torchvision`、`Pillow` | ResNet-50 眼睛（`demo_webcam/goz.py`、`goz_server.py`，端口 8766）及生成图像的测量脚本 | 仅“眼睛”演示需要；CPU 版本即可（试验时为 `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
+| `torch`、`torchvision`、`Pillow` | ResNet-50 眼睛（`apps/webcam-demo/goz.py`、`goz_server.py`，端口 8766）及生成图像的测量脚本 | 仅“眼睛”演示需要；CPU 版本即可（试验时为 `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
 | `resnet50-0676ba61.pth` | ResNet-50 权重 | 不在仓库中；下载步骤见下文 |
-| `concept_formation==0.3.9`、`faiss-cpu==1.16.0` | 仅用于比较基线的交叉核查（`karsilastirma/capraz/`） | 可选；安装到 `karsilastirma/_paketler/` |
+| `concept_formation==0.3.9`、`faiss-cpu==1.16.0` | 仅用于比较基线的交叉核查（`src/comparison/crosscheck/`） | 可选；安装到 `src/comparison/_vendor/` |
 
-八特征的旧版演示（`demo_webcam/server.py`，端口 8765）不需要额外依赖：标准库、numpy、scipy 和仓库中的 `nra` 包即可。
+八特征的旧版演示（`apps/webcam-demo/server.py`，端口 8765）不需要额外依赖：标准库、numpy、scipy 和仓库中的 `nra` 包即可。
 
 ## 2. 安装
 
@@ -31,6 +31,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Yalnızca ResNet-50 gözlü düzenek için:
 python -m pip install -r requirements-demo.txt
 ```
@@ -44,13 +45,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Yalnızca ResNet-50 gözlü düzenek için:
 python -m pip install -r requirements-demo.txt
 ```
 
 （代码块中的土耳其语注释意为“仅用于带 ResNet-50 眼睛的演示”。）
 
-不需要把项目安装为包：`nra` 和 `karsilastirma` 从仓库根目录导入。请在仓库根目录运行命令（`python -m nra.…`、`python -m pytest tests`）。
+代码位于 `src/`（`src/nra/`、`src/comparison/`）。`python -m pip install -e .` 以可编辑模式安装这两个包，之后 `python -m nra.…` 和 `python -m comparison.…` 即可运行。请在仓库根目录运行命令，这样 `results/…` 等输出路径才会正确。`python -m pytest` 同时运行核心测试（`tests/`）和对比测试（`src/comparison/tests/`）。
 
 如果 Windows 控制台输出土耳其语字符时出现代码页错误，请把输出改为 UTF-8：
 
@@ -62,36 +64,36 @@ $env:PYTHONIOENCODING = "utf-8"
 export PYTHONIOENCODING=utf-8
 ```
 
-比较实验是在 `PYTHONDONTWRITEBYTECODE=1` 下运行的（避免写入 `nra/__pycache__`）；如需完全一致，也请设置该环境变量。
+比较实验是在 `PYTHONDONTWRITEBYTECODE=1` 下运行的（避免写入 `src/nra/__pycache__`）；如需完全一致，也请设置该环境变量。
 
 ### 下载 ResNet-50 权重
 
-“眼睛”演示期望权重位于 `demo_webcam/goz_modeli/resnet50-0676ba61.pth`。该文件是 torchvision 的 ResNet-50 权重（约 97.8 MB，来源 `download.pytorch.org`）。`goz.py` 只通过 `torch.load(..., weights_only=True)` 读取它，不会重新训练 ResNet。
+“眼睛”演示期望权重位于 `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth`。该文件是 torchvision 的 ResNet-50 权重（约 97.8 MB，来源 `download.pytorch.org`）。`goz.py` 只通过 `torch.load(..., weights_only=True)` 读取它，不会重新训练 ResNet。
 
 PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force demo_webcam\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile demo_webcam\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash demo_webcam\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash：
 
 ```bash
-mkdir -p demo_webcam/goz_modeli
-curl -L -o demo_webcam/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum demo_webcam/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/goz_modeli
+curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
 ```
 
-torchvision 会把 SHA-256 摘要的前八个字符写进文件名；下载文件的摘要应以 `0676ba61` 开头。校准文件 `demo_webcam/goz_kalibrasyon_v1.npz`（64×2048 投影、中心和尺度）已在仓库中；它是用本地示例图像生成的替代表示计算的，而非真实摄像头数据。
+torchvision 会把 SHA-256 摘要的前八个字符写进文件名；下载文件的摘要应以 `0676ba61` 开头。校准文件 `apps/webcam-demo/goz_kalibrasyon_v1.npz`（64×2048 投影、中心和尺度）已在仓库中；它是用本地示例图像生成的替代表示计算的，而非真实摄像头数据。
 
 ### 可选：交叉核查包
 
 ```bash
-python -m pip install --target karsilastirma/_paketler --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python karsilastirma/capraz/capraz_cobweb.py
-python karsilastirma/capraz/capraz_hnsw.py
+python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
+python src/comparison/crosscheck/capraz_cobweb.py
+python src/comparison/crosscheck/capraz_hnsw.py
 ```
 
 这两个现成的包只用来确认项目内自行编写的 COBWEB/CLASSIT 和 HNSW 基线没有写得过弱；实验数字来自项目自己的代码。
@@ -111,7 +113,7 @@ python -m pytest tests
 ### 比较基线的单元测试
 
 ```bash
-python -m pytest karsilastirma/sinamalar -q
+python -m pytest src/comparison/tests -q
 ```
 
 22 个测试（COBWEB/CLASSIT、HNSW、转换器和公共评分器；种子 810–829），编写时结果为 `22 passed`，约 20 秒。
@@ -119,7 +121,7 @@ python -m pytest karsilastirma/sinamalar -q
 ### 摄像头演示测试
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python -m unittest test_learning test_api
 ```
 
@@ -135,7 +137,7 @@ OK (skipped=5)
 ## 4. 启动摄像头演示
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python goz_server.py      # ResNet-50 gözü: http://localhost:8766
 python server.py          # sekiz özellikli eski düzenek: http://localhost:8765
 ```
@@ -144,16 +146,16 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 | | 八个数的眼睛 | 真实眼睛（推荐） |
 |---|---|---|
-| 服务器 | `demo_webcam/server.py` | `demo_webcam/goz_server.py` |
+| 服务器 | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
 | 地址 | `http://localhost:8765` | `http://localhost:8766` |
 | 页面 | `index.html` | `goz.html` |
 | 眼睛 | 浏览器把物体降为 8 个数（颜色、亮度、大小、长宽比、填充度、边缘密度、颜色多样性） | ResNet-50 把裁剪图像转为 2048 个数，再降到 64 个 |
 | 谁给出答案 | NRA | 屏幕上的主答案来自**样本记忆**；NRA 自己的答案以 `[NRA: …]` 注释显示在旁边 |
-| 记忆文件 | `demo_webcam/durum.pkl` | `demo_webcam/goz_durum.pkl` |
+| 记忆文件 | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
 | 同时检验的候选 | 最多 8 个 | 最多 64 个 |
 | 实验模式 | 无 | 有 |
 
-- 在 Windows 上，双击 `demo_webcam\baslat.cmd` 即可启动“眼睛”服务器（它运行 `python goz_server.py`）。
+- 在 Windows 上，双击 `apps/webcam-demo\baslat.cmd` 即可启动“眼睛”服务器（它运行 `python goz_server.py`）。
 - 两个服务器互相独立，在一个里教的东西另一个里没有；端口不同，可同时运行。
 - 服务器只能从本机访问（`127.0.0.1` / `::1`）；端口可用环境变量 `PORT` 修改。
 - 服务器显示“就绪”后再在浏览器中打开地址；真实眼睛需要几秒钟加载模型。不要关闭服务器窗口，也不要直接双击打开 HTML 文件，始终使用 `localhost` 地址。代码改动后用 `Ctrl+C` 停止服务器、重新启动并刷新页面。
@@ -216,23 +218,23 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 - 摄像头图像**不会离开你的计算机**，不向互联网发送任何内容；服务器只能通过 `localhost` 访问。
 - 在真实眼睛中，送入模型的 224×224 图块不写入磁盘。
-- 写入磁盘的内容：记忆文件（数字）、概念图片（小的裁剪图）、8766 中的原始特征数字以及实验记录，全部位于本地的 `demo_webcam/` 下。
+- 写入磁盘的内容：记忆文件（数字）、概念图片（小的裁剪图）、8766 中的原始特征数字以及实验记录，全部位于本地的 `apps/webcam-demo/` 下。
 - 因此仓库中没有任何摄像头图像、记忆状态或实验记录——它们是个人数据。分享前请自行检查 `resimler/`、`goz_resimler/`、`deney_kayitlari/` 和 `*.pkl` 文件。
 
 ## 8. 仓库中不包含的文件
 
 | 文件或文件夹 | 内容 | 为何不包含 | 影响 |
 |---|---|---|---|
-| `demo_webcam/test_data/phone_regression.npz` | 记录的手机序列的 ResNet 特征 | 私有摄像头数据 | 4 个摄像头测试被跳过；部分手机测量脚本无法运行 |
-| `demo_webcam/test_data/phone.jpg` | 单个物体照片 | 私有照片 | `test_api.py` 被跳过 |
+| `apps/webcam-demo/test_data/phone_regression.npz` | 记录的手机序列的 ResNet 特征 | 私有摄像头数据 | 4 个摄像头测试被跳过；部分手机测量脚本无法运行 |
+| `apps/webcam-demo/test_data/phone.jpg` | 单个物体照片 | 私有照片 | `test_api.py` 被跳过 |
 | `goz_durum.pkl`、`durum.pkl` 及 `*.bak` 备份 | 演示的实时记忆状态 | 个人工作状态 | 演示首次启动时记忆为空 |
 | `goz_ornekler.f32`、`goz_ornekler.jsonl` | 每次展示保存的 2048 个原始特征 | 个人摄像头数据 | 使用时重新生成 |
 | `resimler/`、`goz_resimler/` | 展示的缩略图 | 个人照片 | 使用时重新生成 |
 | `deney_kayitlari/` | 实验模式记录 | 个人实验记录 | 无 |
-| `demo_webcam/goz_modeli/resnet50-0676ba61.pth` | ResNet-50 权重 | 大型外部二进制文件 | 按上文步骤下载 |
-| `iyilestirme_onerisi/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 个合成物体的 ResNet 特征 | 大型中间数据 | 部分测量脚本无法运行；可用 `cok_nesne_uret.py` 重新生成（需要权重） |
-| `results/karsilastirma/<阶段>/durum/*.pkl` | 比较实验学习任务保存的 NRA 状态 | 大型中间模拟状态 | 需先重新运行学习任务 |
-| `karsilastirma/_paketler/` | `faiss-cpu` 与 `concept_formation` | 外部安装的二进制包 | 仅影响交叉核查脚本 |
+| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | ResNet-50 权重 | 大型外部二进制文件 | 按上文步骤下载 |
+| `experiments/v02-measurements/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 个合成物体的 ResNet 特征 | 大型中间数据 | 部分测量脚本无法运行；可用 `cok_nesne_uret.py` 重新生成（需要权重） |
+| `results/comparison/<阶段>/durum/*.pkl` | 比较实验学习任务保存的 NRA 状态 | 大型中间模拟状态 | 需先重新运行学习任务 |
+| `src/comparison/_vendor/` | `faiss-cpu` 与 `concept_formation` | 外部安装的二进制包 | 仅影响交叉核查脚本 |
 
 已保存的实验结果（`results/` 下的 JSON、日志和摘要文件）都在仓库中，报告中的数字可从这些文件读出。
 

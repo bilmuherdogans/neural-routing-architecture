@@ -10,7 +10,7 @@ La version de référence est la page turque [TR-NRA-ve-Yapay-Sinir-Aglari](TR-N
 
 ---
 
-![Figure 7. Dans un réseau de neurones, le savoir est réparti dans les poids ; dans NRA, chaque concept est un nœud distinct.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
+![Figure 7. Dans un réseau de neurones, le savoir est réparti dans les poids ; dans NRA, chaque concept est un nœud distinct.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.png)
 
 *Figure 7. Dans un réseau de neurones, le savoir est réparti dans les poids ; dans NRA, chaque concept est un nœud distinct (légendes en turc).*
 
@@ -135,7 +135,7 @@ Le domaine des réseaux de neurones propose aussi des méthodes visant à comble
 
 Le dispositif caméra de NRA utilise un réseau de neurones préentraîné et gelé (ResNet-50) pour convertir l’image en nombres. Ce n’est pas une contradiction : **ResNet perçoit, NRA apprend et reconnaît.**
 
-![Figure 8. ResNet perçoit, NRA apprend et reconnaît.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
+![Figure 8. ResNet perçoit, NRA apprend et reconnaît.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
 
 *Figure 8. ResNet perçoit, NRA apprend et reconnaît (légendes en turc).*
 
@@ -144,7 +144,7 @@ Le dispositif caméra de NRA utilise un réseau de neurones préentraîné et ge
 | Reçoit le signal électrique du câble et le convertit en bits | Reçoit l’image de la caméra et la convertit en 2048 nombres (le dispositif les réduit à 64) |
 | **Ne décide pas** où va le paquet | **Ne décide pas** à quel concept appartient l’image |
 
-Le ResNet-50 utilisé est un réseau courant de **50 couches**, préentraîné (sur ImageNet selon le commentaire du code). Ses poids sont **gelés** et sa dernière couche de classification est **retirée** : il ne dit jamais « ceci est une tasse » et n’apprend rien des objets présentés. Chaîne de traitement selon `demo_webcam/goz.py` : recadrage de l’objet ramené à **224×224** → ResNet-50 produit **2048 nombres** → normalisation à longueur unité → réduction à **64 nombres** par une **projection fixe** (premières composantes principales des poids du classifieur ; 64×2048) → standardisation avec un centre et une échelle fixes. Seuls ces 64 nombres parviennent à NRA ; le paquet `nra` lui-même ne change pas. Selon le commentaire du code, l’image n’est pas écrite sur le disque et ne quitte pas l’ordinateur. La calibration de la projection a été calculée non pas sur des données de caméra réelles, mais sur des représentations de substitution produites à partir d’images d’exemple locales.
+Le ResNet-50 utilisé est un réseau courant de **50 couches**, préentraîné (sur ImageNet selon le commentaire du code). Ses poids sont **gelés** et sa dernière couche de classification est **retirée** : il ne dit jamais « ceci est une tasse » et n’apprend rien des objets présentés. Chaîne de traitement selon `apps/webcam-demo/goz.py` : recadrage de l’objet ramené à **224×224** → ResNet-50 produit **2048 nombres** → normalisation à longueur unité → réduction à **64 nombres** par une **projection fixe** (premières composantes principales des poids du classifieur ; 64×2048) → standardisation avec un centre et une échelle fixes. Seuls ces 64 nombres parviennent à NRA ; le paquet `nra` lui-même ne change pas. Selon le commentaire du code, l’image n’est pas écrite sur le disque et ne quitte pas l’ordinateur. La calibration de la projection a été calculée non pas sur des données de caméra réelles, mais sur des représentations de substitution produites à partir d’images d’exemple locales.
 
 L’œil est interchangeable : la première version n’avait **pas** de ResNet et fournissait **8 nombres** issus de mesures simples (part de couleur, luminosité, taille, densité de contours…) ; l’essai actuel avec un « vrai œil » en fournit **64**. La qualité de l’œil influe **directement** sur le résultat : **ce qu’un œil faible ne sait pas distinguer, NRA ne le distinguera pas non plus.**
 
@@ -152,20 +152,20 @@ L’œil est interchangeable : la première version n’avait **pas** de ResNet 
 
 Supposons qu’on ait montré une tasse à la caméra, donné son nom, et que le système ait appris le concept. **Les images ne sont pas comparées.** « Pas de table centrale » ne veut pas dire « rien n’est stocké », mais qu’il n’existe aucun enregistrement central du type **« cette image = tasse »** – de même que les routeurs ont une mémoire, sans qu’existe une liste unique de tout Internet tenue en un seul lieu.
 
-![Figure 9. Ce qui est appris n’est pas une image, mais un petit résumé que le nœud « tasse » conserve en lui-même.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
+![Figure 9. Ce qui est appris n’est pas une image, mais un petit résumé que le nœud « tasse » conserve en lui-même.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
 
 *Figure 9. Ce qui est appris n’est pas une image, mais un petit résumé que le nœud « tasse » conserve en lui-même (légendes en turc).*
 
 | Stocké dans le nœud | À quoi cela sert | Champ spécification / code |
 |---|---|---|
-| **Nombre de rencontres** | Combien de fois le concept a été vu, et quelle est la force de la preuve | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py)) |
+| **Nombre de rencontres** | Combien de fois le concept a été vu, et quelle est la force de la preuve | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py)) |
 | **Somme et somme des carrés par caractéristique** | Elles donnent la moyenne et la dispersion : l’aspect habituel de la tasse et l’ampleur de ses variations | `s1`, `s2` (`exclusive_stats`, `aggregate_stats`) |
-| **A priori de naissance** | Connaissance initiale supposée lors de la création du concept | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py)) |
-| **Enveloppe** | Résumé annoncé au nœud parent ; c’est avec elle que se fait le routage | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py)) |
-| **Table de routage locale** | Uniquement les résumés de ses propres enfants | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py)) |
-| **Compteurs de liens** | Deux nombres par lien : nombre d’essais, nombre de succès | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py)) |
-| **Au plus 64 observations d’exemple** | Exemples stockés sous forme de nombres ; servent si le concept doit être divisé ou fusionné | `active_sample`, `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
-| **Au plus 20 épisodes** | Quand et dans quelle scène le concept a été vu pour la dernière fois | `episodes`, `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
+| **A priori de naissance** | Connaissance initiale supposée lors de la création du concept | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py)) |
+| **Enveloppe** | Résumé annoncé au nœud parent ; c’est avec elle que se fait le routage | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py)) |
+| **Table de routage locale** | Uniquement les résumés de ses propres enfants | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py)) |
+| **Compteurs de liens** | Deux nombres par lien : nombre d’essais, nombre de succès | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py)) |
+| **Au plus 64 observations d’exemple** | Exemples stockés sous forme de nombres ; servent si le concept doit être divisé ou fusionné | `active_sample`, `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
+| **Au plus 20 épisodes** | Quand et dans quelle scène le concept a été vu pour la dernière fois | `episodes`, `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
 
 - Cette liste ne contient **aucun poids entraîné par rétropropagation** ; toutes les valeurs sont des **compteurs et des sommes**. Une nouvelle observation est ajoutée aux compteurs concernés.
 - Le nom (« kupa », tasse) est une **étiquette** attachée à l’identifiant ; l’identifiant lui-même est un numéro permanent et sans signification.

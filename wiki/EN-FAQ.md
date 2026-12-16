@@ -18,7 +18,7 @@ No. The word "Neural" in its name describes its source of inspiration; there is 
 
 ### 3. The webcam demo has ResNet-50; isn't a neural network being used, then?
 
-It is used, but as an "eye". The pre-trained ResNet-50 turns the image into numbers; its weights are not retrained. NRA does not learn to see; it builds concepts on top of the 64 numbers the model provides (`demo_webcam/goz.py`). The perceiver is separate from the core [K-17]. See [[Eye: ResNet and Memory|EN-Vision-Eye-and-Memory]].
+It is used, but as an "eye". The pre-trained ResNet-50 turns the image into numbers; its weights are not retrained. NRA does not learn to see; it builds concepts on top of the 64 numbers the model provides (`apps/webcam-demo/goz.py`). The perceiver is separate from the core [K-17]. See [[Eye: ResNet and Memory|EN-Vision-Eye-and-Memory]].
 
 ### 4. Will NRA replace large language models (LLMs)?
 
@@ -26,7 +26,7 @@ No. According to the management review, NRA does not compete with large models; 
 
 ### 5. Does the brain really work like this?
 
-That is not claimed. The specification states it explicitly: the document does not claim that the brain works this way (`NRA_v0.2_Sozlesme_taslak.md`, introduction). The brain is an analogy and a source of inspiration. See [[Brain and Routing Analogy|EN-Brain-and-Routing-Analogy]].
+That is not claimed. The specification states it explicitly: the document does not claim that the brain works this way (`nra-v0.2-specification-draft.tr.md`, introduction). The brain is an analogy and a source of inspiration. See [[Brain and Routing Analogy|EN-Brain-and-Routing-Analogy]].
 
 ### 6. What does "decentralised" mean? Does it run on several computers?
 
@@ -40,19 +40,19 @@ Yes, by design. If no concept passes the threshold, the result is "no match"; if
 
 ### 8. Where is a learned object stored?
 
-In the architecture, each concept is stored in its own node: its statistics, a limited number of exemplars, episode records and its links [K-01, K-14]. In the webcam demo everything stays on the local disk: `demo_webcam/durum.pkl` in the eight-number demo and `demo_webcam/goz_durum.pkl` in the real eye. Concept images are in a separate folder. See [[Webcam Demo Guide|EN-Webcam-Demo-Guide]].
+In the architecture, each concept is stored in its own node: its statistics, a limited number of exemplars, episode records and its links [K-01, K-14]. In the webcam demo everything stays on the local disk: `apps/webcam-demo/durum.pkl` in the eight-number demo and `apps/webcam-demo/goz_durum.pkl` in the real eye. Concept images are in a separate folder. See [[Webcam Demo Guide|EN-Webcam-Demo-Guide]].
 
 ### 9. Is what it learned erased when I turn off the computer?
 
-No. The memory is written to disk after every showing and read back when the server starts. The only thing that is not persistent is the empty-background recording; you record it again each time you open the page (`NRA_Webcam_Deneme_Rehberi.md`, "Kapatıp açınca ne kalır?" (What remains after closing and reopening?)).
+No. The memory is written to disk after every showing and read back when the server starts. The only thing that is not persistent is the empty-background recording; you record it again each time you open the page (`webcam-trial-guide.tr.md`, "Kapatıp açınca ne kalır?" (What remains after closing and reopening?)).
 
 ### 10. How many showings does it need to learn an object?
 
-On the real-eye page, at least 3 showings with a name; 6–10 different angles are recommended (`demo_webcam/README.md`). Three examples are a lower bound, not a guarantee. When learning without names, a concept is born later: in the eight-number demo, when three objects were shown in turn, the first concept was born at roughly the 20th showing (measured with synthetic data).
+On the real-eye page, at least 3 showings with a name; 6–10 different angles are recommended (`apps/webcam-demo/README.md`). Three examples are a lower bound, not a guarantee. When learning without names, a concept is born later: in the eight-number demo, when three objects were shown in turn, the first concept was born at roughly the 20th showing (measured with synthetic data).
 
 ### 11. Why shouldn't I start with a single object?
 
-Because recognising means discriminating. If only one thing is shown, there is nothing else to discriminate it from, and the system recognises it very narrowly. With a real camera, in a lesson where only a hand was shown, 7 of 24 showings were recognised; after a pen was taught in between, 19 were recognised (`NRA_Webcam_Deneme_Rehberi.md`). Show at least 2–3 different objects in turn.
+Because recognising means discriminating. If only one thing is shown, there is nothing else to discriminate it from, and the system recognises it very narrowly. With a real camera, in a lesson where only a hand was shown, 7 of 24 showings were recognised; after a pen was taught in between, 19 were recognised (`webcam-trial-guide.tr.md`). Show at least 2–3 different objects in turn.
 
 ### 12. Why does naming matter so much?
 
@@ -92,7 +92,7 @@ The levels of evidence differ. The most reliable are the comparison and exactnes
 
 ### 20. Do I need a GPU?
 
-No. The core runs on an ordinary processor. A CPU is also sufficient for the webcam demo's ResNet-50 eye (`requirements-demo.txt`); computing one look took about 30 milliseconds on the development computer (`NRA_Webcam_Deneme_Rehberi.md`). The article also states that neither sending data to the cloud nor a graphics card is needed.
+No. The core runs on an ordinary processor. A CPU is also sufficient for the webcam demo's ResNet-50 eye (`requirements-demo.txt`); computing one look took about 30 milliseconds on the development computer (`webcam-trial-guide.tr.md`). The article also states that neither sending data to the cloud nor a graphics card is needed.
 
 ### 21. Which Python version is required?
 
@@ -104,7 +104,7 @@ The file is large (97.8 MB) and is distributed under torchvision's own licence (
 
 ### 23. Why do some camera tests say "skipped"?
 
-Some tests in `demo_webcam/test_learning.py` and `test_api.py` rely on a private camera recording (`test_data/phone_regression.npz`, `phone.jpg`). Because these recordings are personal data, they are not distributed; if the file is missing, the test is skipped. You can run them by supplying your own recording.
+Some tests in `apps/webcam-demo/test_learning.py` and `test_api.py` rely on a private camera recording (`test_data/phone_regression.npz`, `phone.jpg`). Because these recordings are personal data, they are not distributed; if the file is missing, the test is skipped. You can run them by supplying your own recording.
 
 ## Data, privacy and licence
 

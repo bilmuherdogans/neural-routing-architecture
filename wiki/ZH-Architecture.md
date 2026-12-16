@@ -2,7 +2,7 @@
 
 # 架构：把路由逻辑带入学习
 
-本页以参考文档的深度说明 NRA（Neural Routing Architecture，神经路由架构）的工作方式：概念即节点、只与邻居通信、按内容路由、包络与安全上界、不漏掉正确概念的剪枝、识别阈值与“我不认识这个”的回答，以及双速学习（统计量更新与候选概念的诞生、检验和固化）。基本叙述来自论文第 4 节，精确定义来自已冻结的规范（`docs/tr/NRA_v0.1_Sozlesme.md`，版本 0.1.0）以及 `nra/` 包中的代码。NRA 是研究原型（TRL 3）；路由部分在测试中工作正确，但尚未证明优于现有方法。
+本页以参考文档的深度说明 NRA（Neural Routing Architecture，神经路由架构）的工作方式：概念即节点、只与邻居通信、按内容路由、包络与安全上界、不漏掉正确概念的剪枝、识别阈值与“我不认识这个”的回答，以及双速学习（统计量更新与候选概念的诞生、检验和固化）。基本叙述来自论文第 4 节，精确定义来自已冻结的规范（`docs/spec/nra-v0.1-specification.tr.md`，版本 0.1.0）以及 `src/nra/` 包中的代码。NRA 是研究原型（TRL 3）；路由部分在测试中工作正确，但尚未证明优于现有方法。
 
 ## 1. 概述
 
@@ -13,7 +13,7 @@
 - 一个观测（例如摄像头中某个物体的数值特征）进入网络，像数据包一样**逐跳前进**，寻找它所属的概念。
 - 与网络数据包的区别：**识别消息没有目标地址，而是按消息内容路由。**
 
-![图 6：NRA 中的识别——上界低于识别阈值的分支不会被展开。数字仅为示意。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
+![图 6：NRA 中的识别——上界低于识别阈值的分支不会被展开。数字仅为示意。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
 
 *图 6：NRA 中的识别——上界低于识别阈值的分支不会被展开。数字仅为示意（图中标注为土耳其语）。*
 
@@ -235,7 +235,7 @@ flowchart TD
 | 时机 | 每次遭遇，查询结束后 | 单独步骤，由计数器触发 |
 | 改变什么 | 相关节点的计数器和包络 | 图结构：诞生、合并、建立 `INDEX`、晋升 |
 | 度量 | — | 每次遭遇的平均对数预测增益 `G` |
-| 代码 | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py)、[`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py)、[`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py)、[`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) |
+| 代码 | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py)、[`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py)、[`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py)、[`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) |
 
 ### 12.1 快速学习：三区规则
 
@@ -288,11 +288,11 @@ G < δ_birleş               → 倾向合并结构
 
 ### 12.5 摄像头演示中的命名
 
-据论文所述，在用户为物体命名来教学的模式下，合成测试的准确率从 33% 升至 88%；不命名的自主学习目前仍较弱。命名功能来自在 0.1.0 规范之上增加的 0.2 扩展（见 `docs/tr/NRA_Iyilestirme_Onerisi.md` 和 [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py)；标志关闭时行为与 0.1.0 相同）。
+据论文所述，在用户为物体命名来教学的模式下，合成测试的准确率从 33% 升至 88%；不命名的自主学习目前仍较弱。命名功能来自在 0.1.0 规范之上增加的 0.2 扩展（见 `docs/reports/v0.2-improvement-proposal.tr.md` 和 [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py)；标志关闭时行为与 0.1.0 相同）。
 
 ## 13. 不变量
 
-规范中有 15 个不变量，每个都对应模拟中的一项自动检查（[`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py)、`tests/test_invariants.py`）。与架构最直接相关的：
+规范中有 15 个不变量，每个都对应模拟中的一项自动检查（[`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py)、`tests/test_invariants.py`）。与架构最直接相关的：
 
 | 编号 | 不变量 |
 |---|---|
@@ -308,7 +308,7 @@ G < δ_birleş               → 倾向合并结构
 
 ## 14. 参数
 
-默认值位于 `nra/config.py` 的 `Params` 类中。这些值**只在开发世界中**选定，并在测试前冻结；摄像头演示会用自己的设置改变其中一些。
+默认值位于 `src/nra/config.py` 的 `Params` 类中。这些值**只在开发世界中**选定，并在测试前冻结；摄像头演示会用自己的设置改变其中一些。
 
 | 参数（规范 / 代码） | 作用 | 默认值 |
 |---|---|---|
@@ -325,32 +325,32 @@ G < δ_birleş               → 倾向合并结构
 | `candidate_quota` | 同时检验的候选数 | 8 |
 | `episode_capacity` | 每个概念的情节槽位 | 20 |
 
-## 15. 代码地图（`nra/`）
+## 15. 代码地图（`src/nra/`）
 
 | 模块 | 作用 | 规范 |
 |---|---|---|
-| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py) | 节点（`ConceptNode`、`IndexNode`、`EntryNode`、`Background`）、连接计数器、状态；节点之间只通过身份互相引用 | §3–4 |
-| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/ids.py) | 身份分配与身份日志（`MERGED_INTO`、`RETIRED`、`PROMOTED_TO`） | §3.2 |
-| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/schema.py) | 特征模式与遭遇记录 | §2 |
-| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py) | 充分统计量：计数、和、平方和（整数计数器） | §3.3、§8.2 |
-| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py) | 概率模型与证据（Student-t、Beta-Bernoulli、诞生先验） | §5 |
-| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/messages.py) | 消息报头与开销计数器 | §6 |
-| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py) | 包络与安全上界计算 | §7.2 |
-| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py) | 路由表、建立 `INDEX`、包络发布 | §7.2、§8.4、§9.4 |
-| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recognition.py) | 基于消息的识别查询（`run_query`、`recognize`）及用于比较的穷举搜索（`exhaustive`） | §6–7 |
-| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/selection.py) | 结果选择与查询状态；同一选择也应用于穷举搜索 | §7.5、§8.2 |
-| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | 快速学习：三区规则、单次计数、计数器更新 | §8 |
-| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py) | 诞生与分裂：池 → 候选 → 试用期 → 激活/退役 | §9.2 |
-| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py) | 合并 | §9.3 |
-| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py) | `INDEX` 晋升为概念 | §9.5 |
-| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/structure.py) | 结构变化的公共辅助函数 | §8–9 |
-| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py) | 活动样本（蓄水池）、受保护证据存储、情节记忆 | §10、§11.3 |
-| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recall.py) | 联想与情节回忆 | §11 |
-| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py) | 不变量检查 | §12 |
-| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/config.py) | 参数、已批准规则、实现选择、0.2 标志 | §13、§17 |
-| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) | 整个系统：识别 + 快速学习 + 巩固 + 回忆；结构变化在分阶段副本上应用 | — |
-| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py) | 0.2 提案（通过标志启用） | v0.2 草案 |
-| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/world.py)、[`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/harness.py)、[`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/experiments.py)、[`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/metrics.py)、[`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/report.py) | 合成世界、实验框架、实验、度量与报告表格 | §15 |
+| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py) | 节点（`ConceptNode`、`IndexNode`、`EntryNode`、`Background`）、连接计数器、状态；节点之间只通过身份互相引用 | §3–4 |
+| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/ids.py) | 身份分配与身份日志（`MERGED_INTO`、`RETIRED`、`PROMOTED_TO`） | §3.2 |
+| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/schema.py) | 特征模式与遭遇记录 | §2 |
+| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py) | 充分统计量：计数、和、平方和（整数计数器） | §3.3、§8.2 |
+| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py) | 概率模型与证据（Student-t、Beta-Bernoulli、诞生先验） | §5 |
+| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/messages.py) | 消息报头与开销计数器 | §6 |
+| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py) | 包络与安全上界计算 | §7.2 |
+| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py) | 路由表、建立 `INDEX`、包络发布 | §7.2、§8.4、§9.4 |
+| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recognition.py) | 基于消息的识别查询（`run_query`、`recognize`）及用于比较的穷举搜索（`exhaustive`） | §6–7 |
+| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/selection.py) | 结果选择与查询状态；同一选择也应用于穷举搜索 | §7.5、§8.2 |
+| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | 快速学习：三区规则、单次计数、计数器更新 | §8 |
+| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py) | 诞生与分裂：池 → 候选 → 试用期 → 激活/退役 | §9.2 |
+| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py) | 合并 | §9.3 |
+| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py) | `INDEX` 晋升为概念 | §9.5 |
+| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/structure.py) | 结构变化的公共辅助函数 | §8–9 |
+| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py) | 活动样本（蓄水池）、受保护证据存储、情节记忆 | §10、§11.3 |
+| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recall.py) | 联想与情节回忆 | §11 |
+| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py) | 不变量检查 | §12 |
+| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/config.py) | 参数、已批准规则、实现选择、0.2 标志 | §13、§17 |
+| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) | 整个系统：识别 + 快速学习 + 巩固 + 回忆；结构变化在分阶段副本上应用 | — |
+| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py) | 0.2 提案（通过标志启用） | v0.2 草案 |
+| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/world.py)、[`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/harness.py)、[`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/experiments.py)、[`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/metrics.py)、[`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/report.py) | 合成世界、实验框架、实验、度量与报告表格 | §15 |
 
 详细代码说明见英文页面 [Code Guide](EN-Code-Guide)。
 
@@ -358,7 +358,7 @@ G < δ_birleş               → 倾向合并结构
 
 （详见 [结果与局限](ZH-Results-and-Limitations)。）
 
-![图 10：在预先构建的 10,000 个概念的网络中，每个查询访问的平均节点数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
+![图 10：在预先构建的 10,000 个概念的网络中，每个查询访问的平均节点数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
 
 *图 10：在预先构建的 10,000 个概念的网络中，每个查询访问的平均节点数（图中标注为土耳其语）。*
 

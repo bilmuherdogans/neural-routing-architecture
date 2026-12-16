@@ -2,7 +2,7 @@
 
 # アーキテクチャ：ルーティングの論理を学習へ
 
-このページでは、NRA（Neural Routing Architecture、ニューラル・ルーティング・アーキテクチャ）の仕組みをリファレンスの水準で説明します。概念＝ノードの原則、隣接ノードとだけのメッセージ交換、内容によるルーティング、エンベロープと安全な上界、正しい概念を見落とさない枝刈り、認識しきい値と「これは知りません」という応答、そして二速の学習（統計量の更新と、候補概念の誕生・検証・定着）です。基本的な説明は論文の第 4 節に、厳密な定義は凍結済みの仕様（`docs/tr/NRA_v0.1_Sozlesme.md`、バージョン 0.1.0）と `nra/` パッケージのコードに基づきます。NRA は研究用プロトタイプ（TRL 3）です。ルーティング部分はテストで正しく動作していますが、既存手法より優れていることは示されていません。
+このページでは、NRA（Neural Routing Architecture、ニューラル・ルーティング・アーキテクチャ）の仕組みをリファレンスの水準で説明します。概念＝ノードの原則、隣接ノードとだけのメッセージ交換、内容によるルーティング、エンベロープと安全な上界、正しい概念を見落とさない枝刈り、認識しきい値と「これは知りません」という応答、そして二速の学習（統計量の更新と、候補概念の誕生・検証・定着）です。基本的な説明は論文の第 4 節に、厳密な定義は凍結済みの仕様（`docs/spec/nra-v0.1-specification.tr.md`、バージョン 0.1.0）と `src/nra/` パッケージのコードに基づきます。NRA は研究用プロトタイプ（TRL 3）です。ルーティング部分はテストで正しく動作していますが、既存手法より優れていることは示されていません。
 
 ## 1. 概要
 
@@ -13,7 +13,7 @@ NRA では：
 - 観測（たとえばカメラに映った物体の数値特徴）はネットワークに入り、パケットのように**ホップごとに進んで**、自分が属する概念を探します。
 - ネットワークのパケットとの違い：**認識メッセージには宛先アドレスがなく、メッセージの内容に従ってルーティングされます。**
 
-![図 6：NRA における認識——上界が認識しきい値を下回る枝は展開されない。数値は例示。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
+![図 6：NRA における認識——上界が認識しきい値を下回る枝は展開されない。数値は例示。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
 
 *図 6：NRA における認識——上界が認識しきい値を下回る枝は展開されない。数値は例示（図中のラベルはトルコ語）。*
 
@@ -235,7 +235,7 @@ flowchart TD
 | いつ | 遭遇のたび、クエリ終了後 | 別ステップ。カウンタによって起動 |
 | 何が変わるか | 関係するノードのカウンタとエンベロープ | グラフ構造：誕生、統合、`INDEX` の構築、昇格 |
 | 尺度 | — | 遭遇あたりの平均対数予測ゲイン `G` |
-| コード | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py)、[`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py)、[`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py)、[`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) |
+| コード | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py)、[`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py)、[`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py)、[`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) |
 
 ### 12.1 高速学習：三領域規則
 
@@ -288,11 +288,11 @@ G < δ_birleş               → 統合した構造を優先
 
 ### 12.5 カメラデモでの名前付け
 
-論文によれば、ユーザが物体に名前を付けて教えるモードでは、合成テストでの正解率が 33% から 88% に上がります。名前なしの自律的な学習はまだ弱いままです。この名前付け機能は、0.1.0 仕様の上に追加された 0.2 拡張によるものです（`docs/tr/NRA_Iyilestirme_Onerisi.md` と [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py) を参照。フラグがオフのときの動作は 0.1.0 と同じ）。
+論文によれば、ユーザが物体に名前を付けて教えるモードでは、合成テストでの正解率が 33% から 88% に上がります。名前なしの自律的な学習はまだ弱いままです。この名前付け機能は、0.1.0 仕様の上に追加された 0.2 拡張によるものです（`docs/reports/v0.2-improvement-proposal.tr.md` と [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py) を参照。フラグがオフのときの動作は 0.1.0 と同じ）。
 
 ## 13. 不変条件
 
-仕様には 15 の不変条件があり、それぞれがシミュレーション内の自動チェックに対応します（[`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py)、`tests/test_invariants.py`）。アーキテクチャを最も直接的に定義するもの：
+仕様には 15 の不変条件があり、それぞれがシミュレーション内の自動チェックに対応します（[`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py)、`tests/test_invariants.py`）。アーキテクチャを最も直接的に定義するもの：
 
 | 番号 | 不変条件 |
 |---|---|
@@ -308,7 +308,7 @@ G < δ_birleş               → 統合した構造を優先
 
 ## 14. パラメータ
 
-既定値は `nra/config.py` の `Params` クラスにあります。これらの値は**開発用ワールドでのみ**選ばれ、テストの前に凍結されました。カメラデモは一部を独自の設定で変更します。
+既定値は `src/nra/config.py` の `Params` クラスにあります。これらの値は**開発用ワールドでのみ**選ばれ、テストの前に凍結されました。カメラデモは一部を独自の設定で変更します。
 
 | パラメータ（仕様 / コード） | 役割 | 既定値 |
 |---|---|---|
@@ -325,32 +325,32 @@ G < δ_birleş               → 統合した構造を優先
 | `candidate_quota` | 同時に検証する候補数 | 8 |
 | `episode_capacity` | 概念あたりのエピソード枠 | 20 |
 
-## 15. コードマップ（`nra/`）
+## 15. コードマップ（`src/nra/`）
 
 | モジュール | 役割 | 仕様 |
 |---|---|---|
-| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py) | ノード（`ConceptNode`、`IndexNode`、`EntryNode`、`Background`）、結合カウンタ、状態。ノード同士は ID でのみ参照し合う | §3–4 |
-| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/ids.py) | ID の割り当てと ID ログ（`MERGED_INTO`、`RETIRED`、`PROMOTED_TO`） | §3.2 |
-| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/schema.py) | 特徴スキーマと遭遇レコード | §2 |
-| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py) | 十分統計量：個数、和、二乗和（整数カウンタ） | §3.3、§8.2 |
-| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py) | 確率モデルと証拠（Student-t、Beta-Bernoulli、誕生事前分布） | §5 |
-| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/messages.py) | メッセージヘッダとコストカウンタ | §6 |
-| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py) | エンベロープと安全な上界の計算 | §7.2 |
-| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py) | ルーティングテーブル、`INDEX` の構築、エンベロープの公開 | §7.2、§8.4、§9.4 |
-| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recognition.py) | メッセージによる認識クエリ（`run_query`、`recognize`）と比較用の全探索（`exhaustive`） | §6–7 |
-| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/selection.py) | 結果の選択とクエリ状態。同じ選択を全探索にも適用 | §7.5、§8.2 |
-| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | 高速学習：三領域規則、一度だけの計上、カウンタ更新 | §8 |
-| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py) | 誕生と分割：プール → 候補 → 試用期間 → 有効化／引退 | §9.2 |
-| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py) | 統合 | §9.3 |
-| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py) | `INDEX` の概念への昇格 | §9.5 |
-| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/structure.py) | 構造変化の共通ヘルパー | §8–9 |
-| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py) | アクティブサンプル（リザーバ）、保護された証拠の保管庫、エピソード記憶 | §10、§11.3 |
-| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recall.py) | 連想とエピソードの想起 | §11 |
-| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py) | 不変条件のチェック | §12 |
-| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/config.py) | パラメータ、承認済み規則、実装上の選択、0.2 フラグ | §13、§17 |
-| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) | システム全体：認識＋高速学習＋定着＋想起。構造変化は段階的なコピー上で適用 | — |
-| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py) | 0.2 の提案（フラグで有効化） | v0.2 草案 |
-| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/world.py)、[`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/harness.py)、[`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/experiments.py)、[`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/metrics.py)、[`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/report.py) | 合成ワールド、実験基盤、実験、測定、レポート表 | §15 |
+| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py) | ノード（`ConceptNode`、`IndexNode`、`EntryNode`、`Background`）、結合カウンタ、状態。ノード同士は ID でのみ参照し合う | §3–4 |
+| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/ids.py) | ID の割り当てと ID ログ（`MERGED_INTO`、`RETIRED`、`PROMOTED_TO`） | §3.2 |
+| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/schema.py) | 特徴スキーマと遭遇レコード | §2 |
+| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py) | 十分統計量：個数、和、二乗和（整数カウンタ） | §3.3、§8.2 |
+| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py) | 確率モデルと証拠（Student-t、Beta-Bernoulli、誕生事前分布） | §5 |
+| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/messages.py) | メッセージヘッダとコストカウンタ | §6 |
+| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py) | エンベロープと安全な上界の計算 | §7.2 |
+| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py) | ルーティングテーブル、`INDEX` の構築、エンベロープの公開 | §7.2、§8.4、§9.4 |
+| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recognition.py) | メッセージによる認識クエリ（`run_query`、`recognize`）と比較用の全探索（`exhaustive`） | §6–7 |
+| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/selection.py) | 結果の選択とクエリ状態。同じ選択を全探索にも適用 | §7.5、§8.2 |
+| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | 高速学習：三領域規則、一度だけの計上、カウンタ更新 | §8 |
+| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py) | 誕生と分割：プール → 候補 → 試用期間 → 有効化／引退 | §9.2 |
+| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py) | 統合 | §9.3 |
+| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py) | `INDEX` の概念への昇格 | §9.5 |
+| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/structure.py) | 構造変化の共通ヘルパー | §8–9 |
+| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py) | アクティブサンプル（リザーバ）、保護された証拠の保管庫、エピソード記憶 | §10、§11.3 |
+| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recall.py) | 連想とエピソードの想起 | §11 |
+| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py) | 不変条件のチェック | §12 |
+| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/config.py) | パラメータ、承認済み規則、実装上の選択、0.2 フラグ | §13、§17 |
+| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) | システム全体：認識＋高速学習＋定着＋想起。構造変化は段階的なコピー上で適用 | — |
+| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py) | 0.2 の提案（フラグで有効化） | v0.2 草案 |
+| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/world.py)、[`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/harness.py)、[`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/experiments.py)、[`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/metrics.py)、[`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/report.py) | 合成ワールド、実験基盤、実験、測定、レポート表 | §15 |
 
 詳しいコードガイドは英語ページ [Code Guide](EN-Code-Guide) を参照。
 
@@ -358,7 +358,7 @@ G < δ_birleş               → 統合した構造を優先
 
 （詳細は [結果と限界](JA-Results-and-Limitations)。）
 
-![図 10：事前構築した 10,000 概念のネットワークで、クエリあたりに訪問した平均ノード数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
+![図 10：事前構築した 10,000 概念のネットワークで、クエリあたりに訪問した平均ノード数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
 
 *図 10：事前構築した 10,000 概念のネットワークで、クエリあたりに訪問した平均ノード数（図中のラベルはトルコ語）。*
 

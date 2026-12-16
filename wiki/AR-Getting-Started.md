@@ -4,7 +4,7 @@
 
 # البدء السريع
 
-تشرح هذه الصفحة كيفية تثبيت مستودع NRA، وتنزيل أوزان ResNet-50، وتشغيل الاختبارات، وتشغيل عرض الكاميرا، وإجراء أول تعليم. المستودع نموذج أولي بحثي (TRL 3): الاعتماديات في `requirements.txt` (النواة) و`requirements-demo.txt` (عرض الكاميرا)؛ لا يوجد `pyproject.toml` ولا تكامل مستمر، وتُشغَّل الشيفرة من جذر المستودع. بعض الملفات لا تُوزَّع عمدًا (انظر «ملفات غير موجودة في المستودع» في آخر الصفحة).
+تشرح هذه الصفحة كيفية تثبيت مستودع NRA، وتنزيل أوزان ResNet-50، وتشغيل الاختبارات، وتشغيل عرض الكاميرا، وإجراء أول تعليم. المستودع نموذج أولي بحثي (TRL 3): الاعتماديات في `requirements.txt` (النواة) و`requirements-demo.txt` (عرض الكاميرا)؛ الشيفرة في `src/` وتُثبَّت حزمةً عبر `pyproject.toml`؛ ولا يوجد تكامل مستمر. بعض الملفات لا تُوزَّع عمدًا (انظر «ملفات غير موجودة في المستودع» في آخر الصفحة).
 
 واجهة العرض باللغة التركية. عند ذكر الأزرار والخيارات أدناه يُورد الاسم التركي الأصلي أولًا ثم ترجمته بين قوسين. الدليل الكامل للعرض بالإنجليزية: [Webcam Demo Guide](EN-Webcam-Demo-Guide)، وتفاصيل التثبيت والاختبار بالإنجليزية: [Installation and Testing](EN-Installation-and-Testing).
 
@@ -13,14 +13,14 @@
 | المكوّن | الغرض | ملاحظة |
 |---|---|---|
 | ‏Python 3.11 أو أحدث | كل شيء | طُوّر المشروع واختُبر بـ Python 3.13؛ وجُرّبت أوامر هذه الصفحة بـ Python 3.13.7 |
-| `numpy`، `scipy` | نواة `nra/`، خطوط الأساس للمقارنة، نواة العرض | إلزامي |
-| `pytest` | `tests/` و`karsilastirma/sinamalar/` | للاختبارات |
+| `numpy`، `scipy` | نواة `src/nra/`، خطوط الأساس للمقارنة، نواة العرض | إلزامي |
+| `pytest` | `tests/` و`src/comparison/tests/` | للاختبارات |
 | `matplotlib` | مولّدات الأشكال والمقالة | لتوليد الأشكال فقط |
-| `torch`، `torchvision`، `Pillow` | عين ResNet-50 (`demo_webcam/goz.py`، `goz_server.py`، المنفذ 8766) وسكربتات القياس التي تولّد صورًا | لعرض «العين» فقط؛ نسخة CPU تكفي (في التجربة: `torch 2.10.0+cpu` و`torchvision 0.25.0+cpu`) |
+| `torch`، `torchvision`، `Pillow` | عين ResNet-50 (`apps/webcam-demo/goz.py`، `goz_server.py`، المنفذ 8766) وسكربتات القياس التي تولّد صورًا | لعرض «العين» فقط؛ نسخة CPU تكفي (في التجربة: `torch 2.10.0+cpu` و`torchvision 0.25.0+cpu`) |
 | `resnet50-0676ba61.pth` | أوزان ResNet-50 | غير موجودة في المستودع؛ خطوة التنزيل أدناه |
-| `concept_formation==0.3.9`، `faiss-cpu==1.16.0` | للتحقق المتقاطع من خطوط الأساس فقط (`karsilastirma/capraz/`) | اختياري؛ يُثبَّت في `karsilastirma/_paketler/` |
+| `concept_formation==0.3.9`، `faiss-cpu==1.16.0` | للتحقق المتقاطع من خطوط الأساس فقط (`src/comparison/crosscheck/`) | اختياري؛ يُثبَّت في `src/comparison/_vendor/` |
 
-العرض القديم ذو الخصائص الثماني (`demo_webcam/server.py`، المنفذ 8765) لا يحتاج اعتماديات خارجية: تكفي المكتبة القياسية وnumpy وscipy والحزمة `nra` من المستودع.
+العرض القديم ذو الخصائص الثماني (`apps/webcam-demo/server.py`، المنفذ 8765) لا يحتاج اعتماديات خارجية: تكفي المكتبة القياسية وnumpy وscipy والحزمة `nra` من المستودع.
 
 ## 2. التثبيت
 
@@ -33,6 +33,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Yalnızca ResNet-50 gözlü düzenek için:
 python -m pip install -r requirements-demo.txt
 ```
@@ -46,13 +47,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Yalnızca ResNet-50 gözlü düzenek için:
 python -m pip install -r requirements-demo.txt
 ```
 
 (التعليق التركي في الشيفرة يعني: «لعرض عين ResNet-50 فقط».)
 
-لا يُثبَّت المشروع حزمةً؛ تُستورد `nra` و`karsilastirma` من جذر المستودع. شغّل الأوامر من جذر المستودع (`python -m nra.…`، `python -m pytest tests`).
+الشيفرة في `src/` (`src/nra/` و`src/comparison/`). يثبّت الأمر `python -m pip install -e .` الحزمتين في الوضع القابل للتعديل، فتعمل `python -m nra.…` و`python -m comparison.…`. شغّل الأوامر من جذر المستودع لتصحّ مسارات الإخراج مثل `results/…`. ويشغّل `python -m pytest` اختبارات النواة (`tests/`) واختبارات المقارنة (`src/comparison/tests/`).
 
 إذا ظهر خطأ صفحة ترميز عند طباعة أحرف تركية في طرفية Windows فحوّل المخرجات إلى UTF-8:
 
@@ -64,36 +66,36 @@ $env:PYTHONIOENCODING = "utf-8"
 export PYTHONIOENCODING=utf-8
 ```
 
-أُجريت تشغيلات المقارنة مع `PYTHONDONTWRITEBYTECODE=1` (كي لا يُكتب شيء في `nra/__pycache__`)؛ اضبط هذا المتغيّر أيضًا إن أردت المطابقة التامة.
+أُجريت تشغيلات المقارنة مع `PYTHONDONTWRITEBYTECODE=1` (كي لا يُكتب شيء في `src/nra/__pycache__`)؛ اضبط هذا المتغيّر أيضًا إن أردت المطابقة التامة.
 
 ### تنزيل أوزان ResNet-50
 
-يتوقّع عرض «العين» الأوزان في المسار `demo_webcam/goz_modeli/resnet50-0676ba61.pth`. الملف هو أوزان ResNet-50 من torchvision (نحو 97.8 MB، المصدر `download.pytorch.org`). يقرأه `goz.py` فقط عبر `torch.load(..., weights_only=True)` ولا يعيد تدريب ResNet.
+يتوقّع عرض «العين» الأوزان في المسار `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth`. الملف هو أوزان ResNet-50 من torchvision (نحو 97.8 MB، المصدر `download.pytorch.org`). يقرأه `goz.py` فقط عبر `torch.load(..., weights_only=True)` ولا يعيد تدريب ResNet.
 
 ‏PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force demo_webcam\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile demo_webcam\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash demo_webcam\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 ‏bash:
 
 ```bash
-mkdir -p demo_webcam/goz_modeli
-curl -L -o demo_webcam/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum demo_webcam/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/goz_modeli
+curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
 ```
 
-يكتب torchvision في اسم الملف أول ثمانية أحرف من ملخّص SHA-256؛ ويجب أن يبدأ ملخّص الملف المنزَّل بـ `0676ba61`. ملف المعايرة `demo_webcam/goz_kalibrasyon_v1.npz` (إسقاط 64×2048 ومركز ومقياس) موجود في المستودع؛ وقد حُسب بتمثيلات بديلة مولَّدة من صور أمثلة محلية لا ببيانات كاميرا حقيقية.
+يكتب torchvision في اسم الملف أول ثمانية أحرف من ملخّص SHA-256؛ ويجب أن يبدأ ملخّص الملف المنزَّل بـ `0676ba61`. ملف المعايرة `apps/webcam-demo/goz_kalibrasyon_v1.npz` (إسقاط 64×2048 ومركز ومقياس) موجود في المستودع؛ وقد حُسب بتمثيلات بديلة مولَّدة من صور أمثلة محلية لا ببيانات كاميرا حقيقية.
 
 ### اختياري: حزم التحقق المتقاطع
 
 ```bash
-python -m pip install --target karsilastirma/_paketler --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python karsilastirma/capraz/capraz_cobweb.py
-python karsilastirma/capraz/capraz_hnsw.py
+python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
+python src/comparison/crosscheck/capraz_cobweb.py
+python src/comparison/crosscheck/capraz_hnsw.py
 ```
 
 تُستخدم هاتان الحزمتان الجاهزتان فقط للتأكّد من أن خطّي الأساس COBWEB/CLASSIT وHNSW المكتوبين داخل المشروع ليسا مبنيّين بضعف؛ أمّا أرقام التجارب فتأتي من شيفرة المشروع نفسها.
@@ -113,7 +115,7 @@ python -m pytest tests
 ### اختبارات الوحدة لخطوط الأساس
 
 ```bash
-python -m pytest karsilastirma/sinamalar -q
+python -m pytest src/comparison/tests -q
 ```
 
 ‏22 اختبارًا (COBWEB/CLASSIT، HNSW، المحوِّل والمُقيِّم المشترك؛ البذور 810–829)؛ أعطت `22 passed` في نحو 20 ثانية.
@@ -121,7 +123,7 @@ python -m pytest karsilastirma/sinamalar -q
 ### اختبارات عرض الكاميرا
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python -m unittest test_learning test_api
 ```
 
@@ -137,7 +139,7 @@ OK (skipped=5)
 ## 4. تشغيل عرض الكاميرا
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python goz_server.py      # ResNet-50 gözü: http://localhost:8766
 python server.py          # sekiz özellikli eski düzenek: http://localhost:8765
 ```
@@ -146,16 +148,16 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 | | عين الأرقام الثمانية | العين الحقيقية (موصى بها) |
 |---|---|---|
-| الخادم | `demo_webcam/server.py` | `demo_webcam/goz_server.py` |
+| الخادم | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
 | العنوان | `http://localhost:8765` | `http://localhost:8766` |
 | الصفحة | `index.html` | `goz.html` |
 | العين | يختزل المتصفح الجسم إلى 8 أرقام (اللون، السطوع، الحجم، نسبة الطول، الامتلاء، كثافة الحواف، تنوّع الألوان) | يحوّل ResNet-50 الصورة المقصوصة إلى 2048 رقمًا ثم تُخفَّض إلى 64 |
 | من يعطي الإجابة | ‏NRA | الإجابة الرئيسية على الشاشة تأتي من **ذاكرة الأمثلة**؛ وإجابة NRA تظهر بجانبها بوصفها ملاحظة `[NRA: …]` |
-| ملف الذاكرة | `demo_webcam/durum.pkl` | `demo_webcam/goz_durum.pkl` |
+| ملف الذاكرة | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
 | المرشّحون المختبَرون معًا | 8 كحد أقصى | 64 كحد أقصى |
 | نمط التجربة | لا يوجد | موجود |
 
-- في Windows يكفي النقر المزدوج على `demo_webcam\baslat.cmd` لتشغيل خادم «العين» (يشغّل `python goz_server.py`).
+- في Windows يكفي النقر المزدوج على `apps/webcam-demo\baslat.cmd` لتشغيل خادم «العين» (يشغّل `python goz_server.py`).
 - الخادمان مستقلان؛ ما تعلّمه في أحدهما لا يوجد في الآخر. منفذاهما مختلفان فيمكن تشغيلهما معًا.
 - لا يُوصل إلى الخادمين إلا من هذا الحاسوب (`127.0.0.1` / `::1`)؛ ويمكن تغيير المنفذ بمتغيّر البيئة `PORT`.
 - افتح العنوان في المتصفح بعد أن يعلن الخادم جاهزيته؛ تحتاج العين الحقيقية بضع ثوانٍ لتحميل النموذج. لا تغلق نافذة الخادم، ولا تفتح ملف HTML مباشرة بالنقر المزدوج؛ استخدم دائمًا عنوان `localhost`. إن تغيّرت الشيفرة فأوقف الخادم بـ `Ctrl+C` وأعد تشغيله ثم حدّث الصفحة.
@@ -218,23 +220,23 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 - صورة الكاميرا **لا تغادر حاسوبك**، ولا يُرسَل شيء إلى الإنترنت؛ والخادمان لا يُوصل إليهما إلا عبر `localhost`.
 - في العين الحقيقية لا تُكتب قطعة الـ224×224 المرسلة إلى النموذج على القرص.
-- ما يُكتب على القرص: ملف الذاكرة (أرقام)، وصور المفاهيم (صور مقصوصة صغيرة)، وأرقام الخصائص الخام في 8766، وسجلات التجارب — كلها محليًا تحت `demo_webcam/`.
+- ما يُكتب على القرص: ملف الذاكرة (أرقام)، وصور المفاهيم (صور مقصوصة صغيرة)، وأرقام الخصائص الخام في 8766، وسجلات التجارب — كلها محليًا تحت `apps/webcam-demo/`.
 - لذلك لا يحتوي المستودع أي صورة كاميرا أو حالة ذاكرة أو سجل تجربة؛ فهذه بيانات شخصية. راجع بنفسك `resimler/` و`goz_resimler/` و`deney_kayitlari/` وملفات `*.pkl` قبل المشاركة.
 
 ## 8. ملفات غير موجودة في المستودع
 
 | الملف أو المجلد | ما هو | سبب غيابه | الأثر |
 |---|---|---|---|
-| `demo_webcam/test_data/phone_regression.npz` | خصائص ResNet لتسلسل الهاتف المسجَّل | بيانات كاميرا خاصة | تُتخطّى 4 اختبارات كاميرا؛ بعض سكربتات قياس الهاتف لا تعمل |
-| `demo_webcam/test_data/phone.jpg` | صورة جسم واحد | صورة خاصة | يُتخطّى `test_api.py` |
+| `apps/webcam-demo/test_data/phone_regression.npz` | خصائص ResNet لتسلسل الهاتف المسجَّل | بيانات كاميرا خاصة | تُتخطّى 4 اختبارات كاميرا؛ بعض سكربتات قياس الهاتف لا تعمل |
+| `apps/webcam-demo/test_data/phone.jpg` | صورة جسم واحد | صورة خاصة | يُتخطّى `test_api.py` |
 | `goz_durum.pkl` و`durum.pkl` ونسخ `*.bak` | حالات الذاكرة الحيّة للعروض | حالة عمل شخصية | يبدأ العرض بذاكرة فارغة في أول تشغيل |
 | `goz_ornekler.f32` و`goz_ornekler.jsonl` | الخصائص الخام الـ2048 المحفوظة لكل عرض | بيانات كاميرا شخصية | تُنشأ من جديد بالاستخدام |
 | `resimler/` و`goz_resimler/` | صور مصغّرة للعروض | صور شخصية | تُنشأ من جديد بالاستخدام |
 | `deney_kayitlari/` | سجلات نمط التجربة | سجلات تجارب شخصية | — |
-| `demo_webcam/goz_modeli/resnet50-0676ba61.pth` | أوزان ResNet-50 | ملف ثنائي كبير خارجي | يُنزَّل بالخطوة أعلاه |
-| `iyilestirme_onerisi/cok_nesne.npz` و`cok_nesne_sinama.npz` | خصائص ResNet لـ48 + 12 جسمًا اصطناعيًا | بيانات وسيطة كبيرة | بعض سكربتات القياس لا تعمل؛ يمكن إعادة توليدها بـ `cok_nesne_uret.py` (تحتاج الأوزان) |
-| `results/karsilastirma/<مرحلة>/durum/*.pkl` | حالات NRA التي حفظتها مهمة التعلّم في المقارنة | حالات محاكاة وسيطة كبيرة | يجب إعادة تشغيل مهمة التعلّم أولًا |
-| `karsilastirma/_paketler/` | ‏`faiss-cpu` و`concept_formation` | حزم ثنائية مثبَّتة من الخارج | تتأثّر سكربتات التحقق المتقاطع فقط |
+| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | أوزان ResNet-50 | ملف ثنائي كبير خارجي | يُنزَّل بالخطوة أعلاه |
+| `experiments/v02-measurements/cok_nesne.npz` و`cok_nesne_sinama.npz` | خصائص ResNet لـ48 + 12 جسمًا اصطناعيًا | بيانات وسيطة كبيرة | بعض سكربتات القياس لا تعمل؛ يمكن إعادة توليدها بـ `cok_nesne_uret.py` (تحتاج الأوزان) |
+| `results/comparison/<مرحلة>/durum/*.pkl` | حالات NRA التي حفظتها مهمة التعلّم في المقارنة | حالات محاكاة وسيطة كبيرة | يجب إعادة تشغيل مهمة التعلّم أولًا |
+| `src/comparison/_vendor/` | ‏`faiss-cpu` و`concept_formation` | حزم ثنائية مثبَّتة من الخارج | تتأثّر سكربتات التحقق المتقاطع فقط |
 
 نتائج التجارب المحفوظة (ملفات JSON والسجلات والملخّصات تحت `results/`) موجودة في المستودع، ويمكن قراءة أرقام التقارير منها.
 

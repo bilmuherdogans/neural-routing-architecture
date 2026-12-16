@@ -1,6 +1,6 @@
 # Göz, ResNet ve Bellek
 
-Bu sayfa, NRA'nın kameralı deneme düzeneğinde iki soruyu yanıtlar: (1) Düzenekte neden bir sinir ağı (ResNet-50) var ve görevi ne? (2) Bir kavram öğrenildiğinde bu bilgi nerede, hangi biçimde duruyor ve program kapanınca ne oluyor? İçerik makalenin 6. ve 7. bölümlerine, ayrıntılar `demo_webcam/` ve `nra/` kodundaki açıklamalara dayanır. Kısaca: **ResNet algılar, NRA öğrenir ve tanır**; öğrenilen şey bir resim değil, kavram düğümünün kendi içinde tuttuğu küçük bir sayaç ve toplam özetidir.
+Bu sayfa, NRA'nın kameralı deneme düzeneğinde iki soruyu yanıtlar: (1) Düzenekte neden bir sinir ağı (ResNet-50) var ve görevi ne? (2) Bir kavram öğrenildiğinde bu bilgi nerede, hangi biçimde duruyor ve program kapanınca ne oluyor? İçerik makalenin 6. ve 7. bölümlerine, ayrıntılar `apps/webcam-demo/` ve `src/nra/` kodundaki açıklamalara dayanır. Kısaca: **ResNet algılar, NRA öğrenir ve tanır**; öğrenilen şey bir resim değil, kavram düğümünün kendi içinde tuttuğu küçük bir sayaç ve toplam özetidir.
 
 ## İçindekiler
 
@@ -20,7 +20,7 @@ Bu sayfa, NRA'nın kameralı deneme düzeneğinde iki soruyu yanıtlar: (1) Düz
 
 NRA'nın kameralı deneme düzeneğinde bir yapay sinir ağı da bulunur: **ResNet-50** [6]. Bu ağ, görüntü tanıma amacıyla milyonlarca fotoğrafla önceden eğitilmiş, **50 katmanlı** ve yaygın olarak kullanılan bir ağdır. İki bileşenin görevi birbirinden ayrı olduğu için bu bir çelişki değildir.
 
-![Şekil 8. ResNet algılar, NRA öğrenir ve tanır.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
+![Şekil 8. ResNet algılar, NRA öğrenir ve tanır.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
 
 *Şekil 8. ResNet algılar, NRA öğrenir ve tanır.*
 
@@ -50,7 +50,7 @@ NRA'nın kameralı deneme düzeneğinde bir yapay sinir ağı da bulunur: **ResN
 
 ## 2. Görüntüden 64 sayıya
 
-`demo_webcam/goz.py` dosyasının açıklamasına göre işlem hattı:
+`apps/webcam-demo/goz.py` dosyasının açıklamasına göre işlem hattı:
 
 1. Kırpılmış nesne görüntüsü **224×224** boyutuna getirilir.
 2. ResNet-50 (sınıflandırıcı katmanı çıkarılmış) görüntüyü **2048 sayıya** çevirir.
@@ -73,7 +73,7 @@ NRA'ya **yalnızca bu 64 sayı** gider; NRA'nın kendisi (`nra` paketi) değişm
 >
 > - Gözün kalitesi sonucu **doğrudan** etkiler: iyi bir göz NRA'nın işini kolaylaştırır; **zayıf bir gözün ayırt edemediği nesneleri NRA da ayırt edemez.**
 > - NRA görüntüyü değil, **sayı dizisini** işler. Bu nedenle göz yerine başka bir algılayıcı (titreşim, ses, sıcaklık) konulabileceği düşünülmektedir; bu henüz sınanmamıştır. Bkz. [[Kullanım Alanları|TR-Kullanim-Alanlari]].
-> - Şartname de algılayıcıyı NRA'nın dışında tanımlar: "NRA ham görüntü işlemez" (`docs/tr/NRA_v0.1_Sozlesme.md`, §2.1).
+> - Şartname de algılayıcıyı NRA'nın dışında tanımlar: "NRA ham görüntü işlemez" (`docs/spec/nra-v0.1-specification.tr.md`, §2.1).
 
 ## 4. Bir kupa öğrenildi: bilgi nerede?
 
@@ -89,7 +89,7 @@ Akla gelen sorular: Merkezi bir veritabanı yoksa bu bilgi nerede duruyor? Kupan
 | Ağdaki karşılığı | Yönlendiricilerin de belleği vardır; bulunmayan şey, bütün internetin tek bir yerde tutulan listesidir | — |
 | NRA'daki karşılığı | Saklanan bilgi vardır; bulunmayan şey, **"şu resim = kupa"** biçiminde eşleştirme yapan merkezi bir kayıt tablosudur | — |
 
-![Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
+![Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
 
 *Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.*
 
@@ -99,14 +99,14 @@ Göz kupanın görüntüsünü 64 sayıya çevirir. Bu sayılar "kupa" düğüm�
 
 | Düğümde tutulan | Ne işe yarar | Şartname / kod alanı |
 |---|---|---|
-| **Karşılaşma sayısı** | Kavramın kaç kez görüldüğünü ve kanıtın ne kadar güçlü olduğunu gösterir | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py)) |
+| **Karşılaşma sayısı** | Kavramın kaç kez görüldüğünü ve kanıtın ne kadar güçlü olduğunu gösterir | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py)) |
 | **Her özellik için toplam ve kareler toplamı** | Ortalama ve yayılım bu değerlerden hesaplanır: kupanın genellikle nasıl göründüğünü ve görünümünün ne kadar değiştiğini verir | `s1`, `s2` (`exclusive_stats`, `aggregate_stats`) |
-| **Doğum önseli** | Kavram ilk oluştuğunda onun hakkında varsayılan başlangıç bilgisi | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py)) |
-| **Zarf** | Ebeveyn düğüme duyurulan özet; yönlendirme bununla yapılır | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py)) |
-| **Yerel yönlendirme tablosu** | Yalnızca kendi çocuklarının özetleri | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py)) |
-| **Bağlantı sayaçları** | Her bağlantı için iki sayı: kaç kez denendi, kaç kez işe yaradı | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py)) |
-| **En çok 64 örnek gözlem** | Sayı olarak saklanan örnekler; kavramın bölünmesi ya da birleşmesi gerekirse kullanılır | `active_sample`, `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
-| **En çok 20 olay kaydı** | Kavramın en son ne zaman ve hangi sahnede görüldüğünü kaydeder | `episodes`, `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
+| **Doğum önseli** | Kavram ilk oluştuğunda onun hakkında varsayılan başlangıç bilgisi | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py)) |
+| **Zarf** | Ebeveyn düğüme duyurulan özet; yönlendirme bununla yapılır | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py)) |
+| **Yerel yönlendirme tablosu** | Yalnızca kendi çocuklarının özetleri | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py)) |
+| **Bağlantı sayaçları** | Her bağlantı için iki sayı: kaç kez denendi, kaç kez işe yaradı | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py)) |
+| **En çok 64 örnek gözlem** | Sayı olarak saklanan örnekler; kavramın bölünmesi ya da birleşmesi gerekirse kullanılır | `active_sample`, `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
+| **En çok 20 olay kaydı** | Kavramın en son ne zaman ve hangi sahnede görüldüğünü kaydeder | `episodes`, `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
 
 > **Önemli noktalar**
 >
@@ -148,7 +148,7 @@ Sistem tek bir kupa görüntüsünü **ezberlemez**; kupanın genellikle nasıl 
 
 Program zorla kapatılıp yeniden açılarak sınanmıştır: **kavramlar, adlar ve verilen yanıtlar birebir aynı kalmıştır.**
 
-> **Dosya adı hakkında not:** Makale durum dosyasını `durum.pkl` olarak adlandırır. Kodda 8 sayılık ilk düzenek `demo_webcam/durum.pkl`, ResNet gözüyle çalışan düzenek ise ayrı bir dosya olan `goz_durum.pkl` kullanır; iki düzeneğin belleği birbirinden ayrıdır. Yazma yöntemi (geçici dosya + yerine koyma) ikisinde de aynıdır.
+> **Dosya adı hakkında not:** Makale durum dosyasını `durum.pkl` olarak adlandırır. Kodda 8 sayılık ilk düzenek `apps/webcam-demo/durum.pkl`, ResNet gözüyle çalışan düzenek ise ayrı bir dosya olan `goz_durum.pkl` kullanır; iki düzeneğin belleği birbirinden ayrıdır. Yazma yöntemi (geçici dosya + yerine koyma) ikisinde de aynıdır.
 
 ### Önizleme resimleri
 

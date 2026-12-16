@@ -53,15 +53,16 @@ Ayrıntılar: [Sonuçlar ve Değerlendirme](https://github.com/bilmuherdogans/ne
 git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
 cd neural-routing-architecture
 python -m pip install -r requirements.txt
-python -m pytest tests
+python -m pip install -e .
+python -m pytest
 ```
 
 Kameralı düzenek (`torch`, `torchvision`, `pillow` ve ResNet-50 ağırlıkları gerekir):
 
 ```powershell
 python -m pip install -r requirements-demo.txt
-curl.exe -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o demo_webcam/goz_modeli/resnet50-0676ba61.pth
-cd demo_webcam
+curl.exe -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+cd apps/webcam-demo
 python goz_server.py              # sonra http://localhost:8766 adresini açın
 ```
 
@@ -71,14 +72,14 @@ Ayrıntı: [Kurulum ve Testler](https://github.com/bilmuherdogans/neural-routing
 
 | Yol | İçerik |
 |---|---|
-| [`nra/`](nra/) | NRA çekirdeği: graf, zarflar, tanıma, öğrenme, adaylar, değişmezler, simülasyon düzeneği |
+| [`src/nra/`](src/nra/) | NRA çekirdeği: graf, zarflar, tanıma, öğrenme, adaylar, değişmezler, simülasyon düzeneği |
 | [`tests/`](tests/) | Çekirdek testleri |
-| [`demo_webcam/`](demo_webcam/) | Kameralı düzenekler: sekiz özellikli (8765) ve ResNet-50 gözlü (8766) |
-| [`karsilastirma/`](karsilastirma/) | COBWEB/CLASSIT ve HNSW ile önceden kayda alınmış karşılaştırma |
-| [`bagimsiz_denetim/`](bagimsiz_denetim/) | Raporlanan sayıları yeniden türeten bağımsız denetim betikleri |
-| [`iyilestirme_onerisi/`](iyilestirme_onerisi/) | 0.2 uzantılarının ölçümleri |
+| [`apps/webcam-demo/`](apps/webcam-demo/) | Kameralı düzenekler: sekiz özellikli (8765) ve ResNet-50 gözlü (8766) |
+| [`src/comparison/`](src/comparison/) | COBWEB/CLASSIT ve HNSW ile önceden kayda alınmış karşılaştırma |
+| [`experiments/independent-checks/`](experiments/independent-checks/) | Raporlanan sayıları yeniden türeten bağımsız denetim betikleri |
+| [`experiments/v02-measurements/`](experiments/v02-measurements/) | 0.2 uzantılarının ölçümleri |
 | [`results/`](results/) | Raporların dayandığı sayısal sonuçlar |
-| [`reports/management-review/`](reports/management-review/) | Kanıta dayalı değerlendirme, kanıt defteri, grafikler |
+| [`docs/management-review/`](docs/management-review/) | Kanıta dayalı değerlendirme, kanıt defteri, grafikler |
 | [`docs/`](docs/) | Şartname (v0.1 dondurulmuş, v0.2 taslak), raporlar ve yayımlanan makale |
 | [`wiki/`](wiki/) | Çok dilli wikinin kaynağı |
 
@@ -86,7 +87,7 @@ Bilerek dahil edilmeyenler: kişisel kamera görüntüleri ve kayıtları, canl�
 
 ## Makale
 
-NRA'nın arkasındaki fikirler, genel okuyucu için [Celsus Hub'da yayımlanan](https://celsushub.com/tr/blog/tr-1d5790c1-93f1-408f-a990-7ce17c220a7c) *"Bilgisayar Ağlarının Yönlendirme Mantığıyla Öğrenme: Sinirsel Yönlendirme Mimarisi (NRA)"* makalesinde anlatılır. Bir kopyası [`docs/article/tr/`](docs/article/tr/) klasöründedir.
+NRA'nın arkasındaki fikirler, genel okuyucu için [Celsus Hub'da yayımlanan](https://celsushub.com/tr/blog/tr-1d5790c1-93f1-408f-a990-7ce17c220a7c) *"Bilgisayar Ağlarının Yönlendirme Mantığıyla Öğrenme: Sinirsel Yönlendirme Mimarisi (NRA)"* makalesinde anlatılır. Bir kopyası [`docs/article/celsushub/`](docs/article/celsushub/) klasöründedir.
 
 ## Katkı
 

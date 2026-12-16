@@ -1,6 +1,6 @@
 # Mimari: Yönlendirme Mantığını Öğrenmeye Taşımak
 
-Bu sayfa NRA'nın (Neural Routing Architecture, Sinirsel Yönlendirme Mimarisi) nasıl çalıştığını başvuru düzeyinde anlatır: kavram = düğüm ilkesi, yalnızca komşularla mesajlaşma, içerikle yönlendirme, zarf ve güvenli üst sınır, doğru kavramı kaçırmadan budama, tanıma eşiği ve "tanımıyorum" yanıtı, iki hızlı öğrenme (istatistik güncellemesi ve aday kavramın doğumu, sınanması, kalıcılaşması). Temel anlatım makalenin 4. bölümüne, kesin tanımlar dondurulmuş şartnameye (`docs/tr/NRA_v0.1_Sozlesme.md`, sürüm 0.1.0) ve `nra/` paketindeki koda dayanır. NRA bir araştırma prototipidir (TRL 3); yönlendirme bölümü sınamalarda doğru çalışmaktadır, ancak yerleşik yöntemlerden daha iyi olduğu gösterilmemiştir.
+Bu sayfa NRA'nın (Neural Routing Architecture, Sinirsel Yönlendirme Mimarisi) nasıl çalıştığını başvuru düzeyinde anlatır: kavram = düğüm ilkesi, yalnızca komşularla mesajlaşma, içerikle yönlendirme, zarf ve güvenli üst sınır, doğru kavramı kaçırmadan budama, tanıma eşiği ve "tanımıyorum" yanıtı, iki hızlı öğrenme (istatistik güncellemesi ve aday kavramın doğumu, sınanması, kalıcılaşması). Temel anlatım makalenin 4. bölümüne, kesin tanımlar dondurulmuş şartnameye (`docs/spec/nra-v0.1-specification.tr.md`, sürüm 0.1.0) ve `src/nra/` paketindeki koda dayanır. NRA bir araştırma prototipidir (TRL 3); yönlendirme bölümü sınamalarda doğru çalışmaktadır, ancak yerleşik yöntemlerden daha iyi olduğu gösterilmemiştir.
 
 ## İçindekiler
 
@@ -18,7 +18,7 @@ Bu sayfa NRA'nın (Neural Routing Architecture, Sinirsel Yönlendirme Mimarisi) 
 12. [İki hızlı öğrenme](#12-iki-hızlı-öğrenme)
 13. [Değişmezler](#13-değişmezler)
 14. [Parametreler](#14-parametreler)
-15. [Kod haritası (`nra/`)](#15-kod-haritası-nra)
+15. [Kod haritası (`src/nra/`)](#15-kod-haritası-nra)
 16. [Ölçülen durum ve sınırlar](#16-ölçülen-durum-ve-sınırlar)
 
 ---
@@ -32,7 +32,7 @@ NRA'da:
 - Bir gözlem (örneğin kameradan gelen bir nesnenin sayısal özellikleri) ağa girer ve bir paket gibi **durak durak ilerleyerek** ait olduğu kavramı arar.
 - Ağ paketinden farkı: **tanıma mesajının bir hedef adresi yoktur; mesaj içeriğine göre yönlendirilir.**
 
-![Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
+![Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
 
 *Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.*
 
@@ -312,7 +312,7 @@ Kaçırılan kavram **yalnızca kısmi aramada** mümkündür.
 | Ne zaman | Her karşılaşmada, sorgu bittikten sonra | Ayrı bir adımda; sayaçlarla tetiklenir |
 | Ne değişir | İlgili düğümlerin sayaçları ve zarfları | Graf yapısı: doğum, birleştirme, `INDEX` kurma ve terfi |
 | Ölçü | — | Karşılaşma başına ortalama log-öngörü kazancı `G` |
-| Kod | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py), [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py), [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py), [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) |
+| Kod | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py), [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py), [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py), [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) |
 
 ### 12.1 Hızlı öğrenme: üç bölgeli kural
 
@@ -371,11 +371,11 @@ Makaledeki sade anlatım: birbirine benzeyen ancak tanınmayan gözlemler birikt
 
 ### 12.5 Kamera düzeneğinde adlandırma
 
-Makaleye göre kullanıcının nesneye ad vererek öğrettiği kipte, yapay sınamadaki doğruluk %33'ten %88'e çıkmaktadır; ad verilmeden, kendi başına öğrenme ise henüz zayıftır. Bu ad verme özelliği, 0.1.0 şartnamesinin üzerine eklenen 0.2 uzantılarıyla gelir (bkz. `docs/tr/NRA_Iyilestirme_Onerisi.md` ve [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py); bayraklar kapalıyken davranış 0.1.0'dır).
+Makaleye göre kullanıcının nesneye ad vererek öğrettiği kipte, yapay sınamadaki doğruluk %33'ten %88'e çıkmaktadır; ad verilmeden, kendi başına öğrenme ise henüz zayıftır. Bu ad verme özelliği, 0.1.0 şartnamesinin üzerine eklenen 0.2 uzantılarıyla gelir (bkz. `docs/reports/v0.2-improvement-proposal.tr.md` ve [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py); bayraklar kapalıyken davranış 0.1.0'dır).
 
 ## 13. Değişmezler
 
-Şartnamede 15 değişmez vardır; her biri simülasyonda otomatik bir sınamaya karşılık gelir ([`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py), `tests/test_invariants.py`). Mimariyi en doğrudan tanımlayanlar:
+Şartnamede 15 değişmez vardır; her biri simülasyonda otomatik bir sınamaya karşılık gelir ([`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py), `tests/test_invariants.py`). Mimariyi en doğrudan tanımlayanlar:
 
 | No | Değişmez |
 |---|---|
@@ -391,7 +391,7 @@ Tam liste: [[Şartname ve Değişmezler|TR-Sartname-ve-Degismezler]].
 
 ## 14. Parametreler
 
-Varsayılanlar `nra/config.py` içindeki `Params` sınıfındadır. Bu değerler **yalnızca geliştirme dünyalarında** seçilmiş ve sınamadan önce dondurulmuştur; kamera düzeneği bazılarını kendi ayarıyla değiştirir.
+Varsayılanlar `src/nra/config.py` içindeki `Params` sınıfındadır. Bu değerler **yalnızca geliştirme dünyalarında** seçilmiş ve sınamadan önce dondurulmuştur; kamera düzeneği bazılarını kendi ayarıyla değiştirir.
 
 | Parametre (şartname / kod) | Görevi | Varsayılan |
 |---|---|---|
@@ -408,32 +408,32 @@ Varsayılanlar `nra/config.py` içindeki `Params` sınıfındadır. Bu değerler
 | `candidate_quota` | Aynı anda sınanan aday sayısı | 8 |
 | `episode_capacity` | Kavram başına olay yuvası | 20 |
 
-## 15. Kod haritası (`nra/`)
+## 15. Kod haritası (`src/nra/`)
 
 | Modül | Görevi | Şartname |
 |---|---|---|
-| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py) | Düğümler (`ConceptNode`, `IndexNode`, `EntryNode`, `Background`), bağlantı sayaçları, durum; düğümler birbirine yalnızca kimlikle başvurur | §3–4 |
-| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/ids.py) | Kimlik atama ve kimlik günlüğü (`MERGED_INTO`, `RETIRED`, `PROMOTED_TO`) | §3.2 |
-| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/schema.py) | Özellik şeması ve karşılaşma kaydı | §2 |
-| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py) | Yeterli istatistikler: sayım, toplam, kareler toplamı (tam sayı sayaçlar) | §3.3, §8.2 |
-| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py) | Olasılık modeli ve kanıt (Student-t, Beta-Bernoulli, doğum önseli) | §5 |
-| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/messages.py) | Mesaj başlığı ve maliyet sayaçları | §6 |
-| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py) | Zarf ve güvenli üst sınır hesabı | §7.2 |
-| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py) | Yönlendirme tabloları, `INDEX` kurulması, zarf yayını | §7.2, §8.4, §9.4 |
-| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recognition.py) | Mesajlaşan tanıma sorgusu (`run_query`, `recognize`) ve karşılaştırma için tam arama (`exhaustive`) | §6–7 |
-| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/selection.py) | Sonuç seçimi ve sorgu durumları; aynı seçim tam aramaya da uygulanır | §7.5, §8.2 |
-| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | Hızlı öğrenme: üç bölgeli kural, tek sayım, sayaç güncellemeleri | §8 |
-| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py) | Doğum ve bölme: havuz → aday → deneme süresi → etkinleşme/emeklilik | §9.2 |
-| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py) | Birleştirme | §9.3 |
-| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py) | `INDEX`'in kavrama terfisi | §9.5 |
-| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/structure.py) | Yapısal değişikliklerin ortak yardımcıları | §8–9 |
-| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py) | Etkin örnek (rezervuar), korunan kanıt deposu, olay belleği | §10, §11.3 |
-| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recall.py) | Çağrışım ve olay hatırlaması | §11 |
-| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py) | Değişmezlerin denetimleri | §12 |
-| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/config.py) | Parametreler, onaylı kurallar, uygulama seçimleri, 0.2 bayrakları | §13, §17 |
-| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) | Bütün sistem: tanıma + hızlı öğrenme + pekiştirme + hatırlama; yapısal değişiklikler aşamalı kopyada uygulanır | — |
-| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py) | 0.2 önerileri (bayrakla açılır) | v0.2 taslağı |
-| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/world.py), [`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/harness.py), [`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/experiments.py), [`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/metrics.py), [`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/report.py) | Sentetik dünya, deney düzeneği, deneyler, ölçümler ve rapor tabloları | §15 |
+| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py) | Düğümler (`ConceptNode`, `IndexNode`, `EntryNode`, `Background`), bağlantı sayaçları, durum; düğümler birbirine yalnızca kimlikle başvurur | §3–4 |
+| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/ids.py) | Kimlik atama ve kimlik günlüğü (`MERGED_INTO`, `RETIRED`, `PROMOTED_TO`) | §3.2 |
+| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/schema.py) | Özellik şeması ve karşılaşma kaydı | §2 |
+| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py) | Yeterli istatistikler: sayım, toplam, kareler toplamı (tam sayı sayaçlar) | §3.3, §8.2 |
+| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py) | Olasılık modeli ve kanıt (Student-t, Beta-Bernoulli, doğum önseli) | §5 |
+| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/messages.py) | Mesaj başlığı ve maliyet sayaçları | §6 |
+| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py) | Zarf ve güvenli üst sınır hesabı | §7.2 |
+| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py) | Yönlendirme tabloları, `INDEX` kurulması, zarf yayını | §7.2, §8.4, §9.4 |
+| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recognition.py) | Mesajlaşan tanıma sorgusu (`run_query`, `recognize`) ve karşılaştırma için tam arama (`exhaustive`) | §6–7 |
+| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/selection.py) | Sonuç seçimi ve sorgu durumları; aynı seçim tam aramaya da uygulanır | §7.5, §8.2 |
+| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | Hızlı öğrenme: üç bölgeli kural, tek sayım, sayaç güncellemeleri | §8 |
+| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py) | Doğum ve bölme: havuz → aday → deneme süresi → etkinleşme/emeklilik | §9.2 |
+| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py) | Birleştirme | §9.3 |
+| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py) | `INDEX`'in kavrama terfisi | §9.5 |
+| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/structure.py) | Yapısal değişikliklerin ortak yardımcıları | §8–9 |
+| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py) | Etkin örnek (rezervuar), korunan kanıt deposu, olay belleği | §10, §11.3 |
+| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recall.py) | Çağrışım ve olay hatırlaması | §11 |
+| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py) | Değişmezlerin denetimleri | §12 |
+| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/config.py) | Parametreler, onaylı kurallar, uygulama seçimleri, 0.2 bayrakları | §13, §17 |
+| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) | Bütün sistem: tanıma + hızlı öğrenme + pekiştirme + hatırlama; yapısal değişiklikler aşamalı kopyada uygulanır | — |
+| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py) | 0.2 önerileri (bayrakla açılır) | v0.2 taslağı |
+| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/world.py), [`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/harness.py), [`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/experiments.py), [`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/metrics.py), [`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/report.py) | Sentetik dünya, deney düzeneği, deneyler, ölçümler ve rapor tabloları | §15 |
 
 Ayrıntılı kod rehberi: [[Kod Rehberi|TR-Kod-Rehberi]].
 
@@ -441,7 +441,7 @@ Ayrıntılı kod rehberi: [[Kod Rehberi|TR-Kod-Rehberi]].
 
 Makalenin 10. bölümündeki özet (ayrıntı: [[Sonuçlar ve Değerlendirme|TR-Sonuclar-ve-Degerlendirme]]):
 
-![Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
+![Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
 
 *Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.*
 

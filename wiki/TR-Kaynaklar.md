@@ -7,7 +7,7 @@ Bu sayfa iki tür kaynağı toplar: (1) proje sahibinin Celsus Hub'da 14 Aralık
 1. [Makalenin kaynakçası](#1-makalenin-kaynakçası)
 2. [Şartnamenin önceki çalışmalar listesi](#2-şartnamenin-önceki-çalışmalar-listesi)
 3. [Makalenin kendisi ve şekilleri](#3-makalenin-kendisi-ve-şekilleri)
-4. [Proje belgeleri (`docs/tr/`)](#4-proje-belgeleri-docstr)
+4. [Proje belgeleri (`docs/`)](#4-proje-belgeleri-docstr)
 5. [Kod ve ölçüm klasörleri](#5-kod-ve-ölçüm-klasörleri)
 
 ---
@@ -28,7 +28,7 @@ Makaledeki kaynakça, numara sırasıyla aşağıdaki gibidir. Künyeler makaled
 
 ## 2. Şartnamenin önceki çalışmalar listesi
 
-Dondurulmuş şartname (`docs/tr/NRA_v0.1_Sozlesme.md`, Bölüm 18), karşılaştırma tabanlarının ve yöntemlerin kaynaklarını ayrıca listeler. Şartnameye göre "Doğrulandı" işaretli künyeler çalışma sırasında çevrimiçi kontrol edilmiştir; diğerleri başka bir belgeye alınmadan önce kontrol edilmelidir. Aşağıdaki tablo bu listeyi ve durum işaretlerini olduğu gibi aktarır.
+Dondurulmuş şartname (`docs/spec/nra-v0.1-specification.tr.md`, Bölüm 18), karşılaştırma tabanlarının ve yöntemlerin kaynaklarını ayrıca listeler. Şartnameye göre "Doğrulandı" işaretli künyeler çalışma sırasında çevrimiçi kontrol edilmiştir; diğerleri başka bir belgeye alınmadan önce kontrol edilmelidir. Aşağıdaki tablo bu listeyi ve durum işaretlerini olduğu gibi aktarır.
 
 | Konu | Kaynak | Şartnamedeki durum |
 |---|---|---|
@@ -51,52 +51,52 @@ Dondurulmuş şartname (`docs/tr/NRA_v0.1_Sozlesme.md`, Bölüm 18), karşılaş
 
 | Dosya | Açıklama |
 |---|---|
-| [`docs/article/tr/makale.html`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/makale.html) | Celsus Hub'da 14 Aralık 2026'da yayımlanan makalenin HTML gövdesi; bu wiki'nin kavramsal sayfalarının birincil kaynağı |
-| [`docs/article/tr/sekil_uret.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/sekil_uret.py) | Makale şekillerini (SVG/PNG) üreten betik |
+| [`docs/article/celsushub/article.tr.html`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/celsushub/article.tr.html) | Celsus Hub'da 14 Aralık 2026'da yayımlanan makalenin HTML gövdesi; bu wiki'nin kavramsal sayfalarının birincil kaynağı |
+| [`docs/article/celsushub/make_figures.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/celsushub/make_figures.py) | Makale şekillerini (SVG/PNG) üreten betik |
 
 Dosya adlarındaki numaralar makaledeki şekil numaralarıyla aynıdır:
 
 | Makalede | Dosya | Başlık | Wiki sayfası |
 |---|---|---|---|
-| Şekil 1 | `sekil-01-alan-adi.png` | Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 2 | `sekil-02-yonlendirme-tablosu.png` | Yönlendirme tablosunda en uzun önek eşleşmesi | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 3 | `sekil-03-paket-yolculugu.png` | IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 4 | `sekil-04-ospf-komsuluk.png` | İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 5 | `sekil-05-ag-ve-zihin.png` | Ağda adres, zihinde içerik hedefi belirler | [Beyin ve Yönlendirme Benzetmesi](TR-Beyin-ve-Yonlendirme-Benzetmesi) |
-| Şekil 6 | `sekil-06-tanima.png` | NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir | [Mimari](TR-Mimari) |
-| Şekil 7 | `sekil-07-ysa-ve-nra.png` | Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür | [NRA ve Yapay Sinir Ağları](TR-NRA-ve-Yapay-Sinir-Aglari) |
-| Şekil 8 | `sekil-08-resnet.png` | ResNet algılar, NRA öğrenir ve tanır | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
-| Şekil 9 | `sekil-09-kupa-nerede.png` | Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
-| Şekil 10 | `sekil-10-ziyaret.png` | Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı | [Sonuçlar ve Değerlendirme](TR-Sonuclar-ve-Degerlendirme) |
+| Şekil 1 | `figure-01-domain-name.png` | Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 2 | `figure-02-routing-table.png` | Yönlendirme tablosunda en uzun önek eşleşmesi | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 3 | `figure-03-packet-journey.png` | IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 4 | `figure-04-ospf-adjacency.png` | İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 5 | `figure-05-network-and-mind.png` | Ağda adres, zihinde içerik hedefi belirler | [Beyin ve Yönlendirme Benzetmesi](TR-Beyin-ve-Yonlendirme-Benzetmesi) |
+| Şekil 6 | `figure-06-recognition.png` | NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir | [Mimari](TR-Mimari) |
+| Şekil 7 | `figure-07-ann-vs-nra.png` | Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür | [NRA ve Yapay Sinir Ağları](TR-NRA-ve-Yapay-Sinir-Aglari) |
+| Şekil 8 | `figure-08-resnet.png` | ResNet algılar, NRA öğrenir ve tanır | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
+| Şekil 9 | `figure-09-where-is-the-mug.png` | Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
+| Şekil 10 | `figure-10-visits.png` | Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı | [Sonuçlar ve Değerlendirme](TR-Sonuclar-ve-Degerlendirme) |
 
 Her şeklin SVG sürümü de aynı klasördedir.
 
-## 4. Proje belgeleri (`docs/tr/`)
+## 4. Proje belgeleri (`docs/`)
 
 | Belge | Tek satırlık açıklama |
 |---|---|
-| [`NRA_v0.1_Sozlesme.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Sozlesme.md) | Temel tasarım sözleşmesi (teknik şartname), sürüm 0.1.0, dondurulmuş (15 Kasım 2026); düğümler, mesajlar, tanıma, öğrenme, bellek, 15 değişmez ve deney protokolü |
-| [`NRA_v0.2_Sozlesme_taslak.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.2_Sozlesme_taslak.md) | Şartnamenin 0.2 taslağı (0.2.0-rc4, 22 Kasım 2026); dondurulmamıştır |
-| [`NRA_v0.1_Simulasyon_Raporu.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Simulasyon_Raporu.md) | Şartnamenin çalışır simülasyona çevrilmesi ve Bölüm 15.2 ölçümlerinin sonuçları (15 Kasım 2026) |
-| [`NRA_Makale.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Makale.md) | Mimariyi, simülasyonu ve bulguları bütünüyle anlatan teknik makale (15 Kasım 2026); PDF sürümü [`NRA_Makale.pdf`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Makale.pdf), şekilleri `NRA_Makale_sekiller/` |
-| [`NRA_Herkes_Icin_Anlatim.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Herkes_Icin_Anlatim.md) | Teknik bilgi gerektirmeyen proje anlatımı (15 Kasım 2026) |
-| [`NRA_Sinirsel_Yonlendirme_Mimarisi.pdf`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Sinirsel_Yonlendirme_Mimarisi.pdf) | Dört sayfalık teorik kavram notu (15 Kasım 2026); şartnamenin çıkış belgelerinden biri |
-| [`NRA_Karsilastirma_Raporu.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Karsilastirma_Raporu.md) | Var olan yöntemlerle karşılaştırma raporu: COBWEB/CLASSIT, HNSW ve ikisinin birleşimi (şartname §15.3) |
-| [`NRA_Iyilestirme_Onerisi.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Iyilestirme_Onerisi.md) | 0.2 iyileştirme önerisi paketi (P1–P6); onaylanıp uygulandı (22 Kasım 2026), bayraklarla açılır |
-| [`NRA_Webcam_Deneme_Rehberi.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Webcam_Deneme_Rehberi.md) | `demo_webcam/` kamera düzeneğiyle öğretme ve sınama rehberi |
+| [`nra-v0.1-specification.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.1-specification.tr.md) | Temel tasarım sözleşmesi (teknik şartname), sürüm 0.1.0, dondurulmuş (15 Kasım 2026); düğümler, mesajlar, tanıma, öğrenme, bellek, 15 değişmez ve deney protokolü |
+| [`nra-v0.2-specification-draft.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.2-specification-draft.tr.md) | Şartnamenin 0.2 taslağı (0.2.0-rc4, 22 Kasım 2026); dondurulmamıştır |
+| [`v0.1-simulation-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.1-simulation-report.tr.md) | Şartnamenin çalışır simülasyona çevrilmesi ve Bölüm 15.2 ölçümlerinin sonuçları (15 Kasım 2026) |
+| [`nra-article-draft.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/nra-article-draft.tr.md) | Mimariyi, simülasyonu ve bulguları bütünüyle anlatan teknik makale (15 Kasım 2026); PDF sürümü [`nra-article-draft.tr.pdf`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/nra-article-draft.tr.pdf), şekilleri `draft-figures/` |
+| [`nra-for-everyone.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/nra-for-everyone.tr.md) | Teknik bilgi gerektirmeyen proje anlatımı (15 Kasım 2026) |
+| [`neural-routing-architecture.tr.pdf`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/neural-routing-architecture.tr.pdf) | Dört sayfalık teorik kavram notu (15 Kasım 2026); şartnamenin çıkış belgelerinden biri |
+| [`comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md) | Var olan yöntemlerle karşılaştırma raporu: COBWEB/CLASSIT, HNSW ve ikisinin birleşimi (şartname §15.3) |
+| [`v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md) | 0.2 iyileştirme önerisi paketi (P1–P6); onaylanıp uygulandı (22 Kasım 2026), bayraklarla açılır |
+| [`webcam-trial-guide.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/webcam-trial-guide.tr.md) | `apps/webcam-demo/` kamera düzeneğiyle öğretme ve sınama rehberi |
 
 ## 5. Kod ve ölçüm klasörleri
 
 | Klasör | İçerik |
 |---|---|
-| [`nra/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/nra) | NRA simülasyonunun Python paketi (şartname 0.1.0 ve bayraklı 0.2 uzantıları). Modül haritası: [Mimari](TR-Mimari), [Kod Rehberi](TR-Kod-Rehberi) |
+| [`src/nra/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/src/nra) | NRA simülasyonunun Python paketi (şartname 0.1.0 ve bayraklı 0.2 uzantıları). Modül haritası: [Mimari](TR-Mimari), [Kod Rehberi](TR-Kod-Rehberi) |
 | [`tests/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/tests) | Otomatik sınamalar (değişmezler, tam aramayla eşdeğerlik, yeniden üretilebilirlik vb.) |
-| [`demo_webcam/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/demo_webcam) | Kameralı deneme düzeneği (8 sayılık ilk göz ve ResNet-50 gözü) |
+| [`apps/webcam-demo/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/apps/webcam-demo) | Kameralı deneme düzeneği (8 sayılık ilk göz ve ResNet-50 gözü) |
 | [`results/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/results) | Deney çıktıları (JSON ve özet tablolar) |
-| [`karsilastirma/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/karsilastirma) | COBWEB/HNSW karşılaştırma çalışmasının protokolü ve betikleri |
-| [`iyilestirme_onerisi/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/iyilestirme_onerisi) | 0.2 önerilerinin ölçüm betikleri ve ham sonuçları |
-| [`bagimsiz_denetim/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/bagimsiz_denetim) | Raporlardaki sonuçları bağımsız olarak yeniden hesaplayan denetim betikleri ve çıktıları |
-| [`reports/management-review/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/reports/management-review) | Yönetim değerlendirme paketi |
+| [`src/comparison/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/src/comparison) | COBWEB/HNSW karşılaştırma çalışmasının protokolü ve betikleri |
+| [`experiments/v02-measurements/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/experiments/v02-measurements) | 0.2 önerilerinin ölçüm betikleri ve ham sonuçları |
+| [`experiments/independent-checks/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/experiments/independent-checks) | Raporlardaki sonuçları bağımsız olarak yeniden hesaplayan denetim betikleri ve çıktıları |
+| [`docs/management-review/`](https://github.com/bilmuherdogans/neural-routing-architecture/tree/main/docs/management-review) | Yönetim değerlendirme paketi |
 
 ## Ayrıca bakınız
 

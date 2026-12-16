@@ -1,6 +1,6 @@
 # Sözlük
 
-Bu sayfa, NRA wiki'sinde geçen bilgisayar ağı, makine öğrenmesi ve NRA terimlerini alfabetik sırayla (Türk alfabesi) listeler. Her terim için Türkçe karşılık, İngilizce karşılık ya da kısaltmanın açılımı ve kısa bir tanım verilmiştir. Tanımlar makaleye (Celsus Hub, 14 Aralık 2026), dondurulmuş şartnameye (`docs/tr/NRA_v0.1_Sozlesme.md`) ve koda dayanır. "Kaynak sayfa" sütunu, terimin ayrıntılı anlatıldığı wiki sayfasını gösterir.
+Bu sayfa, NRA wiki'sinde geçen bilgisayar ağı, makine öğrenmesi ve NRA terimlerini alfabetik sırayla (Türk alfabesi) listeler. Her terim için Türkçe karşılık, İngilizce karşılık ya da kısaltmanın açılımı ve kısa bir tanım verilmiştir. Tanımlar makaleye (Celsus Hub, 14 Aralık 2026), dondurulmuş şartnameye (`docs/spec/nra-v0.1-specification.tr.md`) ve koda dayanır. "Kaynak sayfa" sütunu, terimin ayrıntılı anlatıldığı wiki sayfasını gösterir.
 
 **Kısaltmalar:** Ağ = bilgisayar ağı terimi · NRA = NRA'ya özgü terim · ÖĞR = makine öğrenmesi terimi
 

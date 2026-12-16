@@ -8,7 +8,7 @@
 
 > **لا يخدعنّك الاسم:** مع أن في اسمه كلمة «عصبي»، فإن NRA ليس شبكة عصبية اصطناعية. يظهر الفرق في سؤالين: **أين تقيم المعرفة**، و**كيف تتغيّر**.
 
-![الشكل 7: في الشبكة العصبية الاصطناعية تتوزّع المعرفة على الأوزان؛ وفي NRA كل مفهوم عقدة مستقلة.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
+![الشكل 7: في الشبكة العصبية الاصطناعية تتوزّع المعرفة على الأوزان؛ وفي NRA كل مفهوم عقدة مستقلة.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.png)
 
 *الشكل 7: في الشبكة العصبية الاصطناعية تتوزّع المعرفة على الأوزان؛ وفي NRA كل مفهوم عقدة مستقلة (تسميات الشكل بالتركية).*
 
@@ -131,7 +131,7 @@
 
 في عرض الكاميرا تُستخدم شبكة عصبية مدرَّبة مسبقًا ومجمَّدة هي **ResNet-50** (خمسون طبقة، دُرّبت مسبقًا على ملايين الصور لأغراض التعرّف على الصور، وبحسب تعليق الشيفرة على ImageNet) لتحويل الصورة إلى أرقام. وليس في ذلك تناقض: **‏ResNet يُدرك، وNRA يتعلّم ويتعرّف.**
 
-![الشكل 8: ResNet يُدرك، وNRA يتعلّم ويتعرّف.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
+![الشكل 8: ResNet يُدرك، وNRA يتعلّم ويتعرّف.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
 
 *الشكل 8: ResNet يُدرك، وNRA يتعلّم ويتعرّف (تسميات الشكل بالتركية).*
 
@@ -142,7 +142,7 @@
 
 خصائص ResNet المستخدم: أوزانه **مجمَّدة** ولا تتغيّر أثناء العرض؛ وطبقة التصنيف الأخيرة **منزوعة**، فلا طبقة تسمّي الأجسام؛ لا يقول «هذا كوب»، ولا يتعلّم من الأجسام المعروضة.
 
-**من الصورة إلى 64 رقمًا** (بحسب تعليق `demo_webcam/goz.py`): تُحجَّم صورة الجسم المقصوصة إلى **224×224**؛ يحوّلها ResNet-50 (بلا طبقة التصنيف) إلى **2048 رقمًا**؛ يُطبَّع المتّجه إلى طول الوحدة؛ يُخفَّض **بإسقاط ثابت** (المكوّنات الرئيسية الأولى لأوزان المصنِّف؛ 64×2048) إلى **64 رقمًا**؛ ثم يُعيَّر بمركز ومقياس ثابتين. **هذه الأرقام الأربعة والستون وحدها** تذهب إلى NRA، والحزمة `nra` نفسها لا تتغيّر. وبحسب تعليق الشيفرة لا تُكتب الصورة على القرص ولا تغادر الحاسوب. ولم تُحسب معايرة الإسقاط ببيانات كاميرا حقيقية، بل بتمثيلات بديلة مولَّدة من صور أمثلة محلية.
+**من الصورة إلى 64 رقمًا** (بحسب تعليق `apps/webcam-demo/goz.py`): تُحجَّم صورة الجسم المقصوصة إلى **224×224**؛ يحوّلها ResNet-50 (بلا طبقة التصنيف) إلى **2048 رقمًا**؛ يُطبَّع المتّجه إلى طول الوحدة؛ يُخفَّض **بإسقاط ثابت** (المكوّنات الرئيسية الأولى لأوزان المصنِّف؛ 64×2048) إلى **64 رقمًا**؛ ثم يُعيَّر بمركز ومقياس ثابتين. **هذه الأرقام الأربعة والستون وحدها** تذهب إلى NRA، والحزمة `nra` نفسها لا تتغيّر. وبحسب تعليق الشيفرة لا تُكتب الصورة على القرص ولا تغادر الحاسوب. ولم تُحسب معايرة الإسقاط ببيانات كاميرا حقيقية، بل بتمثيلات بديلة مولَّدة من صور أمثلة محلية.
 
 العين جزء قابل للاستبدال: الإصدار الأول لم يكن فيه ResNet، بل قياسات بسيطة كنسبة اللون والسطوع والحجم وكثافة الحواف (**8 أرقام**)؛ وتجربة «العين الحقيقية» اليوم تستخدم ResNet-50 المجمَّد مع إسقاط ثابت (**64 رقمًا**). جودة العين تؤثّر في النتيجة **مباشرة**: **ما لا تميّزه عين ضعيفة لا يميّزه NRA أيضًا.**
 
@@ -150,20 +150,20 @@
 
 ما يُتعلَّم ليس صورة، بل ملخّص صغير من العدّادات والمجاميع تحفظه عقدة الكوب في داخلها. **لا تُقارَن الصور.** وعبارة «لا يوجد جدول مركزي» تعني غياب سجل مركزي يطابق «هذه الصورة = كوب»، لا أنّ «لا شيء يُحفظ».
 
-![الشكل 9: ما يُتعلَّم ليس صورة، بل ملخّص صغير تحفظه عقدة الكوب في داخلها.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
+![الشكل 9: ما يُتعلَّم ليس صورة، بل ملخّص صغير تحفظه عقدة الكوب في داخلها.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
 
 *الشكل 9: ما يُتعلَّم ليس صورة، بل ملخّص صغير تحفظه عقدة الكوب في داخلها (تسميات الشكل بالتركية).*
 
 | ما تحفظه العقدة | فائدته | حقل المواصفة / الشيفرة |
 |---|---|---|
-| **عدد المصادفات** | كم مرة رُئي المفهوم ومدى قوة الدليل | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py)) |
+| **عدد المصادفات** | كم مرة رُئي المفهوم ومدى قوة الدليل | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py)) |
 | **المجموع ومجموع المربعات لكل خاصية** | يُحسب منهما المتوسط والتشتّت: كيف يبدو الكوب عادةً وكم يتغيّر مظهره | `s1` و`s2` (`exclusive_stats` و`aggregate_stats`) |
-| **قبْلي الولادة** | المعلومة الابتدائية الافتراضية عن المفهوم عند تكوّنه | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py)) |
-| **الغلاف** | الملخّص المُعلَن للعقدة الأم؛ يجري التوجيه به | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py)) |
-| **جدول التوجيه المحلي** | ملخّصات أبنائها فقط | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py)) |
-| **عدّادات الروابط** | رقمان لكل رابط: كم مرة جُرِّب وكم مرة نجح | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py)) |
-| **64 ملاحظة نموذجية كحد أقصى** | أمثلة محفوظة بصيغة أرقام؛ تُستخدم إن لزم انقسام المفهوم أو دمجه | `active_sample`، `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
-| **20 سجل حدث كحد أقصى** | متى وفي أي مشهد رُئي المفهوم آخر مرة | `episodes`، `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
+| **قبْلي الولادة** | المعلومة الابتدائية الافتراضية عن المفهوم عند تكوّنه | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py)) |
+| **الغلاف** | الملخّص المُعلَن للعقدة الأم؛ يجري التوجيه به | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py)) |
+| **جدول التوجيه المحلي** | ملخّصات أبنائها فقط | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py)) |
+| **عدّادات الروابط** | رقمان لكل رابط: كم مرة جُرِّب وكم مرة نجح | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py)) |
+| **64 ملاحظة نموذجية كحد أقصى** | أمثلة محفوظة بصيغة أرقام؛ تُستخدم إن لزم انقسام المفهوم أو دمجه | `active_sample`، `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
+| **20 سجل حدث كحد أقصى** | متى وفي أي مشهد رُئي المفهوم آخر مرة | `episodes`، `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
 
 **لا توجد في هذه القائمة أوزان مدرَّبة بالانتشار العكسي**؛ كل القيم المحفوظة **عدّادات ومجاميع** (في الشيفرة ثلاثة عدّادات صحيحة لكل بُعد: `n` و`s1` و`s2`، ولذلك لا يغيّر ترتيب الإضافة والطرح النتيجة). والاسم («كوب») **وسم** مُلحق بهوية العقدة. حين يُعرض الكوب مجددًا تنتج العين 64 رقمًا جديدة تُوجَّه عبر الأغلفة إلى عقدة الكوب، فتسأل العقدة: هل تتوافق هذه الأرقام مع متوسطي وتشتّتي أفضل بوضوح من صورة خلفية عادية؟ إن كان الجواب نعم تكون الإجابة «كوب»، وإلا «لا أتعرّف على هذا». لا **يحفظ** النظام صورة واحدة عن ظهر قلب، ولذلك قد يتعرّف على الكوب من زاوية مختلفة قليلًا.
 

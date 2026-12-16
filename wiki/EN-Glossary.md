@@ -2,7 +2,7 @@
 
 # Glossary
 
-This page lists the computer networking, machine learning and NRA terms used in the NRA wiki, in alphabetical order of the English term. For each term the Turkish term used in the Turkish pages, the field, and a short definition are given; for abbreviations the English term includes the expansion. The definitions are based on the article (Celsus Hub, 14 December 2026), the frozen specification (`docs/tr/NRA_v0.1_Sozlesme.md`) and the code. The "Source page" column points to the wiki page where the term is explained in detail.
+This page lists the computer networking, machine learning and NRA terms used in the NRA wiki, in alphabetical order of the English term. For each term the Turkish term used in the Turkish pages, the field, and a short definition are given; for abbreviations the English term includes the expansion. The definitions are based on the article (Celsus Hub, 14 December 2026), the frozen specification (`docs/spec/nra-v0.1-specification.tr.md`) and the code. The "Source page" column points to the wiki page where the term is explained in detail.
 
 **Field abbreviations:** NET = computer networking term · NRA = NRA-specific term · ML = machine learning term
 

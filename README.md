@@ -53,15 +53,16 @@ Full numbers, protocols and caveats: [Results and Evaluation](https://github.com
 git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
 cd neural-routing-architecture
 python -m pip install -r requirements.txt
-python -m pytest tests            # core test suite
+python -m pip install -e .        # installs the nra and comparison packages from src/
+python -m pytest                  # core + comparison test suites
 ```
 
 Webcam demo (needs `torch`, `torchvision`, `pillow` and the ResNet-50 weights):
 
 ```bash
 python -m pip install -r requirements-demo.txt
-curl -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o demo_webcam/goz_modeli/resnet50-0676ba61.pth
-cd demo_webcam
+curl -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+cd apps/webcam-demo
 python goz_server.py              # then open http://localhost:8766
 ```
 
@@ -71,14 +72,14 @@ Details: [Installation and Testing](https://github.com/bilmuherdogans/neural-rou
 
 | Path | Contents |
 |---|---|
-| [`nra/`](nra/) | The NRA core: graph, envelopes, recognition, learning, candidates, invariants, simulation harness |
+| [`src/nra/`](src/nra/) | The NRA core: graph, envelopes, recognition, learning, candidates, invariants, simulation harness |
 | [`tests/`](tests/) | Core test suite (invariants, exact equivalence, reproducibility, v0.2 extensions) |
-| [`demo_webcam/`](demo_webcam/) | Webcam demos: eight-feature demo (port 8765) and ResNet-50 eye demo (port 8766) |
-| [`karsilastirma/`](karsilastirma/) | Pre-registered comparison with COBWEB/CLASSIT and HNSW (protocol, implementations, scoring) |
-| [`bagimsiz_denetim/`](bagimsiz_denetim/) | Independent verification scripts that re-derive reported numbers |
-| [`iyilestirme_onerisi/`](iyilestirme_onerisi/) | v0.2 extension measurements |
+| [`apps/webcam-demo/`](apps/webcam-demo/) | Webcam demos: eight-feature demo (port 8765) and ResNet-50 eye demo (port 8766) |
+| [`src/comparison/`](src/comparison/) | Pre-registered comparison with COBWEB/CLASSIT and HNSW (protocol, implementations, scoring) |
+| [`experiments/independent-checks/`](experiments/independent-checks/) | Independent verification scripts that re-derive reported numbers |
+| [`experiments/v02-measurements/`](experiments/v02-measurements/) | v0.2 extension measurements |
 | [`results/`](results/) | Numerical results (JSON / logs) behind the reports |
-| [`reports/management-review/`](reports/management-review/) | Evidence-based assessment, evidence register, charts |
+| [`docs/management-review/`](docs/management-review/) | Evidence-based assessment, evidence register, charts |
 | [`docs/`](docs/) | Specification (v0.1 frozen, v0.2 draft), reports and the published article (Turkish) |
 | [`wiki/`](wiki/) | Source of the multilingual wiki |
 
@@ -86,7 +87,7 @@ Not included on purpose: private camera images and recordings, live memory state
 
 ## Article
 
-The concepts behind NRA are explained for a general audience in the (Turkish) article *"Bilgisayar Ağlarının Yönlendirme Mantığıyla Öğrenme: Sinirsel Yönlendirme Mimarisi (NRA)"*, published on [Celsus Hub](https://celsushub.com/tr/blog/tr-1d5790c1-93f1-408f-a990-7ce17c220a7c). A copy is in [`docs/article/tr/`](docs/article/tr/).
+The concepts behind NRA are explained for a general audience in the (Turkish) article *"Bilgisayar Ağlarının Yönlendirme Mantığıyla Öğrenme: Sinirsel Yönlendirme Mimarisi (NRA)"*, published on [Celsus Hub](https://celsushub.com/tr/blog/tr-1d5790c1-93f1-408f-a990-7ce17c220a7c). A copy is in [`docs/article/celsushub/`](docs/article/celsushub/).
 
 ## Contributing
 

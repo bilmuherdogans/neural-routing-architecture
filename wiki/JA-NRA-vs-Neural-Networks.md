@@ -6,7 +6,7 @@
 
 > **名前に惑わされないでください：** 名前に「ニューラル」とありますが、NRA は人工ニューラルネットワークではありません。違いは、知識が**どこにあるか**、そして**どう変わるか**という問いに現れます。
 
-![図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
+![図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.png)
 
 *図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである（図中のラベルはトルコ語）。*
 
@@ -129,7 +129,7 @@
 
 NRA のカメラデモでは、画像を数値に変換するために、事前学習済みで凍結されたニューラルネットワーク **ResNet-50** を使います（50 層。画像認識のために数百万枚の写真で事前学習されたもので、コードのコメントによれば ImageNet で学習）。これは矛盾ではありません。**ResNet は知覚し、NRA は学習して認識します。**
 
-![図 8：ResNet は知覚し、NRA は学習して認識する。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
+![図 8：ResNet は知覚し、NRA は学習して認識する。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
 
 *図 8：ResNet は知覚し、NRA は学習して認識する（図中のラベルはトルコ語）。*
 
@@ -140,7 +140,7 @@ NRA のカメラデモでは、画像を数値に変換するために、事前�
 
 使用している ResNet の特徴：重みは**凍結**され、デモの動作中に変わりません。最後の分類層は**取り除かれて**おり、物体に名前を付ける層はありません。「これはカップです」とは言わず、見せられた物体から学ぶこともありません。
 
-**画像から 64 個の数値へ**（`demo_webcam/goz.py` のコメントによる）：切り出した物体画像を **224×224** に変換し、ResNet-50（分類層なし）で **2048 個の数値**にし、ベクトルを単位長に正規化し、**固定の射影**（分類器の重みの第一主成分群、64×2048）で **64 個の数値**に減らし、固定の中心と尺度で標準化します。NRA へ送られるのは**この 64 個の数値だけ**で、`nra` パッケージ自体は変わりません。コードのコメントによれば、画像はディスクに書き込まれず、コンピュータの外にも出ません。射影の較正は実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されています。
+**画像から 64 個の数値へ**（`apps/webcam-demo/goz.py` のコメントによる）：切り出した物体画像を **224×224** に変換し、ResNet-50（分類層なし）で **2048 個の数値**にし、ベクトルを単位長に正規化し、**固定の射影**（分類器の重みの第一主成分群、64×2048）で **64 個の数値**に減らし、固定の中心と尺度で標準化します。NRA へ送られるのは**この 64 個の数値だけ**で、`nra` パッケージ自体は変わりません。コードのコメントによれば、画像はディスクに書き込まれず、コンピュータの外にも出ません。射影の較正は実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されています。
 
 目は交換可能な部品です。最初の版には ResNet がなく、色の割合、明るさ、大きさ、エッジ密度などの単純な測定値（**8 個の数値**）を使っていました。現在の「本物の目」の試行では、凍結した ResNet-50 と固定射影（**64 個の数値**）を使います。目の質は結果に**直接**影響します：**弱い目が見分けられない物体は、NRA も見分けられません。**
 
@@ -148,20 +148,20 @@ NRA のカメラデモでは、画像を数値に変換するために、事前�
 
 学習されるのは画像ではなく、カップのノードが内部に保持する小さなカウンタと和の要約です。**画像同士を比較しているのではありません。** 「中央テーブルがない」とは、「この画像＝カップ」のように対応付ける中央の登録表がないという意味であり、「何も保存されない」という意味ではありません。
 
-![図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
+![図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
 
 *図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である（図中のラベルはトルコ語）。*
 
 | ノードに保存されるもの | 用途 | 仕様 / コードのフィールド |
 |---|---|---|
-| **遭遇回数** | 概念が何回見られたか、証拠がどれだけ強いか | `count`（[`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py)） |
+| **遭遇回数** | 概念が何回見られたか、証拠がどれだけ強いか | `count`（[`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py)） |
 | **特徴ごとの和と二乗和** | ここから平均とばらつきを計算：カップが普段どう見えるか、見え方がどれだけ変わるか | `s1`、`s2`（`exclusive_stats`、`aggregate_stats`） |
-| **誕生事前分布** | 概念が最初にできたときの既定の初期情報 | `birth_prior`（[`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py)） |
-| **エンベロープ** | 親ノードに広告する要約。ルーティングはこれで行う | `envelope`（[`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py)） |
-| **ローカルルーティングテーブル** | 自分の子の要約だけ | `routing_table`（[`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py)） |
-| **結合カウンタ** | 結合ごとに 2 つの数：何回試されたか、何回役立ったか | `LinkCounter`（[`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py)） |
-| **最大 64 件のサンプル観測** | 数値として保存される事例。概念の分割や統合が必要なときに使う | `active_sample`、`reservoir_quota = 64`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)） |
-| **最大 20 件のエピソード記録** | 概念が最後にいつ、どのシーンで見られたか | `episodes`、`episode_capacity = 20`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)） |
+| **誕生事前分布** | 概念が最初にできたときの既定の初期情報 | `birth_prior`（[`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py)） |
+| **エンベロープ** | 親ノードに広告する要約。ルーティングはこれで行う | `envelope`（[`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py)） |
+| **ローカルルーティングテーブル** | 自分の子の要約だけ | `routing_table`（[`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py)） |
+| **結合カウンタ** | 結合ごとに 2 つの数：何回試されたか、何回役立ったか | `LinkCounter`（[`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py)） |
+| **最大 64 件のサンプル観測** | 数値として保存される事例。概念の分割や統合が必要なときに使う | `active_sample`、`reservoir_quota = 64`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)） |
+| **最大 20 件のエピソード記録** | 概念が最後にいつ、どのシーンで見られたか | `episodes`、`episode_capacity = 20`（[`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)） |
 
 この一覧に**誤差逆伝播で訓練された重みはありません**。保存される値はすべて**カウンタと和**です（コードでは次元ごとに 3 つの整数カウンタ `n`、`s1`、`s2` を持ち、すべて整数演算なので加算・減算の順序で結果は変わりません）。名前（「カップ」）はノードの ID に付けられた**ラベル**です。カップを再び見せると、目は新しい 64 個の数値を出し、それがエンベロープに従ってカップのノードへルーティングされます。ノードは、それらの数値が普通の背景画像より明らかに自分の平均とばらつきに合うかを判断し、合えば「カップ」、合わなければ「これは知りません」と答えます。システムは 1 枚の画像を**丸暗記しない**ので、少し違う角度から見せても認識できることがあります。
 

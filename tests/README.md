@@ -2,13 +2,13 @@
 
 *Türkçe: Çekirdek sınama takımı*
 
-**English.** Pytest tests for the `nra/` package: components, every invariant of section 12, exact equivalence with exhaustive search, reproducibility, provisions specific to spec 0.1.0, the separate experimental arms and the 0.2 extensions. Test worlds use seeds separate from the development seeds (1000–1009). The full run takes several minutes (the review run in `reports/management-review/test-ciktisi-pytest.txt` reported 107 passed). Run from the repository root:
+**English.** Pytest tests for the `src/nra/` package: components, every invariant of section 12, exact equivalence with exhaustive search, reproducibility, provisions specific to spec 0.1.0, the separate experimental arms and the 0.2 extensions. Test worlds use seeds separate from the development seeds (1000–1009). The full run takes several minutes (the review run in `docs/management-review/test-output-pytest.txt` reported 107 passed). Run from the repository root:
 
 ```bash
 python -m pytest tests
 ```
 
-**Türkçe.** `nra/` paketi için pytest sınamaları: bileşenler, Bölüm 12'deki her değişmez, tam aramayla kesin eşdeğerlik, yeniden üretilebilirlik, şartname 0.1.0'a özgü hükümler, ayrı deney kolları ve 0.2 uzantıları. Sınama dünyaları geliştirme tohumlarından (1000–1009) ayrı tohumlar kullanır. Tam koşu birkaç dakika sürer (`reports/management-review/test-ciktisi-pytest.txt` içindeki inceleme koşusu: 107 geçti). Proje kökünden yukarıdaki komutla çalıştırılır.
+**Türkçe.** `src/nra/` paketi için pytest sınamaları: bileşenler, Bölüm 12'deki her değişmez, tam aramayla kesin eşdeğerlik, yeniden üretilebilirlik, şartname 0.1.0'a özgü hükümler, ayrı deney kolları ve 0.2 uzantıları. Sınama dünyaları geliştirme tohumlarından (1000–1009) ayrı tohumlar kullanır. Tam koşu birkaç dakika sürer (`docs/management-review/test-output-pytest.txt` içindeki inceleme koşusu: 107 geçti). Proje kökünden yukarıdaki komutla çalıştırılır.
 
 | File | What it tests (EN) | Neyi sınar (TR) |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 # Eye, ResNet and Memory
 
-This page answers two questions about NRA's camera-based demo setup: (1) Why is there a neural network (ResNet-50) in the setup, and what is its job? (2) When a concept is learned, where and in what form is that knowledge kept, and what happens when the program is closed? The content is based on Sections 6 and 7 of the article, and the details on the comments in the `demo_webcam/` and `nra/` code. In short: **ResNet perceives, NRA learns and recognizes**; what is learned is not a picture but a small summary of counters and sums held inside the concept node itself.
+This page answers two questions about NRA's camera-based demo setup: (1) Why is there a neural network (ResNet-50) in the setup, and what is its job? (2) When a concept is learned, where and in what form is that knowledge kept, and what happens when the program is closed? The content is based on Sections 6 and 7 of the article, and the details on the comments in the `apps/webcam-demo/` and `src/nra/` code. In short: **ResNet perceives, NRA learns and recognizes**; what is learned is not a picture but a small summary of counters and sums held inside the concept node itself.
 
 ## Contents
 
@@ -22,7 +22,7 @@ This page answers two questions about NRA's camera-based demo setup: (1) Why is 
 
 NRA's camera-based demo setup also contains an artificial neural network: **ResNet-50** [6]. This is a widely used **50-layer** network pre-trained on millions of photographs for image recognition. This is not a contradiction, because the roles of the two components are separate.
 
-![Figure 8. ResNet perceives, NRA learns and recognizes.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
+![Figure 8. ResNet perceives, NRA learns and recognizes.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
 
 *Figure 8. ResNet perceives, NRA learns and recognizes (figure labels in Turkish).*
 
@@ -52,7 +52,7 @@ NRA's camera-based demo setup also contains an artificial neural network: **ResN
 
 ## 2. From an image to 64 numbers
 
-According to the comments in `demo_webcam/goz.py`, the processing pipeline is:
+According to the comments in `apps/webcam-demo/goz.py`, the processing pipeline is:
 
 1. The cropped object image is resized to **224×224**.
 2. ResNet-50 (with the classifier layer removed) turns the image into **2048 numbers**.
@@ -75,7 +75,7 @@ According to the comments in `demo_webcam/goz.py`, the processing pipeline is:
 >
 > - The quality of the eye affects the result **directly**: a good eye makes NRA's job easier; **objects that a weak eye cannot tell apart, NRA cannot tell apart either.**
 > - NRA processes not the image but **a sequence of numbers**. For this reason it is thought that another sensor (vibration, sound, temperature) could take the place of the eye; this has not yet been tested. See [[Use Cases|EN-Use-Cases]].
-> - The specification, too, defines the sensor as outside NRA: "NRA does not process raw images" (`docs/tr/NRA_v0.1_Sozlesme.md`, §2.1).
+> - The specification, too, defines the sensor as outside NRA: "NRA does not process raw images" (`docs/spec/nra-v0.1-specification.tr.md`, §2.1).
 
 ## 4. A mug has been learned: where is the knowledge?
 
@@ -91,7 +91,7 @@ Questions that come to mind: If there is no central database, where is this know
 | Counterpart in networks | Routers have memory too; what does not exist is a list of the whole internet kept in a single place | — |
 | Counterpart in NRA | There is stored knowledge; what does not exist is a central record table that matches things in the form **"this picture = mug"** | — |
 
-![Figure 9. What is learned is not a picture but a small summary held inside the mug node itself.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
+![Figure 9. What is learned is not a picture but a small summary held inside the mug node itself.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
 
 *Figure 9. What is learned is not a picture but a small summary held inside the mug node itself.*
 
@@ -101,14 +101,14 @@ The eye turns the image of the mug into 64 numbers. These numbers reach the "mug
 
 | Held in the node | What it is for | Specification / code field |
 |---|---|---|
-| **Encounter count** | Shows how many times the concept has been seen and how strong the evidence is | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py)) |
+| **Encounter count** | Shows how many times the concept has been seen and how strong the evidence is | `count` ([`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py)) |
 | **Sum and sum of squares for each feature** | The mean and spread are computed from these values: they give how the mug usually looks and how much its appearance varies | `s1`, `s2` (`exclusive_stats`, `aggregate_stats`) |
-| **Birth prior** | The default starting knowledge about the concept when it is first formed | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py)) |
-| **Envelope** | The summary advertised to the parent node; routing is done with it | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py)) |
-| **Local routing table** | Summaries of its own children only | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py)) |
-| **Link counters** | Two numbers for each link: how many times it was tried, how many times it worked | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py)) |
-| **At most 64 sample observations** | Samples stored as numbers; used if the concept needs to be split or merged | `active_sample`, `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
-| **At most 20 episode records** | Records when and in which scene the concept was last seen | `episodes`, `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py)) |
+| **Birth prior** | The default starting knowledge about the concept when it is first formed | `birth_prior` ([`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py)) |
+| **Envelope** | The summary advertised to the parent node; routing is done with it | `envelope` ([`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py)) |
+| **Local routing table** | Summaries of its own children only | `routing_table` ([`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py)) |
+| **Link counters** | Two numbers for each link: how many times it was tried, how many times it worked | `LinkCounter` ([`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py)) |
+| **At most 64 sample observations** | Samples stored as numbers; used if the concept needs to be split or merged | `active_sample`, `reservoir_quota = 64` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
+| **At most 20 episode records** | Records when and in which scene the concept was last seen | `episodes`, `episode_capacity = 20` ([`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py)) |
 
 > **Key points**
 >
@@ -150,7 +150,7 @@ The system does not **memorize** a single image of the mug; it holds a summary o
 
 This was tested by force-closing and reopening the program: **the concepts, names and answers given remained exactly the same.**
 
-> **Note on the file name:** The article calls the state file `durum.pkl`. In the code, the first 8-number setup uses `demo_webcam/durum.pkl`, while the setup that works with the ResNet eye uses a separate file, `goz_durum.pkl`; the memories of the two setups are separate from each other. The writing method (temporary file + replacement) is the same in both.
+> **Note on the file name:** The article calls the state file `durum.pkl`. In the code, the first 8-number setup uses `apps/webcam-demo/durum.pkl`, while the setup that works with the ResNet eye uses a separate file, `goz_durum.pkl`; the memories of the two setups are separate from each other. The writing method (temporary file + replacement) is the same in both.
 
 ### Thumbnail images
 

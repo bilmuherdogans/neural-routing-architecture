@@ -6,7 +6,7 @@
 
 NRA は現在、動作する研究用プロトタイプであり、製品ではありません。経営評価パッケージは技術成熟度を **TRL 3**（概念の分析的・実験的な実証）と評価しています。部品は実験室環境では一緒に動作しますが、関連する環境では検証されていません。カメラデモは単一の狭い機能については TRL 4 に近づいています。評価の判断は、NRA は範囲を限り基準を事前に定めた検証投資に値するが、より大きな投資に必要な比較の証拠はまだない、というものです。
 
-角括弧内の ID（例：[D-05]）は [`reports/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) の証拠項目です。完全版は英語ページ [Results and Evaluation](EN-Results-and-Evaluation) と [Status and Limitations](EN-Status-and-Limitations)、再現方法は [Reproducing Experiments](EN-Reproducing-Experiments)（英語）にあります。
+角括弧内の ID（例：[D-05]）は [`docs/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EVIDENCE_REGISTER.md) の証拠項目です。完全版は英語ページ [Results and Evaluation](EN-Results-and-Evaluation) と [Status and Limitations](EN-Status-and-Limitations)、再現方法は [Reproducing Experiments](EN-Reproducing-Experiments)（英語）にあります。
 
 ## 0. 読み方のルール
 
@@ -21,7 +21,7 @@ NRA は現在、動作する研究用プロトタイプであり、製品では�
 
 ## 1. v0.1 シミュレーション
 
-出典：`docs/tr/NRA_v0.1_Simulasyon_Raporu.md`、生の出力は `results/run_full/`。仕様 0.1.0、パラメータは凍結済み。テスト用ワールドではどのパラメータも調整していません。
+出典：`docs/reports/v0.1-simulation-report.tr.md`、生の出力は `results/run_full/`。仕様 0.1.0、パラメータは凍結済み。テスト用ワールドではどのパラメータも調整していません。
 
 ### 1.1 厳密性：全探索と同じ結果 [D-01]
 
@@ -51,7 +51,7 @@ NRA は現在、動作する研究用プロトタイプであり、製品では�
 - 同じプロトコルで真のサブネット最大値（オラクル上界）を使えば α ≈ 0.32 になる。報告書によれば、ボトルネックはプロトコルではなく箱型エンベロープの緩さ。
 - **実験系**（区分的な関数型エンベロープ、最良の枝を優先。0.2 草案の 14.12、承認待ち）：10,000 概念で訪問数が 640 から **131** に、指数が 0.94 から 0.74 に下がる。代償はエントリあたり 16.5 倍のエンベロープメモリ。
 
-![G2/G7 概念数とクエリコスト](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g2_g7_kavram_sorgu_maliyeti.png)
+![G2/G7 概念数とクエリコスト](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
 
 *G2/G7：構築済みグラフ。出典 `results/run_full/constructed_*.json`（図中のラベルはトルコ語）。*
 
@@ -83,7 +83,7 @@ lift の下側信頼限界の被覆率は名目の 95% を下回ります（`DIR
 
 ## 2. COBWEB/CLASSIT および HNSW との比較
 
-出典：`docs/tr/NRA_Karsilastirma_Raporu.md`、生の数値は `results/karsilastirma/sinama/ozet.json`、プロトコルは `karsilastirma/PROTOKOL.md`。
+出典：`docs/reports/comparison-report.tr.md`、生の数値は `results/comparison/sinama/ozet.json`、プロトコルは `src/comparison/PROTOKOL.md`。
 
 **プロトコル：** ベースラインは COBWEB/CLASSIT（逐次的な概念階層）、HNSW（近似最近傍探索）、および両者の組み合わせ。2 つのベースラインはこの研究のために書かれ、実行前に既製ライブラリとクロスチェックされました（`cutoff = 0` で COBWEB は `concept_formation` 0.3.9 とまったく同じ木を構築し、HNSW は faiss 1.16.0 と同水準の結果）。開発用シードは 1000–1003、テスト用シードは 9000–9009 で、**最初で唯一の使用**です。選択は 2026 年 11 月 16 日 16:50:12 に凍結され、テスト後に設定を変えたり、結果を見て再実行したりはしていません。**NRA のパラメータは一切調整していません。** しきい値は事前に記述：正解率 ± 0.05、コスト比 0.80 と 1.25、増加指数 ± 0.10。条件は同一：同じ遭遇を同じ順序で、同じ採点器で評価。学習には 2 通りの読み方があり、**K1** は概念数を揃える、**K2** はメモリを揃える、です。
 
@@ -96,9 +96,9 @@ lift の下側信頼限界の被覆率は名目の 95% を下回ります（`DIR
 | 100 カテゴリ、10,000 遭遇 | **0.424 ± 0.045**（86 概念） | 0.543 ± 0.037 | 0.639 ± 0.031（1,678 概念） | 0.515 ± 0.036 | **NRA が劣る** |
 | 1,000 カテゴリ、40,000 遭遇 | **0.069 ± 0.016**（122 概念） | 0.115 ± 0.023 | 0.063 ± 0.076（557 概念） | 0.497 ± 0.018 | **同等**（注意点を参照） |
 
-![G3 手法の比較](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g3_yontem_karsilastirma.png)
+![G3 手法の比較](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
 
-*G3：出典 `results/karsilastirma/sinama/ozet.json`、テストシード 9000–9009（図中のラベルはトルコ語）。*
+*G3：出典 `results/comparison/sinama/ozet.json`、テストシード 9000–9009（図中のラベルはトルコ語）。*
 
 **1,000 カテゴリの「同等」は同等性を意味しません：**
 
@@ -140,7 +140,7 @@ lift の下側信頼限界の被覆率は名目の 95% を下回ります（`DIR
 | 名前なし：新しい物体への誤った「知っています」 | 0.889 | 0.944 |
 | 観測の処理時間、平均／最大（名前付き） | 3 ms / 38 ms | 18 ms / 155 ms |
 
-![G4 バージョンの比較](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g4_surum_karsilastirma.png)
+![G4 バージョンの比較](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
 
 *G4：1 回の実行。0.1.0 は名前を使えないため、「名前付き」列の 0.1.0 の値は名前なしと同じ（図中のラベルはトルコ語）。*
 
@@ -174,7 +174,7 @@ lift の下側信頼限界の被覆率は名目の 95% を下回ります（`DIR
 | 教えていない物体：確信がありません | 0 | 3 |
 | 教えていない物体：知りません（正しい振る舞い） | 6 | 5 |
 
-![G5 実カメラ実験](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g5_gercek_kamera.png)
+![G5 実カメラ実験](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
 
 *G5：単一セッション。物体の配置に少なくとも 1 件の誤りの疑いがある。統計的検出力は低い（図中のラベルはトルコ語）。*
 

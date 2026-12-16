@@ -43,7 +43,7 @@ The knowledge "car" is inside this structure, but it does not sit in a single ce
 
 ## 3. What networks and the brain have in common
 
-![Figure 5. In a network the address determines the destination; in the mind, the content does.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
+![Figure 5. In a network the address determines the destination; in the mind, the content does.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.png)
 
 *Figure 5. In a network the address determines the destination; in the mind, the content does (figure labels in Turkish).*
 
@@ -93,11 +93,11 @@ NRA is a concrete attempt to answer this question. What was taken from networks 
 | "Destination unreachable" | The answer "I don't recognise this" |
 | Destination address | **Removed**: a recognition message is routed according to its content |
 
-The specification carries the same caution: the document claims that the architecture is internally well defined and can be carried over into simulation; it **does not claim** that scalability, learning success or scientific originality have been proven, nor **that the brain works this way** (see `docs/tr/NRA_v0.1_Sozlesme.md`, introduction).
+The specification carries the same caution: the document claims that the architecture is internally well defined and can be carried over into simulation; it **does not claim** that scalability, learning success or scientific originality have been proven, nor **that the brain works this way** (see `docs/spec/nra-v0.1-specification.tr.md`, introduction).
 
 ## 6. Similar principles and dissimilar mechanisms
 
-Among the project documents, `docs/tr/NRA_Makale.md` (the section "Beyinle ilişkisi ve önceki çalışmalar" (Relation to the brain and prior work)) additionally lists that the resemblance between NRA and the brain remains **at the level of theory**.
+Among the project documents, `docs/article/nra-article-draft.tr.md` (the section "Beyinle ilişkisi ve önceki çalışmalar" (Relation to the brain and prior work)) additionally lists that the resemblance between NRA and the brain remains **at the level of theory**.
 
 ### Similar principles
 

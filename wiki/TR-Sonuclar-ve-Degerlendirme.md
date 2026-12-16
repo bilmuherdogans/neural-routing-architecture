@@ -2,7 +2,7 @@
 
 Bu sayfa NRA için bugüne kadar ölçülen sonuçları, sayının geldiği dosyayla birlikte toplar. Sonuçlar dört gruptadır: v0.1 simülasyonu (sentetik dünyalar), COBWEB/CLASSIT ve HNSW ile önceden yazılmış protokolle karşılaştırma (sentetik), v0.2 uzantıları (sentetik görüntü sınavı) ve gerçek kamera denemeleri (tek oturumlar). Kısa hüküm: yönlendirme sınanan bütün sorgularda doğru çalışıyor; ad verilerek öğretim belirgin kazanç sağlıyor; ama NRA'nın yerleşik yöntemlerden daha iyi olduğu **gösterilmedi** ve ad verilmeden öğrenme zayıf. Gruplar farklı koşullarda ölçüldü; sayıları birbirine doğrudan bağlamayın.
 
-Köşeli ayraçtaki kimlikler (örneğin [D-05]) [`reports/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) dosyasındaki kanıt satırlarıdır. Yeniden üretim için: [[Deneyleri Yeniden Üretme|TR-Deneyleri-Yeniden-Uretme]].
+Köşeli ayraçtaki kimlikler (örneğin [D-05]) [`docs/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EVIDENCE_REGISTER.md) dosyasındaki kanıt satırlarıdır. Yeniden üretim için: [[Deneyleri Yeniden Üretme|TR-Deneyleri-Yeniden-Uretme]].
 
 ---
 
@@ -16,13 +16,13 @@ Köşeli ayraçtaki kimlikler (örneğin [D-05]) [`reports/management-review/NRA
 | D. Gerçek kamera | Masa başı, tek kullanıcı | Her biri tek oturum | Düşük |
 
 - "Doğruluk" her yerde aynı şey değildir. Sentetik dünyada "gerçek kategori doğruluğu" (katı) bir kavramı **çoğunluk eşleme kuralıyla** bir kategoriye bağlar (Bölüm 2.3). Görüntü sınavında doğruluk, adın doğru verilmesidir.
-- Sentetik sonuçlar gerçek veriye genellenemez ([`docs/tr/NRA_Karsilastirma_Raporu.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Karsilastirma_Raporu.md), Bölüm 7).
+- Sentetik sonuçlar gerçek veriye genellenemez ([`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md), Bölüm 7).
 
 ---
 
 ## 1. v0.1 simülasyonu
 
-Kaynak: [`docs/tr/NRA_v0.1_Simulasyon_Raporu.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Simulasyon_Raporu.md) (Bölüm 1, 8, 9); ham çıktılar `results/run_full/` (`summary.md` ve JSON). Şartname 0.1.0, parametreler donmuş; sınama dünyalarında hiçbir parametre ayarlanmadı.
+Kaynak: [`docs/reports/v0.1-simulation-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.1-simulation-report.tr.md) (Bölüm 1, 8, 9); ham çıktılar `results/run_full/` (`summary.md` ve JSON). Şartname 0.1.0, parametreler donmuş; sınama dünyalarında hiçbir parametre ayarlanmadı.
 
 ### 1.1 Kesinlik: tam aramayla aynı sonuç [D-01]
 
@@ -54,7 +54,7 @@ Kesin rejim, kurulmuş graflar, 5 tohum ortalaması (simülasyon raporu 9.1):
 - Aynı protokol gerçek alt ağ maksimumuyla (kahin sınır) α ≈ 0,32 verirdi. Rapora göre darboğaz protokol değil, kutu zarfının gevşekliği.
 - **Deney kolu** (bölmeli fonksiyonel zarf, en iyi dal önce; 0.2 taslağında 14.12, onay bekliyor): 10.000 kavramda ziyaret 640'tan **131**'e, üs 0,94'ten 0,74'e iniyor. Bedeli kayıt başına 16,5 kat zarf belleği (rapor Bölüm 1, madde 8).
 
-![G2/G7 Kavram sayısı ve sorgu maliyeti](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g2_g7_kavram_sorgu_maliyeti.png)
+![G2/G7 Kavram sayısı ve sorgu maliyeti](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
 
 *G2/G7: kurulmuş graflar; kaynak `results/run_full/constructed_*.json`.*
 
@@ -75,7 +75,7 @@ Hedef "≥ %95 Recall@1, daha düşük maliyet" **üretim kolunda tutmadı**. Ö
 - Öğrenilmiş graflarda çok ebeveynli kavram hiç oluşmadı [B-15].
 - 100 kategori için karşılaştırma raporundaki değer 0,424'tür; fark tohum kümesinden gelir (simülasyon 5 tohum, karşılaştırma 10 ayrı sınama tohumu) — `NRA_TECHNICAL_ASSESSMENT.md` 6.2.
 
-![G8 Öğrenme süreci](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g8_ogrenme_sureci.png)
+![G8 Öğrenme süreci](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g8_learning_process.png)
 
 *G8: kavram sayısı ve ziyaret; ham kayıtta zaman içinde doğruluk eğrisi yok. Kaynak `results/run_full/learned_*.json`.*
 
@@ -90,7 +90,7 @@ Kategoriler akışın ilk yarısına yayıldı (3 tohum). Erken tanıtılan kate
 
 ### 1.7 Simülasyonun kendi hükmü
 
-> "Birincil hipotez bu deneylerde güçlü biçimiyle desteklenmedi." — `NRA_v0.1_Simulasyon_Raporu.md`, Bölüm 1
+> "Birincil hipotez bu deneylerde güçlü biçimiyle desteklenmedi." — `v0.1-simulation-report.tr.md`, Bölüm 1
 
 Kesinlik ve "daha az ziyaret" sağlandı; doğrusal altı büyüme zayıf, koordinasyon maliyeti olumsuz, bütçeli hedef sağlanmadı.
 
@@ -98,7 +98,7 @@ Kesinlik ve "daha az ziyaret" sağlandı; doğrusal altı büyüme zayıf, koord
 
 ## 2. COBWEB/CLASSIT ve HNSW ile karşılaştırma
 
-Kaynak: [`docs/tr/NRA_Karsilastirma_Raporu.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Karsilastirma_Raporu.md); ham sayılar `results/karsilastirma/sinama/ozet.json`; protokol `karsilastirma/PROTOKOL.md`.
+Kaynak: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md); ham sayılar `results/comparison/sinama/ozet.json`; protokol `src/comparison/PROTOKOL.md`.
 
 ### 2.1 Protokol
 
@@ -106,7 +106,7 @@ Kaynak: [`docs/tr/NRA_Karsilastirma_Raporu.md`](https://github.com/bilmuherdogan
 - **Tabanların doğrulanması:** İki taban bu iş için yazıldı ve koşulardan önce hazır kütüphanelerle çapraz denetlendi. COBWEB kodu `concept_formation` (0.3.9) ile `cutoff = 0` iken birebir aynı ağacı kurdu; HNSW kodu faiss (1.16.0) ile aynı düzeyde sonuç verdi (rapor 2.2).
 - **Tohumlar:** geliştirme 1000–1003; sınama 9000–9009, **ilk ve tek kullanım**.
 - **Dondurma:** seçimler 16 Kasım 2026, 16:50:12'de donduruldu. Sınamadan sonra hiçbir ayar değiştirilmedi, hiçbir sonuç görülüp yeniden koşulmadı.
-- **NRA'nın hiçbir parametresi ayarlanmadı.** NRA, `nra/` paketiyle değiştirilmeden koşuldu.
+- **NRA'nın hiçbir parametresi ayarlanmadı.** NRA, `src/nra/` paketiyle değiştirilmeden koşuldu.
 - **Eşikler (koşulardan önce yazıldı):** doğrulukta ± 0,05; maliyet oranında 0,80 ve 1,25; büyüme üssünde ± 0,10.
 - **Eşit koşul:** aynı karşılaşmalar aynı sırayla; aynı puanlayıcı (her hiyerarşi NRA biçimli grafa çevrilir ve NRA'nın kanıtıyla puanlanır). Öğrenmede iki okuma: **K1** eşit kavram sayısı (COBWEB ağacı NRA'nın kavram sayısına indirilir), **K2** eşit bellek. Taban NRA'dan çok kaynak kullanamaz.
 
@@ -127,11 +127,11 @@ Kaynak: [`docs/tr/NRA_Karsilastirma_Raporu.md`](https://github.com/bilmuherdogan
 - Bu ölçekte ayrıca ayarlanan COBWEB aynı bellekle 0,424 ± 0,136 veriyor. Bu eşit koşul değildir; NRA bu ölçekte ayarlanmadı.
 - Hüküm "puanlayıcıya bağlı" işaretlidir: COBWEB'in kendi sınıflandırması 0,116 ± 0,077 verir.
 
-![G3 Yöntem karşılaştırması](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g3_yontem_karsilastirma.png)
+![G3 Yöntem karşılaştırması](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
 
-*G3: kaynak `results/karsilastirma/sinama/ozet.json` (soru1); sınama tohumları 9000–9009.*
+*G3: kaynak `results/comparison/sinama/ozet.json` (soru1); sınama tohumları 9000–9009.*
 
-![G1 Kategori sayısı ve doğruluk](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g1_kategori_dogruluk.png)
+![G1 Kategori sayısı ve doğruluk](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g1_category_accuracy.png)
 
 *G1: 1.000 kategoride "aynı bellek" COBWEB ayarı 10 tohumun 8'inde ağaç kuramadı.*
 
@@ -175,7 +175,7 @@ Raporun Bölüm 1'deki sonuç paragrafına göre NRA bu karşılaştırmada var 
 
 ## 3. v0.2 uzantıları (P1–P6)
 
-Kaynak: [`docs/tr/NRA_Iyilestirme_Onerisi.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Iyilestirme_Onerisi.md), Bölüm 8; ham sonuçlar `iyilestirme_onerisi/olc_sinama.json`, `olc_gelistirme.json`, `olc_duzenek_cok_nesne_sinama.json`, `p4_sentetik_100.json`, `p4_sentetik_1000.json`; önceden yazılmış ölçütler `iyilestirme_onerisi/ASAMA0_dondurma.json`.
+Kaynak: [`docs/reports/v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md), Bölüm 8; ham sonuçlar `experiments/v02-measurements/olc_sinama.json`, `olc_gelistirme.json`, `olc_duzenek_cok_nesne_sinama.json`, `p4_sentetik_100.json`, `p4_sentetik_1000.json`; önceden yazılmış ölçütler `experiments/v02-measurements/ASAMA0_dondurma.json`.
 
 **Nasıl ölçüldü:** 48 sentetik nesne + öğretilmemiş 12 yeni nesne. Görüntüler ResNet-50 gözünden geçirildi; nesneler gerçek değil, üretilmiş biçimlerdir. Sınama kümesi ayrı bir katalogdan üretildi ve **bir kez** koşuldu. Ölçülen yalnızca NRA'dır (örnek belleği yok). Tek koşu, tek akış sırası.
 
@@ -192,9 +192,9 @@ Kaynak: [`docs/tr/NRA_Iyilestirme_Onerisi.md`](https://github.com/bilmuherdogans
 
 Geliştirme kümesinde: adlı 0,276 → 0,885; adsız 0,276 → 0,234.
 
-![G4 Sürüm karşılaştırması](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g4_surum_karsilastirma.png)
+![G4 Sürüm karşılaştırması](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
 
-*G4: kaynak `iyilestirme_onerisi/olc_sinama.json`; tek koşu; 0.1.0 adı kullanamaz, "adlı" sütunundaki 0.1.0 değeri adsız ile aynıdır.*
+*G4: kaynak `experiments/v02-measurements/olc_sinama.json`; tek koşu; 0.1.0 adı kullanamaz, "adlı" sütunundaki 0.1.0 değeri adsız ile aynıdır.*
 
 **Nasıl okunmalı** (`NRA_TECHNICAL_ASSESSMENT.md`, Bölüm 7): 0,33 → 0,88 farkının büyük bölümü, 0.1.0'ın kullanamadığı bir bilginin (adın) kullanılmasından gelir. Bu, "aynı koşulda daha iyi öğrenme" değildir. Aynı koşulda (adsız) 0.2 biraz daha kötüdür. Öğretilmemiş nesneyi reddetme iki sürümde de zayıftır.
 
@@ -221,9 +221,9 @@ Geliştirme kümesinde: adlı 0,276 → 0,885; adsız 0,276 → 0,234.
 
 Sınama tohumlarıyla doğrulanmadı. Çok nesneli adsız görüntü sınavında P4'ün kazancı yok (0,333 → 0,333).
 
-![G9 Aday kuyruğu](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g9_aday_kuyrugu.png)
+![G9 Aday kuyruğu](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g9_candidate_queue.png)
 
-*G9: kaynak `iyilestirme_onerisi/p4_sentetik_*.json`; yalnızca geliştirme tohumları.*
+*G9: kaynak `experiments/v02-measurements/p4_sentetik_*.json`; yalnızca geliştirme tohumları.*
 
 ### 3.3 Uzlaşma kuralı neden kapalı? [D-14]
 
@@ -246,7 +246,7 @@ Hepsi **tek kullanıcının tek oturumlarıdır**. Sonuçlar yön gösterir, hü
 ### 4.1 İlk 12 nesnelik deney (deney modu, 22 Kasım 2026) [D-11]
 
 - **Düzen:** gerçek göz (8766), 0.2 ayarı, adlı öğretim; 12 öğretilen nesne, 72 öğretim; sınavda 47 soru (öğretilenlere 35, öğretilmemiş 6 nesneye 12).
-- **Kaynak:** `demo_webcam/deney_kayitlari/deney-20261122-203259.json` (yerel kayıt; depoda yok). Sayılar yönetim değerlendirme paketinden ve G5 grafiğinden alınmıştır.
+- **Kaynak:** `apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json` (yerel kayıt; depoda yok). Sayılar yönetim değerlendirme paketinden ve G5 grafiğinden alınmıştır.
 
 | | NRA | Örnek belleği |
 |---|---|---|
@@ -257,7 +257,7 @@ Hepsi **tek kullanıcının tek oturumlarıdır**. Sonuçlar yön gösterir, hü
 | Öğretilmemiş nesneler: emin değilim | 0 | 3 |
 | Öğretilmemiş nesneler: tanımıyorum (doğru davranış) | 6 | 5 |
 
-![G5 Gerçek kamera deneyi](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g5_gercek_kamera.png)
+![G5 Gerçek kamera deneyi](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
 
 *G5: tek oturum; nesne yerleştirmede en az bir hata şüphesi var; istatistiksel güç düşük.*
 
@@ -267,9 +267,9 @@ Hepsi **tek kullanıcının tek oturumlarıdır**. Sonuçlar yön gösterir, hü
 
 | Gözlem | Sayı | Düzen | Kaynak |
 |---|---|---|---|
-| İlk canlı deneme: şişe ve kupa öğrenildi; kalem güvenilir bir kavram olmadı | sayı yok | 0.2, 22 Kasım | `docs/article/tr/makale.html` §9–10; kayıt dosyası yok [B-14] |
+| İlk canlı deneme: şişe ve kupa öğrenildi; kalem güvenilir bir kavram olmadı | sayı yok | 0.2, 22 Kasım | `docs/article/celsushub/article.tr.html` §9–10; kayıt dosyası yok [B-14] |
 | Öğretilmemiş benzer nesnede (plastik şişe) örnek belleği yanıldı, NRA reddetti | sayı yok | 0.2 | Yalnızca oturum notu; D-11 ile çelişen tek gözlem [D-15] |
-| Yalnızca el gösterilen ders: 24 gösterimin 7'si tanındı; araya kalem öğretilince 19'u | 7/24 → 19/24 | 8765, 0.1.0 | `NRA_Webcam_Deneme_Rehberi.md`, ikinci perde |
+| Yalnızca el gösterilen ders: 24 gösterimin 7'si tanındı; araya kalem öğretilince 19'u | 7/24 → 19/24 | 8765, 0.1.0 | `webcam-trial-guide.tr.md`, ikinci perde |
 | Kendiliğinden öğrenme: aynı kalem 32 kez öğrenildi, iki kavram doğdu, 12'si tanındı | 12/32 | 8765 | Aynı rehber, "Takılırsanız" |
 | Mavi bölge karenin %29–60'ını kapladı; 26 gösterimde kavram doğmadı | 0 kavram | 8765 | Aynı rehber, "Takılırsanız" |
 | Zemini maskelemek, iki ders arası kalem tanımayı artırdı | %18–20 → %42–48 | Gerçek göz, küçük resimlerden; öteki kalemler resimde boyandı; maske düzeneğe eklenmedi | Aynı rehber, "Deneme: gerçek göz" |

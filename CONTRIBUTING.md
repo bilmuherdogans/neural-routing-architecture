@@ -13,7 +13,7 @@ Thank you for your interest. NRA is a research prototype; the most valuable cont
 
 ## Ground rules for code changes
 
-- Run `python -m pytest tests` (and the demo tests in `demo_webcam/`) before opening a pull request; add tests for new behaviour.
+- Run `python -m pytest tests` (and the demo tests in `apps/webcam-demo/`) before opening a pull request; add tests for new behaviour.
 - The invariants (INV-1 … INV-15) must keep holding; the frozen v0.1.0 specification is not changed by pull requests. Proposed behaviour changes go through an issue first and, if accepted, into the next specification draft.
 - New extensions are added **off by default** so that the default configuration keeps reproducing v0.1.0 results.
 - Do not use test seeds for tuning (development and test seeds are listed in the protocol).

@@ -6,7 +6,7 @@ Bu sayfa NRA'nın bundan sonra neye ihtiyaç duyduğunu ve nasıl katkı verebil
 
 ## 1. Sonraki adımlar (makale)
 
-Makalenin §10 "Sonraki adımlar" bölümü eksikleri aynı zamanda iş listesi olarak verir (`docs/article/tr/makale.html`):
+Makalenin §10 "Sonraki adımlar" bölümü eksikleri aynı zamanda iş listesi olarak verir (`docs/article/celsushub/article.tr.html`):
 
 1. Sistematik bir literatür taraması ve NRA'nın ilişkili çalışmalar arasındaki yerinin belirlenmesi.
 2. Gerçek görüntülerde, dondurulmuş göz üzerine kurulan basit yöntemlerle (örneğin en yakın komşu) doğrudan karşılaştırma.
@@ -17,7 +17,7 @@ Makalenin §10 "Sonraki adımlar" bölümü eksikleri aynı zamanda iş listesi 
 
 ## 2. Kapılı aşamalar (yönetim değerlendirmesi)
 
-Kaynak: `reports/management-review/NRA_EXECUTIVE_REPORT.md` (Bölüm 11) ve `NRA_TECHNICAL_ASSESSMENT.md` (Bölüm 12).
+Kaynak: `docs/management-review/NRA_EXECUTIVE_REPORT.md` (Bölüm 11) ve `NRA_TECHNICAL_ASSESSMENT.md` (Bölüm 12).
 
 ### Aşama A — Bilimsel doğrulama (0–3 ay)
 
@@ -50,14 +50,14 @@ Tek alan, tek ortam, gerçek kullanıcı; önceden yazılmış doğruluk ve yanl
 
 ## 3. Şartnamede açık kalanlar
 
-Kaynak: `docs/tr/NRA_v0.2_Sozlesme_taslak.md` (sürüm 0.2.0-rc4, dondurulmadı) ve `docs/tr/NRA_Iyilestirme_Onerisi.md` (Bölüm 8.8).
+Kaynak: `docs/spec/nra-v0.2-specification-draft.tr.md` (sürüm 0.2.0-rc4, dondurulmadı) ve `docs/reports/v0.2-improvement-proposal.tr.md` (Bölüm 8.8).
 
 - **Onay bekleyen altı madde (14.7–14.12):** `ALREADY_VISITED` kime döner; `EVALUATE` ve `CONFIRM`'un yolu; sahne-sahiplik günlüğü; sahiplik taşınınca sayaçlar; `NO_MATCH` durumunda en iyi aday; arama çekirdeği (arama sırası ve zarf gösterimi).
 - **Onaylanan 14.13–14.18:** koda işlendi; hüküm metinleri belge sahibinin son okumasını bekler.
 - **Dondurma:** bütün maddeler karara bağlanınca belge 0.2.0 olarak dondurulur. O zamana kadar yürürlükteki sürüm 0.1.0'dır.
 - **Belge güncellemeleri:** INV-10 metni 0.2'deki geçici kavram bildirimiyle uyumlu hâle getirilmeli [B-13]; simülasyon raporundaki kod boyutu ve test sayısı güncel değil [B-02].
 - **0.2 paketinden açık kalanlar:** adsız öğretim düzelmedi; yeni nesneyi reddetme zayıf; çok nesneli 0.2 sayıları için gerçek kamera ölçümü yok; aday kuyruğunun bin kategorili kazancı sınama tohumlarıyla doğrulanmadı; P5(a) adsız akışta 0,281 → 0,385 verdi ve ayrıca incelenmeye değer.
-- **Kamera düzeneğinde:** zemin maskeleme küçük resimlerde yarar gösterdi, ama gerçek ikinci bir nesneyle doğrulanmadı ve düzeneğe eklenmedi (`NRA_Webcam_Deneme_Rehberi.md`). Uzlaşma kuralının (`NRA_AGREEMENT_UPGRADE`) açılıp açılmayacağı belge sahibinin kararıdır.
+- **Kamera düzeneğinde:** zemin maskeleme küçük resimlerde yarar gösterdi, ama gerçek ikinci bir nesneyle doğrulanmadı ve düzeneğe eklenmedi (`webcam-trial-guide.tr.md`). Uzlaşma kuralının (`NRA_AGREEMENT_UPGRADE`) açılıp açılmayacağı belge sahibinin kararıdır.
 
 Şartname süreci: [[Şartname ve Değişmezler|TR-Sartname-ve-Degismezler]].
 
@@ -85,7 +85,7 @@ Ayrıntılı kurallar depodaki [`CONTRIBUTING.md`](https://github.com/bilmuherdo
 
 ### 4.4 Kod değişikliği
 
-- Pull request açmadan önce `python -m pytest tests` ve `demo_webcam/` testlerini çalıştırın ([[Kurulum ve Testler|TR-Kurulum-ve-Testler]]).
+- Pull request açmadan önce `python -m pytest tests` ve `apps/webcam-demo/` testlerini çalıştırın ([[Kurulum ve Testler|TR-Kurulum-ve-Testler]]).
 - Yeni davranış için test ekleyin.
 - **Değişmezleri koruyun.** INV-1 … INV-15 her zaman geçmelidir.
 - **Dondurulmuş şartnameyi değiştirmeyin.** 0.1.0 pull request ile değişmez. Davranış değişikliği önerileri önce issue olarak açılır; kabul edilirse sonraki şartname taslağına girer. Hiçbir hüküm belge sahibinin onayı olmadan değişmez (taslak, Bölüm 20).

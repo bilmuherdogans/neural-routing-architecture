@@ -8,7 +8,7 @@ This page describes what NRA needs next and how you can contribute. The roadmap 
 
 ## 1. Next steps (article)
 
-Section §10 of the article, "Sonraki adımlar" (Next steps), presents the gaps as a work list at the same time (`docs/article/tr/makale.html`, in Turkish):
+Section §10 of the article, "Sonraki adımlar" (Next steps), presents the gaps as a work list at the same time (`docs/article/celsushub/article.tr.html`, in Turkish):
 
 1. A systematic literature review, and establishing NRA's place among related work.
 2. On real images, a direct comparison with simple methods built on top of a frozen eye (for example nearest neighbour).
@@ -19,7 +19,7 @@ Section §10 of the article, "Sonraki adımlar" (Next steps), presents the gaps 
 
 ## 2. Gated phases (management review)
 
-Source: `reports/management-review/NRA_EXECUTIVE_REPORT.md` (Section 11) and `NRA_TECHNICAL_ASSESSMENT.md` (Section 12).
+Source: `docs/management-review/NRA_EXECUTIVE_REPORT.md` (Section 11) and `NRA_TECHNICAL_ASSESSMENT.md` (Section 12).
 
 ### Phase A — Scientific validation (months 0–3)
 
@@ -52,14 +52,14 @@ A single domain, a single environment, real users; accuracy and false-recognitio
 
 ## 3. What remains open in the specification
 
-Source: `docs/tr/NRA_v0.2_Sozlesme_taslak.md` (version 0.2.0-rc4, not frozen) and `docs/tr/NRA_Iyilestirme_Onerisi.md` (Section 8.8) (both in Turkish).
+Source: `docs/spec/nra-v0.2-specification-draft.tr.md` (version 0.2.0-rc4, not frozen) and `docs/reports/v0.2-improvement-proposal.tr.md` (Section 8.8) (both in Turkish).
 
 - **Six items awaiting approval (14.7–14.12):** to whom `ALREADY_VISITED` returns; the path of `EVALUATE` and `CONFIRM`; the scene-ownership log; the counters when ownership moves; the best candidate in the `NO_MATCH` case; the search core (search order and envelope representation).
 - **Approved 14.13–14.18:** implemented in the code; the clause texts await the document owner's final reading.
 - **Freezing:** once all items have been decided, the document will be frozen as 0.2.0. Until then, the version in force is 0.1.0.
 - **Document updates:** the text of INV-10 should be brought into line with the provisional-concept reporting in 0.2 [B-13]; the code size and test count in the simulation report are out of date [B-02].
 - **Left open from the 0.2 package:** unnamed teaching did not improve; rejecting new objects is weak; there is no real-camera measurement for the multi-object 0.2 numbers; the candidate queue's thousand-category gain has not been validated on test seeds; P5(a) gave 0.281 → 0.385 in the unnamed flow and deserves separate investigation.
-- **In the webcam demo:** background masking showed a benefit on small images, but it has not been validated with a real second object and has not been added to the demo (`NRA_Webcam_Deneme_Rehberi.md`). Whether to switch on the agreement rule (`NRA_AGREEMENT_UPGRADE`) is the document owner's decision.
+- **In the webcam demo:** background masking showed a benefit on small images, but it has not been validated with a real second object and has not been added to the demo (`webcam-trial-guide.tr.md`). Whether to switch on the agreement rule (`NRA_AGREEMENT_UPGRADE`) is the document owner's decision.
 
 The specification process: [[Specification and Invariants|EN-Specification-and-Invariants]].
 
@@ -87,7 +87,7 @@ The detailed rules are in the [`CONTRIBUTING.md`](https://github.com/bilmuherdog
 
 ### 4.4 Code changes
 
-- Before opening a pull request, run `python -m pytest tests` and the `demo_webcam/` tests ([[Installation and Testing|EN-Installation-and-Testing]]).
+- Before opening a pull request, run `python -m pytest tests` and the `apps/webcam-demo/` tests ([[Installation and Testing|EN-Installation-and-Testing]]).
 - Add tests for new behaviour.
 - **Preserve the invariants.** INV-1 … INV-15 must always pass.
 - **Do not change the frozen specification.** 0.1.0 does not change through pull requests. Proposals for behaviour changes are opened first as issues; if accepted, they go into the next specification draft. No clause changes without the document owner's approval (draft, Section 20).

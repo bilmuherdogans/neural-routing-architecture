@@ -4,7 +4,7 @@
 
 Today NRA is a working research prototype, not a product. The management review package assesses the project's technology readiness level as **TRL 3** (analytical and experimental proof of concept). The strongest proven result is the correctness of routing: the exact regime returned the same result as exhaustive search in all 6,100 queries tested. On the other hand, learning without names is weak, no advantage over established methods has been shown, the scaling question is open, and the system has never been tried in the field. This page summarises, with sources, what works, what does not work yet, and the recommended next step.
 
-Sources: [`reports/management-review/NRA_EXECUTIVE_REPORT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EXECUTIVE_REPORT.md), [`NRA_TECHNICAL_ASSESSMENT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_TECHNICAL_ASSESSMENT.md), [`NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) (22 November 2026), and §10 and the "Sonuç" (Conclusion) section of the article (`docs/article/tr/makale.html`, in Turkish).
+Sources: [`docs/management-review/NRA_EXECUTIVE_REPORT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EXECUTIVE_REPORT.md), [`NRA_TECHNICAL_ASSESSMENT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_TECHNICAL_ASSESSMENT.md), [`NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EVIDENCE_REGISTER.md) (22 November 2026), and §10 and the "Sonuç" (Conclusion) section of the article (`docs/article/celsushub/article.tr.html`, in Turkish).
 
 ---
 
@@ -13,7 +13,7 @@ Sources: [`reports/management-review/NRA_EXECUTIVE_REPORT.md`](https://github.co
 | Item | Status | Evidence |
 |---|---|---|
 | Technical specification | 0.1.0 frozen; 0.2.0-rc4 is a draft, not frozen (14.7–14.12 awaiting approval) | [B-03] |
-| Core code | 33 modules under `nra/`, 8,706 lines of Python | [K-00] |
+| Core code | 33 modules under `src/nra/`, 8,706 lines of Python | [K-00] |
 | Automated tests | 107 in the core, 9 in the webcam demo; all passed during the review | [T-01, T-11] |
 | Architectural invariants | Each of the 15 invariants is checked automatically | [T-10] |
 | Independent check scripts | 21 scripts that recompute the report's numbers with separate code (not run during the review) | [K-20] |
@@ -54,7 +54,7 @@ Details and numbers: [[Results and Evaluation|EN-Results-and-Evaluation]].
 
 ### 3.1 The limit of independence
 
-The 0.2 extensions (P1–P6) and their measurements were designed, implemented and measured **with the same assistant, on the same day** (22 November 2026) as the one that prepared the management review report [B-16]. The acceptance criteria were written before the runs and the test set was used once (`iyilestirme_onerisi/ASAMA0_dondurma.json`); even so, this is not an independent evaluation. In addition:
+The 0.2 extensions (P1–P6) and their measurements were designed, implemented and measured **with the same assistant, on the same day** (22 November 2026) as the one that prepared the management review report [B-16]. The acceptance criteria were written before the runs and the test set was used once (`experiments/v02-measurements/ASAMA0_dondurma.json`); even so, this is not an independent evaluation. In addition:
 
 - The 0.2 image results are from a single run.
 - The development and test sets come from the same generator; what is "independent" is the object catalogue, not the kind of data.

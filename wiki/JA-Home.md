@@ -17,7 +17,7 @@ NRA（Neural Routing Architecture、ニューラル・ルーティング・ア�
 
 ## 一目でわかる対応：コンピュータネットワークと NRA
 
-![ネットワークではアドレスが、心では内容が行き先を決める](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
+![ネットワークではアドレスが、心では内容が行き先を決める](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.png)
 
 *ネットワークではアドレスが、心では内容が行き先を決める（図中のラベルはトルコ語）。*
 

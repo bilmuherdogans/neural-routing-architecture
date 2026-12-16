@@ -4,21 +4,21 @@
 
 Esta página resume la instalación, las pruebas y el uso del montaje con cámara. Se basa en las páginas en turco [TR-Kurulum-ve-Testler](TR-Kurulum-ve-Testler) y [TR-Kamera-Duzenegi-Kullanim-Kilavuzu](TR-Kamera-Duzenegi-Kullanim-Kilavuzu); versiones más detalladas en inglés: [Installation and Testing](EN-Installation-and-Testing) y [Webcam Demo Guide](EN-Webcam-Demo-Guide).
 
-El repositorio es un prototipo de investigación (TRL 3). Las dependencias están en `requirements.txt` (núcleo) y `requirements-demo.txt` (montaje con cámara); no hay `pyproject.toml` ni integración continua, y el código se ejecuta desde la raíz del repositorio. La interfaz del montaje con cámara está en turco; a continuación, los botones se citan con el original turco seguido de una traducción entre paréntesis.
+El repositorio es un prototipo de investigación (TRL 3). Las dependencias están en `requirements.txt` (núcleo) y `requirements-demo.txt` (montaje con cámara); el código está en `src/` y se instala como paquete mediante `pyproject.toml`; no hay integración continua. La interfaz del montaje con cámara está en turco; a continuación, los botones se citan con el original turco seguido de una traducción entre paréntesis.
 
 ## 1. Requisitos
 
 | Componente | Para qué | Nota |
 |---|---|---|
 | Python 3.11 o posterior | Todo | Desarrollado y probado con Python 3.13; los comandos de esta página se probaron con Python 3.13.7 |
-| `numpy`, `scipy` | Núcleo `nra/`, métodos de comparación, núcleo de los montajes con cámara | Obligatorio |
-| `pytest` | `tests/` y `karsilastirma/sinamalar/` | Para las pruebas |
+| `numpy`, `scipy` | Núcleo `src/nra/`, métodos de comparación, núcleo de los montajes con cámara | Obligatorio |
+| `pytest` | `tests/` y `src/comparison/tests/` | Para las pruebas |
 | `matplotlib` | Generadores de figuras y del artículo | Solo para figuras |
-| `torch`, `torchvision`, `Pillow` | Ojo ResNet-50 (`demo_webcam/goz.py`, `goz_server.py`, puerto 8766) y scripts de medición que generan imágenes | Solo para el montaje con ojo; basta la versión para CPU (probado con `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu`) |
+| `torch`, `torchvision`, `Pillow` | Ojo ResNet-50 (`apps/webcam-demo/goz.py`, `goz_server.py`, puerto 8766) y scripts de medición que generan imágenes | Solo para el montaje con ojo; basta la versión para CPU (probado con `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu`) |
 | `resnet50-0676ba61.pth` | Pesos de ResNet-50 | No están en el repositorio; descarga más abajo |
-| `concept_formation==0.3.9`, `faiss-cpu==1.16.0` | Solo la verificación cruzada de los métodos de comparación (`karsilastirma/capraz/`) | Opcional; se instala en `karsilastirma/_paketler/` |
+| `concept_formation==0.3.9`, `faiss-cpu==1.16.0` | Solo la verificación cruzada de los métodos de comparación (`src/comparison/crosscheck/`) | Opcional; se instala en `src/comparison/_vendor/` |
 
-El montaje antiguo de ocho rasgos (`demo_webcam/server.py`, puerto 8765) no necesita dependencias externas aparte de la biblioteca estándar, numpy, scipy y el paquete `nra` del repositorio.
+El montaje antiguo de ocho rasgos (`apps/webcam-demo/server.py`, puerto 8765) no necesita dependencias externas aparte de la biblioteca estándar, numpy, scipy y el paquete `nra` del repositorio.
 
 ## 2. Instalación
 
@@ -31,6 +31,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Solo para el montaje con el ojo ResNet-50:
 python -m pip install -r requirements-demo.txt
 ```
@@ -44,11 +45,12 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Solo para el montaje con el ojo ResNet-50:
 python -m pip install -r requirements-demo.txt
 ```
 
-No se instala ningún paquete; `nra` y `karsilastirma` se importan desde la raíz del repositorio. Ejecute los comandos desde ahí (`python -m nra.…`, `python -m pytest tests`).
+El código está en `src/` (`src/nra/`, `src/comparison/`). `python -m pip install -e .` instala ambos paquetes en modo editable, de modo que `python -m nra.…` y `python -m comparison.…` funcionan. Ejecute los comandos desde la raíz del repositorio para que las rutas de salida como `results/…` sean correctas. `python -m pytest` ejecuta las pruebas del núcleo (`tests/`) y las de la comparación (`src/comparison/tests/`).
 
 Si la consola de Windows da un error de página de códigos con los caracteres turcos, pase la salida a UTF-8:
 
@@ -60,38 +62,38 @@ $env:PYTHONIOENCODING = "utf-8"
 export PYTHONIOENCODING=utf-8
 ```
 
-Las ejecuciones de comparación se hicieron con `PYTHONDONTWRITEBYTECODE=1` (para no escribir en `nra/__pycache__`); defina también esta variable si quiere reproducirlas igual.
+Las ejecuciones de comparación se hicieron con `PYTHONDONTWRITEBYTECODE=1` (para no escribir en `src/nra/__pycache__`); defina también esta variable si quiere reproducirlas igual.
 
 ### Descargar los pesos de ResNet-50
 
-El montaje espera los pesos en `demo_webcam/goz_modeli/resnet50-0676ba61.pth`. Son los pesos de ResNet-50 de torchvision (unos 97,8 MB; origen `download.pytorch.org`). `goz.py` solo los lee con `torch.load(..., weights_only=True)` y no reentrena ResNet.
+El montaje espera los pesos en `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth`. Son los pesos de ResNet-50 de torchvision (unos 97,8 MB; origen `download.pytorch.org`). `goz.py` solo los lee con `torch.load(..., weights_only=True)` y no reentrena ResNet.
 
 PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force demo_webcam\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile demo_webcam\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash demo_webcam\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash:
 
 ```bash
-mkdir -p demo_webcam/goz_modeli
-curl -L -o demo_webcam/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum demo_webcam/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/goz_modeli
+curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
 ```
 
-torchvision incluye en el nombre del archivo los ocho primeros caracteres del resumen SHA-256; el resumen del archivo descargado debe empezar por `0676ba61`. El archivo de calibración `demo_webcam/goz_kalibrasyon_v1.npz` (proyección 64×2048, centro y escala) está en el repositorio.
+torchvision incluye en el nombre del archivo los ocho primeros caracteres del resumen SHA-256; el resumen del archivo descargado debe empezar por `0676ba61`. El archivo de calibración `apps/webcam-demo/goz_kalibrasyon_v1.npz` (proyección 64×2048, centro y escala) está en el repositorio.
 
 ### Opcional: paquetes de verificación cruzada
 
 Los métodos de comparación (COBWEB/CLASSIT y HNSW) están implementados en el propio proyecto; los dos paquetes externos solo sirven para comprobar que esa implementación no es débil.
 
 ```bash
-python -m pip install --target karsilastirma/_paketler --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python karsilastirma/capraz/capraz_cobweb.py
-python karsilastirma/capraz/capraz_hnsw.py
+python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
+python src/comparison/crosscheck/capraz_cobweb.py
+python src/comparison/crosscheck/capraz_hnsw.py
 ```
 
 ## 3. Ejecutar las pruebas
@@ -108,13 +110,13 @@ python -m pytest tests
 Pruebas unitarias de los métodos de comparación (22 pruebas, unos 20 segundos):
 
 ```bash
-python -m pytest karsilastirma/sinamalar -q
+python -m pytest src/comparison/tests -q
 ```
 
 Pruebas del montaje con cámara:
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python -m unittest test_learning test_api
 ```
 
@@ -130,19 +132,19 @@ Cuatro pruebas de `test_learning.py` se omiten sin la grabación privada de cám
 ## 4. Arrancar el montaje con cámara
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python goz_server.py      # ojo ResNet-50: http://localhost:8766
 python server.py          # montaje antiguo de ocho rasgos: http://localhost:8765
 ```
 
-En Windows, `demo_webcam\baslat.cmd` (doble clic) arranca el servidor con ojo. Se recomienda el **puerto 8766**.
+En Windows, `apps/webcam-demo\baslat.cmd` (doble clic) arranca el servidor con ojo. Se recomienda el **puerto 8766**.
 
 | | Ojo de ocho números | Ojo real (recomendado) |
 |---|---|---|
 | Dirección | `http://localhost:8765` | `http://localhost:8766` |
 | Ojo | El navegador reduce el objeto a 8 números (color, brillo, tamaño, etc.) | ResNet-50 genera 2048 números y el montaje los reduce a 64 |
 | Quién responde | NRA | La respuesta principal en pantalla la da la **memoria de ejemplos**; la respuesta de NRA aparece al lado como nota `[NRA: …]` |
-| Archivo de memoria | `demo_webcam/durum.pkl` | `demo_webcam/goz_durum.pkl` |
+| Archivo de memoria | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
 | Candidatos evaluados a la vez | como máximo 8 | como máximo 64 |
 
 - Los dos servidores son independientes; lo aprendido en uno no existe en el otro. Pueden estar abiertos a la vez.
@@ -181,7 +183,7 @@ Para que las pruebas sean repetibles, haga cada pregunta tres veces y anote «cu
 
 **Reconocimiento continuo y aprendizaje autónomo:** con la casilla **Sürekli tanı** («Reconocer de forma continua»; en 8765, **Sürekli bak**), un objeto que entra en el encuadre recibe una etiqueta en aproximadamente un segundo (verde = reconocido, ámbar = no está seguro, oscuro = no reconocido); este modo no enseña nada. La casilla **Tanımadıklarını otomatik öğren** («Aprender automáticamente lo que no reconoce») empieza desactivada cada vez. Activada, guarda como máximo 3 ejemplos por entrada en el encuadre cuando la respuesta es «Tanımıyorum». **No se puede deshacer y no es selectiva:** puede aprender todo lo que no reconozca, incluida su mano o su brazo. Manténgala desactivada al hacer pruebas.
 
-**Modo experimento (solo 8766):** el botón **Deney modu** («Modo experimento») inicia una prueba guiada por grupos (KOLAY – «fácil», ÇİFT A–D – «pareja», BENZER YABANCI – «extraño parecido», FARKLI YABANCI – «extraño distinto»): 12 objetos enseñados en dos rondas (72 aprendizajes) y después 48 preguntas durante las que no se aprende nada. Los resultados se guardan **solo en local**, en JSON, en `demo_webcam/deney_kayitlari/`.
+**Modo experimento (solo 8766):** el botón **Deney modu** («Modo experimento») inicia una prueba guiada por grupos (KOLAY – «fácil», ÇİFT A–D – «pareja», BENZER YABANCI – «extraño parecido», FARKLI YABANCI – «extraño distinto»): 12 objetos enseñados en dos rondas (72 aprendizajes) y después 48 preguntas durante las que no se aprende nada. Los resultados se guardan **solo en local**, en JSON, en `apps/webcam-demo/deney_kayitlari/`.
 
 **Memoria:** la memoria se escribe en disco tras cada aprendizaje y sobrevive al cierre del servidor, del navegador o del ordenador. En cambio, el fondo vacío guardado no es persistente: vuelva a guardarlo cada vez que abra la página. **Tüm öğrenilenleri sil** («Borrar todo lo aprendido», 8766) o **Her şeyi sil ve baştan başla** («Borrar todo y empezar de nuevo», 8765) eliminan la memoria, el registro y las imágenes de los conceptos, **sin posibilidad de deshacerlo**. Los archivos de estado están en formato `pickle`; cargue solo archivos creados por usted.
 
@@ -203,7 +205,7 @@ Límites conocidos: no hay un botón de «incorrecto» para corregir; lo aprendi
 - La imagen de la cámara **no sale de su ordenador**; no se envía nada a Internet.
 - Los servidores solo son accesibles a través de `localhost`.
 - Con el ojo real, el recorte de 224×224 que va al modelo no se escribe en disco.
-- Se escriben en disco: el archivo de memoria (números), las imágenes de los conceptos (pequeños recortes; `demo_webcam/resimler/` o `demo_webcam/goz_resimler/`), en 8766 los 2048 rasgos brutos de cada presentación (`demo_webcam/goz_ornekler.f32`, no es una imagen) y los registros de experimentos; todo en local, bajo `demo_webcam/`.
+- Se escriben en disco: el archivo de memoria (números), las imágenes de los conceptos (pequeños recortes; `apps/webcam-demo/resimler/` o `apps/webcam-demo/goz_resimler/`), en 8766 los 2048 rasgos brutos de cada presentación (`apps/webcam-demo/goz_ornekler.f32`, no es una imagen) y los registros de experimentos; todo en local, bajo `apps/webcam-demo/`.
 - Si su cara entró en la zona azul, también aparece en la imagen del concepto. Revise `resimler/`, `goz_resimler/`, `deney_kayitlari/` y los archivos `*.pkl` antes de compartir nada.
 
 ## 9. Archivos que no están en el repositorio
@@ -212,16 +214,16 @@ Los siguientes archivos **no se distribuyen a propósito** (datos privados de c�
 
 | Archivo o carpeta | Contenido | Efecto |
 |---|---|---|
-| `demo_webcam/test_data/phone_regression.npz` | Rasgos ResNet de una secuencia grabada de un teléfono (24 aprendizajes + 1 consulta) | Se omiten 4 pruebas de cámara; algunas mediciones del teléfono en `iyilestirme_onerisi/` no se ejecutan |
-| `demo_webcam/test_data/phone.jpg` | Foto de un único objeto | Se omite `test_api.py` |
+| `apps/webcam-demo/test_data/phone_regression.npz` | Rasgos ResNet de una secuencia grabada de un teléfono (24 aprendizajes + 1 consulta) | Se omiten 4 pruebas de cámara; algunas mediciones del teléfono en `experiments/v02-measurements/` no se ejecutan |
+| `apps/webcam-demo/test_data/phone.jpg` | Foto de un único objeto | Se omite `test_api.py` |
 | `goz_durum.pkl`, `durum.pkl`, `*.bak` | Estados de memoria en uso | Los montajes arrancan con la memoria vacía |
 | `goz_ornekler.f32`, `goz_ornekler.jsonl` | 2048 rasgos brutos guardados por presentación | Se vuelven a crear con el uso |
 | `resimler/`, `goz_resimler/` | Imágenes pequeñas de las presentaciones | Se vuelven a crear con el uso |
 | `deney_kayitlari/` | Registros del modo experimento | — |
-| `demo_webcam/goz_modeli/resnet50-0676ba61.pth` | Pesos de ResNet-50 | Se descargan como se indica arriba |
-| `iyilestirme_onerisi/cok_nesne.npz`, `cok_nesne_sinama.npz` | Rasgos ResNet de 48 + 12 objetos sintéticos | Algunos scripts de medición no se ejecutan; pueden regenerarse con `cok_nesne_uret.py` (requiere los pesos de ResNet) |
-| `results/karsilastirma/<fase>/durum/*.pkl` | Estados de NRA guardados por las ejecuciones de comparación | Primero hay que volver a ejecutar el trabajo de aprendizaje |
-| `karsilastirma/_paketler/` | `faiss-cpu` y `concept_formation` | Solo afecta a la verificación cruzada |
+| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | Pesos de ResNet-50 | Se descargan como se indica arriba |
+| `experiments/v02-measurements/cok_nesne.npz`, `cok_nesne_sinama.npz` | Rasgos ResNet de 48 + 12 objetos sintéticos | Algunos scripts de medición no se ejecutan; pueden regenerarse con `cok_nesne_uret.py` (requiere los pesos de ResNet) |
+| `results/comparison/<fase>/durum/*.pkl` | Estados de NRA guardados por las ejecuciones de comparación | Primero hay que volver a ejecutar el trabajo de aprendizaje |
+| `src/comparison/_vendor/` | `faiss-cpu` y `concept_formation` | Solo afecta a la verificación cruzada |
 
 Los resultados de los experimentos guardados (archivos JSON, registros y resúmenes en `results/`) sí están en el repositorio; las cifras de los informes pueden leerse en ellos. Para reproducir los experimentos: [Reproducing Experiments](EN-Reproducing-Experiments) (en inglés).
 

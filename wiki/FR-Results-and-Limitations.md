@@ -2,7 +2,7 @@
 
 # Résultats et limites
 
-Cette page rassemble les résultats mesurés à ce jour pour NRA, la manière dont ils ont été obtenus et les limites du projet. Elle s’appuie sur les pages turques [TR-Sonuclar-ve-Degerlendirme](TR-Sonuclar-ve-Degerlendirme) et [TR-Durum-ve-Sinirliliklar](TR-Durum-ve-Sinirliliklar) ; versions plus détaillées en anglais : [Results and Evaluation](EN-Results-and-Evaluation) et [Status and Limitations](EN-Status-and-Limitations). Les identifiants entre crochets (par exemple [D-05]) renvoient aux lignes du registre des preuves [`reports/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md).
+Cette page rassemble les résultats mesurés à ce jour pour NRA, la manière dont ils ont été obtenus et les limites du projet. Elle s’appuie sur les pages turques [TR-Sonuclar-ve-Degerlendirme](TR-Sonuclar-ve-Degerlendirme) et [TR-Durum-ve-Sinirliliklar](TR-Durum-ve-Sinirliliklar) ; versions plus détaillées en anglais : [Results and Evaluation](EN-Results-and-Evaluation) et [Status and Limitations](EN-Status-and-Limitations). Les identifiants entre crochets (par exemple [D-05]) renvoient aux lignes du registre des preuves [`docs/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EVIDENCE_REGISTER.md).
 
 **En bref :** le routage fonctionne correctement sur toutes les requêtes testées ; l’apprentissage avec nom apporte un gain net ; mais la supériorité de NRA sur les méthodes établies **n’a pas été démontrée**, et l’apprentissage sans nom reste faible. Les groupes de résultats ont été mesurés dans des conditions différentes ; ne reliez pas directement leurs chiffres entre eux.
 
@@ -22,7 +22,7 @@ Cette page rassemble les résultats mesurés à ce jour pour NRA, la manière do
 
 ## 2. Simulation v0.1
 
-Source : `docs/tr/NRA_v0.1_Simulasyon_Raporu.md` ; sorties brutes dans `results/run_full/`. Spécification 0.1.0, paramètres gelés ; aucun paramètre n’a été ajusté sur les mondes de test.
+Source : `docs/reports/v0.1-simulation-report.tr.md` ; sorties brutes dans `results/run_full/`. Spécification 0.1.0, paramètres gelés ; aucun paramètre n’a été ajusté sur les mondes de test.
 
 ### 2.1 Exactitude : même résultat que la recherche exhaustive [D-01]
 
@@ -52,7 +52,7 @@ Régime exact, graphes construits, moyenne sur 5 graines :
 - Avec le vrai maximum du sous-réseau (borne oracle), le même protocole donnerait α ≈ 0,32. Selon le rapport, le goulot d’étranglement n’est pas le protocole mais le manque de finesse de l’enveloppe en boîte.
 - **Bras expérimental** (enveloppe fonctionnelle par morceaux, meilleure branche d’abord ; 14.12 dans le brouillon 0.2, en attente d’approbation) : à 10 000 concepts, les visites passent de 640 à **131** et l’exposant de 0,94 à 0,74. Contrepartie : 16,5 fois plus de mémoire d’enveloppe par entrée.
 
-![G2/G7 Nombre de concepts et coût des requêtes](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g2_g7_kavram_sorgu_maliyeti.png)
+![G2/G7 Nombre de concepts et coût des requêtes](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
 
 *G2/G7 : graphes construits ; source `results/run_full/constructed_*.json` (légendes en turc).*
 
@@ -85,7 +85,7 @@ Verdict du rapport de simulation lui-même : l’hypothèse principale n’a pas
 
 ## 3. Comparaison avec COBWEB/CLASSIT et HNSW
 
-Source : `docs/tr/NRA_Karsilastirma_Raporu.md` ; chiffres bruts `results/karsilastirma/sinama/ozet.json` ; protocole `karsilastirma/PROTOKOL.md`.
+Source : `docs/reports/comparison-report.tr.md` ; chiffres bruts `results/comparison/sinama/ozet.json` ; protocole `src/comparison/PROTOKOL.md`.
 
 ### 3.1 Protocole
 
@@ -113,9 +113,9 @@ Moyenne ± écart-type sur 10 graines de test ; exactitude stricte.
 - Un COBWEB réglé spécifiquement pour cette échelle obtient 0,424 ± 0,136 avec la même mémoire – ce ne sont pas des conditions égales, NRA n’ayant pas été réglé.
 - Le verdict est marqué « dépendant de la fonction de score » : la classification propre de COBWEB donne 0,116 ± 0,077.
 
-![G3 Comparaison des méthodes](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g3_yontem_karsilastirma.png)
+![G3 Comparaison des méthodes](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
 
-*G3 : source `results/karsilastirma/sinama/ozet.json` ; graines de test 9000–9009 (légendes en turc).*
+*G3 : source `results/comparison/sinama/ozet.json` ; graines de test 9000–9009 (légendes en turc).*
 
 ### 3.3 Les chiffres d’exactitude dépendent de la règle d’association
 
@@ -161,9 +161,9 @@ Toutes les exactitudes ont été mesurées avec une règle de majorité qui asso
 
 Sur l’ensemble de développement : avec nom 0,276 → 0,885 ; sans nom 0,276 → 0,234.
 
-![G4 Comparaison des versions](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g4_surum_karsilastirma.png)
+![G4 Comparaison des versions](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
 
-*G4 : source `iyilestirme_onerisi/olc_sinama.json` ; une exécution ; 0.1.0 ne peut pas utiliser le nom, sa valeur dans la colonne « avec nom » est donc celle sans nom (légendes en turc).*
+*G4 : source `experiments/v02-measurements/olc_sinama.json` ; une exécution ; 0.1.0 ne peut pas utiliser le nom, sa valeur dans la colonne « avec nom » est donc celle sans nom (légendes en turc).*
 
 **Comment le lire :** l’essentiel du saut 0,33 → 0,88 vient de l’utilisation d’une information que 0.1.0 ne pouvait pas exploiter (le nom). Ce n’est **pas** « mieux apprendre dans les mêmes conditions » ; dans les mêmes conditions (sans nom), 0.2 est légèrement moins bon. Le rejet des objets non appris est faible dans les deux versions.
 
@@ -199,7 +199,7 @@ Vrai œil (8766), réglage 0.2, apprentissage avec nom ; 12 objets appris, 72 ap
 | Objets non appris : pas sûr | 0 | 3 |
 | Objets non appris : « je ne reconnais pas » (comportement correct) | 6 | 5 |
 
-![G5 Expérience avec une vraie caméra](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g5_gercek_kamera.png)
+![G5 Expérience avec une vraie caméra](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
 
 *G5 : une seule session ; au moins une erreur de placement soupçonnée ; faible puissance statistique (légendes en turc).*
 

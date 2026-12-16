@@ -8,7 +8,7 @@
 
 ‏NRA اليوم نموذج أولي بحثي يعمل، لا منتج. تقيّم حزمة تقييم الإدارة مستوى جاهزيته التقنية بـ **TRL 3** (إثبات المفهوم تحليليًا وتجريبيًا): تعمل المكوّنات معًا في بيئة المختبر لكنها لم تُتحقَّق في البيئة ذات الصلة؛ ويقترب عرض الكاميرا من TRL 4 لوظيفة واحدة ضيّقة. وحكم التقييم: يستحق NRA استثمار تحقّق محدودًا بمعايير مكتوبة مسبقًا، لكن الدليل المقارن اللازم لاستثمار أكبر غير موجود.
 
-المعرّفات بين قوسين معقوفين (مثل [D-05]) هي بنود الأدلة في الملف [`reports/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md). النسخة الكاملة في الصفحتين الإنجليزيتين [Results and Evaluation](EN-Results-and-Evaluation) و[Status and Limitations](EN-Status-and-Limitations)، وطريقة إعادة الإنتاج في [Reproducing Experiments](EN-Reproducing-Experiments) (بالإنجليزية).
+المعرّفات بين قوسين معقوفين (مثل [D-05]) هي بنود الأدلة في الملف [`docs/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EVIDENCE_REGISTER.md). النسخة الكاملة في الصفحتين الإنجليزيتين [Results and Evaluation](EN-Results-and-Evaluation) و[Status and Limitations](EN-Status-and-Limitations)، وطريقة إعادة الإنتاج في [Reproducing Experiments](EN-Reproducing-Experiments) (بالإنجليزية).
 
 ## 0. قواعد القراءة
 
@@ -23,7 +23,7 @@
 
 ## 1. محاكاة v0.1
 
-المصدر: `docs/tr/NRA_v0.1_Simulasyon_Raporu.md`؛ المخرجات الخام `results/run_full/`. المواصفة 0.1.0 والمعاملات مجمَّدة؛ لم يُضبط أي معامل في عوالم الاختبار.
+المصدر: `docs/reports/v0.1-simulation-report.tr.md`؛ المخرجات الخام `results/run_full/`. المواصفة 0.1.0 والمعاملات مجمَّدة؛ لم يُضبط أي معامل في عوالم الاختبار.
 
 ### 1.1 الدقة: النتيجة نفسها التي يعطيها البحث الشامل [D-01]
 
@@ -53,7 +53,7 @@
 - البروتوكول نفسه مع الحدّ الأقصى الحقيقي للشبكة الفرعية (حدّ «العرّاف») كان سيعطي α ≈ 0.32. ووفق التقرير فعنق الزجاجة ليس البروتوكول بل رخاوة الغلاف الصندوقي.
 - **الفرع التجريبي** (غلاف دالّي مجزّأ، الفرع الأفضل أولًا؛ البند 14.12 في مسودة 0.2، بانتظار الموافقة): عند 10,000 مفهوم تنخفض الزيارات من 640 إلى **131** والأسّ من 0.94 إلى 0.74؛ والثمن ذاكرة غلاف أكبر بـ 16.5 مرة لكل مدخل.
 
-![G2/G7 عدد المفاهيم وكلفة الاستعلام](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g2_g7_kavram_sorgu_maliyeti.png)
+![G2/G7 عدد المفاهيم وكلفة الاستعلام](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
 
 *‏G2/G7: رسوم مبنية؛ المصدر `results/run_full/constructed_*.json` (تسميات الشكل بالتركية).*
 
@@ -85,7 +85,7 @@
 
 ## 2. المقارنة مع COBWEB/CLASSIT وHNSW
 
-المصدر: `docs/tr/NRA_Karsilastirma_Raporu.md`؛ الأرقام الخام `results/karsilastirma/sinama/ozet.json`؛ البروتوكول `karsilastirma/PROTOKOL.md`.
+المصدر: `docs/reports/comparison-report.tr.md`؛ الأرقام الخام `results/comparison/sinama/ozet.json`؛ البروتوكول `src/comparison/PROTOKOL.md`.
 
 **البروتوكول:** خطوط الأساس هي COBWEB/CLASSIT (تسلسل هرمي تزايدي للمفاهيم)، وHNSW (بحث تقريبي عن أقرب جار)، والجمع بينهما. كُتب خطّا الأساس لهذا العمل وتُحقِّق منهما تقاطعيًا قبل التشغيل بمكتبات جاهزة (مع `cutoff = 0` بنى COBWEB الشجرة نفسها تمامًا التي بناها `concept_formation` ‏0.3.9؛ وأعطى HNSW نتائج بمستوى faiss ‏1.16.0). بذور التطوير 1000–1003؛ وبذور الاختبار 9000–9009 **في استخدامها الأول والوحيد**. جُمِّدت الخيارات في 16 نوفمبر 2026 الساعة 16:50:12، ولم يُغيَّر أي إعداد بعد الاختبار ولم يُعَد أي تشغيل بعد رؤية النتائج. **لم يُضبط أي معامل في NRA.** العتبات مكتوبة مسبقًا: ± 0.05 في الدقة؛ 0.80 و1.25 في نسبة الكلفة؛ ± 0.10 في أسّ النمو. الشروط متساوية: المصادفات نفسها بالترتيب نفسه والمُقيِّم نفسه؛ وفي التعلّم قراءتان: **K1** عدد مفاهيم متساوٍ، و**K2** ذاكرة متساوية.
 
@@ -98,9 +98,9 @@
 | 100 فئة، 10,000 مصادفة | **0.424 ± 0.045** (86 مفهومًا) | 0.543 ± 0.037 | 0.639 ± 0.031 (1,678 مفهومًا) | 0.515 ± 0.036 | **‏NRA أسوأ** |
 | 1,000 فئة، 40,000 مصادفة | **0.069 ± 0.016** (122 مفهومًا) | 0.115 ± 0.023 | 0.063 ± 0.076 (557 مفهومًا) | 0.497 ± 0.018 | **متعادل** (انظر التحذير) |
 
-![G3 مقارنة الطرائق](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g3_yontem_karsilastirma.png)
+![G3 مقارنة الطرائق](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
 
-*‏G3: المصدر `results/karsilastirma/sinama/ozet.json`؛ بذور الاختبار 9000–9009 (تسميات الشكل بالتركية).*
+*‏G3: المصدر `results/comparison/sinama/ozet.json`؛ بذور الاختبار 9000–9009 (تسميات الشكل بالتركية).*
 
 **وسم «متعادل» عند 1,000 فئة لا يعني التكافؤ:**
 
@@ -142,7 +142,7 @@
 | غير المسمّى: «أتعرّف عليه» خاطئ على جسم جديد | 0.889 | 0.944 |
 | زمن الملاحظة، المتوسط / الأطول (مسمّى) | 3 ms / 38 ms | 18 ms / 155 ms |
 
-![G4 مقارنة الإصدارات](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g4_surum_karsilastirma.png)
+![G4 مقارنة الإصدارات](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
 
 *‏G4: تشغيل واحد؛ لا يستطيع 0.1.0 استخدام الاسم، فقيمته في عمود «المسمّى» مساوية لغير المسمّى (تسميات الشكل بالتركية).*
 
@@ -176,7 +176,7 @@
 | الأجسام غير المعلَّمة: لست متأكدًا | 0 | 3 |
 | الأجسام غير المعلَّمة: لا أتعرّف عليه (السلوك الصحيح) | 6 | 5 |
 
-![G5 تجربة الكاميرا الحقيقية](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g5_gercek_kamera.png)
+![G5 تجربة الكاميرا الحقيقية](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
 
 *‏G5: جلسة واحدة؛ يُشتبه في خطأ واحد على الأقل في وضع الأجسام؛ القوة الإحصائية منخفضة (تسميات الشكل بالتركية).*
 

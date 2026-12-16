@@ -6,7 +6,7 @@
 
 NRA 目前是可运行的研究原型，而不是产品。管理评估包将其技术就绪度评为 **TRL 3**（概念经分析与实验证明）：组件在实验室环境中协同工作，但尚未在相关环境中验证；摄像头演示就单一狭窄功能而言接近 TRL 4。评估的结论是：NRA 值得一次范围有限、标准事先写定的验证投入，但更大投资所需的比较证据尚不存在。
 
-方括号中的编号（如 [D-05]）是 [`reports/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) 中的证据条目。完整版本见英文页面 [Results and Evaluation](EN-Results-and-Evaluation) 与 [Status and Limitations](EN-Status-and-Limitations)；复现方法见 [Reproducing Experiments](EN-Reproducing-Experiments)（英文）。
+方括号中的编号（如 [D-05]）是 [`docs/management-review/NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EVIDENCE_REGISTER.md) 中的证据条目。完整版本见英文页面 [Results and Evaluation](EN-Results-and-Evaluation) 与 [Status and Limitations](EN-Status-and-Limitations)；复现方法见 [Reproducing Experiments](EN-Reproducing-Experiments)（英文）。
 
 ## 0. 阅读规则
 
@@ -21,7 +21,7 @@ NRA 目前是可运行的研究原型，而不是产品。管理评估包将其�
 
 ## 1. v0.1 模拟
 
-来源：`docs/tr/NRA_v0.1_Simulasyon_Raporu.md`；原始输出 `results/run_full/`。规范 0.1.0，参数冻结；在测试世界中没有调过任何参数。
+来源：`docs/reports/v0.1-simulation-report.tr.md`；原始输出 `results/run_full/`。规范 0.1.0，参数冻结；在测试世界中没有调过任何参数。
 
 ### 1.1 精确性：与穷举搜索结果相同 [D-01]
 
@@ -51,7 +51,7 @@ NRA 目前是可运行的研究原型，而不是产品。管理评估包将其�
 - 同一协议若用真实子网最大值（神谕上界）可得 α ≈ 0.32。报告认为瓶颈不在协议，而在盒式包络过于宽松。
 - **实验分支**（分段函数式包络，最佳分支优先；0.2 草案 14.12，待批准）：10,000 个概念时访问量从 640 降至 **131**，指数从 0.94 降至 0.74；代价是每条目 16.5 倍的包络内存。
 
-![G2/G7 概念数与查询开销](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g2_g7_kavram_sorgu_maliyeti.png)
+![G2/G7 概念数与查询开销](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
 
 *G2/G7：构建的图；来源 `results/run_full/constructed_*.json`（图中标注为土耳其语）。*
 
@@ -83,7 +83,7 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 
 ## 2. 与 COBWEB/CLASSIT 和 HNSW 的比较
 
-来源：`docs/tr/NRA_Karsilastirma_Raporu.md`；原始数字 `results/karsilastirma/sinama/ozet.json`；协议 `karsilastirma/PROTOKOL.md`。
+来源：`docs/reports/comparison-report.tr.md`；原始数字 `results/comparison/sinama/ozet.json`；协议 `src/comparison/PROTOKOL.md`。
 
 **协议：** 基线为 COBWEB/CLASSIT（增量概念层级）、HNSW（近似最近邻搜索）以及二者组合。两个基线为本项目编写，并在运行前与现成库交叉核查（`cutoff = 0` 时 COBWEB 与 `concept_formation` 0.3.9 建出完全相同的树；HNSW 与 faiss 1.16.0 结果相当）。开发种子 1000–1003；测试种子 9000–9009，**首次且唯一一次使用**。选择于 2026 年 11 月 16 日 16:50:12 冻结，之后未改任何设置，也没有看结果后重跑。**NRA 没有调任何参数。** 阈值事先写定：准确率 ± 0.05；开销比 0.80 与 1.25；增长指数 ± 0.10。条件相同：相同遭遇、相同顺序、相同评分器；学习比较有两种读法：**K1** 概念数相同，**K2** 内存相同。
 
@@ -96,9 +96,9 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 | 100 类别，10,000 次遭遇 | **0.424 ± 0.045**（86 概念） | 0.543 ± 0.037 | 0.639 ± 0.031（1,678 概念） | 0.515 ± 0.036 | **NRA 更差** |
 | 1,000 类别，40,000 次遭遇 | **0.069 ± 0.016**（122 概念） | 0.115 ± 0.023 | 0.063 ± 0.076（557 概念） | 0.497 ± 0.018 | **相当**（见警示） |
 
-![G3 方法比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g3_yontem_karsilastirma.png)
+![G3 方法比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
 
-*G3：来源 `results/karsilastirma/sinama/ozet.json`；测试种子 9000–9009（图中标注为土耳其语）。*
+*G3：来源 `results/comparison/sinama/ozet.json`；测试种子 9000–9009（图中标注为土耳其语）。*
 
 **1,000 类别中的“相当”并不表示等价：**
 
@@ -140,7 +140,7 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 | 无命名：对新物体误报“认识” | 0.889 | 0.944 |
 | 观测耗时，平均 / 最长（命名） | 3 ms / 38 ms | 18 ms / 155 ms |
 
-![G4 版本比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g4_surum_karsilastirma.png)
+![G4 版本比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
 
 *G4：单次运行；0.1.0 无法使用名称，“命名”列中的 0.1.0 值与无命名相同（图中标注为土耳其语）。*
 
@@ -174,7 +174,7 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 | 未教物体：不确定 | 0 | 3 |
 | 未教物体：不认识（正确行为） | 6 | 5 |
 
-![G5 真实摄像头实验](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/reports/management-review/grafikler/g5_gercek_kamera.png)
+![G5 真实摄像头实验](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
 
 *G5：单次会话；物体摆放至少疑有一处错误；统计效力低（图中标注为土耳其语）。*
 

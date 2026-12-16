@@ -4,7 +4,7 @@
 
 # المعمارية: نقل منطق التوجيه إلى التعلّم
 
-تشرح هذه الصفحة بمستوى المرجع كيف تعمل NRA (Neural Routing Architecture، معمارية التوجيه العصبي): مبدأ «المفهوم = عقدة»، والتراسل مع الجيران فقط، والتوجيه بحسب المحتوى، والغلاف والحدّ الأعلى الآمن، والتقليم دون تفويت المفهوم الصحيح، وعتبة التعرّف والإجابة «لا أتعرّف على هذا»، والتعلّم بسرعتين (تحديث الإحصاءات، وولادة المفهوم المرشّح واختباره وتثبيته). يستند العرض الأساسي إلى القسم 4 من المقالة، والتعاريف الدقيقة إلى المواصفة المجمّدة (`docs/tr/NRA_v0.1_Sozlesme.md`، الإصدار 0.1.0) وإلى الشيفرة في الحزمة `nra/`. ‏NRA نموذج أولي بحثي (TRL 3)؛ يعمل جزء التوجيه بشكل صحيح في الاختبارات، لكن لم يُثبت أنه أفضل من الطرائق الراسخة.
+تشرح هذه الصفحة بمستوى المرجع كيف تعمل NRA (Neural Routing Architecture، معمارية التوجيه العصبي): مبدأ «المفهوم = عقدة»، والتراسل مع الجيران فقط، والتوجيه بحسب المحتوى، والغلاف والحدّ الأعلى الآمن، والتقليم دون تفويت المفهوم الصحيح، وعتبة التعرّف والإجابة «لا أتعرّف على هذا»، والتعلّم بسرعتين (تحديث الإحصاءات، وولادة المفهوم المرشّح واختباره وتثبيته). يستند العرض الأساسي إلى القسم 4 من المقالة، والتعاريف الدقيقة إلى المواصفة المجمّدة (`docs/spec/nra-v0.1-specification.tr.md`، الإصدار 0.1.0) وإلى الشيفرة في الحزمة `src/nra/`. ‏NRA نموذج أولي بحثي (TRL 3)؛ يعمل جزء التوجيه بشكل صحيح في الاختبارات، لكن لم يُثبت أنه أفضل من الطرائق الراسخة.
 
 ## 1. نظرة عامة
 
@@ -15,7 +15,7 @@
 - تدخل الملاحظة (مثل الخصائص العددية لجسم ملتقَط بالكاميرا) إلى الشبكة و**تتقدّم قفزةً قفزةً** كالحزمة باحثةً عن المفهوم الذي تنتمي إليه.
 - الفرق عن حزمة الشبكة: **ليس لرسالة التعرّف عنوان وجهة؛ إنها تُوجَّه بحسب محتواها.**
 
-![الشكل 6: التعرّف في NRA — الفرع الذي يقع حدّه الأعلى دون عتبة التعرّف لا يُفتح. الأرقام توضيحية.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
+![الشكل 6: التعرّف في NRA — الفرع الذي يقع حدّه الأعلى دون عتبة التعرّف لا يُفتح. الأرقام توضيحية.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
 
 *الشكل 6: التعرّف في NRA — الفرع الذي يقع حدّه الأعلى دون عتبة التعرّف لا يُفتح. الأرقام توضيحية (تسميات الشكل بالتركية).*
 
@@ -249,7 +249,7 @@ flowchart TD
 | متى | في كل مصادفة، بعد انتهاء الاستعلام | في خطوة مستقلة؛ تُطلقها العدّادات |
 | ما الذي يتغيّر | عدّادات العقد المعنية وأغلفتها | بنية الرسم: الولادة، الدمج، بناء `INDEX`، الترقية |
 | المقياس | — | متوسط الكسب اللوغاريتمي التنبّؤي لكل مصادفة `G` |
-| الشيفرة | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py)، [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py)، [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py)، [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) |
+| الشيفرة | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py)، [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py)، [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py)، [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) |
 
 ### 12.1 التعلّم السريع: قاعدة المناطق الثلاث
 
@@ -308,11 +308,11 @@ G < δ_birleş               → merged structure preferred
 
 ### 12.5 التسمية في عرض الكاميرا
 
-وفقًا للمقالة، في النمط الذي يعلّم فيه المستخدم بإعطاء الجسم اسمًا ترتفع الدقة في الاختبار الاصطناعي من 33% إلى 88%؛ أمّا التعلّم الذاتي دون تسمية فما يزال ضعيفًا. تأتي ميزة التسمية مع امتدادات 0.2 المضافة فوق مواصفة 0.1.0 (انظر `docs/tr/NRA_Iyilestirme_Onerisi.md` و[`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py)؛ وحين تكون الأعلام مغلقة يكون السلوك هو سلوك 0.1.0).
+وفقًا للمقالة، في النمط الذي يعلّم فيه المستخدم بإعطاء الجسم اسمًا ترتفع الدقة في الاختبار الاصطناعي من 33% إلى 88%؛ أمّا التعلّم الذاتي دون تسمية فما يزال ضعيفًا. تأتي ميزة التسمية مع امتدادات 0.2 المضافة فوق مواصفة 0.1.0 (انظر `docs/reports/v0.2-improvement-proposal.tr.md` و[`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py)؛ وحين تكون الأعلام مغلقة يكون السلوك هو سلوك 0.1.0).
 
 ## 13. الثوابت
 
-في المواصفة 15 ثابتًا، يقابل كلًّا منها فحصٌ آلي في المحاكاة ([`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py)، `tests/test_invariants.py`). أكثرها تعريفًا للمعمارية:
+في المواصفة 15 ثابتًا، يقابل كلًّا منها فحصٌ آلي في المحاكاة ([`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py)، `tests/test_invariants.py`). أكثرها تعريفًا للمعمارية:
 
 | الرقم | الثابت |
 |---|---|
@@ -328,7 +328,7 @@ G < δ_birleş               → merged structure preferred
 
 ## 14. المعاملات
 
-القيم الافتراضية في الصنف `Params` داخل `nra/config.py`. اختيرت هذه القيم **في عوالم التطوير فقط** وجُمِّدت قبل الاختبار؛ ويغيّر عرض الكاميرا بعضها بإعداداته الخاصة.
+القيم الافتراضية في الصنف `Params` داخل `src/nra/config.py`. اختيرت هذه القيم **في عوالم التطوير فقط** وجُمِّدت قبل الاختبار؛ ويغيّر عرض الكاميرا بعضها بإعداداته الخاصة.
 
 | المعامل (المواصفة / الشيفرة) | وظيفته | الافتراضي |
 |---|---|---|
@@ -345,32 +345,32 @@ G < δ_birleş               → merged structure preferred
 | `candidate_quota` | عدد المرشّحين المختبَرين في آن واحد | 8 |
 | `episode_capacity` | خانات الأحداث لكل مفهوم | 20 |
 
-## 15. خريطة الشيفرة (`nra/`)
+## 15. خريطة الشيفرة (`src/nra/`)
 
 | الوحدة | وظيفتها | المواصفة |
 |---|---|---|
-| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py) | العقد (`ConceptNode`، `IndexNode`، `EntryNode`، `Background`)، عدّادات الروابط، الحالة؛ تُحيل العقد بعضها إلى بعض بالهوية فقط | §3–4 |
-| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/ids.py) | تخصيص الهويات وسجلّها (`MERGED_INTO`، `RETIRED`، `PROMOTED_TO`) | §3.2 |
-| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/schema.py) | مخطط الخصائص وسجل المصادفة | §2 |
-| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py) | الإحصاءات الكافية: العدد، المجموع، مجموع المربعات (عدّادات صحيحة) | §3.3، §8.2 |
-| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py) | النموذج الاحتمالي والدليل (Student-t، Beta-Bernoulli، قبْلي الولادة) | §5 |
-| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/messages.py) | ترويسة الرسالة وعدّادات الكلفة | §6 |
-| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py) | الغلاف وحساب الحدّ الأعلى الآمن | §7.2 |
-| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py) | جداول التوجيه، بناء `INDEX`، نشر الأغلفة | §7.2، §8.4، §9.4 |
-| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recognition.py) | استعلام التعرّف بالتراسل (`run_query`، `recognize`) والبحث الشامل للمقارنة (`exhaustive`) | §6–7 |
-| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/selection.py) | اختيار النتيجة وحالات الاستعلام؛ ويُطبَّق الاختيار نفسه على البحث الشامل | §7.5، §8.2 |
-| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | التعلّم السريع: قاعدة المناطق الثلاث، العدّ مرة واحدة، تحديث العدّادات | §8 |
-| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py) | الولادة والانقسام: المجمّع ← مرشّح ← فترة تجريبية ← تفعيل/تقاعد | §9.2 |
-| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py) | الدمج | §9.3 |
-| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py) | ترقية `INDEX` إلى مفهوم | §9.5 |
-| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/structure.py) | أدوات مساعدة مشتركة للتغييرات البنيوية | §8–9 |
-| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py) | العيّنة النشطة (الخزّان)، مخزن الأدلة المحمية، ذاكرة الأحداث | §10، §11.3 |
-| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recall.py) | استدعاء الترابطات والأحداث | §11 |
-| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py) | فحوص الثوابت | §12 |
-| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/config.py) | المعاملات، القواعد المعتمدة، خيارات التنفيذ، أعلام 0.2 | §13، §17 |
-| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) | النظام كاملًا: تعرّف + تعلّم سريع + تثبيت + استدعاء؛ تُطبَّق التغييرات البنيوية على نسخة مرحلية | — |
-| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py) | مقترحات 0.2 (تُفعَّل بأعلام) | مسودة v0.2 |
-| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/world.py)، [`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/harness.py)، [`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/experiments.py)، [`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/metrics.py)، [`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/report.py) | العالم الاصطناعي، إطار التجارب، التجارب، القياسات وجداول التقارير | §15 |
+| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py) | العقد (`ConceptNode`، `IndexNode`، `EntryNode`، `Background`)، عدّادات الروابط، الحالة؛ تُحيل العقد بعضها إلى بعض بالهوية فقط | §3–4 |
+| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/ids.py) | تخصيص الهويات وسجلّها (`MERGED_INTO`، `RETIRED`، `PROMOTED_TO`) | §3.2 |
+| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/schema.py) | مخطط الخصائص وسجل المصادفة | §2 |
+| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py) | الإحصاءات الكافية: العدد، المجموع، مجموع المربعات (عدّادات صحيحة) | §3.3، §8.2 |
+| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py) | النموذج الاحتمالي والدليل (Student-t، Beta-Bernoulli، قبْلي الولادة) | §5 |
+| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/messages.py) | ترويسة الرسالة وعدّادات الكلفة | §6 |
+| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py) | الغلاف وحساب الحدّ الأعلى الآمن | §7.2 |
+| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py) | جداول التوجيه، بناء `INDEX`، نشر الأغلفة | §7.2، §8.4، §9.4 |
+| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recognition.py) | استعلام التعرّف بالتراسل (`run_query`، `recognize`) والبحث الشامل للمقارنة (`exhaustive`) | §6–7 |
+| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/selection.py) | اختيار النتيجة وحالات الاستعلام؛ ويُطبَّق الاختيار نفسه على البحث الشامل | §7.5، §8.2 |
+| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | التعلّم السريع: قاعدة المناطق الثلاث، العدّ مرة واحدة، تحديث العدّادات | §8 |
+| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py) | الولادة والانقسام: المجمّع ← مرشّح ← فترة تجريبية ← تفعيل/تقاعد | §9.2 |
+| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py) | الدمج | §9.3 |
+| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py) | ترقية `INDEX` إلى مفهوم | §9.5 |
+| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/structure.py) | أدوات مساعدة مشتركة للتغييرات البنيوية | §8–9 |
+| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py) | العيّنة النشطة (الخزّان)، مخزن الأدلة المحمية، ذاكرة الأحداث | §10، §11.3 |
+| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recall.py) | استدعاء الترابطات والأحداث | §11 |
+| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py) | فحوص الثوابت | §12 |
+| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/config.py) | المعاملات، القواعد المعتمدة، خيارات التنفيذ، أعلام 0.2 | §13، §17 |
+| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) | النظام كاملًا: تعرّف + تعلّم سريع + تثبيت + استدعاء؛ تُطبَّق التغييرات البنيوية على نسخة مرحلية | — |
+| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py) | مقترحات 0.2 (تُفعَّل بأعلام) | مسودة v0.2 |
+| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/world.py)، [`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/harness.py)، [`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/experiments.py)، [`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/metrics.py)، [`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/report.py) | العالم الاصطناعي، إطار التجارب، التجارب، القياسات وجداول التقارير | §15 |
 
 دليل الشيفرة المفصّل في الصفحة الإنجليزية [Code Guide](EN-Code-Guide).
 
@@ -378,7 +378,7 @@ G < δ_birleş               → merged structure preferred
 
 (التفاصيل في [النتائج والقيود](AR-Results-and-Limitations).)
 
-![الشكل 10: متوسط عدد العقد المُزارة لكل استعلام في شبكة مبنية مسبقًا من 10,000 مفهوم.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
+![الشكل 10: متوسط عدد العقد المُزارة لكل استعلام في شبكة مبنية مسبقًا من 10,000 مفهوم.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
 
 *الشكل 10: متوسط عدد العقد المُزارة لكل استعلام في شبكة مبنية مسبقًا من 10,000 مفهوم (تسميات الشكل بالتركية).*
 

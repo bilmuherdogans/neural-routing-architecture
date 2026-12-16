@@ -2,7 +2,7 @@
 
 # はじめに
 
-このページでは、NRA リポジトリのインストール、ResNet-50 の重みのダウンロード、テストの実行、カメラデモの起動、最初の教示までを説明します。リポジトリは研究用プロトタイプ（TRL 3）です。依存関係は `requirements.txt`（コア）と `requirements-demo.txt`（カメラデモ）にあり、`pyproject.toml` も継続的インテグレーションもありません。コードはリポジトリのルートから実行します。一部のファイルは意図的に配布されていません（末尾の「リポジトリに含まれないファイル」を参照）。
+このページでは、NRA リポジトリのインストール、ResNet-50 の重みのダウンロード、テストの実行、カメラデモの起動、最初の教示までを説明します。リポジトリは研究用プロトタイプ（TRL 3）です。依存関係は `requirements.txt`（コア）と `requirements-demo.txt`（カメラデモ）にあり、コードは `src/` にあり、`pyproject.toml` によってパッケージとしてインストールします。継続的インテグレーションはありません。一部のファイルは意図的に配布されていません（末尾の「リポジトリに含まれないファイル」を参照）。
 
 デモの画面はトルコ語です。以下でボタンや項目に触れるときは、トルコ語の原文を先に示し、括弧内に日本語訳を添えます。英語版の完全なデモガイドは [Webcam Demo Guide](EN-Webcam-Demo-Guide)（英語）、インストールとテストの詳細は [Installation and Testing](EN-Installation-and-Testing)（英語）にあります。
 
@@ -11,14 +11,14 @@
 | コンポーネント | 用途 | 備考 |
 |---|---|---|
 | Python 3.11 以上 | すべて | Python 3.13 で開発・テスト。本ページのコマンドは Python 3.13.7 で確認 |
-| `numpy`、`scipy` | `nra/` コア、比較用ベースライン、デモのコア | 必須 |
-| `pytest` | `tests/` と `karsilastirma/sinamalar/` | テスト用 |
+| `numpy`、`scipy` | `src/nra/` コア、比較用ベースライン、デモのコア | 必須 |
+| `pytest` | `tests/` と `src/comparison/tests/` | テスト用 |
 | `matplotlib` | 図や論文の生成スクリプト | 図の生成時のみ |
-| `torch`、`torchvision`、`Pillow` | ResNet-50 の目（`demo_webcam/goz.py`、`goz_server.py`、ポート 8766）と画像を生成する測定スクリプト | 「目」のデモのみ。CPU 版で十分（試行時は `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
+| `torch`、`torchvision`、`Pillow` | ResNet-50 の目（`apps/webcam-demo/goz.py`、`goz_server.py`、ポート 8766）と画像を生成する測定スクリプト | 「目」のデモのみ。CPU 版で十分（試行時は `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
 | `resnet50-0676ba61.pth` | ResNet-50 の重み | リポジトリにはない。ダウンロード手順は下記 |
-| `concept_formation==0.3.9`、`faiss-cpu==1.16.0` | 比較用ベースラインのクロスチェックのみ（`karsilastirma/capraz/`） | 任意。`karsilastirma/_paketler/` にインストール |
+| `concept_formation==0.3.9`、`faiss-cpu==1.16.0` | 比較用ベースラインのクロスチェックのみ（`src/comparison/crosscheck/`） | 任意。`src/comparison/_vendor/` にインストール |
 
-8 特徴の旧デモ（`demo_webcam/server.py`、ポート 8765）は外部依存を必要としません。標準ライブラリ、numpy、scipy、リポジトリ内の `nra` パッケージで足ります。
+8 特徴の旧デモ（`apps/webcam-demo/server.py`、ポート 8765）は外部依存を必要としません。標準ライブラリ、numpy、scipy、リポジトリ内の `nra` パッケージで足ります。
 
 ## 2. インストール
 
@@ -31,6 +31,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Yalnızca ResNet-50 gözlü düzenek için:
 python -m pip install -r requirements-demo.txt
 ```
@@ -44,13 +45,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -e .
 # Yalnızca ResNet-50 gözlü düzenek için:
 python -m pip install -r requirements-demo.txt
 ```
 
 （コード中のトルコ語コメントは「ResNet-50 の目を使うデモの場合のみ」という意味です。）
 
-パッケージとしてはインストールしません。`nra` と `karsilastirma` はリポジトリのルートからインポートされます。コマンドはリポジトリのルートで実行してください（`python -m nra.…`、`python -m pytest tests`）。
+コードは `src/`（`src/nra/`、`src/comparison/`）にあります。`python -m pip install -e .` で両パッケージを編集可能モードでインストールすると、`python -m nra.…` と `python -m comparison.…` が使えます。`results/…` などの出力先が正しくなるよう、コマンドはリポジトリのルートで実行してください。`python -m pytest` はコアのテスト（`tests/`）と比較のテスト（`src/comparison/tests/`）を実行します。
 
 Windows のコンソールでトルコ語の文字を出力するときにコードページのエラーが出る場合は、出力を UTF-8 にしてください：
 
@@ -62,36 +64,36 @@ $env:PYTHONIOENCODING = "utf-8"
 export PYTHONIOENCODING=utf-8
 ```
 
-比較実験は `PYTHONDONTWRITEBYTECODE=1` で実行されています（`nra/__pycache__` に書き込まないため）。同じ条件にしたい場合はこの環境変数も設定してください。
+比較実験は `PYTHONDONTWRITEBYTECODE=1` で実行されています（`src/nra/__pycache__` に書き込まないため）。同じ条件にしたい場合はこの環境変数も設定してください。
 
 ### ResNet-50 の重みのダウンロード
 
-「目」のデモは、重みが `demo_webcam/goz_modeli/resnet50-0676ba61.pth` にあることを前提とします。このファイルは torchvision の ResNet-50 の重みです（約 97.8 MB、入手元 `download.pytorch.org`）。`goz.py` はこれを `torch.load(..., weights_only=True)` で読み込むだけで、ResNet を再学習しません。
+「目」のデモは、重みが `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` にあることを前提とします。このファイルは torchvision の ResNet-50 の重みです（約 97.8 MB、入手元 `download.pytorch.org`）。`goz.py` はこれを `torch.load(..., weights_only=True)` で読み込むだけで、ResNet を再学習しません。
 
 PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force demo_webcam\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile demo_webcam\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash demo_webcam\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash：
 
 ```bash
-mkdir -p demo_webcam/goz_modeli
-curl -L -o demo_webcam/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum demo_webcam/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/goz_modeli
+curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
 ```
 
-torchvision は SHA-256 ダイジェストの先頭 8 文字をファイル名に入れています。ダウンロードしたファイルのダイジェストは `0676ba61` で始まるはずです。較正ファイル `demo_webcam/goz_kalibrasyon_v1.npz`（64×2048 の射影、中心、尺度）はリポジトリにあります。これは実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されたものです。
+torchvision は SHA-256 ダイジェストの先頭 8 文字をファイル名に入れています。ダウンロードしたファイルのダイジェストは `0676ba61` で始まるはずです。較正ファイル `apps/webcam-demo/goz_kalibrasyon_v1.npz`（64×2048 の射影、中心、尺度）はリポジトリにあります。これは実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されたものです。
 
 ### 任意：クロスチェック用パッケージ
 
 ```bash
-python -m pip install --target karsilastirma/_paketler --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python karsilastirma/capraz/capraz_cobweb.py
-python karsilastirma/capraz/capraz_hnsw.py
+python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
+python src/comparison/crosscheck/capraz_cobweb.py
+python src/comparison/crosscheck/capraz_hnsw.py
 ```
 
 この 2 つの既製パッケージは、プロジェクト内で書かれた COBWEB/CLASSIT と HNSW のベースラインが弱く作られていないことを確かめるためだけに使います。実験の数値はプロジェクト自身のコードから得られています。
@@ -111,7 +113,7 @@ python -m pytest tests
 ### 比較用ベースラインの単体テスト
 
 ```bash
-python -m pytest karsilastirma/sinamalar -q
+python -m pytest src/comparison/tests -q
 ```
 
 22 個のテスト（COBWEB/CLASSIT、HNSW、変換器、共通の採点器。シード 810–829）。執筆時は `22 passed`、約 20 秒でした。
@@ -119,7 +121,7 @@ python -m pytest karsilastirma/sinamalar -q
 ### カメラデモのテスト
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python -m unittest test_learning test_api
 ```
 
@@ -135,7 +137,7 @@ OK (skipped=5)
 ## 4. カメラデモの起動
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python goz_server.py      # ResNet-50 gözü: http://localhost:8766
 python server.py          # sekiz özellikli eski düzenek: http://localhost:8765
 ```
@@ -144,16 +146,16 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 | | 8 個の数値の目 | 本物の目（推奨） |
 |---|---|---|
-| サーバ | `demo_webcam/server.py` | `demo_webcam/goz_server.py` |
+| サーバ | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
 | アドレス | `http://localhost:8765` | `http://localhost:8766` |
 | ページ | `index.html` | `goz.html` |
 | 目 | ブラウザが物体を 8 個の数値（色、明るさ、大きさ、縦横比、充填度、エッジ密度、色の多様さ）にまとめる | ResNet-50 が切り出し画像を 2048 個の数値にし、デモが 64 個に減らす |
 | 答えを出すのは | NRA | 画面の主な答えは**サンプル記憶**が出す。NRA 自身の答えは `[NRA: …]` という注記として横に表示 |
-| 記憶ファイル | `demo_webcam/durum.pkl` | `demo_webcam/goz_durum.pkl` |
+| 記憶ファイル | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
 | 同時に検証する候補 | 最大 8 | 最大 64 |
 | 実験モード | なし | あり |
 
-- Windows では `demo_webcam\baslat.cmd` をダブルクリックすると「目」のサーバが起動します（`python goz_server.py` を実行）。
+- Windows では `apps/webcam-demo\baslat.cmd` をダブルクリックすると「目」のサーバが起動します（`python goz_server.py` を実行）。
 - 2 つのサーバは互いに独立しており、一方で教えたことはもう一方にはありません。ポートが異なるので同時に動かせます。
 - サーバにはこのコンピュータからしかアクセスできません（`127.0.0.1` / `::1`）。ポートは環境変数 `PORT` で変更できます。
 - サーバが準備完了を表示してからブラウザでアドレスを開いてください。本物の目はモデルの読み込みに数秒かかります。サーバのウィンドウは閉じないでください。HTML ファイルを直接（ダブルクリックで）開かず、常に `localhost` のアドレスを使ってください。コードを変更したら `Ctrl+C` でサーバを止めて再起動し、ページを再読み込みします。
@@ -216,23 +218,23 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 - カメラ画像は**あなたのコンピュータから出ません**。インターネットへは何も送られず、サーバには `localhost` 経由でしかアクセスできません。
 - 本物の目では、モデルに渡す 224×224 の画像片はディスクに書き込まれません。
-- ディスクに書き込まれるもの：記憶ファイル（数値）、概念画像（小さな切り出し画像）、8766 での生の特徴値、実験記録。すべてローカルの `demo_webcam/` 以下にあります。
+- ディスクに書き込まれるもの：記憶ファイル（数値）、概念画像（小さな切り出し画像）、8766 での生の特徴値、実験記録。すべてローカルの `apps/webcam-demo/` 以下にあります。
 - そのため、リポジトリにはカメラ画像・記憶状態・実験記録は一切ありません。これらは個人データです。共有する前に `resimler/`、`goz_resimler/`、`deney_kayitlari/`、`*.pkl` を自分で確認してください。
 
 ## 8. リポジトリに含まれないファイル
 
 | ファイルまたはフォルダ | 内容 | 含まれない理由 | 影響 |
 |---|---|---|---|
-| `demo_webcam/test_data/phone_regression.npz` | 記録した電話の系列の ResNet 特徴 | 非公開のカメラデータ | カメラテスト 4 個がスキップ。電話関連の測定スクリプトの一部が動かない |
-| `demo_webcam/test_data/phone.jpg` | 単一物体の写真 | 非公開の写真 | `test_api.py` がスキップ |
+| `apps/webcam-demo/test_data/phone_regression.npz` | 記録した電話の系列の ResNet 特徴 | 非公開のカメラデータ | カメラテスト 4 個がスキップ。電話関連の測定スクリプトの一部が動かない |
+| `apps/webcam-demo/test_data/phone.jpg` | 単一物体の写真 | 非公開の写真 | `test_api.py` がスキップ |
 | `goz_durum.pkl`、`durum.pkl` と `*.bak` バックアップ | デモの現在の記憶状態 | 個人の作業状態 | 初回起動時は空の記憶で始まる |
 | `goz_ornekler.f32`、`goz_ornekler.jsonl` | 提示ごとに保存した 2048 個の生特徴 | 個人のカメラデータ | 使用に伴い再生成される |
 | `resimler/`、`goz_resimler/` | 提示のサムネイル | 個人の写真 | 使用に伴い再生成される |
 | `deney_kayitlari/` | 実験モードの記録 | 個人の実験記録 | なし |
-| `demo_webcam/goz_modeli/resnet50-0676ba61.pth` | ResNet-50 の重み | 大きな外部バイナリ | 上記の手順でダウンロード |
-| `iyilestirme_onerisi/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 個の合成物体の ResNet 特徴 | 大きな中間データ | 一部の測定スクリプトが動かない。`cok_nesne_uret.py` で再生成可能（重みが必要） |
-| `results/karsilastirma/<段階>/durum/*.pkl` | 比較実験の学習ジョブが保存した NRA の状態 | 大きな中間シミュレーション状態 | 先に学習ジョブを再実行する必要がある |
-| `karsilastirma/_paketler/` | `faiss-cpu` と `concept_formation` | 外部からインストールするバイナリパッケージ | クロスチェック用スクリプトだけに影響 |
+| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | ResNet-50 の重み | 大きな外部バイナリ | 上記の手順でダウンロード |
+| `experiments/v02-measurements/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 個の合成物体の ResNet 特徴 | 大きな中間データ | 一部の測定スクリプトが動かない。`cok_nesne_uret.py` で再生成可能（重みが必要） |
+| `results/comparison/<段階>/durum/*.pkl` | 比較実験の学習ジョブが保存した NRA の状態 | 大きな中間シミュレーション状態 | 先に学習ジョブを再実行する必要がある |
+| `src/comparison/_vendor/` | `faiss-cpu` と `concept_formation` | 外部からインストールするバイナリパッケージ | クロスチェック用スクリプトだけに影響 |
 
 保存済みの実験結果（`results/` 以下の JSON、ログ、要約ファイル）はリポジトリにあり、レポート中の数値はこれらのファイルから読み取れます。
 

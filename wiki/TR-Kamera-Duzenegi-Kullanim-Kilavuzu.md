@@ -1,8 +1,8 @@
 # Kamera Düzeneği Kullanım Kılavuzu
 
-Bu sayfa, `demo_webcam/` klasöründeki kamera düzeneğiyle NRA'ya nesne öğretmeyi ve öğrendiğini sınamayı adım adım anlatır. Düzenekte iki ayrı sunucu vardır: sekiz renk/şekil sayısıyla çalışan eski deney (kapı 8765) ve hazır eğitilmiş ResNet-50 modelini "göz" olarak kullanan sürüm (kapı 8766). Nesne öğretmek için önerilen sürüm 8766'dır. Her şey yerel bilgisayarda çalışır; kamera görüntüsü bilgisayardan çıkmaz. Düzenek bir araştırma prototipidir: ekrandaki sonuçlar tek kişinin masa başı denemelerinden gelir ve genel bir doğruluk garantisi değildir.
+Bu sayfa, `apps/webcam-demo/` klasöründeki kamera düzeneğiyle NRA'ya nesne öğretmeyi ve öğrendiğini sınamayı adım adım anlatır. Düzenekte iki ayrı sunucu vardır: sekiz renk/şekil sayısıyla çalışan eski deney (kapı 8765) ve hazır eğitilmiş ResNet-50 modelini "göz" olarak kullanan sürüm (kapı 8766). Nesne öğretmek için önerilen sürüm 8766'dır. Her şey yerel bilgisayarda çalışır; kamera görüntüsü bilgisayardan çıkmaz. Düzenek bir araştırma prototipidir: ekrandaki sonuçlar tek kişinin masa başı denemelerinden gelir ve genel bir doğruluk garantisi değildir.
 
-Kaynaklar: [`demo_webcam/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/demo_webcam/README.md), [`docs/tr/NRA_Webcam_Deneme_Rehberi.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Webcam_Deneme_Rehberi.md), `demo_webcam/goz.html`, `demo_webcam/index.html`, `demo_webcam/goz_server.py`.
+Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/apps/webcam-demo/README.md), [`docs/guides/webcam-trial-guide.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/webcam-trial-guide.tr.md), `apps/webcam-demo/goz.html`, `apps/webcam-demo/index.html`, `apps/webcam-demo/goz_server.py`.
 
 ---
 
@@ -10,31 +10,31 @@ Kaynaklar: [`demo_webcam/README.md`](https://github.com/bilmuherdogans/neural-ro
 
 | | Sekiz sayılık göz | Gerçek göz (önerilen) |
 |---|---|---|
-| Sunucu | `demo_webcam/server.py` | `demo_webcam/goz_server.py` |
+| Sunucu | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
 | Adres | `http://localhost:8765` | `http://localhost:8766` |
 | Sayfa | `index.html` | `goz.html` |
 | Göz | Tarayıcı nesneyi 8 sayıya indirir (renk, parlaklık, büyüklük, uzunluk oranı, doluluk, kenar yoğunluğu, renk çeşitliliği) | ResNet-50 kırpılmış görüntüyü 2048 sayıya çevirir; düzenek bunu 64 sayıya indirir |
 | Cevabı kim verir | NRA | Ekrandaki ana cevabı **örnek belleği** verir; NRA'nın kendi cevabı `[NRA: …]` notu olarak yanında görünür |
-| Bellek dosyası | `demo_webcam/durum.pkl` | `demo_webcam/goz_durum.pkl` |
-| Kavram resimleri | `demo_webcam/resimler/` | `demo_webcam/goz_resimler/` |
+| Bellek dosyası | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
+| Kavram resimleri | `apps/webcam-demo/resimler/` | `apps/webcam-demo/goz_resimler/` |
 | Aynı anda sınanan aday | en çok 8 | en çok 64 |
 | Deney modu | yok | var |
 
 - İki sunucu birbirinden bağımsızdır. Birinde öğrettiğiniz şey ötekinde yoktur.
 - İkisi aynı anda açık kalabilir; kapıları farklıdır.
 - Sunucular yalnızca bu bilgisayardan erişilebilir (`127.0.0.1` / `::1`; `goz_server.py` başka adresten gelen isteği reddeder).
-- Gerçek gözde "cevabı örnek belleği verir" ayrıntısı için: [[Göz, ResNet ve Bellek|TR-Goz-ResNet-ve-Bellek]] ve kanıt kaydı [B-04], [K-22] (`reports/management-review/NRA_EVIDENCE_REGISTER.md`).
+- Gerçek gözde "cevabı örnek belleği verir" ayrıntısı için: [[Göz, ResNet ve Bellek|TR-Goz-ResNet-ve-Bellek]] ve kanıt kaydı [B-04], [K-22] (`docs/management-review/NRA_EVIDENCE_REGISTER.md`).
 
 ## 2. Başlatma
 
-Önce kurulumu yapın: [[Kurulum ve Testler|TR-Kurulum-ve-Testler]]. Gerçek göz için `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` ve üst klasördeki `nra` paketi gerekir. Model ağırlıkları depoda yoktur; `demo_webcam/goz_modeli/resnet50-0676ba61.pth` yoluna indirmeniz gerekir (kök `README.md` bağlantıyı verir). Kalibrasyon dosyası `goz_kalibrasyon_v1.npz` depodadır.
+Önce kurulumu yapın: [[Kurulum ve Testler|TR-Kurulum-ve-Testler]]. Gerçek göz için `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` ve üst klasördeki `nra` paketi gerekir. Model ağırlıkları depoda yoktur; `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` yoluna indirmeniz gerekir (kök `README.md` bağlantıyı verir). Kalibrasyon dosyası `goz_kalibrasyon_v1.npz` depodadır.
 
-**Windows'ta:** `demo_webcam` klasöründeki `baslat.cmd` dosyasını çift tıklayın. Bu dosya `python goz_server.py` komutunu çalıştırır.
+**Windows'ta:** `apps/webcam-demo` klasöründeki `baslat.cmd` dosyasını çift tıklayın. Bu dosya `python goz_server.py` komutunu çalıştırır.
 
 **Komut satırında:**
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python goz_server.py        # gerçek göz  -> http://localhost:8766
 python server.py            # sekiz sayı  -> http://localhost:8765
 ```
@@ -108,15 +108,15 @@ Sınavı tekrarlanabilir kılmak için her soruyu üçer kez sorun ve "3'te kaç
 6. **Geri alınamaz ve seçici değildir.** Kadraja giren ve tanınmayan her şeyi (elinizi, kolunuzu) yazabilir. Neyin yazıldığını son gösterimler şeridinden denetleyin.
 7. Bir şeyi tanımadan sınarken bu kutuyu kapalı tutun.
 
-Kendiliğinden öğrenme gerçek kamerada çalıştı (8765, bir kalem, 32 gösterim), ama aynı kalemden iki kavram doğdu; gösterimlerin 12'si tanındı. Benzetimde gerçek gözle bir nesnenin tanınır olması 10–15 giriş sürdü (sekiz sayılık gözde 4–7). Kaynak: `docs/tr/NRA_Webcam_Deneme_Rehberi.md`, "Takılırsanız" ve "Deneme: gerçek göz" bölümleri.
+Kendiliğinden öğrenme gerçek kamerada çalıştı (8765, bir kalem, 32 gösterim), ama aynı kalemden iki kavram doğdu; gösterimlerin 12'si tanındı. Benzetimde gerçek gözle bir nesnenin tanınır olması 10–15 giriş sürdü (sekiz sayılık gözde 4–7). Kaynak: `docs/guides/webcam-trial-guide.tr.md`, "Takılırsanız" ve "Deneme: gerçek göz" bölümleri.
 
 ## 7. Kavram resimleri
 
 - Sayfa her gösterimde nesnenin kırpılmış küçük bir resmini saklar. Kavramın yanında birkaç resim görünür; "kavram 3"ün ne olduğunu buradan anlarsınız.
-- Resimler **yalnızca bu bilgisayarda** durur: 8765 için `demo_webcam/resimler/` (96×96 piksel, en çok 400 resim), 8766 için `demo_webcam/goz_resimler/` (en çok 160 piksel, 20 kB JPEG).
+- Resimler **yalnızca bu bilgisayarda** durur: 8765 için `apps/webcam-demo/resimler/` (96×96 piksel, en çok 400 resim), 8766 için `apps/webcam-demo/goz_resimler/` (en çok 160 piksel, 20 kB JPEG).
 - Resimler yalnızca sayfanın yardımıdır. NRA resmi görmez; yalnızca sayıları görür.
 - Mavi bölgeye yüzünüz ya da başka bir şey girdiyse o da resimde olur. Silmek için tüm belleği silin ya da klasörü boşaltın.
-- 8766'da ayrıca her gösterimin 2048 ham sayısı ölçüm için `demo_webcam/goz_ornekler.f32` dosyasına yazılır. Bu bir görüntü değildir.
+- 8766'da ayrıca her gösterimin 2048 ham sayısı ölçüm için `apps/webcam-demo/goz_ornekler.f32` dosyasına yazılır. Bu bir görüntü değildir.
 
 ## 8. Bellek bölümü
 
@@ -131,13 +131,13 @@ Bilmeniz gerekenler:
 - Bellek her öğretimden sonra diske yazılır. Sunucuyu, tarayıcıyı ya da bilgisayarı kapatmak onu silmez.
 - Boş arka plan kaydı kalıcı değildir. Sayfayı her açışınızda yeniden kaydedin.
 - Durum dosyaları `pickle` biçimindedir [M-02]. Yalnızca kendi oluşturduğunuz dosyaları yükleyin.
-- Asıl sınır disk değil, **aday yuvalarıdır**. 8765'te aynı anda en çok 8 aday sınanır; sekizi dolunca yeni şeyler kavram olamaz. Sahte veriyle ölçümde bu, 30–96 nesne arasında oldu (`docs/tr/NRA_Webcam_Deneme_Rehberi.md`, "Bellek" maddesi). 8766'da yuva sayısı 64'tür.
+- Asıl sınır disk değil, **aday yuvalarıdır**. 8765'te aynı anda en çok 8 aday sınanır; sekizi dolunca yeni şeyler kavram olamaz. Sahte veriyle ölçümde bu, 30–96 nesne arasında oldu (`docs/guides/webcam-trial-guide.tr.md`, "Bellek" maddesi). 8766'da yuva sayısı 64'tür.
 - Gerçek gözde ilk açılışta eski durum otomatik yedeklenir (`goz_durum.pkl.before-v02-*.bak`).
 - **Tüm öğrenilenleri sil** (8766) ya da **Her şeyi sil ve baştan başla** (8765) belleği, günlüğü ve kavram resimlerini siler. Geri alınamaz.
 
 ## 9. Deney modu (yalnızca 8766)
 
-Sağ alttaki **Deney modu** düğmesi kılavuzlu bir sınav başlatır. Nesneler adla değil, **grup ve sıra numarasıyla** istenir. Kaynak: `demo_webcam/goz.html`, "deney modu" bölümü.
+Sağ alttaki **Deney modu** düğmesi kılavuzlu bir sınav başlatır. Nesneler adla değil, **grup ve sıra numarasıyla** istenir. Kaynak: `apps/webcam-demo/goz.html`, "deney modu" bölümü.
 
 **Gruplar:**
 
@@ -157,7 +157,7 @@ Sağ alttaki **Deney modu** düğmesi kılavuzlu bir sınav başlatır. Nesneler
 5. **Sınav:** öğretilen her nesne 3 kez, her yabancı nesne 2 kez, rastgele sırada sorulur. Tam bir deneyde bu 36 + 12 = **48 soru** eder. Sınavda hiçbir şey öğretilmez ve cevap ekranda gösterilmez.
 6. Elinizde olmayan bir nesne ya da grup için **Bu nesne yok, atla** / **Bu grup yok, atla** düğmesini kullanın.
 7. Sonunda sonuç tablosu örnek belleği ve NRA için ayrı ayrı çıkar: doğru tanıdı, emin değilim, yanlış "tanıyorum", çift eşiyle karıştırma, tanımıyorum.
-8. Sonuç **yalnızca yerel olarak** `demo_webcam/deney_kayitlari/` klasörüne JSON olarak yazılır. Sunucu yazamazsa sonuç tarayıcıda kalır.
+8. Sonuç **yalnızca yerel olarak** `apps/webcam-demo/deney_kayitlari/` klasörüne JSON olarak yazılır. Sunucu yazamazsa sonuç tarayıcıda kalır.
 
 Yarım kalan bir deney, sayfa yeniden açılınca kaldığı yerden sürer. Yabancı gruplarda doğru davranış "tanımıyorum"dur.
 
@@ -168,7 +168,7 @@ Bu modla yapılan ilk gerçek kamera oturumunun sonuçları: [[Sonuçlar ve Değ
 - **Işığı sabit tutun.** Pencereden gelen değişken ışık ölçümleri oynatır. Akşam öğrettiğiniz şeyi gündüz sorarsanız tanımayabilir.
 - **Sade bir zemin kullanın.** Düz bir masa, kâğıt ya da duvar.
 - **Elinizi mavi bölgenin dışında tutun.** Gerçek kamera denemesinde kalem yumruğun içindeyken ya da el belirginken iki göz de kalemi neredeyse hiç tanımadı (56 sorudan 1–2 doğru).
-- **Tek nesneyle başlamayın.** En az 2–3 farklı nesneyi dönüşümlü gösterin. Tanımak, ayırt etmektir: yalnızca tek bir şey gösterilen sistem onu çok dar tanır. Gerçek kamerada yalnızca el gösterilen 24 gösterimlik derste 24 gösterimin 7'si tanınıyordu; araya bir kalem öğretildikten sonra aynı 24 gösterimin 19'u tanındı (8765, `NRA_Webcam_Deneme_Rehberi.md`, ikinci perde).
+- **Tek nesneyle başlamayın.** En az 2–3 farklı nesneyi dönüşümlü gösterin. Tanımak, ayırt etmektir: yalnızca tek bir şey gösterilen sistem onu çok dar tanır. Gerçek kamerada yalnızca el gösterilen 24 gösterimlik derste 24 gösterimin 7'si tanınıyordu; araya bir kalem öğretildikten sonra aynı 24 gösterimin 19'u tanındı (8765, `webcam-trial-guide.tr.md`, ikinci perde).
 - **Büyük nesneleri kameradan uzak tutun.** Mavi bölge karenin dörtte birini geçerse sayfa uyarır ve kendiliğinden öğrenme o bakışı almaz. Mavi bölgenin karenin %29–60'ını kapladığı bir gerçek kamera dersinde hiç kavram doğmadı.
 - **Her gösterimde biraz farklı gösterin.** Başka açı, duruş, uzaklık. Sistem, gördüğü çeşitlilik kadar geniş tanır.
 - **İnce, parlak nesneler zordur.** Kalem gibi nesneler kırpılan karenin küçük bir bölümünü (ortanca %5,5) kaplar.
@@ -179,7 +179,7 @@ Bu modla yapılan ilk gerçek kamera oturumunun sonuçları: [[Sonuçlar ve Değ
 - Kamera görüntüsü **bilgisayarınızdan çıkmaz.** İnternete hiçbir şey gönderilmez.
 - Sunucular yalnızca `localhost` üzerinden erişilebilir.
 - Gerçek gözde modele giden 224×224'lük parça diske yazılmaz.
-- Diske yazılanlar: bellek dosyası (sayılar), kavram resimleri (küçük kırpılmış resimler), 8766'da ham özellik sayıları ve deney kayıtları. Hepsi `demo_webcam/` altında, yerelde durur.
+- Diske yazılanlar: bellek dosyası (sayılar), kavram resimleri (küçük kırpılmış resimler), 8766'da ham özellik sayıları ve deney kayıtları. Hepsi `apps/webcam-demo/` altında, yerelde durur.
 - Bu yüzden depoda hiçbir kamera görüntüsü, bellek durumu ya da deney kaydı yoktur. Bunlar kişisel veridir.
 - Paylaşmadan önce `resimler/`, `goz_resimler/`, `deney_kayitlari/` ve `*.pkl` dosyalarını kendiniz gözden geçirin.
 
@@ -188,7 +188,7 @@ Bu modla yapılan ilk gerçek kamera oturumunun sonuçları: [[Sonuçlar ve Değ
 | Belirti | Ne yapmalı |
 |---|---|
 | "Sunucuya ulaşılamadı" | Sunucu penceresi hâlâ açık mı? `python goz_server.py` (ya da `server.py`) yeniden çalıştırın |
-| Sunucu açılmıyor: model dosyası bulunamadı | `demo_webcam/goz_modeli/resnet50-0676ba61.pth` dosyasını indirin ([Kurulum ve Testler](TR-Kurulum-ve-Testler)) |
+| Sunucu açılmıyor: model dosyası bulunamadı | `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` dosyasını indirin ([Kurulum ve Testler](TR-Kurulum-ve-Testler)) |
 | "Nesneyi göremedim" / "Nesne görünmüyor" yazıyor | Kamera ya da ışık kaydı. Kadrajı boşaltıp arka planı yeniden kaydedin |
 | "Çok büyük bir alan değişti" / "Mavi bölge büyük" | Nesneyi uzaklaştırın ya da arka planı yeniden kaydedin |
 | Otuz gösterimden sonra hâlâ kavram yok (8765) | Gösterimler birbirine benzemiyor olabilir. **Ölçülen sayılar** kutusuna bakın; ışığı ve zemini sabitleyin |

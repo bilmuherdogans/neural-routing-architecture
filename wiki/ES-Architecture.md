@@ -2,7 +2,7 @@
 
 # Arquitectura: llevar la lógica de enrutamiento al aprendizaje
 
-Esta página describe cómo funciona NRA (Neural Routing Architecture): el principio «concepto = nodo», el intercambio de mensajes solo entre vecinos, el enrutamiento por contenido, las envolventes y cotas superiores seguras, la poda (*pruning*) sin riesgo de perder el concepto correcto, el umbral de reconocimiento y la respuesta «No reconozco esto», y el aprendizaje a dos velocidades (actualización de estadísticas; nacimiento, prueba y consolidación de conceptos candidatos). Se basa en la sección 4 del artículo, en la especificación congelada (`docs/tr/NRA_v0.1_Sozlesme.md`, versión 0.1.0) y en el código del paquete `nra/`. NRA es un prototipo de investigación (TRL 3): la parte de enrutamiento funciona correctamente en las pruebas, pero no se ha demostrado que supere a los métodos consolidados.
+Esta página describe cómo funciona NRA (Neural Routing Architecture): el principio «concepto = nodo», el intercambio de mensajes solo entre vecinos, el enrutamiento por contenido, las envolventes y cotas superiores seguras, la poda (*pruning*) sin riesgo de perder el concepto correcto, el umbral de reconocimiento y la respuesta «No reconozco esto», y el aprendizaje a dos velocidades (actualización de estadísticas; nacimiento, prueba y consolidación de conceptos candidatos). Se basa en la sección 4 del artículo, en la especificación congelada (`docs/spec/nra-v0.1-specification.tr.md`, versión 0.1.0) y en el código del paquete `src/nra/`. NRA es un prototipo de investigación (TRL 3): la parte de enrutamiento funciona correctamente en las pruebas, pero no se ha demostrado que supere a los métodos consolidados.
 
 La versión de referencia es la página en turco [TR-Mimari](TR-Mimari).
 
@@ -17,7 +17,7 @@ En NRA:
 - Una observación (por ejemplo, los rasgos numéricos de un objeto captado por la cámara) entra en la red y busca, **parada a parada** como un paquete, el concepto al que pertenece.
 - Diferencia con un paquete de red: **el mensaje de reconocimiento no tiene dirección de destino; se encamina según su contenido.**
 
-![Figura 6. Reconocimiento en NRA: no se abre una rama cuya cota superior queda por debajo del umbral de reconocimiento. Los valores son ilustrativos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
+![Figura 6. Reconocimiento en NRA: no se abre una rama cuya cota superior queda por debajo del umbral de reconocimiento. Los valores son ilustrativos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
 
 *Figura 6. Reconocimiento en NRA: no se abre una rama cuya cota superior queda por debajo del umbral de reconocimiento. Los valores son ilustrativos (rótulos en turco).*
 
@@ -256,7 +256,7 @@ La salida incluye `best_evidence_concept`, `reported_concept`, `reported_alterna
 | Cuándo | En cada encuentro, al terminar la consulta | En un paso aparte, desencadenado por contadores |
 | Qué cambia | Contadores y envolventes de los nodos implicados | Estructura del grafo: nacimiento, fusión, creación de `INDEX` y promoción |
 | Medida | — | Ganancia media de log-predicción `G` por encuentro |
-| Código | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py), [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py), [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py), [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) |
+| Código | [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py), [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py), [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py), [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) |
 
 ### 12.1 Aprendizaje rápido: la regla de las tres zonas
 
@@ -308,11 +308,11 @@ En pocas palabras: cuando se acumulan observaciones parecidas pero no reconocida
 
 ### 12.5 Nombres en el montaje con cámara
 
-Según el artículo, en el modo en que el usuario enseña dando nombre al objeto, la exactitud en la prueba sintética sube del 33 % al 88 %; el aprendizaje sin nombre sigue siendo débil. Esta función procede de las extensiones 0.2 añadidas sobre la especificación 0.1.0 (véanse `docs/tr/NRA_Iyilestirme_Onerisi.md` y [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py); con los indicadores desactivados, el comportamiento es el de 0.1.0).
+Según el artículo, en el modo en que el usuario enseña dando nombre al objeto, la exactitud en la prueba sintética sube del 33 % al 88 %; el aprendizaje sin nombre sigue siendo débil. Esta función procede de las extensiones 0.2 añadidas sobre la especificación 0.1.0 (véanse `docs/reports/v0.2-improvement-proposal.tr.md` y [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py); con los indicadores desactivados, el comportamiento es el de 0.1.0).
 
 ## 13. Invariantes
 
-La especificación tiene 15 invariantes; cada uno corresponde a una prueba automática en la simulación ([`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py), `tests/test_invariants.py`). Los que definen más directamente la arquitectura:
+La especificación tiene 15 invariantes; cada uno corresponde a una prueba automática en la simulación ([`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py), `tests/test_invariants.py`). Los que definen más directamente la arquitectura:
 
 | N.º | Invariante |
 |---|---|
@@ -328,7 +328,7 @@ Lista completa: [Specification and Invariants](EN-Specification-and-Invariants) 
 
 ## 14. Parámetros
 
-Los valores por defecto están en la clase `Params` de `nra/config.py`. Se eligieron **solo en mundos de desarrollo** y se congelaron antes de las pruebas; el montaje con cámara modifica algunos.
+Los valores por defecto están en la clase `Params` de `src/nra/config.py`. Se eligieron **solo en mundos de desarrollo** y se congelaron antes de las pruebas; el montaje con cámara modifica algunos.
 
 | Parámetro (especificación / código) | Función | Por defecto |
 |---|---|---|
@@ -345,38 +345,38 @@ Los valores por defecto están en la clase `Params` de `nra/config.py`. Se eligi
 | `candidate_quota` | Candidatos evaluados a la vez | 8 |
 | `episode_capacity` | Huecos de episodio por concepto | 20 |
 
-## 15. Mapa del código (`nra/`)
+## 15. Mapa del código (`src/nra/`)
 
 | Módulo | Función | Especificación |
 |---|---|---|
-| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/graph.py) | Nodos (`ConceptNode`, `IndexNode`, `EntryNode`, `Background`), contadores de enlaces, estado; los nodos solo se referencian por identificador | §3–4 |
-| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/ids.py) | Asignación y registro de identificadores (`MERGED_INTO`, `RETIRED`, `PROMOTED_TO`) | §3.2 |
-| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/schema.py) | Esquema de rasgos y registro de encuentro | §2 |
-| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/stats.py) | Estadísticos suficientes: recuento, suma, suma de cuadrados (contadores enteros) | §3.3, §8.2 |
-| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/model.py) | Modelo probabilístico y evidencia (t de Student, Beta-Bernoulli, prior de nacimiento) | §5 |
-| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/messages.py) | Cabecera de mensajes y contadores de coste | §6 |
-| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/envelope.py) | Envolvente y cálculo de la cota superior segura | §7.2 |
-| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/indexing.py) | Tablas de enrutamiento, creación de `INDEX`, difusión de envolventes | §7.2, §8.4, §9.4 |
-| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recognition.py) | Consulta de reconocimiento por mensajes (`run_query`, `recognize`) y búsqueda exhaustiva de comparación (`exhaustive`) | §6–7 |
-| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/selection.py) | Selección del resultado y estados de consulta; la misma selección se aplica a la búsqueda exhaustiva | §7.5, §8.2 |
-| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/learning.py) | Aprendizaje rápido: regla de tres zonas, recuento único, actualización de contadores | §8 |
-| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/candidates.py) | Nacimiento y división: reserva → candidato → periodo de prueba → activación/retirada | §9.2 |
-| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/merge.py) | Fusión | §9.3 |
-| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/promotion.py) | Promoción de un `INDEX` a concepto | §9.5 |
-| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/structure.py) | Utilidades comunes de los cambios estructurales | §8–9 |
-| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/memory.py) | Muestra activa (reservorio), almacén de evidencias protegidas, memoria episódica | §10, §11.3 |
-| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/recall.py) | Recuerdo de asociaciones y episodios | §11 |
-| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py) | Comprobación de invariantes | §12 |
-| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/config.py) | Parámetros, reglas aprobadas, decisiones de implementación, indicadores 0.2 | §13, §17 |
-| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/system.py) | Sistema completo: reconocimiento + aprendizaje rápido + consolidación + recuerdo; los cambios estructurales se aplican en una copia preparada | — |
-| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/extensions.py) | Propuestas 0.2 (se activan con indicadores) | Borrador v0.2 |
-| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/world.py), [`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/harness.py), [`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/experiments.py), [`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/metrics.py), [`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/report.py) | Mundo sintético, banco de pruebas, experimentos, métricas y tablas de informe | §15 |
+| [`graph.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/graph.py) | Nodos (`ConceptNode`, `IndexNode`, `EntryNode`, `Background`), contadores de enlaces, estado; los nodos solo se referencian por identificador | §3–4 |
+| [`ids.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/ids.py) | Asignación y registro de identificadores (`MERGED_INTO`, `RETIRED`, `PROMOTED_TO`) | §3.2 |
+| [`schema.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/schema.py) | Esquema de rasgos y registro de encuentro | §2 |
+| [`stats.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/stats.py) | Estadísticos suficientes: recuento, suma, suma de cuadrados (contadores enteros) | §3.3, §8.2 |
+| [`model.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/model.py) | Modelo probabilístico y evidencia (t de Student, Beta-Bernoulli, prior de nacimiento) | §5 |
+| [`messages.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/messages.py) | Cabecera de mensajes y contadores de coste | §6 |
+| [`envelope.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/envelope.py) | Envolvente y cálculo de la cota superior segura | §7.2 |
+| [`indexing.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/indexing.py) | Tablas de enrutamiento, creación de `INDEX`, difusión de envolventes | §7.2, §8.4, §9.4 |
+| [`recognition.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recognition.py) | Consulta de reconocimiento por mensajes (`run_query`, `recognize`) y búsqueda exhaustiva de comparación (`exhaustive`) | §6–7 |
+| [`selection.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/selection.py) | Selección del resultado y estados de consulta; la misma selección se aplica a la búsqueda exhaustiva | §7.5, §8.2 |
+| [`learning.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/learning.py) | Aprendizaje rápido: regla de tres zonas, recuento único, actualización de contadores | §8 |
+| [`candidates.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/candidates.py) | Nacimiento y división: reserva → candidato → periodo de prueba → activación/retirada | §9.2 |
+| [`merge.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/merge.py) | Fusión | §9.3 |
+| [`promotion.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/promotion.py) | Promoción de un `INDEX` a concepto | §9.5 |
+| [`structure.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/structure.py) | Utilidades comunes de los cambios estructurales | §8–9 |
+| [`memory.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/memory.py) | Muestra activa (reservorio), almacén de evidencias protegidas, memoria episódica | §10, §11.3 |
+| [`recall.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/recall.py) | Recuerdo de asociaciones y episodios | §11 |
+| [`invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py) | Comprobación de invariantes | §12 |
+| [`config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/config.py) | Parámetros, reglas aprobadas, decisiones de implementación, indicadores 0.2 | §13, §17 |
+| [`system.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/system.py) | Sistema completo: reconocimiento + aprendizaje rápido + consolidación + recuerdo; los cambios estructurales se aplican en una copia preparada | — |
+| [`extensions.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/extensions.py) | Propuestas 0.2 (se activan con indicadores) | Borrador v0.2 |
+| [`world.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/world.py), [`harness.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/harness.py), [`experiments.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/experiments.py), [`metrics.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/metrics.py), [`report.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/report.py) | Mundo sintético, banco de pruebas, experimentos, métricas y tablas de informe | §15 |
 
 Guía detallada del código: [Code Guide](EN-Code-Guide) (en inglés).
 
 ## 16. Estado medido y límites
 
-![Figura 10. Número medio de nodos visitados por consulta en la red preconstruida de 10 000 conceptos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
+![Figura 10. Número medio de nodos visitados por consulta en la red preconstruida de 10 000 conceptos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
 
 *Figura 10. Número medio de nodos visitados por consulta en la red preconstruida de 10 000 conceptos (rótulos en turco).*
 

@@ -81,7 +81,7 @@ Bir bilgisayar paket göndermeden önce hedef adresi kendi maskesiyle karşıla�
 
 ## 4. Bir alan adı yazıldığında neler olur? (genel akış)
 
-![Şekil 1. Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-01-alan-adi.png)
+![Şekil 1. Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-01-domain-name.png)
 
 *Şekil 1. Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi.*
 
@@ -190,7 +190,7 @@ Bu tabloları kimse elle yazmaz; cihazlar gördükleri trafikten öğrenir ve bi
 
 Paket ağ geçidine ulaşmıştır. Yönlendirici çerçeveyi açar, içindeki IP paketinin hedef adresine bakar ve tek bir soru sorar: **bu hedef için paket hangi komşuya, hangi arayüzden gönderilmelidir?** Yanıt **yönlendirme tablosundadır**.
 
-![Şekil 2. Yönlendirme tablosunda en uzun önek eşleşmesi.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-02-yonlendirme-tablosu.png)
+![Şekil 2. Yönlendirme tablosunda en uzun önek eşleşmesi.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-02-routing-table.png)
 
 *Şekil 2. Yönlendirme tablosunda en uzun önek eşleşmesi.*
 
@@ -256,7 +256,7 @@ Yönlendirici karar verirken üç kural uygular:
 
 Evdeki yönlendirici bunlara ek olarak **NAT** (Network Address Translation, ağ adresi çevirisi) uygular: özel kaynak adresini (`192.168.1.10`) internette geçerli olan dış adresle değiştirir. **Hedef IP adresi ise yol boyunca değişmez.**
 
-![Şekil 3. IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-03-paket-yolculugu.png)
+![Şekil 3. IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-03-packet-journey.png)
 
 *Şekil 3. IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır.*
 
@@ -286,7 +286,7 @@ Küçük ağlardaki statik rotalar dışında yönlendirme tablosu elle yazılma
 
 OSPF'in çalışma biçimi, "merkezi bir yönetici olmadan ortak bilgi nasıl oluşturulur?" sorusunun en açık yanıtlarından biridir.
 
-![Şekil 4. İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-04-ospf-komsuluk.png)
+![Şekil 4. İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-04-ospf-adjacency.png)
 
 *Şekil 4. İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister.*
 

@@ -47,7 +47,7 @@ NRA (Neural Routing Architecture), bilgisayar ağlarının merkezsiz yönlendirm
 
 ## Bir bakışta NRA
 
-![Ağda adres, zihinde içerik hedefi belirler](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
+![Ağda adres, zihinde içerik hedefi belirler](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.png)
 
 *Ağda adres, zihinde içerik hedefi belirler.*
 

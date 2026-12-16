@@ -2,7 +2,7 @@
 
 NRA bugün çalışan bir araştırma prototipidir, ürün değildir. Yönetim değerlendirme paketi projenin teknoloji hazırlık seviyesini **TRL 3** (kavramın analitik ve deneysel olarak kanıtlanması) olarak değerlendirir. Kanıtlanmış en güçlü sonuç yönlendirmenin doğruluğudur: kesin rejim, sınanan 6.100 sorgunun hepsinde tam aramayla aynı sonucu verdi. Buna karşılık ad verilmeden öğrenme zayıftır, yerleşik yöntemlere karşı bir üstünlük gösterilmemiştir, ölçekleme sorusu açıktır ve sahada hiç denenmemiştir. Bu sayfa neyin çalıştığını, neyin henüz çalışmadığını ve önerilen sonraki adımı kaynaklarıyla birlikte özetler.
 
-Kaynaklar: [`reports/management-review/NRA_EXECUTIVE_REPORT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EXECUTIVE_REPORT.md), [`NRA_TECHNICAL_ASSESSMENT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_TECHNICAL_ASSESSMENT.md), [`NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) (22 Kasım 2026) ve makalenin §10 ile "Sonuç" bölümü (`docs/article/tr/makale.html`).
+Kaynaklar: [`docs/management-review/NRA_EXECUTIVE_REPORT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EXECUTIVE_REPORT.md), [`NRA_TECHNICAL_ASSESSMENT.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_TECHNICAL_ASSESSMENT.md), [`NRA_EVIDENCE_REGISTER.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/management-review/NRA_EVIDENCE_REGISTER.md) (22 Kasım 2026) ve makalenin §10 ile "Sonuç" bölümü (`docs/article/celsushub/article.tr.html`).
 
 ---
 
@@ -11,7 +11,7 @@ Kaynaklar: [`reports/management-review/NRA_EXECUTIVE_REPORT.md`](https://github.
 | Kalem | Durum | Kanıt |
 |---|---|---|
 | Teknik şartname | 0.1.0 dondurulmuş; 0.2.0-rc4 taslak, dondurulmadı (14.7–14.12 onay bekliyor) | [B-03] |
-| Çekirdek kod | `nra/` altında 33 modül, 8.706 satır Python | [K-00] |
+| Çekirdek kod | `src/nra/` altında 33 modül, 8.706 satır Python | [K-00] |
 | Otomatik testler | Çekirdekte 107, kamera düzeneğinde 9; inceleme sırasında hepsi geçti | [T-01, T-11] |
 | Mimari değişmezler | 15 değişmezin her biri otomatik denetleniyor | [T-10] |
 | Bağımsız denetim betikleri | Rapor sayılarını ayrı kodla yeniden hesaplayan 21 betik (incelemede çalıştırılmadı) | [K-20] |
@@ -52,7 +52,7 @@ Ayrıntı ve sayılar: [[Sonuçlar ve Değerlendirme|TR-Sonuclar-ve-Degerlendirm
 
 ### 3.1 Bağımsızlık sınırı
 
-0.2 uzantıları (P1–P6) ve ölçümleri, yönetim değerlendirme raporunu hazırlayan **aynı asistanla aynı gün** (22 Kasım 2026) tasarlandı, uygulandı ve ölçüldü [B-16]. Kabul ölçütleri koşulardan önce yazıldı ve sınama kümesi bir kez kullanıldı (`iyilestirme_onerisi/ASAMA0_dondurma.json`); yine de bu, bağımsız bir değerlendirme değildir. Ayrıca:
+0.2 uzantıları (P1–P6) ve ölçümleri, yönetim değerlendirme raporunu hazırlayan **aynı asistanla aynı gün** (22 Kasım 2026) tasarlandı, uygulandı ve ölçüldü [B-16]. Kabul ölçütleri koşulardan önce yazıldı ve sınama kümesi bir kez kullanıldı (`experiments/v02-measurements/ASAMA0_dondurma.json`); yine de bu, bağımsız bir değerlendirme değildir. Ayrıca:
 
 - 0.2 görüntü sonuçları tek koşudur.
 - Geliştirme ve sınama kümeleri aynı üreteçten gelir; "bağımsız" olan nesne kataloğudur, veri türü değil.

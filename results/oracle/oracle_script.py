@@ -1,5 +1,5 @@
 import sys, json
-sys.path.insert(0, __import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__file__), *[".."] * 2)))
+sys.path.insert(0, __import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__file__), *[".."] * 2, "src")))
 import numpy as np
 from nra import Config
 from nra.world import WorldConfig, make_world

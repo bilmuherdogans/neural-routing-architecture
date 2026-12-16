@@ -16,7 +16,7 @@ Hayır. Adındaki "Neural" esin kaynağını anlatır; mimarinin içinde sinir a
 
 ### 3. Kamera düzeneğinde ResNet-50 var; o zaman sinir ağı kullanılmıyor mu?
 
-Kullanılıyor, ama "göz" olarak. Hazır eğitilmiş ResNet-50 görüntüyü sayılara çevirir; ağırlıkları yeniden eğitilmez. NRA görmeyi öğrenmez; modelin verdiği 64 sayının üstünde kavram kurar (`demo_webcam/goz.py`). Algılayıcı çekirdekten ayrıdır [K-17]. Bkz. [[Göz, ResNet ve Bellek|TR-Goz-ResNet-ve-Bellek]].
+Kullanılıyor, ama "göz" olarak. Hazır eğitilmiş ResNet-50 görüntüyü sayılara çevirir; ağırlıkları yeniden eğitilmez. NRA görmeyi öğrenmez; modelin verdiği 64 sayının üstünde kavram kurar (`apps/webcam-demo/goz.py`). Algılayıcı çekirdekten ayrıdır [K-17]. Bkz. [[Göz, ResNet ve Bellek|TR-Goz-ResNet-ve-Bellek]].
 
 ### 4. NRA büyük dil modellerinin (LLM) yerini alır mı?
 
@@ -24,7 +24,7 @@ Hayır. Yönetim değerlendirmesine göre NRA büyük modellerle yarışmaz; onl
 
 ### 5. Beyin gerçekten böyle mi çalışıyor?
 
-Bu iddia edilmiyor. Şartname açıkça yazar: belge, beynin böyle çalıştığını iddia etmez (`NRA_v0.2_Sozlesme_taslak.md`, giriş). Beyin bir benzetme ve esin kaynağıdır. Bkz. [[Beyin ve Yönlendirme Benzetmesi|TR-Beyin-ve-Yonlendirme-Benzetmesi]].
+Bu iddia edilmiyor. Şartname açıkça yazar: belge, beynin böyle çalıştığını iddia etmez (`nra-v0.2-specification-draft.tr.md`, giriş). Beyin bir benzetme ve esin kaynağıdır. Bkz. [[Beyin ve Yönlendirme Benzetmesi|TR-Beyin-ve-Yonlendirme-Benzetmesi]].
 
 ### 6. "Merkezsiz" ne demek? Birden çok bilgisayarda mı çalışıyor?
 
@@ -38,19 +38,19 @@ Evet, tasarım gereği. Hiçbir kavram eşiği geçmezse sonuç "eşleşme yok" 
 
 ### 8. Öğrenilen bir nesne nerede saklanır?
 
-Mimaride her kavram kendi düğümünde saklanır: istatistiği, sınırlı sayıda örnek, olay kayıtları ve bağlantıları [K-01, K-14]. Kamera düzeneğinde her şey yerel diskte durur: sekiz sayılık düzenekte `demo_webcam/durum.pkl`, gerçek gözde `demo_webcam/goz_durum.pkl`. Kavram resimleri ayrı klasördedir. Bkz. [[Kamera Düzeneği Kullanım Kılavuzu|TR-Kamera-Duzenegi-Kullanim-Kilavuzu]].
+Mimaride her kavram kendi düğümünde saklanır: istatistiği, sınırlı sayıda örnek, olay kayıtları ve bağlantıları [K-01, K-14]. Kamera düzeneğinde her şey yerel diskte durur: sekiz sayılık düzenekte `apps/webcam-demo/durum.pkl`, gerçek gözde `apps/webcam-demo/goz_durum.pkl`. Kavram resimleri ayrı klasördedir. Bkz. [[Kamera Düzeneği Kullanım Kılavuzu|TR-Kamera-Duzenegi-Kullanim-Kilavuzu]].
 
 ### 9. Bilgisayarı kapatınca öğrendikleri silinir mi?
 
-Hayır. Bellek her gösterimden sonra diske yazılır ve sunucu açılırken geri okunur. Kalıcı olmayan tek şey boş arka plan kaydıdır; onu her açılışta yeniden kaydedersiniz (`NRA_Webcam_Deneme_Rehberi.md`, "Kapatıp açınca ne kalır?").
+Hayır. Bellek her gösterimden sonra diske yazılır ve sunucu açılırken geri okunur. Kalıcı olmayan tek şey boş arka plan kaydıdır; onu her açılışta yeniden kaydedersiniz (`webcam-trial-guide.tr.md`, "Kapatıp açınca ne kalır?").
 
 ### 10. Bir nesneyi öğrenmesi için kaç gösterim gerekir?
 
-Gerçek göz sayfasında ad vererek en az 3 gösterim; 6–10 farklı açı önerilir (`demo_webcam/README.md`). Üç örnek alt sınırdır, garanti değildir. Ad vermeden öğrenmede kavram daha geç doğar: sekiz sayılık düzenekte üç nesne sırayla gösterildiğinde ilk kavram yaklaşık 20. gösterimde doğdu (sahte veriyle ölçüldü).
+Gerçek göz sayfasında ad vererek en az 3 gösterim; 6–10 farklı açı önerilir (`apps/webcam-demo/README.md`). Üç örnek alt sınırdır, garanti değildir. Ad vermeden öğrenmede kavram daha geç doğar: sekiz sayılık düzenekte üç nesne sırayla gösterildiğinde ilk kavram yaklaşık 20. gösterimde doğdu (sahte veriyle ölçüldü).
 
 ### 11. Neden tek bir nesneyle başlamamalıyım?
 
-Çünkü tanımak, ayırt etmektir. Yalnızca tek bir şey gösterilirse ayırt edecek başka bir şey yoktur ve sistem onu çok dar tanır. Gerçek kamerada yalnızca el gösterilen derste 24 gösterimin 7'si tanınıyordu; araya bir kalem öğretilince 19'u tanındı (`NRA_Webcam_Deneme_Rehberi.md`). En az 2–3 farklı nesneyi dönüşümlü gösterin.
+Çünkü tanımak, ayırt etmektir. Yalnızca tek bir şey gösterilirse ayırt edecek başka bir şey yoktur ve sistem onu çok dar tanır. Gerçek kamerada yalnızca el gösterilen derste 24 gösterimin 7'si tanınıyordu; araya bir kalem öğretilince 19'u tanındı (`webcam-trial-guide.tr.md`). En az 2–3 farklı nesneyi dönüşümlü gösterin.
 
 ### 12. Ad vermek neden bu kadar önemli?
 
@@ -90,7 +90,7 @@ Kanıt düzeyleri farklıdır. En güvenilirler, 10 tek kullanımlık sınama to
 
 ### 20. GPU gerekir mi?
 
-Hayır. Çekirdek sıradan bir işlemcide çalışır. Kamera düzeneğinin ResNet-50 gözü için de işlemci yeterlidir (`requirements-demo.txt`); bir bakışın hesabı geliştirme bilgisayarında yaklaşık 30 milisaniye sürdü (`NRA_Webcam_Deneme_Rehberi.md`). Makale de buluta veri göndermenin ya da ekran kartının gerekmediğini yazar.
+Hayır. Çekirdek sıradan bir işlemcide çalışır. Kamera düzeneğinin ResNet-50 gözü için de işlemci yeterlidir (`requirements-demo.txt`); bir bakışın hesabı geliştirme bilgisayarında yaklaşık 30 milisaniye sürdü (`webcam-trial-guide.tr.md`). Makale de buluta veri göndermenin ya da ekran kartının gerekmediğini yazar.
 
 ### 21. Hangi Python sürümü gerekir?
 
@@ -102,7 +102,7 @@ Dosya büyüktür (97,8 MB) ve torchvision'ın kendi lisansıyla dağıtılır (
 
 ### 23. Bazı kamera testleri neden "atlandı" diyor?
 
-`demo_webcam/test_learning.py` ve `test_api.py` içindeki bazı testler özel kamera kaydına (`test_data/phone_regression.npz`, `phone.jpg`) dayanır. Bu kayıtlar kişisel veri olduğu için dağıtılmaz; dosya yoksa test atlanır. Kendi kaydınızı koyarak çalıştırabilirsiniz.
+`apps/webcam-demo/test_learning.py` ve `test_api.py` içindeki bazı testler özel kamera kaydına (`test_data/phone_regression.npz`, `phone.jpg`) dayanır. Bu kayıtlar kişisel veri olduğu için dağıtılmaz; dosya yoksa test atlanır. Kendi kaydınızı koyarak çalıştırabilirsiniz.
 
 ## Veri, gizlilik ve lisans
 

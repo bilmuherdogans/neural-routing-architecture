@@ -2,17 +2,17 @@
 
 # Specification and Invariants
 
-NRA's behaviour is defined by a written technical specification (a contract) that is maintained alongside the code. The version in force is **0.1.0**, frozen on 15 November 2026 ([`docs/tr/NRA_v0.1_Sozlesme.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Sozlesme.md), in Turkish). This page summarizes the structure of the specification, its core definitions and parameters, the **15 invariants** (INV-1 … INV-15), each of which is tested automatically in the simulation, the status of the **unfrozen 0.2 draft**, and how a provision of the specification becomes final. The specification also sets an explicit limit on itself: it claims that the architecture is internally well defined and can be carried into a simulation; it does not claim that scalability, learning success, scientific novelty, or that the brain works this way has been proven. This wiki page does not replace the specification; in case of conflict, the text of the specification prevails.
+NRA's behaviour is defined by a written technical specification (a contract) that is maintained alongside the code. The version in force is **0.1.0**, frozen on 15 November 2026 ([`docs/spec/nra-v0.1-specification.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.1-specification.tr.md), in Turkish). This page summarizes the structure of the specification, its core definitions and parameters, the **15 invariants** (INV-1 … INV-15), each of which is tested automatically in the simulation, the status of the **unfrozen 0.2 draft**, and how a provision of the specification becomes final. The specification also sets an explicit limit on itself: it claims that the architecture is internally well defined and can be carried into a simulation; it does not claim that scalability, learning success, scientific novelty, or that the brain works this way has been proven. This wiki page does not replace the specification; in case of conflict, the text of the specification prevails.
 
 ## Documents and versions
 
 | Document | Version and status | Contents |
 |---|---|---|
-| [`NRA_v0.1_Sozlesme.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Sozlesme.md) ("v0.1 Contract") | **0.1.0, frozen** (15 November 2026) | The specification in force. The simulation (`nra/`) and the tests (`tests/`) are written against this version (`nra.config.SPEC_VERSION = "0.1.0"`) |
-| [`NRA_v0.2_Sozlesme_taslak.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.2_Sozlesme_taslak.md) ("v0.2 Contract, draft") | **0.2.0-rc4, draft; not frozen** (22 November 2026) | The 0.1.0 body unchanged + approved and pending items in Section 14 |
-| [`NRA_Iyilestirme_Onerisi.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Iyilestirme_Onerisi.md) ("Improvement Proposal") | Approved and implemented (22 November 2026) | Proposals P1–P6, acceptance criteria, final test results |
-| [`NRA_v0.1_Simulasyon_Raporu.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Simulasyon_Raporu.md) ("v0.1 Simulation Report") | Against 0.1.0 | Translation of the specification into code, decisions taken where it was ambiguous, measurements |
-| [`karsilastirma/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/karsilastirma/PROTOKOL.md) ("Protocol") | Approved (16 November 2026) | How the comparison baselines in Specification 15.3 are to be run |
+| [`nra-v0.1-specification.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.1-specification.tr.md) ("v0.1 Contract") | **0.1.0, frozen** (15 November 2026) | The specification in force. The simulation (`src/nra/`) and the tests (`tests/`) are written against this version (`nra.config.SPEC_VERSION = "0.1.0"`) |
+| [`nra-v0.2-specification-draft.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.2-specification-draft.tr.md) ("v0.2 Contract, draft") | **0.2.0-rc4, draft; not frozen** (22 November 2026) | The 0.1.0 body unchanged + approved and pending items in Section 14 |
+| [`v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md) ("Improvement Proposal") | Approved and implemented (22 November 2026) | Proposals P1–P6, acceptance criteria, final test results |
+| [`v0.1-simulation-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.1-simulation-report.tr.md) ("v0.1 Simulation Report") | Against 0.1.0 | Translation of the specification into code, decisions taken where it was ambiguous, measurements |
+| [`src/comparison/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOKOL.md) ("Protocol") | Approved (16 November 2026) | How the comparison baselines in Specification 15.3 are to be run |
 
 All of these documents are in Turkish.
 
@@ -136,7 +136,7 @@ The specification states that this is an "approximate" bound and that conservati
 
 ## Parameters (Section 13)
 
-The specification gives the list of parameters and their roles; it does not give numerical values. All parameters are tuned under the discipline of Section 15.5 and frozen before testing. The frozen values in the simulation are in the `Params` class in [`nra/config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/config.py); according to the code comment, these values were chosen only in the development worlds (seeds 1000–1003, 100 categories, 10,000 encounters) and frozen on 15 November 2026.
+The specification gives the list of parameters and their roles; it does not give numerical values. All parameters are tuned under the discipline of Section 15.5 and frozen before testing. The frozen values in the simulation are in the `Params` class in [`src/nra/config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/config.py); according to the code comment, these values were chosen only in the development worlds (seeds 1000–1003, 100 categories, 10,000 encounters) and frozen on 15 November 2026.
 
 | Specification | Role | In code (`Params`) | Frozen value |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Additional notes:
 
 - The confidence level of lift is not a parameter: one-sided 95% (`z = 1.645`; `LIFT_Z` in code).
 - `merge_quota = 4` is in `Params` in code, but the code comment marks it as an implementation choice (`Impl`); it is not in the Section 13 list of the specification.
-- The webcam demos do not use these values; in live use they use separate, reduced values so that a concept can be born after a few presentations (`demo_webcam/core.py`, `DEMO_PARAMS`). These are not the specification's frozen experimental values.
+- The webcam demos do not use these values; in live use they use separate, reduced values so that a concept can be born after a few presentations (`apps/webcam-demo/core.py`, `DEMO_PARAMS`). These are not the specification's frozen experimental values.
 - The implementation choices of Section 17 are in the `Impl` class in code (for example the envelope computation, pool clustering, the `INDEX` grouping heuristic, the KMV summary in `SUBTREE` mode).
 
 ## Invariants: INV-1 … INV-15
@@ -192,9 +192,9 @@ Section 12 of the specification contains **exactly 15 invariants**; Section 12 o
 
 ### Testing the invariants in code
 
-State-level checks are in [`nra/invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py); the test for each invariant is in [`tests/test_invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/tests/test_invariants.py). According to the simulation report, most tests additionally perform a negative control with a deliberately corrupted state.
+State-level checks are in [`src/nra/invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py); the test for each invariant is in [`tests/test_invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/tests/test_invariants.py). According to the simulation report, most tests additionally perform a negative control with a deliberately corrupted state.
 
-| No. | `nra/invariants.py` | `tests/test_invariants.py` |
+| No. | `src/nra/invariants.py` | `tests/test_invariants.py` |
 |---|---|---|
 | INV-1 | `check_inv1` | `test_inv1_ids_once_meaningless_never_reused` |
 | INV-2 | `check_inv2` | `test_inv2_recognition_graph_acyclic` |
@@ -237,7 +237,7 @@ The 0.1.0 simulation showed that the specification is silent on five points; pro
 | 14.11 | Under `NO_MATCH`, the best candidate is diagnostic information only; the `best_evidence_scope` field | Clarification |
 | 14.12 | Search order: per round, the `b` branches with the highest bound (`b = 8` in the measurement); the envelope representation remains an implementation choice | Provision change (7.3) |
 
-The code for 14.12 is ready in separate experiment arms (`nra/search_arm.py`, `nra/envelope_dyn.py`), but **the production path has not changed**: search in production is the level-by-level search of 0.1.0.
+The code for 14.12 is ready in separate experiment arms (`src/nra/search_arm.py`, `src/nra/envelope_dyn.py`), but **the production path has not changed**: search in production is the level-by-level search of 0.1.0.
 
 ### Approved items (14.13–14.18) and P1–P6
 

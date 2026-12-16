@@ -2,11 +2,11 @@
 
 # Webcam Demo Guide
 
-This page explains, step by step, how to teach objects to NRA with the webcam demo in the `demo_webcam/` folder and how to test what it has learned. The demo has two separate servers: the older experiment that works with eight colour/shape numbers (port 8765), and the version that uses a pre-trained ResNet-50 model as its "eye" (port 8766). Port 8766 is the recommended version for teaching objects. Everything runs on the local computer; the camera image never leaves the computer. The demo is a research prototype: the results on screen come from one person's desk-top trials and are not a general accuracy guarantee.
+This page explains, step by step, how to teach objects to NRA with the webcam demo in the `apps/webcam-demo/` folder and how to test what it has learned. The demo has two separate servers: the older experiment that works with eight colour/shape numbers (port 8765), and the version that uses a pre-trained ResNet-50 model as its "eye" (port 8766). Port 8766 is the recommended version for teaching objects. Everything runs on the local computer; the camera image never leaves the computer. The demo is a research prototype: the results on screen come from one person's desk-top trials and are not a general accuracy guarantee.
 
 The demo pages are in Turkish. Below, each button or label is given in its original Turkish in quotes, followed by an English gloss in parentheses.
 
-Sources: [`demo_webcam/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/demo_webcam/README.md), [`docs/tr/NRA_Webcam_Deneme_Rehberi.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Webcam_Deneme_Rehberi.md) (in Turkish), `demo_webcam/goz.html`, `demo_webcam/index.html`, `demo_webcam/goz_server.py`.
+Sources: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/apps/webcam-demo/README.md), [`docs/guides/webcam-trial-guide.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/webcam-trial-guide.tr.md) (in Turkish), `apps/webcam-demo/goz.html`, `apps/webcam-demo/index.html`, `apps/webcam-demo/goz_server.py`.
 
 ---
 
@@ -14,31 +14,31 @@ Sources: [`demo_webcam/README.md`](https://github.com/bilmuherdogans/neural-rout
 
 | | Eight-number eye | Real eye (recommended) |
 |---|---|---|
-| Server | `demo_webcam/server.py` | `demo_webcam/goz_server.py` |
+| Server | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
 | Address | `http://localhost:8765` | `http://localhost:8766` |
 | Page | `index.html` | `goz.html` |
 | Eye | The browser reduces the object to 8 numbers (colour, brightness, size, aspect ratio, fill ratio, edge density, colour variety) | ResNet-50 turns the cropped image into 2048 numbers; the demo reduces these to 64 numbers |
 | Who gives the answer | NRA | The main answer on screen comes from the **exemplar memory**; NRA's own answer appears beside it as an `[NRA: …]` note |
-| Memory file | `demo_webcam/durum.pkl` | `demo_webcam/goz_durum.pkl` |
-| Concept images | `demo_webcam/resimler/` | `demo_webcam/goz_resimler/` |
+| Memory file | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
+| Concept images | `apps/webcam-demo/resimler/` | `apps/webcam-demo/goz_resimler/` |
 | Candidates tested at the same time | at most 8 | at most 64 |
 | Experiment mode | no | yes |
 
 - The two servers are independent of each other. Something you teach on one does not exist on the other.
 - Both can stay open at the same time; their ports are different.
 - The servers can be reached only from this computer (`127.0.0.1` / `::1`; `goz_server.py` rejects requests from any other address).
-- For details on "the answer comes from the exemplar memory" in the real eye, see [[Eye: ResNet and Memory|EN-Vision-Eye-and-Memory]] and evidence-register entries [B-04], [K-22] (`reports/management-review/NRA_EVIDENCE_REGISTER.md`).
+- For details on "the answer comes from the exemplar memory" in the real eye, see [[Eye: ResNet and Memory|EN-Vision-Eye-and-Memory]] and evidence-register entries [B-04], [K-22] (`docs/management-review/NRA_EVIDENCE_REGISTER.md`).
 
 ## 2. Starting up
 
-First complete the installation: [[Installation and Testing|EN-Installation-and-Testing]]. The real eye needs `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` and the `nra` package from the parent folder. The model weights are not in the repository; you must download them to `demo_webcam/goz_modeli/resnet50-0676ba61.pth` (the root `README.md` gives the link). The calibration file `goz_kalibrasyon_v1.npz` is in the repository.
+First complete the installation: [[Installation and Testing|EN-Installation-and-Testing]]. The real eye needs `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` and the `nra` package from the parent folder. The model weights are not in the repository; you must download them to `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` (the root `README.md` gives the link). The calibration file `goz_kalibrasyon_v1.npz` is in the repository.
 
-**On Windows:** double-click the `baslat.cmd` file in the `demo_webcam` folder. This file runs the command `python goz_server.py`.
+**On Windows:** double-click the `baslat.cmd` file in the `apps/webcam-demo` folder. This file runs the command `python goz_server.py`.
 
 **From the command line:**
 
 ```bash
-cd demo_webcam
+cd apps/webcam-demo
 python goz_server.py        # gerçek göz  -> http://localhost:8766
 python server.py            # sekiz sayı  -> http://localhost:8765
 ```
@@ -114,15 +114,15 @@ To make the test repeatable, ask each question three times and note "how many co
 6. **It cannot be undone and it is not selective.** It may record anything that enters the frame and is not recognised (your hand, your arm). Check what was recorded in the strip of recent showings.
 7. Keep this box off while you are testing something without teaching it.
 
-Self-learning worked with a real camera (8765, one pen, 32 showings), but two concepts were born from the same pen; 12 of the showings were recognised. In simulation, an object took 10–15 entries to become recognisable with the real eye (4–7 with the eight-number eye). Source: `docs/tr/NRA_Webcam_Deneme_Rehberi.md`, the "Takılırsanız" (If you get stuck) and "Deneme: gerçek göz" (Trial: real eye) sections.
+Self-learning worked with a real camera (8765, one pen, 32 showings), but two concepts were born from the same pen; 12 of the showings were recognised. In simulation, an object took 10–15 entries to become recognisable with the real eye (4–7 with the eight-number eye). Source: `docs/guides/webcam-trial-guide.tr.md`, the "Takılırsanız" (If you get stuck) and "Deneme: gerçek göz" (Trial: real eye) sections.
 
 ## 7. Concept images
 
 - The page stores a small cropped image of the object at each showing. A few images appear next to each concept; this is how you can tell what "concept 3" is.
-- The images stay **only on this computer**: in `demo_webcam/resimler/` for 8765 (96×96 pixels, at most 400 images) and in `demo_webcam/goz_resimler/` for 8766 (at most 160 pixels, 20 kB JPEG).
+- The images stay **only on this computer**: in `apps/webcam-demo/resimler/` for 8765 (96×96 pixels, at most 400 images) and in `apps/webcam-demo/goz_resimler/` for 8766 (at most 160 pixels, 20 kB JPEG).
 - The images are only an aid for the page. NRA does not see the image; it sees only the numbers.
 - If your face or anything else got into the blue region, it will be in the image too. To delete it, delete the entire memory or empty the folder.
-- On 8766, the 2048 raw numbers of each showing are also written to the file `demo_webcam/goz_ornekler.f32` for measurement. This is not an image.
+- On 8766, the 2048 raw numbers of each showing are also written to the file `apps/webcam-demo/goz_ornekler.f32` for measurement. This is not an image.
 
 ## 8. Memory section
 
@@ -137,13 +137,13 @@ What you need to know:
 - The memory is written to disk after every teaching. Closing the server, the browser or the computer does not erase it.
 - The empty-background recording is not persistent. Record it again each time you open the page.
 - The state files are in `pickle` format [M-02]. Load only files you created yourself.
-- The real limit is not the disk but the **candidate slots**. On 8765, at most 8 candidates are tested at the same time; once all eight are full, new things cannot become concepts. In a measurement with synthetic data this happened somewhere between 30 and 96 objects (`docs/tr/NRA_Webcam_Deneme_Rehberi.md`, the "Bellek" (Memory) item). On 8766 there are 64 slots.
+- The real limit is not the disk but the **candidate slots**. On 8765, at most 8 candidates are tested at the same time; once all eight are full, new things cannot become concepts. In a measurement with synthetic data this happened somewhere between 30 and 96 objects (`docs/guides/webcam-trial-guide.tr.md`, the "Bellek" (Memory) item). On 8766 there are 64 slots.
 - In the real eye, the old state is backed up automatically the first time it starts (`goz_durum.pkl.before-v02-*.bak`).
 - "Tüm öğrenilenleri sil" (Delete everything learned) (8766) or "Her şeyi sil ve baştan başla" (Delete everything and start over) (8765) deletes the memory, the log and the concept images. This cannot be undone.
 
 ## 9. Experiment mode (8766 only)
 
-The "Deney modu" (Experiment mode) button at the bottom right starts a guided test. Objects are requested not by name but by **group and sequence number**. Source: `demo_webcam/goz.html`, the "deney modu" (experiment mode) section.
+The "Deney modu" (Experiment mode) button at the bottom right starts a guided test. Objects are requested not by name but by **group and sequence number**. Source: `apps/webcam-demo/goz.html`, the "deney modu" (experiment mode) section.
 
 **Groups:**
 
@@ -163,7 +163,7 @@ The "Deney modu" (Experiment mode) button at the bottom right starts a guided te
 5. **Test:** each taught object is asked 3 times and each unknown object 2 times, in random order. In a full experiment this makes 36 + 12 = **48 questions**. Nothing is taught during the test, and the answer is not shown on screen.
 6. For an object or group you do not have, use the "Bu nesne yok, atla" (This object is missing, skip) / "Bu grup yok, atla" (This group is missing, skip) button.
 7. At the end, a results table appears separately for the exemplar memory and for NRA: recognised correctly, not sure, wrong "I recognise it", confused with its pair partner, I don't recognise this.
-8. The result is written **only locally**, as JSON, to the `demo_webcam/deney_kayitlari/` folder. If the server cannot write it, the result stays in the browser.
+8. The result is written **only locally**, as JSON, to the `apps/webcam-demo/deney_kayitlari/` folder. If the server cannot write it, the result stays in the browser.
 
 An experiment left unfinished resumes where it stopped when the page is reopened. For the unknown groups, the correct behaviour is "I don't recognise this".
 
@@ -174,7 +174,7 @@ Results of the first real-camera session run in this mode: [[Results and Evaluat
 - **Keep the lighting steady.** Changing light from a window shifts the measurements. Something you taught in the evening may not be recognised if you ask about it in daytime.
 - **Use a plain surface.** A bare table, a sheet of paper or a wall.
 - **Keep your hand outside the blue region.** In the real-camera trial, when the pen was inside a fist or the hand was prominent, both eyes almost never recognised the pen (1–2 correct out of 56 questions).
-- **Do not start with a single object.** Show at least 2–3 different objects in turn. Recognising means discriminating: a system that has been shown only one thing recognises it very narrowly. In a 24-showing real-camera lesson in which only a hand was shown, 7 of the 24 showings were recognised; after a pen was taught in between, 19 of the same 24 showings were recognised (8765, `NRA_Webcam_Deneme_Rehberi.md`, second act).
+- **Do not start with a single object.** Show at least 2–3 different objects in turn. Recognising means discriminating: a system that has been shown only one thing recognises it very narrowly. In a 24-showing real-camera lesson in which only a hand was shown, 7 of the 24 showings were recognised; after a pen was taught in between, 19 of the same 24 showings were recognised (8765, `webcam-trial-guide.tr.md`, second act).
 - **Keep large objects away from the camera.** If the blue region exceeds a quarter of the frame, the page warns you and self-learning does not take that look. In a real-camera lesson where the blue region covered 29–60% of the frame, no concept was born at all.
 - **Show it a little differently each time.** Another angle, pose, distance. The system recognises as broadly as the variety it has seen.
 - **Thin, shiny objects are hard.** Objects such as a pen cover only a small part of the cropped frame (median 5.5%).
@@ -185,7 +185,7 @@ Results of the first real-camera session run in this mode: [[Results and Evaluat
 - The camera image **does not leave your computer.** Nothing is sent to the internet.
 - The servers can be reached only through `localhost`.
 - In the real eye, the 224×224 patch passed to the model is not written to disk.
-- What is written to disk: the memory file (numbers), concept images (small cropped images), and on 8766 the raw feature numbers and the experiment records. All of it stays locally under `demo_webcam/`.
+- What is written to disk: the memory file (numbers), concept images (small cropped images), and on 8766 the raw feature numbers and the experiment records. All of it stays locally under `apps/webcam-demo/`.
 - For this reason the repository contains no camera images, memory states or experiment records. These are personal data.
 - Before sharing anything, review the `resimler/`, `goz_resimler/`, `deney_kayitlari/` folders and the `*.pkl` files yourself.
 
@@ -194,7 +194,7 @@ Results of the first real-camera session run in this mode: [[Results and Evaluat
 | Symptom | What to do |
 |---|---|
 | "Sunucuya ulaşılamadı" (Could not reach the server) | Is the server window still open? Run `python goz_server.py` (or `server.py`) again |
-| Server does not start: model file not found | Download the file `demo_webcam/goz_modeli/resnet50-0676ba61.pth` ([Installation and Testing](EN-Installation-and-Testing)) |
+| Server does not start: model file not found | Download the file `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` ([Installation and Testing](EN-Installation-and-Testing)) |
 | "Nesneyi göremedim" (I couldn't see the object) / "Nesne görünmüyor" (Object not visible) appears | The camera or the lighting has shifted. Clear the frame and record the background again |
 | "Çok büyük bir alan değişti" (Too large an area changed) / "Mavi bölge büyük" (Blue region is large) | Move the object farther away or record the background again |
 | Still no concept after thirty showings (8765) | The showings may not resemble each other. Look at the "Ölçülen sayılar" (Measured numbers) box; keep the lighting and the surface steady |

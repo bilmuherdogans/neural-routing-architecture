@@ -1,16 +1,16 @@
 # Şartname ve Değişmezler
 
-NRA'nın davranışı, kodla birlikte yürüyen yazılı bir teknik şartnameyle (sözleşme) tanımlanır. Yürürlükteki sürüm **0.1.0**'dır ve 15 Kasım 2026'da dondurulmuştur ([`docs/tr/NRA_v0.1_Sozlesme.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Sozlesme.md)). Bu sayfa şartnamenin yapısını, temel tanımlarını ve parametrelerini, simülasyonda her biri otomatik sınanan **15 değişmezi** (INV-1 … INV-15), **dondurulmamış 0.2 taslağının** durumunu ve şartnamede bir hükmün nasıl kesinleştiğini özetler. Şartname kendisi için de açık bir sınır koyar: mimarinin kendi içinde tanımlı ve simülasyona aktarılabilir olduğunu iddia eder; ölçeklenebilirliğin, öğrenme başarısının, bilimsel özgünlüğün ya da beynin böyle çalıştığının kanıtlandığını iddia etmez. Bu wiki sayfası şartnamenin yerine geçmez; çelişki olursa şartname metni geçerlidir.
+NRA'nın davranışı, kodla birlikte yürüyen yazılı bir teknik şartnameyle (sözleşme) tanımlanır. Yürürlükteki sürüm **0.1.0**'dır ve 15 Kasım 2026'da dondurulmuştur ([`docs/spec/nra-v0.1-specification.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.1-specification.tr.md)). Bu sayfa şartnamenin yapısını, temel tanımlarını ve parametrelerini, simülasyonda her biri otomatik sınanan **15 değişmezi** (INV-1 … INV-15), **dondurulmamış 0.2 taslağının** durumunu ve şartnamede bir hükmün nasıl kesinleştiğini özetler. Şartname kendisi için de açık bir sınır koyar: mimarinin kendi içinde tanımlı ve simülasyona aktarılabilir olduğunu iddia eder; ölçeklenebilirliğin, öğrenme başarısının, bilimsel özgünlüğün ya da beynin böyle çalıştığının kanıtlandığını iddia etmez. Bu wiki sayfası şartnamenin yerine geçmez; çelişki olursa şartname metni geçerlidir.
 
 ## Belgeler ve sürümler
 
 | Belge | Sürüm ve durum | Ne içerir |
 |---|---|---|
-| [`NRA_v0.1_Sozlesme.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Sozlesme.md) | **0.1.0, dondurulmuş** (15 Kasım 2026) | Yürürlükteki şartname. Simülasyon (`nra/`) ve sınamalar (`tests/`) bu sürüme göre yazılmıştır (`nra.config.SPEC_VERSION = "0.1.0"`) |
-| [`NRA_v0.2_Sozlesme_taslak.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.2_Sozlesme_taslak.md) | **0.2.0-rc4, taslak; dondurulmadı** (22 Kasım 2026) | 0.1.0 gövdesi aynen + Bölüm 14'te onaylanmış ve onay bekleyen maddeler |
-| [`NRA_Iyilestirme_Onerisi.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Iyilestirme_Onerisi.md) | Onaylandı ve uygulandı (22 Kasım 2026) | P1–P6 önerileri, kabul ölçütleri, final sınama sonuçları |
-| [`NRA_v0.1_Simulasyon_Raporu.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_v0.1_Simulasyon_Raporu.md) | 0.1.0'a göre | Şartnamenin koda çevrilmesi, belirsiz noktalarda verilen kararlar, ölçümler |
-| [`karsilastirma/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/karsilastirma/PROTOKOL.md) | Onaylandı (16 Kasım 2026) | Şartname 15.3'teki karşılaştırma tabanlarının nasıl koşulacağı |
+| [`nra-v0.1-specification.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.1-specification.tr.md) | **0.1.0, dondurulmuş** (15 Kasım 2026) | Yürürlükteki şartname. Simülasyon (`src/nra/`) ve sınamalar (`tests/`) bu sürüme göre yazılmıştır (`nra.config.SPEC_VERSION = "0.1.0"`) |
+| [`nra-v0.2-specification-draft.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.2-specification-draft.tr.md) | **0.2.0-rc4, taslak; dondurulmadı** (22 Kasım 2026) | 0.1.0 gövdesi aynen + Bölüm 14'te onaylanmış ve onay bekleyen maddeler |
+| [`v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md) | Onaylandı ve uygulandı (22 Kasım 2026) | P1–P6 önerileri, kabul ölçütleri, final sınama sonuçları |
+| [`v0.1-simulation-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.1-simulation-report.tr.md) | 0.1.0'a göre | Şartnamenin koda çevrilmesi, belirsiz noktalarda verilen kararlar, ölçümler |
+| [`src/comparison/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOKOL.md) | Onaylandı (16 Kasım 2026) | Şartname 15.3'teki karşılaştırma tabanlarının nasıl koşulacağı |
 
 ## Şartnamenin yapısı (0.1.0)
 
@@ -128,7 +128,7 @@ LCB = exp( ln L − 1.645 · SE )        tek taraflı %95
 
 ## Parametreler (Bölüm 13)
 
-Şartname parametrelerin listesini ve görevini verir; sayısal değerleri vermez. Bütün parametreler Bölüm 15.5'teki disiplinle ayarlanır ve sınamadan önce dondurulur. Simülasyondaki dondurulmuş değerler [`nra/config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/config.py) içindeki `Params` sınıfındadır; kod yorumuna göre bu değerler yalnızca geliştirme dünyalarında (tohum 1000–1003, 100 kategori, 10.000 karşılaşma) seçilmiş ve 15 Kasım 2026'da dondurulmuştur.
+Şartname parametrelerin listesini ve görevini verir; sayısal değerleri vermez. Bütün parametreler Bölüm 15.5'teki disiplinle ayarlanır ve sınamadan önce dondurulur. Simülasyondaki dondurulmuş değerler [`src/nra/config.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/config.py) içindeki `Params` sınıfındadır; kod yorumuna göre bu değerler yalnızca geliştirme dünyalarında (tohum 1000–1003, 100 kategori, 10.000 karşılaşma) seçilmiş ve 15 Kasım 2026'da dondurulmuştur.
 
 | Şartname | Görevi | Kodda (`Params`) | Dondurulmuş değer |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Ek notlar:
 
 - Lift'in güven düzeyi parametre değildir: tek taraflı %95 (`z = 1.645`; kodda `LIFT_Z`).
 - `merge_quota = 4` kodda `Params` içindedir ama kod yorumunda bir uygulama seçimi (`Impl`) olarak işaretlenmiştir; şartnamenin Bölüm 13 listesinde yoktur.
-- Kamera düzenekleri bu değerleri kullanmaz; canlı denemede kavramın birkaç gösterimle doğabilmesi için küçültülmüş ayrı değerler kullanır (`demo_webcam/core.py`, `DEMO_PARAMS`). Bunlar şartnamenin dondurulmuş deney değerleri değildir.
+- Kamera düzenekleri bu değerleri kullanmaz; canlı denemede kavramın birkaç gösterimle doğabilmesi için küçültülmüş ayrı değerler kullanır (`apps/webcam-demo/core.py`, `DEMO_PARAMS`). Bunlar şartnamenin dondurulmuş deney değerleri değildir.
 - Bölüm 17'deki uygulama seçimleri kodda `Impl` sınıfındadır (örneğin zarf hesabı, havuz kümelemesi, `INDEX` gruplama sezgiseli, `SUBTREE` modundaki KMV özeti).
 
 ## Değişmezler: INV-1 … INV-15
@@ -184,9 +184,9 @@ Ek notlar:
 
 ### Değişmezlerin kodda sınanması
 
-Durum düzeyindeki denetimler [`nra/invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/nra/invariants.py) içindedir; her değişmezin sınaması [`tests/test_invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/tests/test_invariants.py) dosyasındadır. Simülasyon raporuna göre sınamaların çoğu ayrıca bilerek bozulmuş bir durumla negatif kontrol yapar.
+Durum düzeyindeki denetimler [`src/nra/invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/nra/invariants.py) içindedir; her değişmezin sınaması [`tests/test_invariants.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/tests/test_invariants.py) dosyasındadır. Simülasyon raporuna göre sınamaların çoğu ayrıca bilerek bozulmuş bir durumla negatif kontrol yapar.
 
-| No | `nra/invariants.py` | `tests/test_invariants.py` |
+| No | `src/nra/invariants.py` | `tests/test_invariants.py` |
 |---|---|---|
 | INV-1 | `check_inv1` | `test_inv1_ids_once_meaningless_never_reused` |
 | INV-2 | `check_inv2` | `test_inv2_recognition_graph_acyclic` |
@@ -229,7 +229,7 @@ INV-1 … INV-15'in sınamaları ve öteki 0.1.0 hükümleri için yazılan sın
 | 14.11 | `NO_MATCH` durumunda en iyi aday yalnızca tanısal bilgidir; `best_evidence_scope` alanı | Açıklık |
 | 14.12 | Arama sırası: tur başına sınırı en yüksek `b` dal (ölçümde `b = 8`); zarf gösterimi uygulama seçimi olarak kalır | Hüküm değişikliği (7.3) |
 
-14.12'nin kodu ayrı deney kollarında hazırdır (`nra/search_arm.py`, `nra/envelope_dyn.py`), ama **üretim yolu değişmemiştir**: üretimdeki arama 0.1.0'daki düzey düzey aramadır.
+14.12'nin kodu ayrı deney kollarında hazırdır (`src/nra/search_arm.py`, `src/nra/envelope_dyn.py`), ama **üretim yolu değişmemiştir**: üretimdeki arama 0.1.0'daki düzey düzey aramadır.
 
 ### Onaylanan maddeler (14.13–14.18) ve P1–P6
 
