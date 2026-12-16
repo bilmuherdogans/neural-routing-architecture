@@ -1,0 +1,25 @@
+== 0.1.0
+   telefon_adsiz {'ilk_tanima_ogretim': None, 'sonrasi_kalici': 7, 'sonrasi_gecici_dahil': 7, 'sorgu': 'taninmadi', 'sorgu_via': 'model', 'kavram': 1, 'gozlem_ms': 0.9}
+   cok_adsiz {'kavram': 24, 'aday': 10, 'havuz': 7, 'dogru': 0.333, 'bilmiyorum': 0.109, 'yanlis': 0.557, 'yeni_yanlis': 0.889, 'yeni_yanlis_kalici': 0.889, 'tek_kavram_orani': 0.333, 'via': {'model': 192}, 'gozlem_ms': 2.8, 'gozlem_ms_max': 33.3}
+   telefon_adli {'ilk_tanima_ogretim': None, 'sonrasi_kalici': 7, 'sonrasi_gecici_dahil': 7, 'sorgu': 'taninmadi', 'sorgu_via': 'model', 'kavram': 1, 'gozlem_ms': 0.9}
+   cok_adli {'kavram': 24, 'aday': 10, 'havuz': 7, 'dogru': 0.333, 'bilmiyorum': 0.109, 'yanlis': 0.557, 'yeni_yanlis': 0.889, 'yeni_yanlis_kalici': 0.889, 'tek_kavram_orani': 0.333, 'via': {'model': 192}, 'gozlem_ms': 2.8, 'gozlem_ms_max': 38.1}
+== P4a
+   telefon_adsiz {'ilk_tanima_ogretim': None, 'sonrasi_kalici': 8, 'sonrasi_gecici_dahil': 8, 'sorgu': 'taninmadi', 'sorgu_via': 'model', 'kavram': 1, 'gozlem_ms': 23.7}
+   cok_adsiz {'kavram': 24, 'aday': 13, 'havuz': 11, 'dogru': 0.333, 'bilmiyorum': 0.177, 'yanlis': 0.49, 'yeni_yanlis': 0.806, 'yeni_yanlis_kalici': 0.806, 'tek_kavram_orani': 0.229, 'via': {'model': 192}, 'gozlem_ms': 6.5, 'gozlem_ms_max': 122.4}
+   telefon_adli {'ilk_tanima_ogretim': None, 'sonrasi_kalici': 6, 'sonrasi_gecici_dahil': 6, 'sorgu': 'taninmadi', 'sorgu_via': 'model', 'kavram': 2, 'gozlem_ms': 1.7}
+   cok_adli {'kavram': 48, 'aday': 0, 'havuz': 0, 'dogru': 0.859, 'bilmiyorum': 0.073, 'yanlis': 0.068, 'yeni_yanlis': 0.806, 'yeni_yanlis_kalici': 0.806, 'tek_kavram_orani': 1.0, 'via': {'model': 192}, 'gozlem_ms': 8.5, 'gozlem_ms_max': 145.0}
+== P4a+P3+P6g50
+   telefon_adsiz {'ilk_tanima_ogretim': 5, 'sonrasi_kalici': 20, 'sonrasi_gecici_dahil': 24, 'sorgu': 'taninmadi', 'sorgu_via': 'model', 'kavram': 1, 'gozlem_ms': 1.1}
+   cok_adsiz {'kavram': 14, 'aday': 20, 'havuz': 17, 'dogru': 0.281, 'bilmiyorum': 0.089, 'yanlis': 0.63, 'yeni_yanlis': 0.944, 'yeni_yanlis_kalici': 0.944, 'tek_kavram_orani': 0.25, 'via': {'model': 192}, 'gozlem_ms': 7.9, 'gozlem_ms_max': 111.8}
+   telefon_adli {'ilk_tanima_ogretim': 5, 'sonrasi_kalici': 24, 'sonrasi_gecici_dahil': 24, 'sorgu': 'kalici', 'sorgu_via': 'model', 'kavram': 1, 'gozlem_ms': 1.2}
+   cok_adli {'kavram': 48, 'aday': 0, 'havuz': 0, 'dogru': 0.875, 'bilmiyorum': 0.057, 'yanlis': 0.068, 'yeni_yanlis': 0.861, 'yeni_yanlis_kalici': 0.861, 'tek_kavram_orani': 1.0, 'via': {'model': 192}, 'gozlem_ms': 18.1, 'gozlem_ms_max': 154.8}
+== P4a+P3+P6g50+P1
+   telefon_adsiz {'ilk_tanima_ogretim': 5, 'sonrasi_kalici': 21, 'sonrasi_gecici_dahil': 24, 'sorgu': 'taninmadi', 'sorgu_via': 'model', 'kavram': 1, 'gozlem_ms': 2.1}
+   cok_adsiz {'kavram': 12, 'aday': 17, 'havuz': 13, 'dogru': 0.245, 'bilmiyorum': 0.031, 'yanlis': 0.724, 'yeni_yanlis': 0.972, 'yeni_yanlis_kalici': 0.972, 'tek_kavram_orani': 0.229, 'via': {'model': 179, 'exemplar': 13}, 'gozlem_ms': 8.3, 'gozlem_ms_max': 114.6}
+   telefon_adli {'ilk_tanima_ogretim': 5, 'sonrasi_kalici': 24, 'sonrasi_gecici_dahil': 24, 'sorgu': 'kalici', 'sorgu_via': 'model', 'kavram': 1, 'gozlem_ms': 1.4}
+   cok_adli {'kavram': 48, 'aday': 0, 'havuz': 0, 'dogru': 0.875, 'bilmiyorum': 0.057, 'yanlis': 0.068, 'yeni_yanlis': 0.889, 'yeni_yanlis_kalici': 0.889, 'tek_kavram_orani': 1.0, 'via': {'model': 192}, 'gozlem_ms': 19.8, 'gozlem_ms_max': 214.2}
+== P4a+P3+P6g50+P5a
+   telefon_adsiz {'ilk_tanima_ogretim': 5, 'sonrasi_kalici': 20, 'sonrasi_gecici_dahil': 24, 'sorgu': 'taninmadi', 'sorgu_via': 'dim_weights', 'kavram': 1, 'gozlem_ms': 1.7}
+   cok_adsiz {'kavram': 22, 'aday': 28, 'havuz': 21, 'dogru': 0.385, 'bilmiyorum': 0.104, 'yanlis': 0.51, 'yeni_yanlis': 0.944, 'yeni_yanlis_kalici': 0.806, 'tek_kavram_orani': 0.25, 'via': {'dim_weights': 192}, 'gozlem_ms': 9.5, 'gozlem_ms_max': 189.9}
+   telefon_adli {'ilk_tanima_ogretim': 5, 'sonrasi_kalici': 24, 'sonrasi_gecici_dahil': 24, 'sorgu': 'taninmadi', 'sorgu_via': 'dim_weights', 'kavram': 1, 'gozlem_ms': 1.1}
+   cok_adli {'kavram': 48, 'aday': 0, 'havuz': 0, 'dogru': 0.865, 'bilmiyorum': 0.068, 'yanlis': 0.068, 'yeni_yanlis': 0.861, 'yeni_yanlis_kalici': 0.861, 'tek_kavram_orani': 0.979, 'via': {'dim_weights': 192}, 'gozlem_ms': 21.1, 'gozlem_ms_max': 216.9}

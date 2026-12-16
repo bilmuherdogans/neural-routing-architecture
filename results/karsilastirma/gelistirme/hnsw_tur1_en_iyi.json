@@ -1,0 +1,68 @@
+[
+ {
+  "ad": "merkez|M32|efc200",
+  "ayar": {
+   "tur": "merkez",
+   "M": 32,
+   "efc": 200,
+   "extend": false,
+   "keep": true
+  },
+  "tohum": 4,
+  "ef": "8",
+  "A": 370.64,
+  "B": 16.125,
+  "recall": 0.954754099248004,
+  "en_yuksek_recall": 0.9978111068455352,
+  "bellek": 52.469049999999996,
+  "nra_dizin": 68.4775,
+  "secilebilir": true,
+  "kurulum_uzaklik": 10015.86915,
+  "tur_taban": "merkez",
+  "M": 32
+ },
+ {
+  "ad": "kl_geri|M32|efc200",
+  "ayar": {
+   "tur": "kl_geri",
+   "M": 32,
+   "efc": 200,
+   "extend": false,
+   "keep": true
+  },
+  "tohum": 4,
+  "ef": "12",
+  "A": 416.70074999999997,
+  "B": 19.49025,
+  "recall": 0.964315745951021,
+  "en_yuksek_recall": 0.9970097347220729,
+  "bellek": 52.643875,
+  "nra_dizin": 68.4775,
+  "secilebilir": true,
+  "kurulum_uzaklik": 10515.114875,
+  "tur_taban": "kl_geri",
+  "M": 32
+ },
+ {
+  "ad": "merkez|M16|efc200",
+  "ayar": {
+   "tur": "merkez",
+   "M": 16,
+   "efc": 200,
+   "extend": false,
+   "keep": true
+  },
+  "tohum": 4,
+  "ef": "24",
+  "A": 460.56475,
+  "B": 33.884750000000004,
+  "recall": 0.9583322144192195,
+  "en_yuksek_recall": 0.9899282754735125,
+  "bellek": 27.61865,
+  "nra_dizin": 68.4775,
+  "secilebilir": true,
+  "kurulum_uzaklik": 4117.211825,
+  "tur_taban": "merkez",
+  "M": 16
+ }
+]

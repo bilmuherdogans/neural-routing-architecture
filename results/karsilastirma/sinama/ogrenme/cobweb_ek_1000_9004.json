@@ -1,0 +1,96 @@
+{
+ "is": "ogrenme_cobweb",
+ "K": 1000,
+ "seed": 9004,
+ "n_enc": 40000,
+ "asama": "sinama",
+ "ayarlar": {
+  "acuity0.1|cutoff0.03": {
+   "cpu_sn": 108.703125,
+   "cpu_sn_1000": 2.717578125,
+   "skor_hesabi_karsilasma": 56.2175,
+   "agac": {
+    "dugum": 2385,
+    "yaprak": 1653,
+    "kok_cocugu": 3,
+    "derinlik": 14,
+    "en_genis": 14
+   },
+   "bellek": 121686,
+   "dcr": {
+    "births": 3379,
+    "unnecessary_at_birth": 2991,
+    "DCR": 0.8851731281444214
+   },
+   "islemler": {
+    "yaprak_bolundu": 430,
+    "yeni": 1222,
+    "birlestir": 1297,
+    "bol": 994,
+    "emildi_yaprak": 266,
+    "emildi_ic": 38081
+   },
+   "hedef_n": 140,
+   "bellek_siniri": 338000,
+   "bellek_asimi": false,
+   "yerel": {
+    "kati": 0.285,
+    "kati_ilk300": 0.3233333333333333,
+    "kati_gorulen30": 0.5433673469387755,
+    "skor_hesabi": 50.124
+   },
+   "K2": {
+    "kavram": 2385,
+    "kok": 3,
+    "derinlik": 13,
+    "kavrami_olan_kategori": 395,
+    "yinelenen_oran": 0.8343815513626834,
+    "sahipsiz": 0,
+    "n": 1000,
+    "kati": 0.308,
+    "esnek": 0.341,
+    "esiksiz": 0.319,
+    "kati_ilk300": 0.35,
+    "kati_gorulen30": 0.5663265306122449,
+    "n_gorulen30": 392,
+    "indirildi": false
+   },
+   "K1": {
+    "kalabalik": {
+     "kavram": 140,
+     "kok": 3,
+     "derinlik": 6,
+     "kavrami_olan_kategori": 105,
+     "yinelenen_oran": 0.25,
+     "sahipsiz": 0,
+     "n": 1000,
+     "kati": 0.067,
+     "esnek": 0.093,
+     "esiksiz": 0.068,
+     "kati_ilk300": 0.056666666666666664,
+     "kati_gorulen30": 0.17091836734693877,
+     "n_gorulen30": 392
+    },
+    "kesit": {
+     "kavram": 140,
+     "kok": 140,
+     "derinlik": 0,
+     "kavrami_olan_kategori": 129,
+     "yinelenen_oran": 0.07857142857142863,
+     "sahipsiz": 24769,
+     "n": 1000,
+     "kati": 0.099,
+     "esnek": 0.144,
+     "esiksiz": 0.1,
+     "kati_ilk300": 0.1,
+     "kati_gorulen30": 0.25,
+     "n_gorulen30": 392
+    }
+   },
+   "ayar": {
+    "acuity": 0.1,
+    "cutoff": 0.03
+   }
+  }
+ }
+}

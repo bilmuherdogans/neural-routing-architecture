@@ -1,0 +1,19 @@
+{
+ "N": 10000,
+ "seed": 2002,
+ "HULL": {
+  "V_level": 602.8133333333334,
+  "rounds_level": 8.006666666666666,
+  "V_hybrid": 584.0666666666667,
+  "rounds_hybrid": 16.14,
+  "bad": 0
+ },
+ "F": {
+  "V_level": 270.26,
+  "rounds_level": 7.78,
+  "V_hybrid": 166.90666666666667,
+  "rounds_hybrid": 15.74,
+  "bad": 0
+ },
+ "seconds": 28.3
+}

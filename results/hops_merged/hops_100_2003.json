@@ -1,0 +1,43 @@
+{
+ "kind": "hops",
+ "N": 100,
+ "seed": 2003,
+ "n": 300,
+ "V_total": {
+  "mean": 8.796666666666667,
+  "median": 9.0,
+  "p90": 13.0,
+  "max": 16.0
+ },
+ "messages": {
+  "mean": 21.793333333333333,
+  "median": 22.0,
+  "p90": 33.0,
+  "max": 38.0
+ },
+ "hops": {
+  "mean": 33.5,
+  "median": 32.0,
+  "p90": 54.200000000000045,
+  "max": 66.0
+ },
+ "hops_merged": {
+  "mean": 30.266666666666666,
+  "median": 29.0,
+  "p90": 48.0,
+  "max": 56.0
+ },
+ "msg_per_query": {
+  "hops_merged:EXPAND": 6.336666666666667,
+  "RECOGNIZE": 8.796666666666667,
+  "hops:RECOGNIZE": 8.796666666666667,
+  "REPORT": 8.796666666666667,
+  "hops:REPORT": 18.02,
+  "V_concept": 8.796666666666667,
+  "hops_merged:REPORT": 15.133333333333333,
+  "EXPAND": 4.2,
+  "hops:EXPAND": 6.683333333333334,
+  "attempts": 1.0
+ },
+ "seconds": 0.7857437133789062
+}

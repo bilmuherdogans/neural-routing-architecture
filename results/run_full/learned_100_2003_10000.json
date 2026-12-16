@@ -1,0 +1,381 @@
+{
+ "kind": "learned",
+ "N_true": 100,
+ "seed": 2003,
+ "encounters": 10000,
+ "learn_seconds": 189.80200958251953,
+ "zones": {
+  "unexplained": 600,
+  "strong": 8573,
+  "uncertain": 827
+ },
+ "curve": [
+  {
+   "encounters": 2000,
+   "concepts": 45,
+   "index_nodes": 3,
+   "V_mean_window": 3.7825,
+   "msg_mean_window": 8.841,
+   "seconds": 20.01899552345276
+  },
+  {
+   "encounters": 4000,
+   "concepts": 64,
+   "index_nodes": 5,
+   "V_mean_window": 7.7895,
+   "msg_mean_window": 19.1115,
+   "seconds": 80.48929524421692
+  },
+  {
+   "encounters": 6000,
+   "concepts": 76,
+   "index_nodes": 5,
+   "V_mean_window": 9.0585,
+   "msg_mean_window": 22.6935,
+   "seconds": 106.97973346710205
+  },
+  {
+   "encounters": 8000,
+   "concepts": 86,
+   "index_nodes": 5,
+   "V_mean_window": 9.542,
+   "msg_mean_window": 23.8995,
+   "seconds": 147.45164561271667
+  },
+  {
+   "encounters": 10000,
+   "concepts": 92,
+   "index_nodes": 5,
+   "V_mean_window": 9.637,
+   "msg_mean_window": 24.131,
+   "seconds": 189.80172848701477
+  }
+ ],
+ "structure": {
+  "concepts": 92,
+  "index_nodes": 5,
+  "roots": 20,
+  "max_depth": 4,
+  "multi_parent": 0,
+  "ops": {
+   "birth": 91,
+   "promotion": 1,
+   "retire": 4
+  },
+  "candidates_active": 7,
+  "retired_ids": 4,
+  "weak_specialization_links": 5
+ },
+ "dcr": {
+  "births": 91,
+  "unnecessary_at_birth": 44,
+  "DCR": 0.4835164835164835,
+  "duplicate_concepts_final": 42,
+  "categories_with_concept": 50
+ },
+ "accuracy": {
+  "n": 300,
+  "acc_best_strict": 0.42333333333333334,
+  "acc_exhaustive_strict": 0.42333333333333334,
+  "acc_reported_lenient": 0.4866666666666667
+ },
+ "wrong_existing": {
+  "novel_strong": 620,
+  "wrong_existing": 602,
+  "rate": 0.9709677419354839
+ },
+ "memory": {
+  "pool_items": 4337,
+  "unresolved_items": 165,
+  "episodes": 943,
+  "association_links": 2712,
+  "routing_records": 99,
+  "loss": {
+   "episode_evicted": 1375,
+   "reservoir_evicted": 2647,
+   "reservoir_not_stored": 1970,
+   "pool_stale_dropped": 497,
+   "unresolved_quota": 314,
+   "unresolved_timeout": 108
+  }
+ },
+ "cost_recognition": {
+  "attempts": 10000,
+  "RECOGNIZE": 79619,
+  "hops:RECOGNIZE": 79619,
+  "REPORT": 79619,
+  "hops:REPORT": 182757,
+  "V_concept": 40956,
+  "V_index": 38663,
+  "EXPAND": 38115,
+  "hops:EXPAND": 72573
+ },
+ "cost_learning": {
+  "shadow_evals": 14146,
+  "CONFIRM": 22558,
+  "hops:CONFIRM": 114081,
+  "PROTOTYPE_UPDATE": 34178,
+  "hops:PROTOTYPE_UPDATE": 34178,
+  "association_updates": 7239
+ },
+ "cost_consolidation": {
+  "consolidations": 200,
+  "pool_refresh_queries": 862,
+  "clusterings": 138,
+  "candidates_created": 102,
+  "PROTOTYPE_UPDATE": 855,
+  "hops:PROTOTYPE_UPDATE": 855,
+  "births": 91,
+  "RECOGNIZE": 183595,
+  "hops:RECOGNIZE": 183595,
+  "REPORT": 183595,
+  "hops:REPORT": 448238,
+  "V_concept": 105556,
+  "pool_refresh_checks": 6031,
+  "index_created": 6,
+  "V_index": 78039,
+  "EXPAND": 85787,
+  "hops:EXPAND": 164852,
+  "promotion_trials_created": 13,
+  "index_split": 2,
+  "shortcut_changes": 4,
+  "attempts": 18820,
+  "audit_queries": 18820,
+  "assignment_moves": 240,
+  "promotions": 1,
+  "merge_trials_created": 7,
+  "retirements": 4
+ },
+ "rejected_changes": 0,
+ "exact": {
+  "n": 200,
+  "equivalent_rate": 1.0,
+  "best_equal_rate_recognized": 1.0,
+  "best_equal_rate_all": 0.88,
+  "recognized_frac": 0.85,
+  "V_concept": {
+   "mean": 3.82,
+   "median": 4.0,
+   "p90": 6.0,
+   "max": 8.0
+  },
+  "V_index": {
+   "mean": 4.875,
+   "median": 5.0,
+   "p90": 5.0,
+   "max": 5.0
+  },
+  "V_total": {
+   "mean": 8.695,
+   "median": 9.0,
+   "p90": 11.0,
+   "max": 13.0
+  },
+  "messages": {
+   "mean": 21.485,
+   "median": 22.0,
+   "p90": 28.0,
+   "max": 34.0
+  },
+  "hops": {
+   "mean": 36.49,
+   "median": 35.5,
+   "p90": 54.099999999999994,
+   "max": 70.0
+  },
+  "msg_per_query": {
+   "RECOGNIZE": 8.695,
+   "hops:RECOGNIZE": 8.695,
+   "REPORT": 8.695,
+   "hops:REPORT": 20.17,
+   "V_index": 4.875,
+   "EXPAND": 4.095,
+   "hops:EXPAND": 7.625,
+   "V_concept": 3.82,
+   "attempts": 1.0
+  },
+  "status": {
+   "COMPLETED": 170,
+   "NO_MATCH": 30
+  }
+ },
+ "budgeted_16_256": {
+  "n": 170,
+  "recall@1": 1.0,
+  "V_mean": 9.117647058823529,
+  "msg_mean": 22.594117647058823,
+  "hops_mean": 39.188235294117646,
+  "attempts_mean": 1.0
+ },
+ "promotion_rate": {
+  "promotions": 1,
+  "trials": 13,
+  "index_created": 6
+ },
+ "recall_example": {
+  "concept": "CONCEPT_32",
+  "DIRECT": {
+   "hits": [
+    {
+     "concept_id": "CONCEPT_61",
+     "lift": 6.9934807256235825,
+     "lcb": 3.783869319298439,
+     "n_ab": 5,
+     "n_a": 48,
+     "n_b": 35,
+     "p_b_given_a": 0.12,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_8",
+     "lift": 5.567291781577496,
+     "lcb": 2.7741442371337324,
+     "n_ab": 4,
+     "n_a": 48,
+     "n_b": 36,
+     "p_b_given_a": 0.1,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_25",
+     "lift": 3.814625850340136,
+     "lcb": 2.766931893145086,
+     "n_ab": 16,
+     "n_a": 48,
+     "n_b": 197,
+     "p_b_given_a": 0.34,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_12",
+     "lift": 4.639409817981247,
+     "lcb": 2.735691701143525,
+     "n_ab": 7,
+     "n_a": 48,
+     "n_b": 73,
+     "p_b_given_a": 0.16,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_3",
+     "lift": 3.760131195335277,
+     "lcb": 2.4938342530048496,
+     "n_ab": 11,
+     "n_a": 48,
+     "n_b": 139,
+     "p_b_given_a": 0.24,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    }
+   ],
+   "note": "DIRECT modu yaln\u0131zca bu kavram\u0131n do\u011frudan sahip oldu\u011fu kar\u015f\u0131la\u015fmalar\u0131 kapsar; alt kavramlar\u0131n sahneleri dahil de\u011fildir."
+  },
+  "SUBTREE": {
+   "hits": [
+    {
+     "concept_id": "CONCEPT_76",
+     "lift": 1.8660848314568204,
+     "lcb": 1.8011234711721722,
+     "n_ab": 76.04993616173175,
+     "n_a": 1198,
+     "n_b": 67,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_70",
+     "lift": 1.8516471954366556,
+     "lcb": 1.7785529338579265,
+     "n_ab": 45.99821529348915,
+     "n_a": 1198,
+     "n_b": 45,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_95",
+     "lift": 1.7530808464219816,
+     "lcb": 1.5005720372893125,
+     "n_ab": 6.854075522942761,
+     "n_a": 1198,
+     "n_b": 5,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_46",
+     "lift": 1.5841330943116665,
+     "lcb": 1.4849130821852627,
+     "n_ab": 107.8905814757914,
+     "n_a": 1198,
+     "n_b": 127,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_80",
+     "lift": 1.6135975587900282,
+     "lcb": 1.4721601951417815,
+     "n_ab": 46.07779203808255,
+     "n_a": 1198,
+     "n_b": 53,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    }
+   ],
+   "approximate": true
+  },
+  "episodes": {
+   "requested_id": "CONCEPT_32",
+   "concept_id": "CONCEPT_32",
+   "total_encounters": 2156,
+   "exclusive_encounters": 52,
+   "stored_episodes": 3,
+   "complete_history": false
+  }
+ },
+ "cost_recall": {
+  "RECALL_ASSOCIATIONS": 98,
+  "hops:RECALL_ASSOCIATIONS": 98,
+  "RECALL_ASSOCIATIONS_REPLY": 98,
+  "hops:RECALL_ASSOCIATIONS_REPLY": 98,
+  "RECALL_SUBTREE_COLLECT": 107,
+  "hops:RECALL_SUBTREE_COLLECT": 170,
+  "RECALL_SUBTREE_REPLY": 107,
+  "hops:RECALL_SUBTREE_REPLY": 170,
+  "RECALL_EPISODES": 1,
+  "hops:RECALL_EPISODES": 0,
+  "RECALL_EPISODES_REPLY": 1,
+  "hops:RECALL_EPISODES_REPLY": 0
+ },
+ "seconds": 195.16992330551147
+}

@@ -1,0 +1,974 @@
+{
+ "phase": "test",
+ "setup": "S1",
+ "N": 1000,
+ "seed": 4002,
+ "n_enc": 5000,
+ "G": 128,
+ "batch": 8,
+ "build_seconds": 3.043088436126709,
+ "production_pu_counter": 32835,
+ "box_diff_pu_messages": 32835,
+ "encounters_measured": 5000,
+ "policies": [
+  "P1",
+  "P2"
+ ],
+ "search": {
+  "box": {
+   "V_concept": 69.5608,
+   "V_index": 4.0,
+   "messages": 192.5754,
+   "hops": 457.0192,
+   "bytes_link": 73695.6278,
+   "bytes_msg": 39336.1592,
+   "rounds": 5.8312,
+   "local_ops": 26466.9184,
+   "V_total": 73.5608
+  },
+  "P1": {
+   "V_concept": 31.4918,
+   "V_index": 3.7278,
+   "messages": 92.136,
+   "hops": 202.6836,
+   "bytes_link": 32786.2344,
+   "bytes_msg": 18714.5276,
+   "rounds": 5.8254,
+   "local_ops": 1930.2848,
+   "V_total": 35.2196
+  },
+  "P2": {
+   "V_concept": 31.4944,
+   "V_index": 3.7278,
+   "messages": 92.1414,
+   "hops": 202.6966,
+   "bytes_link": 32788.5092,
+   "bytes_msg": 18715.7866,
+   "rounds": 5.8256,
+   "local_ops": 1930.3744,
+   "V_total": 35.2222
+  }
+ },
+ "update": {
+  "box": {
+   "msgs": 6.567,
+   "learn:msgs": 6.567,
+   "struct:msgs": 0.0,
+   "refresh:msgs": 0.0,
+   "bytes_full": 3835.128,
+   "learn:bytes_full": 3835.128,
+   "struct:bytes_full": 0.0,
+   "refresh:bytes_full": 0.0,
+   "bytes_delta": 1691.5986,
+   "learn:bytes_delta": 1691.5986,
+   "struct:bytes_delta": 0.0,
+   "refresh:bytes_delta": 0.0,
+   "entries": 137.4932,
+   "learn:entries": 137.4932,
+   "struct:entries": 0.0,
+   "refresh:entries": 0.0,
+   "nodes_processed": 6.7626,
+   "cmp_entries": 1802.048
+  },
+  "P1": {
+   "msgs": 6.8418,
+   "learn:msgs": 6.8418,
+   "struct:msgs": 0.0,
+   "refresh:msgs": 0.0,
+   "bytes_full": 58292.136,
+   "learn:bytes_full": 58292.136,
+   "struct:bytes_full": 0.0,
+   "refresh:bytes_full": 0.0,
+   "bytes_delta": 20279.531,
+   "learn:bytes_delta": 20279.531,
+   "struct:bytes_delta": 0.0,
+   "refresh:bytes_delta": 0.0,
+   "entries": 2133.147,
+   "learn:entries": 2133.147,
+   "struct:entries": 0.0,
+   "refresh:entries": 0.0,
+   "nodes_processed": 6.7484,
+   "cmp_entries": 29627.5584
+  },
+  "P2": {
+   "msgs": 9.489,
+   "learn:msgs": 6.706,
+   "struct:msgs": 0.0,
+   "refresh:msgs": 2.783,
+   "bytes_full": 80846.28,
+   "learn:bytes_full": 57135.12,
+   "struct:bytes_full": 0.0,
+   "refresh:bytes_full": 23711.16,
+   "bytes_delta": 15350.6894,
+   "learn:bytes_delta": 4879.252,
+   "struct:bytes_delta": 0.0,
+   "refresh:bytes_delta": 10471.4374,
+   "entries": 1545.6122,
+   "learn:entries": 437.6302,
+   "struct:entries": 0.0,
+   "refresh:entries": 1107.982,
+   "nodes_processed": 9.3328,
+   "cmp_entries": 39148.2432
+  }
+ },
+ "totals": {
+  "box": {
+   "hops": 463.5862,
+   "link_full": 77530.7558,
+   "link_delta": 75387.2264,
+   "msg_full": 43171.2872,
+   "msg_delta": 41027.7578
+  },
+  "P1": {
+   "hops": 209.52540000000002,
+   "link_full": 91078.3704,
+   "link_delta": 53065.765400000004,
+   "msg_full": 77006.6636,
+   "msg_delta": 38994.058600000004
+  },
+  "P2": {
+   "hops": 212.1856,
+   "link_full": 113634.7892,
+   "link_delta": 48139.1986,
+   "msg_full": 99562.06659999999,
+   "msg_delta": 34066.475999999995
+  }
+ },
+ "local": {
+  "own_bins": 5894.304,
+  "own_updates": 5.6676
+ },
+ "windows": [
+  {
+   "n": 1000,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "search": {
+    "box": {
+     "V_concept": 69.409,
+     "V_index": 4.0,
+     "messages": 192.159,
+     "hops": 455.969,
+     "bytes_link": 73506.132,
+     "bytes_msg": 39248.307,
+     "rounds": 5.834,
+     "local_ops": 26380.744
+    },
+    "P1": {
+     "V_concept": 31.696,
+     "V_index": 3.704,
+     "messages": 92.589,
+     "hops": 204.232,
+     "bytes_link": 33014.663,
+     "bytes_msg": 18807.408,
+     "rounds": 5.82,
+     "local_ops": 1936.704
+    },
+    "P2": {
+     "V_concept": 31.699,
+     "V_index": 3.704,
+     "messages": 92.595,
+     "hops": 204.241,
+     "bytes_link": 33016.619,
+     "bytes_msg": 18808.937,
+     "rounds": 5.82,
+     "local_ops": 1936.896
+    }
+   },
+   "update": {
+    "box": {
+     "msgs": 6.546,
+     "bytes_full": 3822.864,
+     "bytes_delta": 1694.514,
+     "entries": 138.032
+    },
+    "P1": {
+     "msgs": 6.858,
+     "bytes_full": 58430.16,
+     "bytes_delta": 20818.638,
+     "entries": 2187.498
+    },
+    "P2": {
+     "msgs": 9.532,
+     "bytes_full": 81212.64,
+     "bytes_delta": 15870.332,
+     "entries": 1601.623
+    }
+   }
+  },
+  {
+   "n": 1000,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "search": {
+    "box": {
+     "V_concept": 70.619,
+     "V_index": 4.0,
+     "messages": 195.413,
+     "hops": 465.983,
+     "bytes_link": 75026.982,
+     "bytes_msg": 39905.249,
+     "rounds": 5.854,
+     "local_ops": 26815.568
+    },
+    "P1": {
+     "V_concept": 32.06,
+     "V_index": 3.728,
+     "messages": 93.642,
+     "hops": 207.5,
+     "bytes_link": 33503.299,
+     "bytes_msg": 19020.116,
+     "rounds": 5.867,
+     "local_ops": 1960.0
+    },
+    "P2": {
+     "V_concept": 32.065,
+     "V_index": 3.728,
+     "messages": 93.653,
+     "hops": 207.529,
+     "bytes_link": 33508.075,
+     "bytes_msg": 19022.587,
+     "rounds": 5.868,
+     "local_ops": 1960.176
+    }
+   },
+   "update": {
+    "box": {
+     "msgs": 6.567,
+     "bytes_full": 3835.128,
+     "bytes_delta": 1680.357,
+     "entries": 136.152
+    },
+    "P1": {
+     "msgs": 6.847,
+     "bytes_full": 58336.44,
+     "bytes_delta": 20307.421,
+     "entries": 2130.951
+    },
+    "P2": {
+     "msgs": 9.471,
+     "bytes_full": 80692.92,
+     "bytes_delta": 15417.645,
+     "entries": 1551.665
+    }
+   }
+  },
+  {
+   "n": 1000,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "search": {
+    "box": {
+     "V_concept": 69.729,
+     "V_index": 4.0,
+     "messages": 193.097,
+     "hops": 458.753,
+     "bytes_link": 73933.702,
+     "bytes_msg": 39430.131,
+     "rounds": 5.821,
+     "local_ops": 26514.176
+    },
+    "P1": {
+     "V_concept": 31.634,
+     "V_index": 3.722,
+     "messages": 92.485,
+     "hops": 203.859,
+     "bytes_link": 32968.791,
+     "bytes_msg": 18787.34,
+     "rounds": 5.811,
+     "local_ops": 1937.344
+    },
+    "P2": {
+     "V_concept": 31.637,
+     "V_index": 3.722,
+     "messages": 92.49,
+     "hops": 203.878,
+     "bytes_link": 32972.223,
+     "bytes_msg": 18788.717,
+     "rounds": 5.811,
+     "local_ops": 1937.44
+    }
+   },
+   "update": {
+    "box": {
+     "msgs": 6.755,
+     "bytes_full": 3944.92,
+     "bytes_delta": 1735.041,
+     "entries": 140.802
+    },
+    "P1": {
+     "msgs": 7.044,
+     "bytes_full": 60014.88,
+     "bytes_delta": 20780.604,
+     "entries": 2184.602
+    },
+    "P2": {
+     "msgs": 9.77,
+     "bytes_full": 83240.4,
+     "bytes_delta": 15896.468,
+     "entries": 1595.062
+    }
+   }
+  },
+  {
+   "n": 1000,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "search": {
+    "box": {
+     "V_concept": 69.393,
+     "V_index": 4.0,
+     "messages": 192.053,
+     "hops": 454.402,
+     "bytes_link": 73370.202,
+     "bytes_msg": 39246.331,
+     "rounds": 5.805,
+     "local_ops": 26447.616
+    },
+    "P1": {
+     "V_concept": 31.108,
+     "V_index": 3.744,
+     "messages": 91.137,
+     "hops": 198.883,
+     "bytes_link": 32240.935,
+     "bytes_msg": 18517.068,
+     "rounds": 5.802,
+     "local_ops": 1913.664
+    },
+    "P2": {
+     "V_concept": 31.108,
+     "V_index": 3.744,
+     "messages": 91.137,
+     "hops": 198.881,
+     "bytes_link": 32240.454,
+     "bytes_msg": 18516.98,
+     "rounds": 5.802,
+     "local_ops": 1913.584
+    }
+   },
+   "update": {
+    "box": {
+     "msgs": 6.322,
+     "bytes_full": 3692.048,
+     "bytes_delta": 1648.626,
+     "entries": 134.8
+    },
+    "P1": {
+     "msgs": 6.592,
+     "bytes_full": 56163.84,
+     "bytes_delta": 19646.668,
+     "entries": 2071.029
+    },
+    "P2": {
+     "msgs": 9.149,
+     "bytes_full": 77949.48,
+     "bytes_delta": 14614.853,
+     "entries": 1473.045
+    }
+   }
+  },
+  {
+   "n": 1000,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "search": {
+    "box": {
+     "V_concept": 68.654,
+     "V_index": 4.0,
+     "messages": 190.155,
+     "hops": 449.989,
+     "bytes_link": 72641.121,
+     "bytes_msg": 38850.778,
+     "rounds": 5.842,
+     "local_ops": 26176.488
+    },
+    "P1": {
+     "V_concept": 30.961,
+     "V_index": 3.741,
+     "messages": 90.827,
+     "hops": 198.944,
+     "bytes_link": 32203.484,
+     "bytes_msg": 18440.706,
+     "rounds": 5.827,
+     "local_ops": 1903.712
+    },
+    "P2": {
+     "V_concept": 30.963,
+     "V_index": 3.741,
+     "messages": 90.832,
+     "hops": 198.954,
+     "bytes_link": 32205.175,
+     "bytes_msg": 18441.712,
+     "rounds": 5.827,
+     "local_ops": 1903.776
+    }
+   },
+   "update": {
+    "box": {
+     "msgs": 6.645,
+     "bytes_full": 3880.68,
+     "bytes_delta": 1699.455,
+     "entries": 137.68
+    },
+    "P1": {
+     "msgs": 6.868,
+     "bytes_full": 58515.36,
+     "bytes_delta": 19844.324,
+     "entries": 2091.655
+    },
+    "P2": {
+     "msgs": 9.523,
+     "bytes_full": 81135.96,
+     "bytes_delta": 14954.149,
+     "entries": 1506.666
+    }
+   }
+  }
+ ],
+ "checkpoints": [
+  {
+   "encounters": 30500,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.974023818969727
+  },
+  {
+   "encounters": 31000,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 5.339231967926025
+  },
+  {
+   "encounters": 31500,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 5.0926899909973145
+  },
+  {
+   "encounters": 32000,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.852005481719971
+  },
+  {
+   "encounters": 32500,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.626646518707275
+  },
+  {
+   "encounters": 33000,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.556268930435181
+  },
+  {
+   "encounters": 33500,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.652908802032471
+  },
+  {
+   "encounters": 34000,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.152312755584717
+  },
+  {
+   "encounters": 34500,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.417314052581787
+  },
+  {
+   "encounters": 35000,
+   "safety_errors": 0,
+   "safety_examples": [],
+   "safety_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_by_policy": [
+    {
+     "P1": 0,
+     "P2": 0
+    },
+    0
+   ],
+   "probe_errors": 0,
+   "probe_examples": [],
+   "exact": {
+    "P1": 100,
+    "P2": 100,
+    "box": 100
+   },
+   "queries": 100,
+   "slack": {
+    "P1": {
+     "mean": 0.0,
+     "max": 0.0
+    },
+    "P2": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   "concepts": 1000,
+   "index_nodes": 4,
+   "memory": {
+    "records": 1048,
+    "nodes": 1004,
+    "box_bytes": 1050624,
+    "functional_bytes": 17335296
+   },
+   "seconds": 4.066054821014404
+  }
+ ],
+ "audit": {
+  "P1": {
+   "answer": 0,
+   "decision": 0,
+   "s_best": 1,
+   "shortcut": 0
+  },
+  "P2": {
+   "answer": 0,
+   "decision": 0,
+   "s_best": 1,
+   "shortcut": 0
+  }
+ },
+ "box_arm_vs_production_mismatch": 0,
+ "open_bin_fraction": 0.0,
+ "safety_errors": 0,
+ "probe_errors": 0,
+ "violations": {
+  "P1": [
+   0,
+   0
+  ],
+  "P2": [
+   0,
+   0
+  ],
+  "*": [
+   0,
+   0
+  ]
+ },
+ "exact": {
+  "box": [
+   1000,
+   1000
+  ],
+  "P1": [
+   1000,
+   1000
+  ],
+  "P2": [
+   1000,
+   1000
+  ]
+ },
+ "structure": {
+  "concepts": 1000,
+  "index_nodes": 4,
+  "records": 1048,
+  "nodes": 1004,
+  "box_bytes": 1050624,
+  "functional_bytes": 17335296
+ },
+ "shadow_versions": 5101,
+ "bytes_model": {
+  "header": 64,
+  "recognize": 330,
+  "update_full_box": 584,
+  "update_full_functional": 8520,
+  "record_box": 512,
+  "record_functional": 8448
+ },
+ "seconds": 213.5923342704773
+}

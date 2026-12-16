@@ -1,0 +1,38 @@
+{
+ "donduruldu": "2026-11-22",
+ "onay": "Belge sahibi 22 Kasim 2026: 'hepsini onayliyorum eksiksiz uygula ve finalde test et'",
+ "gelistirme_kumesi": {
+  "cok_nesne.npz": "6155364f59491b22f512b6360362e39509bc999077a8b808dcc3321454fff790",
+  "../demo_webcam/test_data/phone_regression.npz": "dbd44495a35131581d85a6d4fa4e72930a3b6ebcaf5a9bcc6b607cb8d7bbe580",
+  "not": "Bu iki kume oneri yazilirken goruldu; ayar secimi yalniz bunlarla yapilir."
+ },
+ "sinama_kumesi": {
+  "cok_nesne_sinama.npz": "ff2abebd5fbcb49aa855870ec975a9d4999d257fe59af3ac37abed8807968289",
+  "not": "Ayri katalog (BASE=7), 48 + 12 nesne. Uygulama bitene kadar DEGERLENDIRILMEZ; final raporda bir kez kosulur."
+ },
+ "kabul_olcutleri": {
+  "P1": "Telefon >= 20/24 ve sorgu taninir; cok nesnede yeni nesnede yanlis tanima yalniz NRA (0.1.0) degerini asmaz.",
+  "P2": "Adli cok nesneli sinavda nesne basina tek kavram orani >= 0.80; isaretsiz akista mevcut testler degismeden gecer.",
+  "P3": "Telefon dizisinde ilk tanima en gec 6. ogretimde.",
+  "P4": "Cok nesneli adsiz sinavda kavram sayisi ve dogruluk 0.1.0'a gore duser degil artar; bin kategorili gelistirme tohumlarinda aciklanamayan oran en az 10 puan duser (kosulabilirse).",
+  "P5": "Cok nesneli adli sinavda dogruluk en az 0.10 artar; gozlem suresi 50 ms'yi asmaz.",
+  "P6": "Telefon tanimasi artar; cok nesnede yeni nesnede yanlis tanima 0.583'u asmaz.",
+  "genel": "Bayraklar kapaliyken 95 cekirdek testi ve tekrarlanabilirlik birebir gecer."
+ },
+ "taban_0.1.0": {
+  "telefon": "7/24, sorgu taninmadi",
+  "cok_nesne_adsiz": {
+   "dogru": 0.27,
+   "yeni_yanlis": 0.583,
+   "kavram": 17
+  }
+ },
+ "final_oncesi_dondurulan_secim": {
+  "tarih": "2026-11-22",
+  "duzenekte_acik": "P2 (links), P3 (provisional), P4 (sure asimi 200, orantili kota, havuz 512, buyuyen K, agglo kumeleme), P6 (guclu onsel: bg_lam0=a0=b0=50)",
+  "duzenekte_kapali": "P1 (exemplar), P5a (dim_weights), P5b (128/256 boyut): gelistirme kumesinde kabul olcutunu gecmedi",
+  "olc_kolu": "P4a+P3+P6g50 (adli olcumde links=True)",
+  "birlesik_kural": "NRA_AGREEMENT_UPGRADE=True",
+  "not": "Secim yalniz gelistirme kumesiyle yapildi; sinama kumesi bu kayittan sonra bir kez kosulur."
+ }
+}

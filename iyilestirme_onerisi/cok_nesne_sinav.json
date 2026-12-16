@@ -1,0 +1,184 @@
+{
+ "ornek_bellegi_adsiz": {
+  "grup_sayisi": 5,
+  "ogretim_grupsuz": 13,
+  "kullaniciya_donen_hata": {
+   "İki nesne birbirine yakın; n": 13
+  },
+  "sinama_known": {
+   "dogru": 0.104,
+   "bilmiyorum": 0.052,
+   "yanlis": 0.844
+  },
+  "sinama_best": {
+   "dogru": 0.104,
+   "bilmiyorum": 0.016,
+   "yanlis": 0.88
+  },
+  "yeni_nesne_tonlari": {
+   "known": 29,
+   "unsure": 7
+  },
+  "yeni_yanlis_taniyorum": 0.806,
+  "ogretim_ms": 0.29,
+  "tanima_ms": 0.34
+ },
+ "ornek_bellegi_adli": {
+  "grup_sayisi": 48,
+  "ogretim_grupsuz": 0,
+  "kullaniciya_donen_hata": {},
+  "sinama_known": {
+   "dogru": 0.37,
+   "bilmiyorum": 0.63,
+   "yanlis": 0.0
+  },
+  "sinama_best": {
+   "dogru": 0.953,
+   "bilmiyorum": 0.0,
+   "yanlis": 0.047
+  },
+  "yeni_nesne_tonlari": {
+   "unsure": 34,
+   "known": 2
+  },
+  "yeni_yanlis_taniyorum": 0.056,
+  "ogretim_ms": 0.14,
+  "tanima_ms": 1.42
+ },
+ "nra_64": {
+  "kavram_sayisi": 17,
+  "aday": 10,
+  "havuz": 14,
+  "ogretim_kavramsiz": 34,
+  "sinama_known": {
+   "dogru": 0.266,
+   "bilmiyorum": 0.188,
+   "yanlis": 0.547
+  },
+  "sinama_best": {
+   "dogru": 0.281,
+   "bilmiyorum": 0.0,
+   "yanlis": 0.719
+  },
+  "yeni_nesne_tonlari": {
+   "known": 21,
+   "unknown": 15
+  },
+  "yeni_yanlis_taniyorum": 0.583,
+  "ogretim_ms": 5.97,
+  "tanima_ms": 1.61,
+  "kavram_buyuklukleri": [
+   31,
+   25,
+   22,
+   18,
+   18,
+   17,
+   17,
+   16,
+   15,
+   14,
+   13,
+   10,
+   10,
+   10,
+   10,
+   9,
+   8
+  ]
+ },
+ "cagrisim_nra": {
+  "cift_sayisi": 4,
+  "es_bulunan": 4,
+  "ayrinti": [
+   {
+    "cift": [
+     0,
+     1
+    ],
+    "kavramlar": [
+     "CONCEPT_11",
+     "CONCEPT_15"
+    ],
+    "es_bulundu": true,
+    "ilk_hit": [
+     "CONCEPT_15",
+     "CONCEPT_6"
+    ],
+    "olay_sayisi": 6
+   },
+   {
+    "cift": [
+     2,
+     3
+    ],
+    "kavramlar": [
+     "CONCEPT_2",
+     "CONCEPT_20"
+    ],
+    "es_bulundu": true,
+    "ilk_hit": [
+     "CONCEPT_20"
+    ],
+    "olay_sayisi": 3
+   },
+   {
+    "cift": [
+     4,
+     5
+    ],
+    "kavramlar": [
+     "CONCEPT_11",
+     "CONCEPT_15"
+    ],
+    "es_bulundu": true,
+    "ilk_hit": [
+     "CONCEPT_15",
+     "CONCEPT_6"
+    ],
+    "olay_sayisi": 7
+   },
+   {
+    "cift": [
+     6,
+     7
+    ],
+    "kavramlar": [
+     "CONCEPT_8",
+     "CONCEPT_15"
+    ],
+    "es_bulundu": true,
+    "ilk_hit": [
+     "CONCEPT_5",
+     "CONCEPT_3",
+     "CONCEPT_15"
+    ],
+    "olay_sayisi": 5
+   }
+  ],
+  "ornek_bellegi": "bu soruyu soramaz (cagrisim/olay kaydi yok)"
+ },
+ "birlesik_adsiz": {
+  "grup_sayisi": 5,
+  "nra_kavram": 16,
+  "ogretim_grupsuz": 13,
+  "kullaniciya_donen_hata": {
+   "İki nesne birbirine yakın; n": 13
+  },
+  "sinama_known": {
+   "dogru": 0.104,
+   "bilmiyorum": 0.052,
+   "yanlis": 0.844
+  },
+  "cevap_kaynagi": {
+   "visual": 189,
+   "nra": 3
+  },
+  "yeni_nesne_tonlari": {
+   "known": 29,
+   "unsure": 7
+  },
+  "yeni_yanlis_taniyorum": 0.806,
+  "ogretim_ms": 7.23
+ }
+}

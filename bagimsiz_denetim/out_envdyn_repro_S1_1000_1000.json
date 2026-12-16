@@ -1,0 +1,16 @@
+{
+ "setup": "S1",
+ "N": 1000,
+ "seed": 1000,
+ "phase": "dev",
+ "policies": [
+  "P1",
+  "P2",
+  "P3-0.02",
+  "P3-0.05",
+  "P3-0.10"
+ ],
+ "differences": 0,
+ "examples": [],
+ "seconds": 342.1
+}

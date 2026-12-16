@@ -1,0 +1,171 @@
+{
+ "is": "ogrenme_nra",
+ "K": 1000,
+ "seed": 1003,
+ "n_enc": 40000,
+ "asama": "gelistirme",
+ "cpu_sn": 213.78125,
+ "duvar_sn": 294.782377243042,
+ "cpu_sn_1000": 5.34453125,
+ "bolgeler": {
+  "unexplained": 24459,
+  "strong": 14935,
+  "uncertain": 606
+ },
+ "ziyaret_ort": 5.4277,
+ "yapi": {
+  "concepts": 122,
+  "index_nodes": 2,
+  "roots": 14,
+  "max_depth": 5,
+  "multi_parent": 0,
+  "ops": {
+   "birth": 122,
+   "retire": 64
+  },
+  "candidates_active": 8,
+  "retired_ids": 64,
+  "weak_specialization_links": 10
+ },
+ "dcr": {
+  "births": 122,
+  "unnecessary_at_birth": 46,
+  "DCR": 0.3770491803278688,
+  "duplicate_concepts_final": 27,
+  "categories_with_concept": 95
+ },
+ "bellek": {
+  "kavram_istatistik": 19877,
+  "yonlendirme": 16252,
+  "ornek_deposu": 219695,
+  "cozulmemis": 825,
+  "aday_ve_sinama": 18778,
+  "sayaclar": 874,
+  "toplam": 276301
+ },
+ "bellek_raporu": {
+  "pool_items": 6277,
+  "unresolved_items": 15,
+  "episodes": 1386,
+  "association_links": 3200,
+  "routing_records": 126
+ },
+ "maliyet": {
+  "tanima": {
+   "attempts": 40000,
+   "hops_merged:EXPAND": 148285,
+   "RECOGNIZE": 217108,
+   "hops:RECOGNIZE": 217108,
+   "REPORT": 217108,
+   "hops:REPORT": 426496,
+   "V_index": 75311,
+   "hops_merged:REPORT": 365393,
+   "EXPAND": 94487,
+   "hops:EXPAND": 152368,
+   "V_concept": 141797
+  },
+  "ogrenme": {
+   "shadow_evals": 48968,
+   "CONFIRM": 41638,
+   "hops:CONFIRM": 206549,
+   "PROTOTYPE_UPDATE": 56835,
+   "hops:PROTOTYPE_UPDATE": 56835,
+   "association_updates": 11449
+  },
+  "pekistirme": {
+   "consolidations": 800,
+   "pool_refresh_queries": 11537,
+   "clusterings": 308,
+   "candidates_created": 194,
+   "PROTOTYPE_UPDATE": 980,
+   "hops:PROTOTYPE_UPDATE": 980,
+   "births": 122,
+   "index_created": 2,
+   "hops_merged:EXPAND": 155026,
+   "RECOGNIZE": 199060,
+   "hops:RECOGNIZE": 199060,
+   "REPORT": 199060,
+   "hops:REPORT": 432693,
+   "V_index": 57401,
+   "hops_merged:REPORT": 354086,
+   "promotion_trials_created": 25,
+   "EXPAND": 88351,
+   "hops:EXPAND": 161934,
+   "V_concept": 141659,
+   "retirements": 64,
+   "pool_refresh_checks": 5264,
+   "attempts": 19550,
+   "audit_queries": 19550,
+   "assignment_moves": 203,
+   "shortcut_changes": 6,
+   "merge_trials_created": 12
+  }
+ },
+ "puan": {
+  "kavram": 122,
+  "kok": 14,
+  "derinlik": 5,
+  "kavrami_olan_kategori": 95,
+  "yinelenen_oran": 0.2213114754098361,
+  "sahipsiz": 24145,
+  "n": 1000,
+  "kati": 0.065,
+  "esnek": 0.067,
+  "esiksiz": 0.065,
+  "kati_ilk300": 0.06666666666666667,
+  "kati_gorulen30": 0.16049382716049382,
+  "n_gorulen30": 405
+ },
+ "yanlis_mevcut": {
+  "novel_strong": 6352,
+  "wrong_existing": 6345,
+  "rate": 0.9988979848866498
+ },
+ "rapor_tanimi_ilk300": {
+  "n": 300,
+  "acc_best_strict": 0.06666666666666667,
+  "acc_exhaustive_strict": 0.06666666666666667,
+  "acc_reported_lenient": 0.06666666666666667
+ },
+ "puanlayici_ayni": true,
+ "kapsama": {
+  "kategori": 1000,
+  "yaprak": 678,
+  "gorulen": 680,
+  "gorulen_10": 570,
+  "gorulen_30": 393,
+  "sonda_gorulmeyen": 0.334,
+  "sonda_30dan_az": 0.595,
+  "sonda_ic": 0.333
+ },
+ "etiketli_kimlik": {
+  "kavram": 780,
+  "kok": 16,
+  "derinlik": 4,
+  "kavrami_olan_kategori": 680,
+  "yinelenen_oran": 0.1282051282051282,
+  "sahipsiz": 0,
+  "n": 1000,
+  "kati": 0.652,
+  "esnek": 0.91,
+  "esiksiz": 0.661,
+  "kati_ilk300": 0.6566666666666666,
+  "kati_gorulen30": 0.9407407407407408,
+  "n_gorulen30": 405
+ },
+ "etiketli_cogunluk": {
+  "kavram": 780,
+  "kok": 16,
+  "derinlik": 4,
+  "kavrami_olan_kategori": 680,
+  "yinelenen_oran": 0.1282051282051282,
+  "sahipsiz": 0,
+  "n": 1000,
+  "kati": 0.473,
+  "esnek": 0.489,
+  "esiksiz": 0.473,
+  "kati_ilk300": 0.49,
+  "kati_gorulen30": 0.8666666666666667,
+  "n_gorulen30": 405
+ }
+}

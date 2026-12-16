@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="273.6pt" viewBox="0 0 720 273.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-16T23:39:54.964485</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 273.6 
+L 720 273.6 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 60.38 229.64 
+L 417.158333 229.64 
+L 417.158333 50.08 
+L 60.38 50.08 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 76.597197 229.64 
+L 187.556966 229.64 
+L 187.556966 183.087407 
+L 76.597197 183.087407 
+z
+" clip-path="url(#p765b5abf82)" style="fill: #2665b7"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 289.981368 229.64 
+L 400.941136 229.64 
+L 400.941136 89.982222 
+L 289.981368 89.982222 
+z
+" clip-path="url(#p765b5abf82)" style="fill: #087f79"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="maf444dc76b" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#maf444dc76b" x="132.077081" y="229.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="132.077081" y="245.758125" transform="rotate(-0 132.077081 245.758125)">Yalnız NRA</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#maf444dc76b" x="345.461252" y="229.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="345.461252" y="245.758125" transform="rotate(-0 345.461252 245.758125)">Karma yanıt</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <defs>
+       <path id="m277e394e08" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m277e394e08" x="60.38" y="229.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="53.38" y="234.199062" transform="rotate(-0 53.38 234.199062)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m277e394e08" x="60.38" y="189.737778" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="53.38" y="194.29684" transform="rotate(-0 53.38 194.29684)">6</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m277e394e08" x="60.38" y="149.835556" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="53.38" y="154.394618" transform="rotate(-0 53.38 154.394618)">12</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m277e394e08" x="60.38" y="109.933333" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="53.38" y="114.492396" transform="rotate(-0 53.38 114.492396)">18</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m277e394e08" x="60.38" y="70.031111" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="53.38" y="74.590174" transform="rotate(-0 53.38 74.590174)">24</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="32.030313" y="139.86" transform="rotate(-90 32.030313 139.86)">known yanıtı verilen eski öğretim sayısı</text>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 60.38 229.64 
+L 60.38 50.08 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 60.38 229.64 
+L 417.158333 229.64 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="132.077081" y="179.762222" transform="rotate(-0 132.077081 179.762222)">7/24</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="345.461252" y="86.657037" transform="rotate(-0 345.461252 86.657037)">21/24</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="238.769167" y="34.08" transform="rotate(-0 238.769167 34.08)">24 eski öğretimin yeniden sorgulanması</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182b43" x="453.900417" y="71.6272" transform="rotate(-0 453.900417 71.6272)">Ayrı sorgu kaydı</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #087f79" transform="translate(453.900417 93.249866)">Önce: tanınmıyor</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #087f79" transform="translate(453.900417 114.7216)">Sonra: cep telefonu</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182b43" transform="translate(453.900417 157.856394)">En yakın örnek: 0.8184</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182b43" transform="translate(453.900417 172.1808)">İlk 3 örnek desteği: 0.8097</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #ad6c15" transform="translate(453.900417 208.010281)">Hata tekrarı kontrolüdür.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #ad6c15" transform="translate(453.900417 220.662)">Bağımsız doğruluk testi değildir.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p765b5abf82">
+   <rect x="60.38" y="50.08" width="356.778333" height="179.56"/>
+  </clipPath>
+ </defs>
+</svg>

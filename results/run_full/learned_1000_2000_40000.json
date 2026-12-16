@@ -1,0 +1,501 @@
+{
+ "kind": "learned",
+ "N_true": 1000,
+ "seed": 2000,
+ "encounters": 40000,
+ "learn_seconds": 489.3955099582672,
+ "zones": {
+  "unexplained": 16657,
+  "strong": 22499,
+  "uncertain": 844
+ },
+ "curve": [
+  {
+   "encounters": 2000,
+   "concepts": 29,
+   "index_nodes": 6,
+   "V_mean_window": 1.966,
+   "msg_mean_window": 4.147,
+   "seconds": 5.636691570281982
+  },
+  {
+   "encounters": 4000,
+   "concepts": 43,
+   "index_nodes": 6,
+   "V_mean_window": 4.866,
+   "msg_mean_window": 10.646,
+   "seconds": 18.0864737033844
+  },
+  {
+   "encounters": 6000,
+   "concepts": 52,
+   "index_nodes": 6,
+   "V_mean_window": 5.7715,
+   "msg_mean_window": 12.767,
+   "seconds": 35.89202117919922
+  },
+  {
+   "encounters": 8000,
+   "concepts": 62,
+   "index_nodes": 6,
+   "V_mean_window": 6.4595,
+   "msg_mean_window": 14.3855,
+   "seconds": 61.15393948554993
+  },
+  {
+   "encounters": 10000,
+   "concepts": 69,
+   "index_nodes": 6,
+   "V_mean_window": 7.102,
+   "msg_mean_window": 15.916,
+   "seconds": 118.38637208938599
+  },
+  {
+   "encounters": 12000,
+   "concepts": 72,
+   "index_nodes": 6,
+   "V_mean_window": 7.318,
+   "msg_mean_window": 16.42,
+   "seconds": 157.19119501113892
+  },
+  {
+   "encounters": 14000,
+   "concepts": 78,
+   "index_nodes": 6,
+   "V_mean_window": 7.6785,
+   "msg_mean_window": 17.2395,
+   "seconds": 184.666442155838
+  },
+  {
+   "encounters": 16000,
+   "concepts": 84,
+   "index_nodes": 6,
+   "V_mean_window": 8.043,
+   "msg_mean_window": 18.088,
+   "seconds": 210.74727511405945
+  },
+  {
+   "encounters": 18000,
+   "concepts": 94,
+   "index_nodes": 6,
+   "V_mean_window": 8.1445,
+   "msg_mean_window": 18.3585,
+   "seconds": 236.72156643867493
+  },
+  {
+   "encounters": 20000,
+   "concepts": 96,
+   "index_nodes": 6,
+   "V_mean_window": 8.363,
+   "msg_mean_window": 18.8955,
+   "seconds": 256.8357427120209
+  },
+  {
+   "encounters": 22000,
+   "concepts": 103,
+   "index_nodes": 6,
+   "V_mean_window": 8.672,
+   "msg_mean_window": 19.6605,
+   "seconds": 277.26005363464355
+  },
+  {
+   "encounters": 24000,
+   "concepts": 110,
+   "index_nodes": 6,
+   "V_mean_window": 8.7975,
+   "msg_mean_window": 20.0375,
+   "seconds": 301.5449481010437
+  },
+  {
+   "encounters": 26000,
+   "concepts": 113,
+   "index_nodes": 6,
+   "V_mean_window": 9.0555,
+   "msg_mean_window": 20.7345,
+   "seconds": 324.41735792160034
+  },
+  {
+   "encounters": 28000,
+   "concepts": 116,
+   "index_nodes": 8,
+   "V_mean_window": 9.3505,
+   "msg_mean_window": 21.516,
+   "seconds": 346.43129229545593
+  },
+  {
+   "encounters": 30000,
+   "concepts": 121,
+   "index_nodes": 8,
+   "V_mean_window": 9.524,
+   "msg_mean_window": 22.007,
+   "seconds": 370.69997549057007
+  },
+  {
+   "encounters": 32000,
+   "concepts": 126,
+   "index_nodes": 8,
+   "V_mean_window": 9.565,
+   "msg_mean_window": 22.0825,
+   "seconds": 394.32421684265137
+  },
+  {
+   "encounters": 34000,
+   "concepts": 132,
+   "index_nodes": 8,
+   "V_mean_window": 9.7115,
+   "msg_mean_window": 22.509,
+   "seconds": 417.94031834602356
+  },
+  {
+   "encounters": 36000,
+   "concepts": 135,
+   "index_nodes": 7,
+   "V_mean_window": 9.857,
+   "msg_mean_window": 22.8705,
+   "seconds": 440.6686112880707
+  },
+  {
+   "encounters": 38000,
+   "concepts": 139,
+   "index_nodes": 7,
+   "V_mean_window": 9.93,
+   "msg_mean_window": 23.072,
+   "seconds": 467.2808611392975
+  },
+  {
+   "encounters": 40000,
+   "concepts": 145,
+   "index_nodes": 7,
+   "V_mean_window": 10.112,
+   "msg_mean_window": 23.5285,
+   "seconds": 489.39529633522034
+  }
+ ],
+ "structure": {
+  "concepts": 145,
+  "index_nodes": 7,
+  "roots": 26,
+  "max_depth": 4,
+  "multi_parent": 0,
+  "ops": {
+   "birth": 144,
+   "retire": 185,
+   "promotion": 1
+  },
+  "candidates_active": 8,
+  "retired_ids": 185,
+  "weak_specialization_links": 4
+ },
+ "dcr": {
+  "births": 144,
+  "unnecessary_at_birth": 44,
+  "DCR": 0.3055555555555556,
+  "duplicate_concepts_final": 28,
+  "categories_with_concept": 117
+ },
+ "accuracy": {
+  "n": 300,
+  "acc_best_strict": 0.11333333333333333,
+  "acc_exhaustive_strict": 0.11333333333333333,
+  "acc_reported_lenient": 0.13666666666666666
+ },
+ "wrong_existing": {
+  "novel_strong": 11361,
+  "wrong_existing": 11221,
+  "rate": 0.9876771410967344
+ },
+ "memory": {
+  "pool_items": 7326,
+  "unresolved_items": 25,
+  "episodes": 1767,
+  "association_links": 5202,
+  "routing_records": 154,
+  "loss": {
+   "episode_evicted": 17935,
+   "reservoir_evicted": 7088,
+   "reservoir_not_stored": 24632,
+   "pool_stale_dropped": 482,
+   "unresolved_quota": 28,
+   "unresolved_timeout": 434
+  }
+ },
+ "cost_recognition": {
+  "attempts": 40000,
+  "RECOGNIZE": 320574,
+  "hops:RECOGNIZE": 320574,
+  "REPORT": 320574,
+  "hops:REPORT": 480229,
+  "V_concept": 107723,
+  "V_index": 212851,
+  "EXPAND": 88614,
+  "hops:EXPAND": 132064
+ },
+ "cost_learning": {
+  "shadow_evals": 109314,
+  "CONFIRM": 52456,
+  "hops:CONFIRM": 214583,
+  "PROTOTYPE_UPDATE": 79562,
+  "hops:PROTOTYPE_UPDATE": 79562,
+  "association_updates": 17386
+ },
+ "cost_consolidation": {
+  "consolidations": 800,
+  "pool_refresh_queries": 10135,
+  "clusterings": 348,
+  "candidates_created": 337,
+  "PROTOTYPE_UPDATE": 1394,
+  "hops:PROTOTYPE_UPDATE": 1394,
+  "births": 144,
+  "index_created": 8,
+  "RECOGNIZE": 320175,
+  "hops:RECOGNIZE": 320175,
+  "REPORT": 320175,
+  "hops:REPORT": 532745,
+  "V_index": 181025,
+  "promotion_trials_created": 56,
+  "index_split": 4,
+  "EXPAND": 97421,
+  "hops:EXPAND": 148878,
+  "V_concept": 139150,
+  "pool_refresh_checks": 6165,
+  "retirements": 185,
+  "attempts": 24984,
+  "audit_queries": 24984,
+  "shortcut_changes": 6,
+  "assignment_moves": 357,
+  "merge_trials_created": 11,
+  "promotions": 1
+ },
+ "rejected_changes": 0,
+ "exact": {
+  "n": 200,
+  "equivalent_rate": 1.0,
+  "best_equal_rate_recognized": 1.0,
+  "best_equal_rate_all": 0.655,
+  "recognized_frac": 0.645,
+  "V_concept": {
+   "mean": 3.895,
+   "median": 4.0,
+   "p90": 6.0,
+   "max": 12.0
+  },
+  "V_index": {
+   "mean": 6.12,
+   "median": 6.0,
+   "p90": 7.0,
+   "max": 7.0
+  },
+  "V_total": {
+   "mean": 10.015,
+   "median": 10.0,
+   "p90": 13.0,
+   "max": 19.0
+  },
+  "messages": {
+   "mean": 23.095,
+   "median": 22.0,
+   "p90": 32.0,
+   "max": 45.0
+  },
+  "hops": {
+   "mean": 31.015,
+   "median": 28.5,
+   "p90": 48.099999999999994,
+   "max": 71.0
+  },
+  "msg_per_query": {
+   "RECOGNIZE": 10.015,
+   "hops:RECOGNIZE": 10.015,
+   "REPORT": 10.015,
+   "hops:REPORT": 16.22,
+   "V_index": 6.12,
+   "V_concept": 3.895,
+   "EXPAND": 3.065,
+   "hops:EXPAND": 4.78,
+   "attempts": 1.0
+  },
+  "status": {
+   "COMPLETED": 129,
+   "NO_MATCH": 71
+  }
+ },
+ "budgeted_16_256": {
+  "n": 129,
+  "recall@1": 1.0,
+  "V_mean": 11.457364341085272,
+  "msg_mean": 26.75968992248062,
+  "hops_mean": 37.98449612403101,
+  "attempts_mean": 1.0155038759689923
+ },
+ "promotion_rate": {
+  "promotions": 1,
+  "trials": 56,
+  "index_created": 8
+ },
+ "recall_example": {
+  "concept": "CONCEPT_14",
+  "DIRECT": {
+   "hits": [
+    {
+     "concept_id": "CONCEPT_232",
+     "lift": 3.2129992795965743,
+     "lcb": 1.5742471046388313,
+     "n_ab": 4,
+     "n_a": 402,
+     "n_b": 30,
+     "p_b_given_a": 0.012376237623762377,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_181",
+     "lift": 2.3647430595321413,
+     "lcb": 1.533181047516937,
+     "n_ab": 12,
+     "n_a": 402,
+     "n_b": 116,
+     "p_b_given_a": 0.03217821782178218,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_32",
+     "lift": 2.1519161841742487,
+     "lcb": 1.3363842252451659,
+     "n_ab": 10,
+     "n_a": 402,
+     "n_b": 107,
+     "p_b_given_a": 0.027227722772277228,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_203",
+     "lift": 2.2836661546338966,
+     "lcb": 1.24530158712857,
+     "n_ab": 6,
+     "n_a": 402,
+     "n_b": 62,
+     "p_b_given_a": 0.017326732673267328,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_160",
+     "lift": 1.8911957784967177,
+     "lcb": 1.2410557551385573,
+     "n_ab": 13,
+     "n_a": 402,
+     "n_b": 157,
+     "p_b_given_a": 0.034653465346534656,
+     "ring": 1,
+     "mode": "DIRECT",
+     "approximate": false,
+     "se_clipped": false
+    }
+   ],
+   "note": "DIRECT modu yaln\u0131zca bu kavram\u0131n do\u011frudan sahip oldu\u011fu kar\u015f\u0131la\u015fmalar\u0131 kapsar; alt kavramlar\u0131n sahneleri dahil de\u011fildir."
+  },
+  "SUBTREE": {
+   "hits": [
+    {
+     "concept_id": "CONCEPT_232",
+     "lift": 2.806453698912599,
+     "lcb": 2.7093383472859633,
+     "n_ab": 43.12804729297872,
+     "n_a": 3146,
+     "n_b": 30,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_203",
+     "lift": 2.254546766685835,
+     "lcb": 2.027635470269584,
+     "n_ab": 49.610840415908115,
+     "n_a": 3146,
+     "n_b": 62,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_199",
+     "lift": 2.0586755206447416,
+     "lcb": 1.7891160431630415,
+     "n_ab": 37.267925661478486,
+     "n_a": 3146,
+     "n_b": 51,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_125",
+     "lift": 1.9054778581554,
+     "lcb": 1.7349680717015676,
+     "n_ab": 100.33865728052204,
+     "n_a": 3146,
+     "n_b": 149,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_175",
+     "lift": 1.9291203549061897,
+     "lcb": 1.6774294745120526,
+     "n_ab": 43.73892535850175,
+     "n_a": 3146,
+     "n_b": 64,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    }
+   ],
+   "approximate": true
+  },
+  "episodes": {
+   "requested_id": "CONCEPT_14",
+   "concept_id": "CONCEPT_14",
+   "total_encounters": 4796,
+   "exclusive_encounters": 212,
+   "stored_episodes": 20,
+   "complete_history": false
+  }
+ },
+ "cost_recall": {
+  "RECALL_ASSOCIATIONS": 162,
+  "hops:RECALL_ASSOCIATIONS": 162,
+  "RECALL_ASSOCIATIONS_REPLY": 162,
+  "hops:RECALL_ASSOCIATIONS_REPLY": 162,
+  "RECALL_SUBTREE_COLLECT": 190,
+  "hops:RECALL_SUBTREE_COLLECT": 306,
+  "RECALL_SUBTREE_REPLY": 190,
+  "hops:RECALL_SUBTREE_REPLY": 306,
+  "RECALL_EPISODES": 1,
+  "hops:RECALL_EPISODES": 0,
+  "RECALL_EPISODES_REPLY": 1,
+  "hops:RECALL_EPISODES_REPLY": 0
+ },
+ "seconds": 494.89759278297424
+}

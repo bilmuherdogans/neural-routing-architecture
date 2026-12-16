@@ -1,0 +1,502 @@
+[
+ {
+  "veri": "gauss_kumeleri",
+  "N": 10000,
+  "M": 8,
+  "efConstruction": 200,
+  "faiss": [
+   {
+    "ef": 4,
+    "recall": 0.838,
+    "uzaklik": 100.552,
+    "acilan": 15.276
+   },
+   {
+    "ef": 8,
+    "recall": 0.936,
+    "uzaklik": 125.488,
+    "acilan": 18.836
+   },
+   {
+    "ef": 16,
+    "recall": 0.988,
+    "uzaklik": 164.352,
+    "acilan": 26.206
+   },
+   {
+    "ef": 32,
+    "recall": 1.0,
+    "uzaklik": 216.602,
+    "acilan": 41.848
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 274.064,
+    "acilan": 73.674
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 332.504,
+    "acilan": 137.608
+   }
+  ],
+  "faiss_kurulum_sn": 0.45043134689331055,
+  "benim_budanan_tutulur": [
+   {
+    "ef": 4,
+    "recall": 0.866,
+    "uzaklik": 95.408,
+    "acilan": 13.616
+   },
+   {
+    "ef": 8,
+    "recall": 0.956,
+    "uzaklik": 120.586,
+    "acilan": 17.318
+   },
+   {
+    "ef": 16,
+    "recall": 0.988,
+    "uzaklik": 157.244,
+    "acilan": 24.766
+   },
+   {
+    "ef": 32,
+    "recall": 0.998,
+    "uzaklik": 204.002,
+    "acilan": 40.49
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 249.592,
+    "acilan": 72.404
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 292.898,
+    "acilan": 136.384
+   }
+  ],
+  "benim_kurulum_sn_tut": 43.33594083786011,
+  "baglanti_tut": 13.8087,
+  "benim_budanan_atilir": [
+   {
+    "ef": 4,
+    "recall": 0.826,
+    "uzaklik": 86.924,
+    "acilan": 14.326
+   },
+   {
+    "ef": 8,
+    "recall": 0.946,
+    "uzaklik": 110.7,
+    "acilan": 18.052
+   },
+   {
+    "ef": 16,
+    "recall": 0.984,
+    "uzaklik": 146.28,
+    "acilan": 25.41
+   },
+   {
+    "ef": 32,
+    "recall": 0.996,
+    "uzaklik": 195.432,
+    "acilan": 40.976
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 250.142,
+    "acilan": 72.858
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 307.342,
+    "acilan": 136.828
+   }
+  ],
+  "benim_kurulum_sn_at": 40.251927614212036,
+  "baglanti_at": 10.7536
+ },
+ {
+  "veri": "gauss_kumeleri",
+  "N": 10000,
+  "M": 16,
+  "efConstruction": 200,
+  "faiss": [
+   {
+    "ef": 4,
+    "recall": 0.87,
+    "uzaklik": 128.026,
+    "acilan": 13.146
+   },
+   {
+    "ef": 8,
+    "recall": 0.954,
+    "uzaklik": 156.362,
+    "acilan": 16.69
+   },
+   {
+    "ef": 16,
+    "recall": 0.994,
+    "uzaklik": 200.108,
+    "acilan": 24.176
+   },
+   {
+    "ef": 32,
+    "recall": 1.0,
+    "uzaklik": 257.742,
+    "acilan": 39.832
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 324.15,
+    "acilan": 71.646
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 409.338,
+    "acilan": 135.544
+   }
+  ],
+  "faiss_kurulum_sn": 1.0757935047149658,
+  "benim_budanan_tutulur": [
+   {
+    "ef": 4,
+    "recall": 0.978,
+    "uzaklik": 137.332,
+    "acilan": 11.212
+   },
+   {
+    "ef": 8,
+    "recall": 0.994,
+    "uzaklik": 166.268,
+    "acilan": 14.798
+   },
+   {
+    "ef": 16,
+    "recall": 1.0,
+    "uzaklik": 203.748,
+    "acilan": 22.49
+   },
+   {
+    "ef": 32,
+    "recall": 1.0,
+    "uzaklik": 241.096,
+    "acilan": 38.218
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 273.376,
+    "acilan": 70.092
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 315.93,
+    "acilan": 134.066
+   }
+  ],
+  "benim_kurulum_sn_tut": 86.49297952651978,
+  "baglanti_tut": 26.2342,
+  "benim_budanan_atilir": [
+   {
+    "ef": 4,
+    "recall": 0.89,
+    "uzaklik": 111.4,
+    "acilan": 12.3
+   },
+   {
+    "ef": 8,
+    "recall": 0.958,
+    "uzaklik": 139.778,
+    "acilan": 15.862
+   },
+   {
+    "ef": 16,
+    "recall": 0.996,
+    "uzaklik": 183.074,
+    "acilan": 23.358
+   },
+   {
+    "ef": 32,
+    "recall": 1.0,
+    "uzaklik": 239.85,
+    "acilan": 38.97
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 305.026,
+    "acilan": 70.802
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 388.124,
+    "acilan": 134.742
+   }
+  ],
+  "benim_kurulum_sn_at": 52.155224561691284,
+  "baglanti_at": 13.7644
+ },
+ {
+  "veri": "kavram_merkezleri_10000",
+  "N": 10000,
+  "M": 8,
+  "efConstruction": 200,
+  "faiss": [
+   {
+    "ef": 4,
+    "recall": 0.88,
+    "uzaklik": 98.556,
+    "acilan": 14.652
+   },
+   {
+    "ef": 8,
+    "recall": 0.944,
+    "uzaklik": 126.956,
+    "acilan": 18.346
+   },
+   {
+    "ef": 16,
+    "recall": 0.988,
+    "uzaklik": 181.006,
+    "acilan": 25.87
+   },
+   {
+    "ef": 32,
+    "recall": 0.998,
+    "uzaklik": 281.018,
+    "acilan": 41.384
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 461.074,
+    "acilan": 72.862
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 782.158,
+    "acilan": 136.572
+   }
+  ],
+  "faiss_kurulum_sn": 1.313966989517212,
+  "benim_budanan_tutulur": [
+   {
+    "ef": 4,
+    "recall": 0.868,
+    "uzaklik": 100.112,
+    "acilan": 14.138
+   },
+   {
+    "ef": 8,
+    "recall": 0.948,
+    "uzaklik": 129.774,
+    "acilan": 18.024
+   },
+   {
+    "ef": 16,
+    "recall": 0.99,
+    "uzaklik": 182.07,
+    "acilan": 25.588
+   },
+   {
+    "ef": 32,
+    "recall": 0.998,
+    "uzaklik": 278.056,
+    "acilan": 41.018
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 453.474,
+    "acilan": 72.596
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 765.432,
+    "acilan": 136.322
+   }
+  ],
+  "benim_kurulum_sn_tut": 58.65039253234863,
+  "baglanti_tut": 14.1621,
+  "benim_budanan_atilir": [
+   {
+    "ef": 4,
+    "recall": 0.874,
+    "uzaklik": 90.824,
+    "acilan": 15.19
+   },
+   {
+    "ef": 8,
+    "recall": 0.95,
+    "uzaklik": 119.004,
+    "acilan": 19.028
+   },
+   {
+    "ef": 16,
+    "recall": 0.986,
+    "uzaklik": 169.16,
+    "acilan": 26.502
+   },
+   {
+    "ef": 32,
+    "recall": 0.998,
+    "uzaklik": 264.238,
+    "acilan": 41.94
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 439.77,
+    "acilan": 73.468
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 751.962,
+    "acilan": 137.128
+   }
+  ],
+  "benim_kurulum_sn_at": 52.044331789016724,
+  "baglanti_at": 11.0889
+ },
+ {
+  "veri": "kavram_merkezleri_10000",
+  "N": 10000,
+  "M": 16,
+  "efConstruction": 200,
+  "faiss": [
+   {
+    "ef": 4,
+    "recall": 0.904,
+    "uzaklik": 129.798,
+    "acilan": 12.894
+   },
+   {
+    "ef": 8,
+    "recall": 0.972,
+    "uzaklik": 166.372,
+    "acilan": 16.536
+   },
+   {
+    "ef": 16,
+    "recall": 0.994,
+    "uzaklik": 236.354,
+    "acilan": 24.028
+   },
+   {
+    "ef": 32,
+    "recall": 0.996,
+    "uzaklik": 368.678,
+    "acilan": 39.594
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 600.584,
+    "acilan": 71.19
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 1002.586,
+    "acilan": 134.98
+   }
+  ],
+  "faiss_kurulum_sn": 1.4118456840515137,
+  "benim_budanan_tutulur": [
+   {
+    "ef": 4,
+    "recall": 0.924,
+    "uzaklik": 144.512,
+    "acilan": 12.058
+   },
+   {
+    "ef": 8,
+    "recall": 0.968,
+    "uzaklik": 185.732,
+    "acilan": 15.862
+   },
+   {
+    "ef": 16,
+    "recall": 0.996,
+    "uzaklik": 258.312,
+    "acilan": 23.474
+   },
+   {
+    "ef": 32,
+    "recall": 1.0,
+    "uzaklik": 389.522,
+    "acilan": 39.074
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 620.382,
+    "acilan": 70.798
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 1018.2,
+    "acilan": 134.618
+   }
+  ],
+  "benim_kurulum_sn_tut": 30.973621368408203,
+  "baglanti_tut": 26.3317,
+  "benim_budanan_atilir": [
+   {
+    "ef": 4,
+    "recall": 0.882,
+    "uzaklik": 105.688,
+    "acilan": 13.596
+   },
+   {
+    "ef": 8,
+    "recall": 0.96,
+    "uzaklik": 139.196,
+    "acilan": 17.392
+   },
+   {
+    "ef": 16,
+    "recall": 0.984,
+    "uzaklik": 200.798,
+    "acilan": 24.834
+   },
+   {
+    "ef": 32,
+    "recall": 0.998,
+    "uzaklik": 319.036,
+    "acilan": 40.362
+   },
+   {
+    "ef": 64,
+    "recall": 1.0,
+    "uzaklik": 537.478,
+    "acilan": 71.904
+   },
+   {
+    "ef": 128,
+    "recall": 1.0,
+    "uzaklik": 922.004,
+    "acilan": 135.66
+   }
+  ],
+  "benim_kurulum_sn_at": 14.391844987869263,
+  "baglanti_at": 12.8507
+ }
+]

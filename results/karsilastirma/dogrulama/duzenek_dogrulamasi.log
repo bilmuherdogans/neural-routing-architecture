@@ -1,0 +1,18 @@
+<repo>\results\karsilastirma\dogrulama: 2 iş, 2 koşulacak, 2 işçi
+  bitti: nra_arama_1000_2000  (6 sn)
+  bitti: nra_ogrenme_100_2000  (26 sn)
+AYNI  öğrenilen kavram: 92 | saklanan 92
+AYNI  doğum: 93 | saklanan 93
+AYNI  DCR: 0.5376344086021505 | saklanan 0.5376344086021505
+AYNI  kavramı olan kategori: 45 | saklanan 45
+AYNI  doğruluk (b, katı), ilk 300 sonda: 0.4 | saklanan 0.4
+AYNI  doğruluk (esnek), ilk 300 sonda: 0.45 | saklanan 0.45
+AYNI  hızlı puanlayıcı (katı, ilk 300): 0.4 | saklanan 0.4
+AYNI  bölgeler: {'unexplained': 1104, 'strong': 8572, 'uncertain': 324} | saklanan {'unexplained': 1104, 'strong': 8572, 'uncertain': 324}
+AYNI  havuz kaydı: 4060 | saklanan 4060
+AYNI  yanlış mevcut oranı: 0.905852417302799 | saklanan 0.905852417302799
+AYNI  kurulmuş 1.000: ziyaret (V_toplam): 82.24333333333334 | saklanan 82.24333333333334
+AYNI  kurulmuş 1.000: mesaj: 212.62333333333333 | saklanan 212.62333333333333
+AYNI  kurulmuş 1.000: atlama: 496.36 | saklanan 496.36
+AYNI  kurulmuş 1.000: tanınan sorgu payı: 0.8866666666666667 | saklanan 0.8866666666666667
+HEPSİ AYNI

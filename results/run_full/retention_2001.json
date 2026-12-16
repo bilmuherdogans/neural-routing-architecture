@@ -1,0 +1,40 @@
+{
+ "kind": "retention",
+ "seed": 2001,
+ "N_true": 100,
+ "early_categories": 30,
+ "checkpoints": [
+  {
+   "encounters": 3000,
+   "concepts": 48,
+   "n": 250,
+   "acc_best_strict": 0.68,
+   "acc_exhaustive_strict": 0.68,
+   "acc_reported_lenient": 0.772
+  },
+  {
+   "encounters": 6000,
+   "concepts": 61,
+   "n": 250,
+   "acc_best_strict": 0.592,
+   "acc_exhaustive_strict": 0.592,
+   "acc_reported_lenient": 0.648
+  },
+  {
+   "encounters": 9000,
+   "concepts": 73,
+   "n": 250,
+   "acc_best_strict": 0.576,
+   "acc_exhaustive_strict": 0.576,
+   "acc_reported_lenient": 0.612
+  },
+  {
+   "encounters": 12000,
+   "concepts": 88,
+   "n": 250,
+   "acc_best_strict": 0.54,
+   "acc_exhaustive_strict": 0.54,
+   "acc_reported_lenient": 0.584
+  }
+ ]
+}

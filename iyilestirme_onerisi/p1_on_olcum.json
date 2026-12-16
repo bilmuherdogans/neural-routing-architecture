@@ -1,0 +1,38 @@
+{
+ "telefon": {
+  "nra": 7,
+  "nra_sorgu": false,
+  "p1_melez": 21,
+  "p1_sorgu": true,
+  "p1p2_adli": 24,
+  "p1p2_sorgu": false,
+  "not_": "p1p2 ogretim sayisi kendi orneklerini icerir (iyimser); sorgu ayri tutulmustur"
+ },
+ "cok_nesne": {
+  "kavram": 17,
+  "nra": {
+   "dogru": 0.276,
+   "bilmiyorum": 0.188,
+   "yanlis": 0.536,
+   "yeni_yanlis_taniyorum": 0.583
+  },
+  "p1_yalniz_ornek": {
+   "dogru": 0.26,
+   "bilmiyorum": 0.026,
+   "yanlis": 0.714,
+   "yeni_yanlis_taniyorum": 1.0
+  },
+  "p1_melez": {
+   "dogru": 0.286,
+   "bilmiyorum": 0.021,
+   "yanlis": 0.693,
+   "yeni_yanlis_taniyorum": 1.0
+  },
+  "p1p2_adli": {
+   "dogru": 0.698,
+   "bilmiyorum": 0.047,
+   "yanlis": 0.255,
+   "yeni_yanlis_taniyorum": 0.778
+  }
+ }
+}

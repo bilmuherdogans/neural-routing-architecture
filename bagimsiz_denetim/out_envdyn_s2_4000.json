@@ -1,0 +1,137 @@
+{
+ "seed": 4000,
+ "encounters": 10000,
+ "measured": 9950,
+ "concepts_end": 77,
+ "nodes_end": 78,
+ "edge_max_abs_diff_vs_sim": 1.7763568394002505e-15,
+ "versions": {
+  "checked": 10503,
+  "by_cause": {
+   "refresh": 200,
+   "learn": 10150,
+   "struct": 153
+  },
+  "bin_P1_not_equal": 0,
+  "bin_P1_max_abs": 1.8053469830192626e-10,
+  "bin_P2_below": 0,
+  "bin_P2_worst": -1.6632384358672425e-10,
+  "probes": 31353,
+  "inv5_checked": 3639780,
+  "inv5_viol": {
+   "P1": 0,
+   "P2": 0
+  },
+  "inv5_min_margin": {
+   "P1": 2.0828779767612104e-07,
+   "P2": 2.0828779767612104e-07
+  },
+  "struct_mismatch": 0,
+  "max_slack_P2": 25.104815003716368
+ },
+ "exactness": {
+  "box": {
+   "errors": 0,
+   "ties": 0
+  },
+  "P1": {
+   "errors": 0,
+   "ties": 0
+  },
+  "P2": {
+   "errors": 0,
+   "ties": 0
+  }
+ },
+ "audit_P2_vs_production": {
+  "answer_differs": 0,
+  "s_best_differs": 64,
+  "s_best_differs_when_recognized": 0,
+  "measured": 9950
+ },
+ "mine_search_per_encounter": {
+  "box": {
+   "V": 4.890753768844221,
+   "hops": 17.873266331658293,
+   "bytes_link": 3104.7266331658293,
+   "bytes_msg": 2480.104221105528
+  },
+  "P1": {
+   "V": 4.303316582914573,
+   "hops": 16.854773869346733,
+   "bytes_link": 2842.6527638190955,
+   "bytes_msg": 2210.281608040201
+  },
+  "P2": {
+   "V": 4.310251256281407,
+   "hops": 16.881206030150754,
+   "bytes_link": 2846.9539698492463,
+   "bytes_msg": 2213.522512562814
+  }
+ },
+ "mine_vs_stored": {
+  "box": {
+   "V_total": [
+    4.890754,
+    4.890754
+   ],
+   "hops": [
+    17.873266,
+    17.873266
+   ],
+   "bytes_link": [
+    3104.726633,
+    3104.726633
+   ],
+   "bytes_msg": [
+    2480.104221,
+    2480.104221
+   ]
+  },
+  "P1": {
+   "V_total": [
+    4.303317,
+    4.303317
+   ],
+   "hops": [
+    16.854774,
+    16.854774
+   ],
+   "bytes_link": [
+    2842.652764,
+    2842.652764
+   ],
+   "bytes_msg": [
+    2210.281608,
+    2210.281608
+   ]
+  },
+  "P2": {
+   "V_total": [
+    4.310251,
+    4.310251
+   ],
+   "hops": [
+    16.881206,
+    16.881206
+   ],
+   "bytes_link": [
+    2846.95397,
+    2846.95397
+   ],
+   "bytes_msg": [
+    2213.522513,
+    2213.522513
+   ]
+  },
+  "versions": [
+   10503,
+   10503
+  ],
+  "measured": [
+   9950,
+   9950
+  ]
+ },
+ "seconds": 692.5
+}

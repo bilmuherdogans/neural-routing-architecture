@@ -1,0 +1,5 @@
+# Webcam demo with the ResNet-50 "eye" (CPU is enough)
+-r requirements.txt
+torch>=2.2
+torchvision>=0.17
+pillow>=10.0

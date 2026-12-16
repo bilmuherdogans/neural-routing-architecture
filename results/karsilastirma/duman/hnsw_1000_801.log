@@ -1,0 +1,25 @@
+N=1000 tohum=801 graf kuruldu: 1.6 sn; kavram 1000, INDEX 4
+tam arama (toplu): 0.03 sn; bilinen sorgu 182/200
+  NRA üretim (kutu + düzey düzey): V_toplam 70.7, V_kavram 66.7, sınır hesabı 223.5, toplam skor hesabı 290.2; tam aramayla aynı 200/200
+  NRA deney kolu (sıkı zarf + b=8): V_toplam 31.5, V_kavram 27.9, sınır hesabı 105.8, toplam skor hesabı 133.7; tam aramayla aynı 200/200
+NRA kolları: 1.1 sn
+uzaklık matrisleri: 0.3 sn
+  KL-ileri   M= 8: inşa   1.3 sn, inşa uzaklık hesabı    1301/kavram, bağlantı  11.4/kavram, sorgu   0.2 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.297/46/7  2: 0.440/52/8  4: 0.544/60/10  8: 0.626/73/14  16: 0.681/97/21  32: 0.725/144/36  64: 0.786/230/68  128: 0.824/382/132
+  KL-ileri   M=16: inşa   2.4 sn, inşa uzaklık hesabı    2572/kavram, bağlantı  21.5/kavram, sorgu   0.2 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.610/77/6  2: 0.736/84/7  4: 0.802/94/9  8: 0.841/113/13  16: 0.890/146/20  32: 0.923/201/35  64: 0.934/304/67  128: 0.945/488/131
+  KL-geri    M= 8: inşa   1.0 sn, inşa uzaklık hesabı     991/kavram, bağlantı  13.3/kavram, sorgu   0.2 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.511/44/7  2: 0.753/64/9  4: 0.918/78/12  8: 0.967/94/16  16: 0.984/123/23  32: 0.989/178/38  64: 0.995/267/69  128: 1.000/425/133
+  KL-geri    M=16: inşa   1.8 sn, inşa uzaklık hesabı    2556/kavram, bağlantı  25.9/kavram, sorgu   0.2 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.753/87/7  2: 0.885/100/8  4: 0.967/118/10  8: 0.989/144/14  16: 0.995/189/21  32: 0.995/274/36  64: 1.000/404/68  128: 1.000/599/132
+  Jeffreys   M= 8: inşa   1.1 sn, inşa uzaklık hesabı    1118/kavram, bağlantı  13.7/kavram, sorgu   0.2 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.516/55/7  2: 0.720/65/9  4: 0.841/74/11  8: 0.885/89/14  16: 0.945/119/21  32: 0.973/166/36  64: 1.000/239/68  128: 1.000/376/132
+  Jeffreys   M=16: inşa   1.8 sn, inşa uzaklık hesabı    2048/kavram, bağlantı  26.3/kavram, sorgu   0.2 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.731/87/7  2: 0.857/96/8  4: 0.896/105/9  8: 0.940/125/13  16: 0.956/161/20  32: 0.978/210/36  64: 1.000/287/67  128: 1.000/456/131
+  L2-merkez  M= 8: inşa   1.1 sn, inşa uzaklık hesabı    1318/kavram, bağlantı  13.8/kavram, sorgu   0.2 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.429/58/7  2: 0.632/75/9  4: 0.830/95/11  8: 0.967/124/16  16: 0.984/168/22  32: 0.995/263/37  64: 1.000/430/68  128: 1.000/661/132
+  L2-merkez  M=16: inşa   1.9 sn, inşa uzaklık hesabı    2560/kavram, bağlantı  26.4/kavram, sorgu   0.3 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.648/93/6  2: 0.769/109/8  4: 0.912/137/10  8: 0.989/173/14  16: 0.995/241/21  32: 1.000/381/36  64: 1.000/600/67  128: 1.000/818/131
+  L2 + yeniden sıralama (k=5): 16: 0.835/183  32: 0.835/263  64: 0.835/382  128: 0.835/545
+  L2 + yeniden sıralama (k=20): 16: 0.945/219  32: 0.945/278  64: 0.945/397  128: 0.945/560
+toplam: 19.6 sn

@@ -1,0 +1,329 @@
+<p>Tarayıcınıza bir web sitesinin adresini yazıp Enter'a bastığınızda, isteğiniz saniyenin onda biri kadar bir sürede dünyanın öbür ucundaki bir bilgisayara ulaşır. Bu yolculukta hiçbir cihaz internetin tamamını bilmez. Yine de paket doğru hedefe ulaşır, yanlış kapıyı çalmaz.</p>
+<p>Zihnimizde de buna benzer bir durum gerçekleşir. “Kırmızı bir araba” dediğimizde aklımıza kırmızı bir araba gelir, yeşil bir erik gelmez. Bu yazıda önce bir bilgisayar ağının nasıl çalıştığını teknik ayrıntılarıyla anlatacağız. Ardından aynı soruyu beyin için soracağız ve bu sorudan doğan bir öğrenme modelini, <strong>NRA</strong>'yı (Neural Routing Architecture, Sinirsel Yönlendirme Mimarisi) tanıtacağız. NRA, ağlardaki yönlendirme mantığını öğrenmeye taşıyan ve yapay sinir ağlarından farklı çalışan deneysel bir öğrenme mimarisidir.</p>
+
+<h2>1. Bir ağ kabaca nasıl çalışır?</h2>
+<p>Ağ iletişimi katmanlara ayrılmıştır ve her katman belirli bir görevi icra eder. Pratikte dört katmanı bilmek yeterlidir:</p>
+<table>
+<tr><th>Katman</th><th>Yanıtladığı soru</th><th>Kullandığı adres</th><th>Örnek protokol ve cihaz</th></tr>
+<tr><td>Uygulama</td><td>Kullanıcı hangi hizmeti ve hangi içeriği istiyor?</td><td>Alan adı (<code>abc.com</code>)</td><td>HTTP, HTTPS, DNS</td></tr>
+<tr><td>Taşıma</td><td>Veri, hedef cihazdaki hangi programa teslim edilecek ve eksiksiz ulaşması gerekiyor mu?</td><td>Port numarası (443)</td><td>TCP, UDP</td></tr>
+<tr><td>Ağ (3. katman)</td><td>Paket hangi ağdaki hangi cihaza gidecek?</td><td>IP adresi</td><td>IP, ICMP · yönlendirici (router)</td></tr>
+<tr><td>Veri bağı (2. katman)</td><td>Çerçeve, aynı yerel ağdaki hangi cihaza teslim edilecek?</td><td>MAC adresi</td><td>Ethernet, Wi-Fi, ARP · anahtar (switch)</td></tr>
+</table>
+<p>Tablodaki protokollerden HTTP web sayfalarının istenmesini ve gönderilmesini, DNS alan adlarının IP adresine çevrilmesini, TCP verinin eksiksiz ve sıralı taşınmasını, UDP ise verinin onay beklenmeden hızlı taşınmasını sağlar. MAC adresi, her ağ kartına üretim sırasında verilen donanım adresidir. Bu protokollerin çalışma mantığını aşağıda ayrıntılı olarak göreceğiz.</p>
+<p>Veri üst katmandan alt katmana inerken her katman kendi başlığını ekler. Bu işleme sarmalama (encapsulation) denir: HTTP isteği bir TCP segmentine, segment bir IP paketine, paket de bir Ethernet çerçevesine yerleştirilir. Bu yapı, iç içe konmuş zarflara benzetilebilir.</p>
+<p>İki adres türü arasındaki fark, yazının geri kalanı için önemlidir. <strong>IP adresi</strong> uçtan uca geçerlidir ve “son hedef kim?” sorusunu yanıtlar. <strong>MAC adresi</strong> yalnızca aynı yerel ağ içinde geçerlidir ve “bir sonraki durak kim?” sorusunu yanıtlar.</p>
+<p>IP adresi iki bölümden oluşur: ağ bölümü ve cihaz bölümü. Bu iki bölümün sınırını alt ağ maskesi belirler. <code>192.168.1.10/24</code> yazımında ilk 24 bit ağı (192.168.1.0), kalan 8 bit ise cihazı gösterir. Bir bilgisayar paket göndermeden önce hedef adresi kendi maskesiyle karşılaştırır ve tek bir karar verir: hedef kendi ağında mıdır, değil midir?</p>
+
+<h2>2. Tarayıcınıza bir alan adı yazdığınızda neler olur?</h2>
+<p><img src="https://celsushub.com/api/images/nra_sekil2_alan_adi.png" alt="Alan adı yazıldığında mesaj akışı"></p>
+<p><em>Şekil 1. Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi.</em></p>
+
+<h3>Adım 0: Bilgisayar kendi adresini nereden alır? (DHCP)</h3>
+<p>İlk koşul, bilgisayarın bir adresinin olmasıdır. Ağa yeni bağlanan bir bilgisayarın adresi yoktur; adresi kimden isteyeceğini de bilmez. Bu sorunu DHCP (Dynamic Host Configuration Protocol, adres dağıtma protokolü) çözer. İlk mesaj yerel ağdaki bütün cihazlara yayın olarak gönderilir ve alışveriş dört adımda tamamlanır:</p>
+<ol>
+<li><strong>Discover:</strong> Bilgisayar yerel ağdaki bütün cihazlara sorar: “Bu ağda adres dağıtan bir sunucu var mı?” (UDP 68'den 67'ye, hedef 255.255.255.255).</li>
+<li><strong>Offer:</strong> DHCP sunucusu (evlerde çoğunlukla yönlendiricinin kendisi) bir adres önerir.</li>
+<li><strong>Request:</strong> Bilgisayar öneriyi kabul ettiğini bildirir.</li>
+<li><strong>Ack:</strong> Sunucu isteği onaylar ve adresin kira süresini bildirir.</li>
+</ol>
+<p>Bu alışverişin sonunda bilgisayar dört bilgi edinir: kendi IP adresi, alt ağ maskesi, varsayılan ağ geçidi ve DNS sunucusunun adresi. Yazının geri kalanındaki her adım bu dört bilgiye dayanır.</p>
+
+<h3>Adım 1: Adı adrese çevirmek (DNS)</h3>
+<p>Ağ, adlarla değil sayısal adreslerle çalışır. Alan adını IP adresine çeviren sistem DNS'tir (Domain Name System, alan adı sistemi). Bilgisayarınız önce kendi önbelleğine bakar; yanıt orada yoksa DNS çözümleyicisine sorar (çoğunlukla UDP, port 53). Çözümleyici yanıtı bilmiyorsa sorguyu sırayla ilerletir: kök sunucular “.com” uzantısından sorumlu sunucuları bildirir, bu sunucular <code>abc.com</code> adının yetkili sunucusunu bildirir, yetkili sunucu da adresi verir: <code>203.0.113.80</code>. DNS'te de her şeyi bilen tek bir sunucu yoktur; her sunucu yalnızca bir sonraki adımı bilir.</p>
+
+<h3>Adım 2: Yerel ağda komşuyu bulmak (ARP ve yayın)</h3>
+<p>Bilgisayarınız (192.168.1.10/24) hedef adresi (203.0.113.80) kendi maskesiyle karşılaştırır ve hedefin kendi ağında olmadığını görür. Bu durumda paketi doğrudan hedefe gönderemez; <strong>varsayılan ağ geçidine</strong>, yani evinizdeki ya da iş yerinizdeki yönlendiriciye teslim etmesi gerekir.</p>
+<p>Bilgisayar ağ geçidinin IP adresini bilir (192.168.1.1), ancak çerçeveyi gönderebilmek için ağ geçidinin MAC adresine de ihtiyaç duyar. Bu adresi ARP (Address Resolution Protocol, adres çözümleme protokolü) ile öğrenir. Yerel ağdaki bütün cihazlara bir <strong>yayın (broadcast)</strong> çerçevesi gönderir: “192.168.1.1 adresi hangi cihaza ait?” Anahtar bu çerçeveyi bütün kapılarından iletir. Çerçeveyi bütün cihazlar alır, ancak yalnızca adresin sahibi yanıt verir: “Bu adres bana ait; MAC adresim şudur.”</p>
+<blockquote>Sık karıştırılan bir nokta: yayın, yönlendiricinin ötesine geçmez. Yönlendiriciler yayın çerçevelerini bilerek durdurur; her yerel ağ ayrı bir yayın alanıdır. Paket başka ağlara yayınla ulaşmaz; ağ geçidine tek adresli (unicast) olarak teslim edilir ve oradan durak durak yönlendirilir. İnternetin bu ölçüde büyüyebilmesi, yayının durduğu noktada yönlendirmenin başlaması sayesinde mümkün olmuştur.</blockquote>
+<p>Anahtar da yalnızca yerel bilgiyle çalışır. Gelen her çerçevenin kaynak MAC adresini ve çerçevenin geldiği kapıyı MAC adres tablosuna yazar. Hedef adres tabloda varsa çerçeveyi yalnızca ilgili kapıya gönderir; yoksa bütün kapılara iletir.</p>
+<p>Her iki tablo da öğrenilerek dolar ve kayıtlar belirli bir süre sonra kendiliğinden silinir. Cisco cihazlarda bu tabloların ikisi de görüntülenebilir:</p>
+<pre><code>R1# show arp
+Protocol  Address        Age (min)  Hardware Addr   Type   Interface
+Internet  192.168.1.1           -   0011.2233.4401  ARPA   GigabitEthernet0/0
+Internet  192.168.1.10          3   a4b1.c2d3.e4f5  ARPA   GigabitEthernet0/0
+
+SW1# show mac address-table
+Vlan    Mac Address       Type        Ports
+   1    0011.2233.4401    DYNAMIC     Gi0/1
+   1    a4b1.c2d3.e4f5    DYNAMIC     Gi0/7</code></pre>
+<p>ARP kaydı varsayılan olarak dört saat, MAC kaydı ise beş dakika kullanılmadığında silinir. Bu tabloları kimse elle yazmaz; cihazlar gördükleri trafikten öğrenir ve bir süre kullanılmayan kayıtları siler. NRA'da da benzer bir kural vardır: sınandığında işe yaramadığı görülen aday kavramlar sistemden çıkarılır.</p>
+
+<h3>Adım 3: Yönlendirici çıkış kapısını bulur</h3>
+<p>Paket ağ geçidine ulaşmıştır. Yönlendirici çerçeveyi açar, içindeki IP paketinin hedef adresine bakar ve tek bir soru sorar: bu hedef için paket hangi komşuya, hangi arayüzden gönderilmelidir? Bu sorunun yanıtı <strong>yönlendirme tablosundadır</strong>.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil3_yonlendirme_tablosu.png" alt="Yönlendirme tablosunda en uzun önek eşleşmesi"></p>
+<p><em>Şekil 2. Yönlendirme tablosunda en uzun önek eşleşmesi.</em></p>
+<p>Cisco yönlendiricilerde bu tablo <code>show ip route</code> komutuyla görüntülenir:</p>
+<pre><code>R1# show ip route
+Codes: C - connected, S - static, O - OSPF, D - EIGRP, B - BGP
+       * - candidate default
+
+Gateway of last resort is 198.51.100.1 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 198.51.100.1
+C     192.168.1.0/24 is directly connected, GigabitEthernet0/0
+O     10.20.0.0/16 [110/20] via 10.0.0.2, 00:12:41, GigabitEthernet0/1
+D     172.16.8.0/22 [90/30720] via 10.0.0.6, 01:03:10, GigabitEthernet0/2
+B     203.0.113.0/24 [20/0] via 198.51.100.13, 2d04h</code></pre>
+<p>Her satır şu anlama gelir: “Belirtilen ağa gidecek paketi belirtilen komşuya gönder.” Yönlendirici karar verirken üç kural uygular:</p>
+<ol>
+<li><strong>En uzun önek kazanır.</strong> Hedefe birden çok satır uyuyorsa en özgül olan (maskesi en uzun olan) seçilir.</li>
+<li><strong>Aynı ağ birden çok kaynaktan öğrenildiyse yönetimsel uzaklığı (administrative distance) düşük olan tabloya girer.</strong> Köşeli parantezdeki ilk sayı budur: doğrudan bağlı 0, statik 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120.</li>
+<li><strong>Aynı protokol birden çok yol sunuyorsa metriği düşük olan seçilir.</strong> Parantezdeki ikinci sayı budur.</li>
+</ol>
+<p>Hedefe hiçbir özgül satır uymuyorsa paket varsayılan rotaya (<code>0.0.0.0/0</code>, Cisco terminolojisinde “gateway of last resort”) gönderilir. Varsayılan rota da yoksa paket düşürülür ve gönderene ICMP (Internet Control Message Protocol, hata ve durum bildirim protokolü) ile “hedefe ulaşılamıyor” mesajı iletilir.</p>
+<p>Karar verildikten sonra yönlendirici üç işlem yapar. Birincisi, paketin TTL (Time To Live, yaşam süresi) sayacını bir azaltır; sayacı sıfıra düşen paket atılır ve böylece döngüye giren paketlerin sonsuza kadar dolaşması önlenir. İkincisi, eski çerçeveyi atar. Üçüncüsü, paketi bir sonraki durağın MAC adresini taşıyan yeni bir çerçeveye yerleştirir. Evinizdeki yönlendirici bunlara ek olarak NAT (Network Address Translation, ağ adresi çevirisi) uygular: özel kaynak adresinizi (192.168.1.10) internette geçerli olan dış adresle değiştirir. Hedef IP adresi ise yol boyunca değişmez.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil1_paket_yolculugu.png" alt="Bir paketin yolculuğu"></p>
+<p><em>Şekil 3. IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır.</em></p>
+<p>Cisco cihazları bu aramayı her paket için baştan yapmaz. CEF (Cisco Express Forwarding), yönlendirme tablosundan önceden hesaplanmış bir iletim tablosu (FIB, Forwarding Information Base) ve komşuların 2. katman bilgilerini tutan bir komşuluk tablosu oluşturur; paketler bu hazır yapılar kullanılarak iletilir.</p>
+
+<h3>Adım 4: Yönlendirme tabloları nasıl oluşur? Yönlendirme protokolleri</h3>
+<p>Küçük ağlardaki statik rotalar dışında yönlendirme tablosu elle yazılmaz. Yönlendiriciler bildikleri ağları komşularına duyurur ve tablolarını kendileri oluşturur:</p>
+<table>
+<tr><th>Protokol</th><th>Türü</th><th>Nasıl çalışır</th><th>Nerede kullanılır</th></tr>
+<tr><td>RIP (Routing Information Protocol)</td><td>Uzaklık vektörü</td><td>Bütün tablosunu komşularına gönderir; ölçütü atlama sayısıdır (en çok 15)</td><td>Çok küçük ağlar, eğitim</td></tr>
+<tr><td>EIGRP (Enhanced Interior Gateway Routing Protocol)</td><td>Gelişmiş uzaklık vektörü (Cisco)</td><td>DUAL algoritmasıyla yedek yolu önceden hesaplar; ölçütü bant genişliği ve gecikmedir</td><td>Cisco ağırlıklı kurum ağları</td></tr>
+<tr><td>OSPF (Open Shortest Path First)</td><td>Bağlantı durumu</td><td>Her yönlendirici bağlantılarını LSA (Link State Advertisement, bağlantı durumu duyurusu) mesajlarıyla duyurur; bütün yönlendiriciler alanın haritasını çıkarır ve Dijkstra algoritmasıyla en kısa yolu hesaplar; ölçütü bant genişliğinden türetilen maliyettir</td><td>Kurum ve servis sağlayıcı iç ağları</td></tr>
+<tr><td>BGP (Border Gateway Protocol)</td><td>Yol vektörü</td><td>Özerk sistemler (AS), hangi ağlara kendileri üzerinden ve hangi AS'lerden geçilerek ulaşılabileceğini birbirine bildirir; karar ilkelere ve AS yoluna göre verilir</td><td>İnternetin omurgası; servis sağlayıcılar arası</td></tr>
+</table>
+<p>OSPF'in çalışma biçimi, “merkezi bir yönetici olmadan ortak bilgi nasıl oluşturulur?” sorusunun en açık yanıtlarından biridir.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil10_ospf_komsuluk.png" alt="OSPF komşuluğunun kurulması"></p>
+<p><em>Şekil 4. İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister.</em></p>
+<p>Aynı bağlantıya bağlanan iki yönlendirici önce Hello mesajlarıyla birbirini fark eder. Ardından ellerindeki bağlantı kayıtlarının yalnızca özet listesini birbirine gönderir (DBD, Database Description). Her yönlendirici kendisinde bulunmayan kayıtları ayrıca ister (LSR, Link State Request) ve alır (LSU, Link State Update). Bu sürecin sonunda iki yönlendiricide de alanın aynı haritası bulunur. Her yönlendirici bu haritada kendisini başlangıç noktası kabul eder, Dijkstra algoritmasıyla en kısa yolları hesaplar ve sonucu yönlendirme tablosuna yazar. Komşuluğun durumu şu komutla görüntülenir:</p>
+<pre><code>R1# show ip ospf neighbor
+Neighbor ID     Pri   State        Dead Time   Address      Interface
+10.0.0.2          1   FULL/DR      00:00:36    10.0.0.2     GigabitEthernet0/1</code></pre>
+<p>Bir bağlantı koptuğunda alana yalnızca bu değişikliği bildiren kayıt yayılır; bütün yönlendiriciler haritalarını günceller ve yolları yeniden hesaplar. Ağ baştan kurulmaz, yalnızca değişen bölüm duyurulur.</p>
+<p>BGP ise haritayla değil, <strong>ilkeyle</strong> çalışır. İnternet tek bir kurumun ağı olmadığı için hiçbir kurum iç haritasını başkalarıyla paylaşmaz; her özerk sistem yalnızca hangi ağlara kendisi üzerinden ulaşılabileceğini ve yolun hangi AS'lerden geçtiğini duyurur. Aynı ağa birden çok yol varsa Cisco yönlendirici aşağıdaki ölçütleri sırayla değerlendirir ve yollar arasında fark bulunan ilk ölçüte göre karar verir:</p>
+<ol>
+<li><em>Weight</em>: yöneticinin ilgili yönlendiricide elle verdiği öncelik (Cisco'ya özgü); yüksek olan kazanır.</li>
+<li><em>Local preference</em>: kurumun, dış ağlara hangi çıkış noktasından çıkılacağına ilişkin tercihi; yüksek olan kazanır.</li>
+<li>Yönlendiricinin kendi duyurduğu rota.</li>
+<li><em>AS yolu</em>: geçilen özerk sistem sayısı; kısa olan kazanır.</li>
+<li><em>Origin</em>: rotanın BGP'ye nasıl girdiği.</li>
+<li><em>MED</em> (Multi-Exit Discriminator): komşu kurumun, kendi ağına hangi giriş noktasından girilmesini istediğine ilişkin önerisi; düşük olan kazanır.</li>
+<li>Dış komşudan öğrenilen yol (eBGP), iç komşudan öğrenilene (iBGP) tercih edilir.</li>
+<li>En yakın çıkış noktası.</li>
+</ol>
+<p>İlk iki ölçüt hızla değil, tercihle ilgilidir. İnternetin omurgasında yolu çoğu zaman en kısa mesafe değil, kurumlar arasındaki anlaşmalar belirler. İnternetin IPv4 yönlendirme tablosu bugün bir milyon dolayında önek içerir. Bu tablo tek bir merkezde tutulmaz; on binlerce özerk sistemin birbirine duyurduğu bilgilerden oluşur.</p>
+<p>OSPF'in iki özelliği NRA açısından önemlidir. Birincisi, komşular birbirini düzenli Hello mesajlarıyla tanır ve yalnızca komşularıyla haberleşir. İkincisi, alan sınırlarında <strong>rota özetleme</strong> yapılır: bir yönlendirici arkasındaki yüzlerce ağı tek tek duyurmak yerine yalnızca “10.20.0.0/16 ağı benim arkamdadır” bilgisini duyurur. Karşı taraf ayrıntıyı bilmez; bilmesi de gerekmez. Paketi doğru yöne göndermek için özet yeterlidir.</p>
+
+<h3>Adım 5: Hedefe varış ve dönüş</h3>
+<p>Paket bu biçimde yaklaşık on ile on beş yönlendiriciden geçer; her yönlendirici yalnızca kendi tablosuna bakar. Son yönlendirici hedef ağa doğrudan bağlıdır: ARP ile sunucunun MAC adresini bulur ve çerçeveyi teslim eder.</p>
+<p>Sunucuya ilk ulaşan, sayfa isteği değildir. Önce TCP'nin üçlü el sıkışması yapılır (SYN, SYN-ACK, ACK); ardından HTTPS için TLS (Transport Layer Security, taşıma katmanı güvenliği) el sıkışmasıyla şifreleme anahtarları belirlenir. HTTP isteği (<code>GET /</code>) ancak bundan sonra gönderilir ve yanıt (<code>200 OK</code> ile sayfa) geri döner.</p>
+<p>TCP'nin görevi el sıkışmayla bitmez. Gönderilen her bayt numaralanır; alıcı hangi bayta kadar aldığını onaylar (ACK). Onayı gelmeyen parça yeniden gönderilir, sırası bozulan parçalar alıcıda yeniden sıralanır. Alıcı ne kadar veri kabul edebileceğini pencere boyutuyla bildirir; ağ tıkandığında gönderen hızını kendiliğinden düşürür. IP yalnızca elinden gelen en iyi çabayı gösterir ve teslimatı garanti etmez; güvenilirliği iki uçtaki TCP sağlar. Aradaki yönlendiriciler bu bağlantının varlığından haberdar değildir.</p>
+<p>Dönüş paketleri de aynı mantıkla, bu kez hedef adresi sizin adresiniz olacak biçimde, her durakta yeniden yönlendirilir. Gidiş ve dönüş yolunun aynı olması gerekmez. Paketin izlediği yol <code>traceroute</code> (Windows'ta <code>tracert</code>) komutuyla görülebilir; bu komut TTL sayacını bilerek küçük tutar ve her durağı tek tek ortaya çıkarır.</p>
+
+<h3>Protokollerin iş bölümü</h3>
+<table>
+<tr><th>Protokol</th><th>Yanıtladığı soru</th><th>Nasıl çalışır</th></tr>
+<tr><td>DHCP</td><td>Bilgisayarın adresi ve ağ geçidi nedir?</td><td>Bilgisayar yayınla sorar; sunucu adres kiralar (UDP 67/68)</td></tr>
+<tr><td>ARP</td><td>Bu IP adresi hangi MAC adresine karşılık gelir?</td><td>Yerel yayınla sorulur; adresin sahibi tek adresli yanıt verir</td></tr>
+<tr><td>DNS</td><td>Bu alan adı hangi IP adresine karşılık gelir?</td><td>Hiyerarşik sorgu: kök, üst alan, yetkili sunucu (UDP/TCP 53)</td></tr>
+<tr><td>IP</td><td>Paket hangi ağdaki hangi cihaza gidecek?</td><td>Bağlantısız; her durakta yeniden yönlendirilir, TTL azalır</td></tr>
+<tr><td>ICMP</td><td>Paket iletilirken hangi sorun oluştu?</td><td>Hata ve durum bildirir: ulaşılamıyor, süre doldu, yankı (ping)</td></tr>
+<tr><td>TCP</td><td>Veri eksiksiz ve sıralı ulaştı mı?</td><td>El sıkışma, bayt numaraları, onay, yeniden gönderim, pencere</td></tr>
+<tr><td>UDP</td><td>Veri onay beklenmeden hızlıca gönderilebilir mi?</td><td>Bağlantısız, onaysız; DNS, ses ve görüntü için</td></tr>
+<tr><td>NAT</td><td>Özel adresli bir cihaz internete nasıl çıkar?</td><td>Kaynak adresi ve portu çevirir, çeviri tablosu tutar</td></tr>
+<tr><td>OSPF</td><td>Kurum içinde en kısa yol hangisidir?</td><td>Komşuluk, bağlantı durumu kayıtları, ortak harita, Dijkstra</td></tr>
+<tr><td>BGP</td><td>Başka kurumların ağlarına hangi yoldan ulaşılır?</td><td>TCP 179 üzerinden komşuluk; AS yolu ve ilkeye göre seçim</td></tr>
+<tr><td>TLS</td><td>Karşıdaki sunucu gerçekten iddia ettiği sunucu mu, iletişimi dinleyen biri var mı?</td><td>Sertifika doğrulama, anahtar anlaşması, şifreleme</td></tr>
+<tr><td>HTTP</td><td>Hangi sayfa isteniyor?</td><td>İstek ve yanıt: <code>GET /</code>, <code>200 OK</code></td></tr>
+</table>
+<p>Bu on iki protokolün her biri tek bir soruyu yanıtlar ve diğerlerinin iç işleyişini bilmez. Sistemin bütünü, bu yerel yanıtların bir araya gelmesiyle oluşur.</p>
+
+<h3>Bu bölümde akılda tutulması gerekenler</h3>
+<ul>
+<li>Hiçbir cihaz internetin tamamını bilmez; bütün adresleri içeren merkezi bir tablo yoktur.</li>
+<li>Her durak yalnızca yerel bir karar verir: paket bir sonraki adımda hangi komşuya gönderilecek?</li>
+<li>Komşular birbirine ayrıntıyı değil, özeti duyurur.</li>
+<li>Eşleşme yoksa sistem bunu bildirir: “hedefe ulaşılamıyor.”</li>
+<li>Ağ büyürken hiçbir cihaz yeniden başlatılmaz; yeni ağ duyurulur ve tablolar güncellenir.</li>
+<li>Tablolar elle yazılmaz; cihazlar gördükleri trafikten öğrenir ve kullanılmayan kayıtları siler.</li>
+</ul>
+
+<h2>3. İnsan beyni nasıl çalışıyor?</h2>
+<p>Kırmızı bir araba hayal edin. Görüntü hemen zihninizde belirir; onunla birlikte belki bir yol, bir motor sesi ya da çocukluğunuzdan bir oyuncak da aklınıza gelir. Yeşil bir erik ise gelmez.</p>
+<p>Bu sıradan olay aslında bir ağ sorusudur. Beyinde yaklaşık seksen altı milyar nöron (sinir hücresi) [1] ve bunları birbirine bağlayan, sayıca çok daha fazla sinaps (bağlantı noktası) vardır. “Araba” bilgisi bu yapının içindedir, ancak bir dosya gibi tek bir hücrede durmaz. Sinirbilimde yaygın görüşe göre bir kavram, birlikte etkinleşen dağınık bir nöron topluluğunun örüntüsüdür; anı ve bilgi de bu nöronlar arasındaki bağlantıların gücünde saklanır [2]. Bu nedenle “bilgi şurada tutuluyor” demek hem doğrudur hem yanlıştır: bilgi bir yerdedir, ancak tek bir yerde değildir.</p>
+<p>Bilindiği kadarıyla beyinde her kavramın yerini gösteren, veritabanı tablosuna benzer merkezi bir kayıt da yoktur. Hipokampusun anılar için bir tür dizin görevi gördüğünü öne süren kuramlar vardır [3]; ancak bu dizin, yönlendirme tablosu gibi satır satır okunan bir liste değildir. Hiçbir nöron beynin tamamını bilmez; her nöron yalnızca bağlı olduğu komşularıyla haberleşir. Buna rağmen düşünce hedefine ulaşır. Durum internettekine benzer: merkezi bir tablo yoktur ve her durak yalnızca komşusunu tanır, ancak <code>abc.com</code> yazan kişi <code>xyz.org</code> adresine ulaşmaz.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil4_ag_ve_zihin.png" alt="Ağda adres, zihinde içerik"></p>
+<p><em>Şekil 5. Ağda adres, zihinde içerik hedefi belirler.</em></p>
+<p>Benzetmenin geçerli olmadığı noktayı da belirtmek gerekir. Ağda hedefi bir <strong>adres</strong> belirler; sorulan soru “nerede?” sorusudur. Zihinde ise hedefi <strong>içerik</strong> belirler: “kırmızı, tekerlekli, camlı” dediğinizde bu özelliklere uyan kavram etkinleşir. Hiç kimse beynine “4.817 numaralı kavramı getir” demez. Ayrıca beynin kavramları tam olarak nasıl sakladığı ve bulduğu, sinirbilimde hâlâ açık bir sorudur. Bu yazıda beynin böyle çalıştığını iddia etmiyoruz; yalnızca şu soruyu ciddiye alıyoruz: <strong>ağların merkezsiz yönlendirme mantığı, adres yerine içerikle çalışacak biçimde bir öğrenme modeline dönüştürülebilir mi?</strong></p>
+
+<h2>4. NRA: yönlendirme mantığını öğrenmeye taşımak</h2>
+<p>NRA, bu soruya yanıt arayan somut bir denemedir. Sistemde her kavram bir düğümle temsil edilir. Düğümler yalnızca bağlı oldukları komşularla mesajlaşır. Bir gözlem (örneğin kameradan gelen bir nesnenin sayısal özellikleri) ağa girer ve bir paket gibi durak durak ilerleyerek ait olduğu kavramı arar. Ağ paketinden farkı şudur: tanıma mesajının bir hedef adresi yoktur; mesaj, içeriğine göre yönlendirilir.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil5_tanima.png" alt="NRA'da tanıma"></p>
+<p><em>Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.</em></p>
+<p>Ağ kavramlarının NRA'daki karşılıkları şöyledir:</p>
+<table>
+<tr><th>Bilgisayar ağında</th><th>NRA'da</th></tr>
+<tr><td>Yönlendirici</td><td>Düğüm (kavram ya da yalnızca yönlendiren dizin düğümü)</td></tr>
+<tr><td>Yönlendirme tablosu</td><td>Düğümün yalnızca kendi çocuklarını içeren sınırlı yerel tablosu</td></tr>
+<tr><td>Rota özeti (“10.20.0.0/16 benim arkamda”)</td><td>Zarf: düğümün altındaki bütün kavramları kapsayan özet</td></tr>
+<tr><td>En uzun önek eşleşmesiyle çıkış kapısını seçmek</td><td>Zarftan hesaplanan güvenli üst sınıra göre açılacak dalları seçmek</td></tr>
+<tr><td>Yönlendirme güncellemesi (OSPF LSA)</td><td>Bir kavram değişince özetini ebeveynlerine duyurması</td></tr>
+<tr><td>TTL</td><td>Sorgunun derinlik sınırı</td></tr>
+<tr><td>“Hedefe ulaşılamıyor” (ICMP)</td><td>“Bunu tanımıyorum” yanıtı</td></tr>
+<tr><td>Yeni bir ağın duyurulması</td><td>Yeni bir kavramın doğması</td></tr>
+</table>
+<p>Bu yapının temel fikri özettir. Her düğüm, altındaki kavramların bir gözleme verebileceği en yüksek puan için <strong>güvenli bir üst sınır</strong> yayımlar. Bu sınır tanıma eşiğinin altında kalıyorsa ilgili dala girilmez, çünkü doğru kavramın o dalda bulunamayacağı kesindir. Böylece kırmızı araba gözlemi “meyve” dalına hiç uğramaz; bu eleme, doğru kavramı kaçırma riski olmadan yapılır.</p>
+<p>Öğrenme de yereldir ve iki farklı hızda gerçekleşir. Her karşılaşma, ilgili düğümlerin istatistiklerini anında günceller. Yeni bir kavramın doğması gibi yapısal değişiklikler ise ayrı bir aşamada yapılır: birbirine benzeyen ancak tanınmayan gözlemler biriktiğinde bir <strong>aday kavram</strong> oluşur; bu aday yeni gözlemlerle sınanır ve gerçekten işe yaradığı görülürse kalıcı bir düğüme dönüşür. Hiçbir aşamada sistemin tamamı baştan eğitilmez.</p>
+
+<h2>5. NRA yapay sinir ağlarından nasıl ayrılır?</h2>
+<p>Adında “sinirsel” sözcüğü geçse de NRA bir yapay sinir ağı değildir. Aradaki fark, bilginin nerede durduğu ve nasıl değiştiği sorularında ortaya çıkar.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil6_ysa_ve_nra.png" alt="Yapay sinir ağı ve NRA"></p>
+<p><em>Şekil 7. Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür.</em></p>
+
+<h3>Çorba ve kütüphane</h3>
+<p>Yapay sinir ağında bilgi, çorbadaki tuza benzer: her kaşıkta tadı vardır, ancak tuzu gösteremez ve çorbadan geri çıkaramazsınız. “Araba” bilgisi milyonlarca ağırlığa dağılmıştır. NRA ise bir kütüphaneye benzer: her kavram rafta ayrı bir kitaptır ve bir kimliği vardır. Rafa yeni bir kitap koymak için diğer kitapları yeniden yazmak gerekmez.</p>
+
+<h3>Heykel ve şehir</h3>
+<p>Klasik bir sinir ağı, mermerden yontulmuş bir heykele benzer: büyük bir veri kümesiyle ve geri yayılımla (hatanın çıkıştan girişe doğru geri taşınarak bütün ağırlıkların azar azar düzeltilmesi) birçok turda eğitilir ve eğitim tamamlanır. Sonradan yeni bir figür eklenmek istenirse heykelin çoğunlukla yeniden yontulması gerekir; aksi hâlde ağ, önceden öğrendiklerinin bir bölümünü unutabilir [7]. NRA ise bir şehir gibi büyür: yeni bir mahalle kurulur, girişine tabela dikilir ve eski sokaklar yerinde kalır. İnternete yeni bir ağ eklendiğinde de internet yeniden başlatılmaz; yalnızca yeni rota duyurulur.</p>
+
+<h3>Çoktan seçmeli sınav ve “adres bulunamadı”</h3>
+<p>Standart bir sınıflandırıcı sinir ağı, çoktan seçmeli sınava giren bir öğrenciye benzer: daha önce hiç görmediği bir nesne gösterildiğinde de seçeneklerden birini işaretler. NRA'da ise “tanımıyorum” yanıtı tasarımın bir parçasıdır ve ağdaki “hedefe ulaşılamıyor” mesajının karşılığıdır. Bilmediğini söyleyebilmek, yeni bir kavram öğrenmenin de ilk adımıdır.</p>
+
+<h3>Kara kutu ve traceroute</h3>
+<p>Bir sinir ağının belirli bir yanıtı neden verdiğini açıklamak zordur. NRA'da ise bir sorgunun hangi düğümlerden geçtiği, hangi dalın neden açılmadığı ve kazanan kavramın en yakın rakibinin hangisi olduğu kayıt altına alınır. Bu, bir düşüncenin izlediği yolu <code>traceroute</code> komutuyla izlemeye benzer.</p>
+
+<table>
+<tr><th></th><th>Klasik yapay sinir ağı</th><th>NRA</th></tr>
+<tr><td>Bilgi nerede?</td><td>Bütün ağırlıklara dağılmış</td><td>Her kavram ayrı bir düğümde</td></tr>
+<tr><td>Nasıl öğrenir?</td><td>Büyük veriyle, geri yayılımla, toplu eğitim</td><td>Her karşılaşmada, yerel sayaç güncellemesiyle</td></tr>
+<tr><td>Yeni kavram</td><td>Çoğunlukla yeniden eğitim</td><td>Yeni düğüm; eskiler değişmez</td></tr>
+<tr><td>Bilmediği şey</td><td>Yine de bir sınıf seçer</td><td>“Tanımıyorum” diyebilir</td></tr>
+<tr><td>İzlenebilirlik</td><td>Zor</td><td>Sorgunun yolu adım adım görülür</td></tr>
+<tr><td>Olgunluk</td><td>Onlarca yıllık, kanıtlanmış başarı</td><td>Araştırma aşamasında bir prototip</td></tr>
+</table>
+<p>Tablonun son satırı önemlidir. Bu karşılaştırma “hangisi daha iyi?” sorusunun yanıtı değildir. Sinir ağlarının bugün ulaştığı başarı ortadadır. NRA farklı bir soruya farklı bir yoldan yaklaşmaktadır ve bu yaklaşımın değerinin deneylerle gösterilmesi gerekir.</p>
+
+<h2>6. NRA düzeneğindeki ResNet'in görevi nedir?</h2>
+<p>NRA'nın kameralı deneme düzeneğinde bir yapay sinir ağı da bulunur: ResNet-50 [6]. Bu ağ, görüntü tanıma amacıyla milyonlarca fotoğrafla önceden eğitilmiş, 50 katmanlı ve yaygın olarak kullanılan bir ağdır. Bu durum bir çelişki değildir, çünkü iki bileşenin görevi birbirinden ayrıdır.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil7_resnet.png" alt="ResNet ve NRA'nın iş bölümü"></p>
+<p><em>Şekil 8. ResNet algılar, NRA öğrenir ve tanır.</em></p>
+<p>ResNet bu düzenekte bir göz, ağ terimleriyle ifade edilirse bir ağ kartı gibi çalışır. Ağ kartı kablodaki elektrik sinyalini alır ve bitlere çevirir; paketin nereye gideceğine karar vermez. ResNet de kameradan gelen görüntüyü alır ve 2048 sayıya çevirir (düzenek bu sayıyı 64'e indirir). Kullandığımız ResNet hazır eğitilmiş ve dondurulmuştur; nesnelere ad veren son sınıflandırma katmanı çıkarılmıştır. Dolayısıyla “bu bir kupadır” demez, gösterilen nesnelerden bir şey öğrenmez ve ağırlıkları değişmez.</p>
+<p>Kavramı oluşturan, hangi gözlemin hangi kavrama ait olduğuna karar veren ve “tanıyorum” ya da “tanımıyorum” yanıtını veren bileşen NRA'dır. Göz, değiştirilebilir bir parçadır: düzeneğin ilk sürümünde ResNet yoktu; onun yerine görüntüden çıkarılan sekiz basit ölçüm (renk payı, parlaklık, büyüklük, kenar yoğunluğu gibi) kullanılıyordu. Gözün kalitesi sonucu doğrudan etkiler: iyi bir göz NRA'nın işini kolaylaştırır; zayıf bir gözün ayırt edemediği nesneleri NRA da ayırt edemez.</p>
+
+<h2>7. Bir kupa öğrenildi: bu bilgi nerede duruyor?</h2>
+<p>Kameraya bir kupa gösterdiniz, adını söylediniz ve sistem bu kavramı öğrendi. Ertesi gün aynı kupayı gösterdiğinizde sistem “kupa” yanıtını veriyor. Bu noktada şu soru haklı olarak sorulabilir: merkezi bir veritabanı yoksa bu bilgi nerede duruyor? Kupanın resmi bir yerde saklanıp yeni görüntüyle mi karşılaştırılıyor?</p>
+<p>Resimler karşılaştırılmıyor. Burada bir ayrımı netleştirmek gerekir: “merkezi tablo yok” demek, “hiçbir şey saklanmıyor” demek değildir. Yönlendiricilerin de belleği vardır; bulunmayan şey, bütün internetin tek bir yerde tutulan listesidir. NRA'da da saklanan bilgi vardır; bulunmayan şey, “şu resim = kupa” biçiminde eşleştirme yapan merkezi bir kayıt tablosudur.</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil9_kupa_nerede.png" alt="Öğrenilen kupa nerede durur"></p>
+<p><em>Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.</em></p>
+
+<h3>Ağırlık tutulmuyorsa ne tutuluyor?</h3>
+<p>Göz, kupanın görüntüsünü 64 sayıya çevirir. Bu sayılar “kupa” düğümüne ulaşır ve düğüm kendi sayaçlarını günceller. Bir kavram düğümünde tutulan bilgilerin tamamı aşağıdaki tabloda verilmiştir:</p>
+<table>
+<tr><th>Düğümde tutulan</th><th>Ne işe yarar</th></tr>
+<tr><td>Karşılaşma sayısı</td><td>Kavramın kaç kez görüldüğünü ve kanıtın ne kadar güçlü olduğunu gösterir</td></tr>
+<tr><td>Her özellik için toplam ve kareler toplamı</td><td>Ortalama ve yayılım bu değerlerden hesaplanır: kupanın genellikle nasıl göründüğünü ve görünümünün ne kadar değiştiğini verir</td></tr>
+<tr><td>Doğum önseli</td><td>Kavram ilk oluştuğunda onun hakkında varsayılan başlangıç bilgisi</td></tr>
+<tr><td>Zarf</td><td>Ebeveyn düğüme duyurulan özet; yönlendirme bununla yapılır</td></tr>
+<tr><td>Yerel yönlendirme tablosu</td><td>Yalnızca kendi çocuklarının özetleri</td></tr>
+<tr><td>Bağlantı sayaçları</td><td>Her bağlantı için iki sayı: kaç kez denendi, kaç kez işe yaradı</td></tr>
+<tr><td>En çok 64 örnek gözlem</td><td>Sayı olarak saklanan örnekler; kavramın bölünmesi ya da birleşmesi gerekirse kullanılır</td></tr>
+<tr><td>En çok 20 olay kaydı</td><td>Kavramın en son ne zaman ve hangi sahnede görüldüğünü kaydeder</td></tr>
+</table>
+<p>Bu listede geri yayılımla eğitilmiş ağırlık yoktur; tutulan değerlerin tamamı sayaç ve toplamdır. Yeni bir gözlem geldiğinde değerleri ilgili sayaçlara eklenir. Ad (“kupa”) ise düğümün kimliğine eklenmiş bir etikettir.</p>
+<p>Kupa yeniden gösterildiğinde göz, 64 sayıdan oluşan yeni bir dizi üretir. Bu sayılar ağa girer, yönlendirilerek kupa düğümüne ulaşır ve düğüm şu soruyu yanıtlar: bu sayılar, hiçbir kavrama ait olmayan sıradan bir görüntüye kıyasla benim ortalamama ve yayılımıma belirgin biçimde daha iyi uyuyor mu? Uyuyorsa yanıt “kupa”, uymuyorsa “tanımıyorum” olur. Sistem tek bir kupa görüntüsünü ezberlemez; kupanın genellikle nasıl göründüğünün ve görünümünün ne kadar değiştiğinin özetini tutar. Bu sayede kupa biraz farklı bir açıdan gösterildiğinde de tanınabilir.</p>
+
+<h3>Program çalışırken veri nerede tutulur? Sistem kapandığında bilgi silinir mi?</h3>
+<p>Bilgi silinmez. Bugünkü düzenekte durum şöyledir:</p>
+<ul>
+<li><strong>Çalışırken:</strong> Bütün düğümler bilgisayarın belleğinde (RAM) tutulur. Tanıma ve öğrenme bellekte yapılır.</li>
+<li><strong>Her gösterimden sonra:</strong> Ağın tamamı diskte tek bir dosyaya yazılır (<code>durum.pkl</code>). Yazma işlemi önce geçici bir dosyaya yapılır, ardından bu dosya asıl dosyanın yerine konur. Böylece yazma sırasında elektrik kesilse bile önceki kayıt bozulmaz.</li>
+<li><strong>Yeniden açıldığında:</strong> Program bu dosyayı okur ve kaldığı yerden devam eder. Bunu, programı zorla kapatıp yeniden açarak sınadık: kavramlar, adlar ve verilen yanıtlar birebir aynı kaldı.</li>
+<li><strong>Dosya silinirse:</strong> Sistem hiçbir şey bilmeden, sıfırdan başlar. Dosya başka bir bilgisayara kopyalanırsa (aynı kod sürümüyle) öğrenilenler de o bilgisayara taşınır.</li>
+</ul>
+<p>Dosya küçüktür, çünkü içinde görüntü bulunmaz: ilk gösterimden sonra 88 KB, 48 gösterimden sonra 114 KB, yapay veriyle yapılan 20.000 gösterimden sonra ise 4–5 MB büyüklüğündedir. Düzenek, ekran kartı bulunmayan sıradan bir bilgisayarda çalışmaktadır. Düzenek ayrıca kavramları ekranda gösterebilmek için küçük önizleme resimlerini ayrı bir klasörde tutar. Bu resimler NRA'nın parçası değildir ve tanımada kullanılmaz; silinmeleri tanımayı etkilemez.</p>
+<p>Bir sınırı da belirtmek gerekir: “merkezsiz” sözcüğü bugün donanımı değil, <strong>mimariyi</strong> tanımlar. Düğümler tek bir bilgisayarda, tek bir programın içinde çalışan bir simülasyonun parçalarıdır ve hepsi tek bir dosyaya yazılır. Merkezsiz olan, karar verme biçimidir: hiçbir düğüm ağın tamamını görmez, hiçbir işlem bütün kavramları taramaz ve her düğüm yalnızca kendi durumunu ve komşularının özetini bilir. Bu yapı, düğümlerin ileride ayrı makinelere dağıtılmasına uygundur; ancak bu henüz yapılmamıştır.</p>
+
+<h2>8. NRA'da öğrenme, bir sinir ağının ya da bir LLM'in eğitilmesinden nasıl ayrılır?</h2>
+<p>Bir sinir ağının eğitimi şu şekilde gerçekleşir: binlerce, çoğu zaman milyonlarca örnek toplanır; ağ her örnek için bir tahmin üretir, hata hesaplanır ve geri yayılımla bütün ağırlıklar küçük miktarlarda düzeltilir. Bu işlem, veri kümesinin üzerinden defalarca geçilerek yinelenir. Eğitim tamamlandığında ağırlıklar dondurulur ve model kullanıma alınır. Yeni bir sınıf eklenmek istendiğinde çoğunlukla modelin yeniden eğitilmesi ya da ince ayar (fine-tuning: eğitilmiş ağın yeni veriyle kısa bir süre daha eğitilmesi) yapılması gerekir.</p>
+<p>Büyük dil modelleri (LLM, Large Language Model) aynı yöntemin çok büyük ölçekte uygulanmış hâlidir: milyarlarca ağırlık, internet ölçeğinde metin ve veri merkezlerinde haftalarca süren bir eğitim söz konusudur. Modelin öğrendiği görev, “sıradaki sözcük parçasını tahmin etmek”tir; dil, bilgi ve akıl yürütme becerisi bu görevin yan ürünü olarak ortaya çıkar. Eğitim tamamlandıktan sonra modelin ağırlıkları kullanım sırasında değişmez; bir sohbette modele söylenen bilgi yalnızca o sohbetle sınırlı kalır.</p>
+<table>
+<tr><th></th><th>Sinir ağı eğitimi</th><th>LLM eğitimi</th><th>NRA'da öğrenme</th></tr>
+<tr><td>Ne değişir?</td><td>Bütün ağırlıklar</td><td>Milyarlarca ağırlık</td><td>Yalnızca ilgili düğümün sayaçları</td></tr>
+<tr><td>Ne kadar veri?</td><td>Sıfırdan eğitimde sınıf başına yüzlerce, binlerce örnek</td><td>İnternet ölçeğinde metin</td><td>İlk denememizde kavram başına birkaç gösterim (adı söylenerek); sistematik ölçüm henüz yapılmadı</td></tr>
+<tr><td>Ne zaman öğrenir?</td><td>Kullanımdan önce, ayrı bir eğitim aşamasında</td><td>Kullanımdan önce</td><td>Kullanım sırasında, her karşılaşmada</td></tr>
+<tr><td>Donanım</td><td>Çoğunlukla ekran kartı</td><td>Veri merkezi</td><td>Sıradan bir bilgisayar</td></tr>
+<tr><td>Yeni bir şey eklemek</td><td>Yeniden eğitim ya da ince ayar</td><td>Yeniden eğitim, ince ayar ya da dışarıdan belge vermek</td><td>Yeni bir düğüm; eskilere dokunulmaz</td></tr>
+<tr><td>Yapabildiği</td><td>Sınıflandırma, algılama, kestirim</td><td>Dil üretme, akıl yürütme, kod yazma</td><td>Kavram öğrenme ve tanıma</td></tr>
+</table>
+<p>Tablonun son satırı önemlidir: NRA, bir LLM'in yerini alacak bir sistem değildir. Cümle kurmaz, soru yanıtlamaz ve metin özetlemez. Çok daha dar bir görevi yerine getirir: gördüklerinden kavramlar oluşturur ve sonraki bir gözlemin hangi kavrama ait olduğunu ya da hiçbirine ait olmadığını bildirir. Bir LLM gücünü çok büyük veriden alır; NRA'nın sorusu ise bunun tam tersidir: <strong>büyük veri ve ayrı bir eğitim aşaması olmadan, sistem çalışırken ne kadarı öğrenilebilir?</strong></p>
+
+<h3>Klasik bir sinir ağında hazır bulunmayan özellikler nelerdir?</h3>
+<ul>
+<li><strong>Kavramın kimliği.</strong> “Kupa” bilgisi doğrudan gösterilebilir, içeriği incelenebilir ve kavramın kaç kez görüldüğü okunabilir. Sinir ağında son katmanda kupa sınıfına ait ağırlıklar bulunur, ancak kupayı kupa yapan bilgi önceki katmanların tamamına dağılmıştır.</li>
+<li><strong>Tek bir kavramı silmek ya da düzeltmek.</strong> Yanlış öğrenilmiş bir kavramı kaldırmak için ilgili düğümü kaldırmak yeterlidir; diğer kavramlar etkilenmez. Sinir ağında tek bir sınıfı “unutturmak” başlı başına bir araştırma konusudur.</li>
+<li><strong>Kanıt miktarını bilmek.</strong> Her düğüm kaç gözleme dayandığını bilir; iki kez görülmüş bir kavramla iki yüz kez görülmüş bir kavram aynı güven düzeyiyle yanıt vermez.</li>
+<li><strong>Tasarımın parçası olan “tanımıyorum” yanıtı.</strong> Eşleşme yoksa sistem gözlemi bir sınıfa zorla atamaz.</li>
+<li><strong>Eğitim ve kullanım aşamalarının ayrı olmaması.</strong> Sistem çalışırken öğrenir; modeli yeniden eğitip yeniden yükleme adımı yoktur.</li>
+<li><strong>Kararın izi.</strong> Sorgunun hangi düğümlerden geçtiği ve hangi dalın neden açılmadığı kayıt altındadır.</li>
+</ul>
+<p>Sinir ağı alanında da bu eksikleri gidermeyi amaçlayan yöntemler vardır (örnek tabanlı öğrenme, az örnekle öğrenme, açık küme tanıma, sürekli öğrenme). NRA'nın farkı, bu özellikleri sonradan eklenen çözümler olarak değil, mimarinin temel kuralları olarak ele almasıdır.</p>
+
+<h2>9. Nerede kullanılabilir? Verinin az olduğu bir fabrika örneği</h2>
+<p>NRA bugüne kadar bir fabrikada, bir üretim hattında ya da başka bir gerçek sahada denenmemiştir. Elimizdeki kanıtlar simülasyonlardan ve masa başında kurulan bir kamera düzeneğinden elde edilmiştir. Aşağıda sayılanlar kanıtlanmış kullanım alanları değil, mimarinin özelliklerinin işaret ettiği <strong>aday</strong> alanlardır.</p>
+<p>Bir fabrika düşünelim. Üretim hattında kırk çeşit parça dolaşmaktadır. Her parça için binlerce etiketli fotoğraf toplayacak zaman da, bu veriyi işleyecek bir veri bilimi ekibi de yoktur. Üstelik hatta her ay yeni bir parça eklenmektedir. Klasik yöntem şöyledir: veri toplanır, etiketlenir, model eğitilir ve sahaya yüklenir; yeni bir parça geldiğinde süreç baştan başlar. NRA'nın önerdiği yöntem farklıdır: operatör parçayı kameraya birkaç kez ve birkaç farklı açıdan gösterir, ardından adını söyler. Sistem bu parça için bir düğüm oluşturur. Yeni bir parça geldiğinde aynı işlem yinelenir; eski parçalar için hiçbir işlemin yeniden yapılması gerekmez. Sistem tanımadığı bir parçayla karşılaştığında onu en yakın sınıfa zorla atamak yerine “tanımıyorum” yanıtını verir ve operatöre sorar.</p>
+<p>Bu özelliklerin değer sağlayabileceği durumlar şunlardır:</p>
+<ul>
+<li><strong>Az örnekli ve sık değişen ürün yelpazesi:</strong> parça, ambalaj, etiket ve takım tanıma.</li>
+<li><strong>“Bilmiyorum” demenin yanlış bir karardan daha az maliyetli olduğu işler:</strong> ayıklama, ön eleme ve operatöre yönlendirme.</li>
+<li><strong>Verinin kurum dışına çıkarılamadığı ortamlar:</strong> askerî birimler ve savunma kurumları gibi kapalı ağlarda çalışan yerler bu duruma örnektir. Öğrenme cihazın üzerinde yapılır; buluta veri göndermek ya da ekran kartı kullanmak gerekmez.</li>
+<li><strong>Kararın açıklanması gereken ortamlar:</strong> kalite ve denetim kayıtları için “bu karar neden verildi?” sorusunun yanıtı izlenebilir.</li>
+<li><strong>Sahada, uzman olmayan kişilerin öğrettiği sistemler:</strong> depo, laboratuvar, atölye ve eğitim amaçlı robotik.</li>
+<li><strong>Görüntü dışındaki veriler:</strong> NRA görüntüyü değil, sayı dizisini işler. Gözün yerine titreşim, ses ya da sıcaklık ölçümlerini sayıya çeviren bir algılayıcı konulursa aynı mekanizma bir makinenin olağan çalışma durumunu öğrenmek için denenebilir. Bu henüz sınanmamıştır.</li>
+</ul>
+
+<h3>Büyük eğitim verisi olmadan hangi koşullarda çalışır?</h3>
+<p>Bugünkü ölçümlerimize göre sistem aşağıdaki koşullar sağlandığında çalışmaktadır:</p>
+<ol>
+<li><strong>Göz, nesneleri ayırt edebilmelidir.</strong> NRA yalnızca gözün ürettiği sayıları görür. İki nesne bu sayılarda birbirine benziyorsa NRA da onları ayırt edemez. İlk canlı denememizde şişe ve kupa öğrenildi; kalem ise güvenilir bir kavrama dönüşemedi.</li>
+<li><strong>Nesneye ad verilmelidir.</strong> Kullanıcının “bu kupa” diyerek ad verdiği öğretimde, yapay sınamadaki doğruluk yüzde 33'ten yüzde 88'e çıkmaktadır. Sistemin ad verilmeden, kendi başına öğrenmesi ise henüz zayıftır.</li>
+<li><strong>Nesne birkaç farklı biçimde gösterilmelidir.</strong> Tek bir gösterim yalnızca tek bir açıyı öğretir; nesnenin farklı açılardan ve uzaklıklardan birkaç kez gösterilmesi gerekir.</li>
+<li><strong>Kavramlar kaba ölçekte birbirinden farklı olmalıdır.</strong> “Vida mı, somun mu?” sorusu bugün için gerçekçidir; “bu vidanın dişinde kılcal çatlak var mı?” sorusu ise gerçekçi değildir. İnce kusur denetimi, söz konusu kusuru görebilen özel bir göz gerektirir.</li>
+</ol>
+<p>Özetle, verinin ve öğretim süresinin sınırlı olduğu ortamlar NRA'nın tasarlandığı ortamlardır. Ancak sistemin bir fabrikada gerçekten çalıştığını söyleyebilmek için sahada denenmesi gerekir; bu deneme henüz yapılmamıştır.</p>
+
+<h2>10. Çalışmanın bugünkü durumu</h2>
+<p>NRA; çalışan bir Python simülasyonu, otomatik sınamalar ve kameralı bir deneme düzeneğiyle birlikte geliştirilen bir araştırma prototipidir. Bugüne kadar ölçtüklerimiz şunlardır:</p>
+<p><img src="https://celsushub.com/api/images/nra_sekil8_ziyaret.png" alt="Sorgu başına ziyaret edilen düğüm sayısı"></p>
+<p><em>Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.</em></p>
+<ul>
+<li><strong>Yönlendirme doğru çalışıyor.</strong> Sınanan 6.100 sorgunun tamamında NRA, bütün kavramlara tek tek bakan tam aramayla aynı tanıma sonucunu verdi. 10.000 kavramlık hazır ağda bu sonuca sorgu başına ortalama 642 düğüm ziyaret edilerek ulaşıldı; daha sıkı özet kullanan deney kolunda bu sayı 131'e indi.</li>
+<li><strong>Ad verilerek öğretme işe yarıyor.</strong> Kullanıcının nesnelere ad verdiği yapay sınamada doğruluk yüzde 33'ten yüzde 88'e çıktı. Gerçek kamerayla yapılan ilk denemede sistem bir şişeyi ve bir kupayı öğrendi.</li>
+<li><strong>Sıfırdan, ad verilmeden öğrenme henüz zayıf.</strong> Yapay dünyalarda sistemin kendi başına kavram oluşturma doğruluğu 100 kategoride yaklaşık yüzde 40, 1.000 kategoride ise yaklaşık yüzde 7 düzeyindedir.</li>
+<li><strong>Ölçekleme sorusu açık.</strong> Ziyaret edilen düğüm sayısı tam aramaya göre çok düşüktür, ancak kavram sayısı arttıkça neredeyse aynı oranda artmaktadır. Hedeflenen doğrusal altı büyüme ana sürümde henüz sağlanamamıştır.</li>
+<li><strong>Üstünlük iddiamız yok.</strong> NRA'nın yerleşik yöntemlerden daha iyi olduğu gösterilmemiştir. Kullandığımız bileşenlerin çoğu tek başına yeni de değildir; ağ yönlendirmesi, artımlı kavram öğrenme ve çağrışımsal bellek uzun süredir çalışılan konulardır. Bizim denediğimiz, bu bileşenleri tek bir merkezsiz mimaride birlikte çalıştırmaktır. Bunun ne ölçüde yeni olduğunu söyleyebilmek için sistematik bir literatür taraması gerekir; bu taramayı henüz yapmadık. Artımlı kavram oluşturmanın bilinen yöntemlerinden COBWEB [4] ve yakın komşu aramasının yaygın yöntemlerinden HNSW [5] ile karşılaştırma çalışmamız sürmektedir.</li>
+</ul>
+
+<h3>Sonraki adımlar</h3>
+<p>Yukarıda belirtilen eksikler aynı zamanda yapılacak işlerin listesidir:</p>
+<ol>
+<li>Sistematik bir literatür taraması ve NRA'nın ilişkili çalışmalar arasındaki yerinin belirlenmesi.</li>
+<li>Gerçek görüntülerde, dondurulmuş göz üzerine kurulan basit yöntemlerle (örneğin en yakın komşu) doğrudan karşılaştırma.</li>
+<li>Çok sayıda nesneyle ve birden çok kullanıcıyla gerçek kamera sınaması.</li>
+<li>Kavram sayısı arttıkça yönlendirme maliyetinin doğrusal altı tutulup tutulamayacağının gösterilmesi.</li>
+<li>Ad verilmeden öğrenmenin iyileştirilmesi.</li>
+<li>Düğümlerin ayrı makinelere dağıtılması ve görüntü dışındaki verilerle deneme.</li>
+</ol>
+
+<h2>Kodu araştırmacılarla paylaşıyorum</h2>
+<p>Bu çalışmanın yazarı olarak açık bir söz veriyorum: NRA'nın kodunu, dileyen hocalarımızla ve üniversitelerle Ar-Ge faaliyetlerinde kullanılmak üzere <strong>ücretsiz ve karşılıksız</strong> paylaşacağım. Simülasyon, otomatik sınamalar, kameralı deneme düzeneği ve ölçüm betikleri bu paylaşıma dahildir.</p>
+<p>Bunun nedeni açıktır: bu yazıdaki iddiaların değeri, başkalarının onları sınayabilmesine bağlıdır. Yukarıda zayıf kaldığını açıkça belirttiğimiz konular (ad verilmeden öğrenme, ölçekleme, yerleşik yöntemlerle karşılaştırma, gerçek sahada deneme) tek bir kişinin değil, bir araştırma topluluğunun işidir. Kodu inceleyip eleştiren, kendi verisiyle deneyen ve hatalarını gösteren herkes bu çalışmaya katkıda bulunmuş olur. Kodu isteyen araştırmacılar, Celsus Hub'ın İletişim sayfası üzerinden bana ulaşabilir.</p>
+
+<h2>Sonuç</h2>
+<p>İnternet şunu göstermiştir: hiçbir parçası bütünü bilmeyen bir sistem, yalnızca yerel tablolar ve komşular arasında paylaşılan özetlerle milyarlarca hedef arasından doğru olanı bulabilir. Beyin de merkezi bir dizin olmadan, “kırmızı araba” düşüncesini “yeşil erik” ile karıştırmadan doğru kavrama ulaştırır.</p>
+<p>NRA, bu iki gözlem arasında köprü kurmayı amaçlayan bir denemedir: kavramları adreslenebilir düğümler olarak tutan, gözlemi içeriğine göre yönlendiren, bilmediğini söyleyebilen ve yeni kavramı eskileri bozmadan ekleyen bir öğrenme mimarisidir. Yönlendirme bölümü sınamalarda doğru çalışmaktadır; öğrenme, karşılaştırma ve gerçek saha denemeleri konularında ise yapılması gereken çok iş vardır.</p>
+<p>Özellikle üç sorunun yanıtını merak ediyoruz. Bu yapı, dondurulmuş bir göz üzerine kurulan basit yöntemlere kıyasla ölçülebilir bir kazanç sağlıyor mu? Kavram sayısı arttıkça yönlendirme maliyeti doğrusal altı düzeyde tutulabilir mi? Ad verilmeden öğrenme kullanılabilir bir düzeye çıkarılabilir mi? Bu sorular üzerine düşünen, çalışmayı eleştirmek ya da kendi verisiyle denemek isteyen herkesin görüşünü almak isteriz.</p>
+
+<h2>Kaynaklar</h2>
+<ol>
+<li>Azevedo, F. A. C. ve ark. (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. <em>Journal of Comparative Neurology</em>, 513(5), 532–541.</li>
+<li>Hebb, D. O. (1949). <em>The Organization of Behavior</em>. Wiley.</li>
+<li>Teyler, T. J. ve DiScenna, P. (1986). The hippocampal memory indexing theory. <em>Behavioral Neuroscience</em>, 100(2), 147–154.</li>
+<li>Fisher, D. H. (1987). Knowledge acquisition via incremental conceptual clustering. <em>Machine Learning</em>, 2, 139–172.</li>
+<li>Malkov, Y. A. ve Yashunin, D. A. (2020). Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 42(4), 824–836.</li>
+<li>He, K., Zhang, X., Ren, S. ve Sun, J. (2016). Deep residual learning for image recognition. <em>IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em>.</li>
+<li>McCloskey, M. ve Cohen, N. J. (1989). Catastrophic interference in connectionist networks: The sequential learning problem. <em>Psychology of Learning and Motivation</em>, 24, 109–165.</li>
+</ol>

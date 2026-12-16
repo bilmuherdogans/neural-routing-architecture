@@ -1,0 +1,128 @@
+{
+ "0.1.0/1000": {
+  "kavram": 96,
+  "aciklanamayan": 0.056,
+  "sure_sn": 75,
+  "reddedilen": 0,
+  "puan": {
+   "kavram": 96,
+   "kok": 18,
+   "derinlik": 3,
+   "kavrami_olan_kategori": 53,
+   "yinelenen_oran": 0.4479,
+   "sahipsiz": 310,
+   "n": 1000,
+   "kati": 0.454,
+   "esnek": 0.48,
+   "esiksiz": 0.456,
+   "kati_ilk300": 0.47,
+   "kati_gorulen30": 0.7841,
+   "n_gorulen30": 579
+  }
+ },
+ "0.1.0/1001": {
+  "kavram": 84,
+  "aciklanamayan": 0.052,
+  "sure_sn": 71,
+  "reddedilen": 0,
+  "puan": {
+   "kavram": 84,
+   "kok": 15,
+   "derinlik": 4,
+   "kavrami_olan_kategori": 49,
+   "yinelenen_oran": 0.4167,
+   "sahipsiz": 313,
+   "n": 1000,
+   "kati": 0.406,
+   "esnek": 0.456,
+   "esiksiz": 0.406,
+   "kati_ilk300": 0.3933,
+   "kati_gorulen30": 0.6935,
+   "n_gorulen30": 571
+  }
+ },
+ "P4/1000": {
+  "kavram": 104,
+  "aciklanamayan": 0.044,
+  "sure_sn": 92,
+  "reddedilen": 0,
+  "puan": {
+   "kavram": 104,
+   "kok": 22,
+   "derinlik": 4,
+   "kavrami_olan_kategori": 52,
+   "yinelenen_oran": 0.5,
+   "sahipsiz": 132,
+   "n": 1000,
+   "kati": 0.518,
+   "esnek": 0.565,
+   "esiksiz": 0.519,
+   "kati_ilk300": 0.51,
+   "kati_gorulen30": 0.8946,
+   "n_gorulen30": 579
+  }
+ },
+ "P4/1001": {
+  "kavram": 97,
+  "aciklanamayan": 0.045,
+  "sure_sn": 100,
+  "reddedilen": 0,
+  "puan": {
+   "kavram": 97,
+   "kok": 18,
+   "derinlik": 4,
+   "kavrami_olan_kategori": 54,
+   "yinelenen_oran": 0.4433,
+   "sahipsiz": 173,
+   "n": 1000,
+   "kati": 0.48,
+   "esnek": 0.538,
+   "esiksiz": 0.48,
+   "kati_ilk300": 0.4733,
+   "kati_gorulen30": 0.8126,
+   "n_gorulen30": 571
+  }
+ },
+ "P4a/1000": {
+  "kavram": 111,
+  "aciklanamayan": 0.071,
+  "sure_sn": 68,
+  "reddedilen": 0,
+  "puan": {
+   "kavram": 111,
+   "kok": 29,
+   "derinlik": 4,
+   "kavrami_olan_kategori": 49,
+   "yinelenen_oran": 0.5586,
+   "sahipsiz": 153,
+   "n": 1000,
+   "kati": 0.478,
+   "esnek": 0.522,
+   "esiksiz": 0.481,
+   "kati_ilk300": 0.48,
+   "kati_gorulen30": 0.8256,
+   "n_gorulen30": 579
+  }
+ },
+ "P4a/1001": {
+  "kavram": 87,
+  "aciklanamayan": 0.05,
+  "sure_sn": 75,
+  "reddedilen": 0,
+  "puan": {
+   "kavram": 87,
+   "kok": 17,
+   "derinlik": 3,
+   "kavrami_olan_kategori": 49,
+   "yinelenen_oran": 0.4368,
+   "sahipsiz": 158,
+   "n": 1000,
+   "kati": 0.43,
+   "esnek": 0.469,
+   "esiksiz": 0.43,
+   "kati_ilk300": 0.41,
+   "kati_gorulen30": 0.7531,
+   "n_gorulen30": 571
+  }
+ }
+}

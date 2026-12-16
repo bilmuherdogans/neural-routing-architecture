@@ -1,0 +1,436 @@
+{
+ "kind": "learned",
+ "N_true": 1000,
+ "seed": 2001,
+ "encounters": 40000,
+ "learn_seconds": 563.5250992774963,
+ "zones": {
+  "unexplained": 10899,
+  "strong": 27721,
+  "uncertain": 1380
+ },
+ "curve": [
+  {
+   "encounters": 2000,
+   "concepts": 34,
+   "index_nodes": 5,
+   "V_mean_window": 3.1725,
+   "msg_mean_window": 7.408,
+   "seconds": 18.54607391357422
+  },
+  {
+   "encounters": 4000,
+   "concepts": 42,
+   "index_nodes": 5,
+   "V_mean_window": 6.114,
+   "msg_mean_window": 14.5675,
+   "seconds": 41.18941068649292
+  },
+  {
+   "encounters": 6000,
+   "concepts": 49,
+   "index_nodes": 5,
+   "V_mean_window": 6.9645,
+   "msg_mean_window": 16.521,
+   "seconds": 80.10783624649048
+  },
+  {
+   "encounters": 8000,
+   "concepts": 55,
+   "index_nodes": 5,
+   "V_mean_window": 7.5005,
+   "msg_mean_window": 17.7115,
+   "seconds": 112.64494562149048
+  },
+  {
+   "encounters": 10000,
+   "concepts": 60,
+   "index_nodes": 5,
+   "V_mean_window": 7.8955,
+   "msg_mean_window": 18.5815,
+   "seconds": 164.37472772598267
+  },
+  {
+   "encounters": 12000,
+   "concepts": 64,
+   "index_nodes": 6,
+   "V_mean_window": 8.78,
+   "msg_mean_window": 20.497,
+   "seconds": 187.3954575061798
+  },
+  {
+   "encounters": 14000,
+   "concepts": 69,
+   "index_nodes": 6,
+   "V_mean_window": 9.183,
+   "msg_mean_window": 21.4265,
+   "seconds": 215.5603711605072
+  },
+  {
+   "encounters": 16000,
+   "concepts": 78,
+   "index_nodes": 6,
+   "V_mean_window": 9.6665,
+   "msg_mean_window": 22.5195,
+   "seconds": 241.1116588115692
+  },
+  {
+   "encounters": 18000,
+   "concepts": 84,
+   "index_nodes": 6,
+   "V_mean_window": 9.907,
+   "msg_mean_window": 23.056,
+   "seconds": 267.9504442214966
+  },
+  {
+   "encounters": 20000,
+   "concepts": 92,
+   "index_nodes": 6,
+   "V_mean_window": 10.2435,
+   "msg_mean_window": 23.9365,
+   "seconds": 294.96440625190735
+  },
+  {
+   "encounters": 22000,
+   "concepts": 96,
+   "index_nodes": 6,
+   "V_mean_window": 10.3575,
+   "msg_mean_window": 24.219,
+   "seconds": 320.7483649253845
+  },
+  {
+   "encounters": 24000,
+   "concepts": 102,
+   "index_nodes": 6,
+   "V_mean_window": 10.3185,
+   "msg_mean_window": 24.1435,
+   "seconds": 346.85874795913696
+  },
+  {
+   "encounters": 26000,
+   "concepts": 106,
+   "index_nodes": 6,
+   "V_mean_window": 10.6605,
+   "msg_mean_window": 24.97,
+   "seconds": 374.142418384552
+  },
+  {
+   "encounters": 28000,
+   "concepts": 111,
+   "index_nodes": 6,
+   "V_mean_window": 10.562,
+   "msg_mean_window": 24.7345,
+   "seconds": 401.22072315216064
+  },
+  {
+   "encounters": 30000,
+   "concepts": 116,
+   "index_nodes": 6,
+   "V_mean_window": 10.705,
+   "msg_mean_window": 25.141,
+   "seconds": 427.6423087120056
+  },
+  {
+   "encounters": 32000,
+   "concepts": 123,
+   "index_nodes": 6,
+   "V_mean_window": 10.9885,
+   "msg_mean_window": 25.9245,
+   "seconds": 453.6818130016327
+  },
+  {
+   "encounters": 34000,
+   "concepts": 126,
+   "index_nodes": 6,
+   "V_mean_window": 10.926,
+   "msg_mean_window": 25.6995,
+   "seconds": 480.5677082538605
+  },
+  {
+   "encounters": 36000,
+   "concepts": 128,
+   "index_nodes": 6,
+   "V_mean_window": 10.9665,
+   "msg_mean_window": 25.83,
+   "seconds": 508.0279927253723
+  },
+  {
+   "encounters": 38000,
+   "concepts": 133,
+   "index_nodes": 6,
+   "V_mean_window": 10.948,
+   "msg_mean_window": 25.7695,
+   "seconds": 536.250406742096
+  },
+  {
+   "encounters": 40000,
+   "concepts": 140,
+   "index_nodes": 6,
+   "V_mean_window": 11.1175,
+   "msg_mean_window": 26.179,
+   "seconds": 563.5248370170593
+  }
+ ],
+ "structure": {
+  "concepts": 140,
+  "index_nodes": 6,
+  "roots": 20,
+  "max_depth": 5,
+  "multi_parent": 0,
+  "ops": {
+   "birth": 140,
+   "promotion": 1,
+   "retire": 167
+  },
+  "candidates_active": 8,
+  "retired_ids": 167,
+  "weak_specialization_links": 4
+ },
+ "dcr": {
+  "births": 140,
+  "unnecessary_at_birth": 35,
+  "DCR": 0.25,
+  "duplicate_concepts_final": 24,
+  "categories_with_concept": 115
+ },
+ "accuracy": {
+  "n": 300,
+  "acc_best_strict": 0.06,
+  "acc_exhaustive_strict": 0.06,
+  "acc_reported_lenient": 0.08333333333333333
+ },
+ "wrong_existing": {
+  "novel_strong": 15285,
+  "wrong_existing": 14983,
+  "rate": 0.9802420673863265
+ },
+ "memory": {
+  "pool_items": 7515,
+  "unresolved_items": 35,
+  "episodes": 1889,
+  "association_links": 6278,
+  "routing_records": 148,
+  "loss": {
+   "episode_evicted": 12819,
+   "reservoir_evicted": 8508,
+   "reservoir_not_stored": 22393,
+   "pool_stale_dropped": 535,
+   "unresolved_quota": 160,
+   "unresolved_timeout": 762
+  }
+ },
+ "cost_recognition": {
+  "attempts": 40000,
+  "RECOGNIZE": 373954,
+  "hops:RECOGNIZE": 373954,
+  "REPORT": 373954,
+  "hops:REPORT": 821188,
+  "V_concept": 164448,
+  "V_index": 209506,
+  "EXPAND": 129763,
+  "hops:EXPAND": 271365
+ },
+ "cost_learning": {
+  "shadow_evals": 92946,
+  "CONFIRM": 80930,
+  "hops:CONFIRM": 439827,
+  "PROTOTYPE_UPDATE": 114366,
+  "hops:PROTOTYPE_UPDATE": 114366,
+  "association_updates": 21586
+ },
+ "cost_consolidation": {
+  "consolidations": 800,
+  "pool_refresh_queries": 8554,
+  "clusterings": 314,
+  "candidates_created": 315,
+  "PROTOTYPE_UPDATE": 1616,
+  "hops:PROTOTYPE_UPDATE": 1616,
+  "births": 140,
+  "RECOGNIZE": 536247,
+  "hops:RECOGNIZE": 536247,
+  "REPORT": 536247,
+  "hops:REPORT": 1287466,
+  "V_concept": 280857,
+  "pool_refresh_checks": 6992,
+  "index_created": 7,
+  "V_index": 255390,
+  "EXPAND": 199970,
+  "hops:EXPAND": 431098,
+  "promotion_trials_created": 28,
+  "shortcut_changes": 4,
+  "attempts": 42323,
+  "audit_queries": 42323,
+  "index_split": 3,
+  "assignment_moves": 423,
+  "promotions": 1,
+  "merge_trials_created": 23,
+  "retirements": 167,
+  "merges": 1
+ },
+ "rejected_changes": 0,
+ "exact": {
+  "n": 200,
+  "equivalent_rate": 1.0,
+  "best_equal_rate_recognized": 1.0,
+  "best_equal_rate_all": 0.655,
+  "recognized_frac": 0.63,
+  "V_concept": {
+   "mean": 4.455,
+   "median": 4.0,
+   "p90": 8.0,
+   "max": 10.0
+  },
+  "V_index": {
+   "mean": 5.94,
+   "median": 6.0,
+   "p90": 6.0,
+   "max": 6.0
+  },
+  "V_total": {
+   "mean": 10.395,
+   "median": 10.0,
+   "p90": 14.0,
+   "max": 16.0
+  },
+  "messages": {
+   "mean": 24.115,
+   "median": 24.0,
+   "p90": 34.0,
+   "max": 39.0
+  },
+  "hops": {
+   "mean": 39.69,
+   "median": 37.0,
+   "p90": 64.0,
+   "max": 86.0
+  },
+  "msg_per_query": {
+   "RECOGNIZE": 10.395,
+   "hops:RECOGNIZE": 10.395,
+   "REPORT": 10.395,
+   "hops:REPORT": 22.515,
+   "V_index": 5.94,
+   "EXPAND": 3.325,
+   "hops:EXPAND": 6.78,
+   "V_concept": 4.455,
+   "attempts": 1.0
+  },
+  "status": {
+   "COMPLETED": 126,
+   "NO_MATCH": 74
+  }
+ },
+ "budgeted_16_256": {
+  "n": 126,
+  "recall@1": 1.0,
+  "V_mean": 11.833333333333334,
+  "msg_mean": 27.865079365079364,
+  "hops_mean": 48.57936507936508,
+  "attempts_mean": 1.0
+ },
+ "promotion_rate": {
+  "promotions": 1,
+  "trials": 28,
+  "index_created": 7
+ },
+ "recall_example": {
+  "concept": "CONCEPT_32",
+  "DIRECT": {
+   "hits": [],
+   "note": "DIRECT modu yaln\u0131zca bu kavram\u0131n do\u011frudan sahip oldu\u011fu kar\u015f\u0131la\u015fmalar\u0131 kapsar; alt kavramlar\u0131n sahneleri dahil de\u011fildir."
+  },
+  "SUBTREE": {
+   "hits": [
+    {
+     "concept_id": "CONCEPT_164",
+     "lift": 1.3465352495191085,
+     "lcb": 1.3246802998276512,
+     "n_ab": 89.86984859493302,
+     "n_a": 6578,
+     "n_b": 87,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_153",
+     "lift": 1.3431518320792444,
+     "lcb": 1.3105835682801807,
+     "n_ab": 51.145837129579505,
+     "n_a": 6578,
+     "n_b": 34,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_208",
+     "lift": 1.3431121130677453,
+     "lcb": 1.310493921833252,
+     "n_ab": 51.04663422590661,
+     "n_a": 6578,
+     "n_b": 34,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_152",
+     "lift": 1.3371149439958365,
+     "lcb": 1.2957987140216545,
+     "n_ab": 38.284975669429954,
+     "n_a": 6578,
+     "n_b": 33,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    },
+    {
+     "concept_id": "CONCEPT_111",
+     "lift": 1.2621979571159452,
+     "lcb": 1.218668305806111,
+     "n_ab": 154.29663781445518,
+     "n_a": 6578,
+     "n_b": 165,
+     "p_b_given_a": null,
+     "ring": 1,
+     "mode": "SUBTREE",
+     "approximate": true,
+     "se_clipped": false
+    }
+   ],
+   "approximate": true
+  },
+  "episodes": {
+   "requested_id": "CONCEPT_32",
+   "concept_id": "CONCEPT_32",
+   "total_encounters": 14481,
+   "exclusive_encounters": 0,
+   "stored_episodes": 0,
+   "complete_history": false
+  }
+ },
+ "cost_recall": {
+  "RECALL_SUBTREE_COLLECT": 158,
+  "hops:RECALL_SUBTREE_COLLECT": 324,
+  "RECALL_SUBTREE_REPLY": 158,
+  "hops:RECALL_SUBTREE_REPLY": 324,
+  "RECALL_ASSOCIATIONS": 72,
+  "hops:RECALL_ASSOCIATIONS": 72,
+  "RECALL_ASSOCIATIONS_REPLY": 72,
+  "hops:RECALL_ASSOCIATIONS_REPLY": 72,
+  "RECALL_EPISODES": 1,
+  "hops:RECALL_EPISODES": 0,
+  "RECALL_EPISODES_REPLY": 1,
+  "hops:RECALL_EPISODES_REPLY": 0
+ },
+ "seconds": 568.2531592845917
+}

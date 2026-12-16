@@ -1,0 +1,144 @@
+{
+ "K1": [
+  {
+   "ad": "acuity0.05|cutoff0.07",
+   "ayar": {
+    "acuity": 0.05,
+    "cutoff": 0.07
+   },
+   "tohum": 4,
+   "bellek": 55628.25,
+   "cpu_sn": 29.04296875,
+   "secilebilir": true,
+   "dugum": 1089.75,
+   "K2": 0.6272500000000001,
+   "K2_kavram": 1089.75,
+   "K1": 0.475,
+   "K1_yol": "kalabalik",
+   "K1_ikisi": {
+    "kalabalik": 0.475,
+    "kesit": 0.31575
+   },
+   "yerel": 0.58875,
+   "dcr": 0.9547712795838403
+  },
+  {
+   "ad": "acuity0.1|cutoff0.03",
+   "ayar": {
+    "acuity": 0.1,
+    "cutoff": 0.03
+   },
+   "tohum": 4,
+   "bellek": 43898.25,
+   "cpu_sn": 26.9375,
+   "secilebilir": true,
+   "dugum": 859.75,
+   "K2": 0.6132500000000001,
+   "K2_kavram": 859.75,
+   "K1": 0.46599999999999997,
+   "K1_yol": "kalabalik",
+   "K1_ikisi": {
+    "kalabalik": 0.46599999999999997,
+    "kesit": 0.30125
+   },
+   "yerel": 0.59025,
+   "dcr": 0.942682881285639
+  },
+  {
+   "ad": "acuity0.05|cutoff0.05",
+   "ayar": {
+    "acuity": 0.05,
+    "cutoff": 0.05
+   },
+   "tohum": 4,
+   "bellek": 86661.75,
+   "cpu_sn": 28.92578125,
+   "secilebilir": true,
+   "dugum": 1698.25,
+   "K2": 0.65,
+   "K2_kavram": 1698.25,
+   "K1": 0.464,
+   "K1_yol": "kalabalik",
+   "K1_ikisi": {
+    "kalabalik": 0.464,
+    "kesit": 0.33025
+   },
+   "yerel": 0.62,
+   "dcr": 0.9704701676578494
+  }
+ ],
+ "K2": [
+  {
+   "ad": "acuity0.05|cutoff0.05",
+   "ayar": {
+    "acuity": 0.05,
+    "cutoff": 0.05
+   },
+   "tohum": 4,
+   "bellek": 86661.75,
+   "cpu_sn": 28.92578125,
+   "secilebilir": true,
+   "dugum": 1698.25,
+   "K2": 0.65,
+   "K2_kavram": 1698.25,
+   "K1": 0.464,
+   "K1_yol": "kalabalik",
+   "K1_ikisi": {
+    "kalabalik": 0.464,
+    "kesit": 0.33025
+   },
+   "yerel": 0.62,
+   "dcr": 0.9704701676578494
+  },
+  {
+   "ad": "acuity0.03|cutoff0.07",
+   "ayar": {
+    "acuity": 0.03,
+    "cutoff": 0.07
+   },
+   "tohum": 4,
+   "bellek": 135558.0,
+   "cpu_sn": 27.703125,
+   "secilebilir": true,
+   "dugum": 2657.0,
+   "K2": 0.6475,
+   "K2_kavram": 2657.0,
+   "K1": 0.4555,
+   "K1_yol": "kalabalik",
+   "K1_ikisi": {
+    "kalabalik": 0.4555,
+    "kesit": 0.371
+   },
+   "yerel": 0.61325,
+   "dcr": 0.9812673343242864
+  },
+  {
+   "ad": "acuity0.15|cutoff0.01",
+   "ayar": {
+    "acuity": 0.15,
+    "cutoff": 0.01
+   },
+   "tohum": 4,
+   "bellek": 181585.5,
+   "cpu_sn": 34.92578125,
+   "secilebilir": true,
+   "dugum": 3559.5,
+   "K2": 0.6455,
+   "K2_kavram": 3335.5,
+   "K1": 0.445,
+   "K1_yol": "kesit",
+   "K1_ikisi": {
+    "kalabalik": 0.40399999999999997,
+    "kesit": 0.445
+   },
+   "yerel": 0.6214999999999999,
+   "dcr": 0.9848945959792597
+  }
+ ],
+ "nra": {
+  "nra_bellek": 191855.0,
+  "nra_cpu_sn": 67.9921875,
+  "nra_kavram": 88.0,
+  "nra_kati": 0.42075000000000007
+ }
+}

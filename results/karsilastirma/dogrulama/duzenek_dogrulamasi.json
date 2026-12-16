@@ -1,0 +1,106 @@
+[
+ {
+  "olcu": "öğrenilen kavram",
+  "bu_duzenek": 92,
+  "saklanan": 92,
+  "ayni": true
+ },
+ {
+  "olcu": "doğum",
+  "bu_duzenek": 93,
+  "saklanan": 93,
+  "ayni": true
+ },
+ {
+  "olcu": "DCR",
+  "bu_duzenek": 0.5376344086021505,
+  "saklanan": 0.5376344086021505,
+  "ayni": true
+ },
+ {
+  "olcu": "kavramı olan kategori",
+  "bu_duzenek": 45,
+  "saklanan": 45,
+  "ayni": true
+ },
+ {
+  "olcu": "doğruluk (b, katı), ilk 300 sonda",
+  "bu_duzenek": 0.4,
+  "saklanan": 0.4,
+  "ayni": true
+ },
+ {
+  "olcu": "doğruluk (esnek), ilk 300 sonda",
+  "bu_duzenek": 0.45,
+  "saklanan": 0.45,
+  "ayni": true
+ },
+ {
+  "olcu": "hızlı puanlayıcı (katı, ilk 300)",
+  "bu_duzenek": 0.4,
+  "saklanan": 0.4,
+  "ayni": true
+ },
+ {
+  "olcu": "bölgeler",
+  "bu_duzenek": {
+   "unexplained": 1104,
+   "strong": 8572,
+   "uncertain": 324
+  },
+  "saklanan": {
+   "unexplained": 1104,
+   "strong": 8572,
+   "uncertain": 324
+  },
+  "ayni": true
+ },
+ {
+  "olcu": "havuz kaydı",
+  "bu_duzenek": 4060,
+  "saklanan": 4060,
+  "ayni": true
+ },
+ {
+  "olcu": "yanlış mevcut oranı",
+  "bu_duzenek": 0.905852417302799,
+  "saklanan": 0.905852417302799,
+  "ayni": true
+ },
+ {
+  "olcu": "kurulmuş 1.000: ziyaret (V_toplam)",
+  "bu_duzenek": 82.24333333333334,
+  "saklanan": 82.24333333333334,
+  "ayni": true
+ },
+ {
+  "olcu": "kurulmuş 1.000: mesaj",
+  "bu_duzenek": 212.62333333333333,
+  "saklanan": 212.62333333333333,
+  "ayni": true
+ },
+ {
+  "olcu": "kurulmuş 1.000: atlama",
+  "bu_duzenek": 496.36,
+  "saklanan": 496.36,
+  "ayni": true
+ },
+ {
+  "olcu": "kurulmuş 1.000: tanınan sorgu payı",
+  "bu_duzenek": 0.8866666666666667,
+  "saklanan": 0.8866666666666667,
+  "ayni": true
+ },
+ {
+  "olcu": "toplu tam arama ile System.exhaustive farkı",
+  "bu_duzenek": 0,
+  "saklanan": 0,
+  "ayni": true
+ },
+ {
+  "olcu": "kutu + düzey düzey kol ile üretimdeki arama farkı",
+  "bu_duzenek": 0,
+  "saklanan": 0,
+  "ayni": true
+ }
+]

@@ -1,0 +1,96 @@
+{
+ "is": "ogrenme_cobweb",
+ "K": 1000,
+ "seed": 9008,
+ "n_enc": 40000,
+ "asama": "sinama",
+ "ayarlar": {
+  "acuity0.1|cutoff0.03": {
+   "cpu_sn": 28.484375,
+   "cpu_sn_1000": 0.712109375,
+   "skor_hesabi_karsilasma": 26.49915,
+   "agac": {
+    "dugum": 486,
+    "yaprak": 329,
+    "kok_cocugu": 9,
+    "derinlik": 8,
+    "en_genis": 14
+   },
+   "bellek": 24837,
+   "dcr": {
+    "births": 725,
+    "unnecessary_at_birth": 534,
+    "DCR": 0.736551724137931
+   },
+   "islemler": {
+    "yaprak_bolundu": 115,
+    "yeni": 213,
+    "birlestir": 282,
+    "bol": 239,
+    "emildi_yaprak": 13,
+    "emildi_ic": 39658
+   },
+   "hedef_n": 113,
+   "bellek_siniri": 266021,
+   "bellek_asimi": false,
+   "yerel": {
+    "kati": 0.17,
+    "kati_ilk300": 0.19333333333333333,
+    "kati_gorulen30": 0.35714285714285715,
+    "skor_hesabi": 50.486
+   },
+   "K2": {
+    "kavram": 486,
+    "kok": 9,
+    "derinlik": 7,
+    "kavrami_olan_kategori": 191,
+    "yinelenen_oran": 0.6069958847736625,
+    "sahipsiz": 39652,
+    "n": 1000,
+    "kati": 0.132,
+    "esnek": 0.131,
+    "esiksiz": 0.146,
+    "kati_ilk300": 0.14333333333333334,
+    "kati_gorulen30": 0.2733990147783251,
+    "n_gorulen30": 406,
+    "indirildi": false
+   },
+   "K1": {
+    "kalabalik": {
+     "kavram": 113,
+     "kok": 9,
+     "derinlik": 6,
+     "kavrami_olan_kategori": 93,
+     "yinelenen_oran": 0.17699115044247793,
+     "sahipsiz": 39652,
+     "n": 1000,
+     "kati": 0.056,
+     "esnek": 0.077,
+     "esiksiz": 0.058,
+     "kati_ilk300": 0.06666666666666667,
+     "kati_gorulen30": 0.1354679802955665,
+     "n_gorulen30": 406
+    },
+    "kesit": {
+     "kavram": 113,
+     "kok": 113,
+     "derinlik": 0,
+     "kavrami_olan_kategori": 110,
+     "yinelenen_oran": 0.026548672566371723,
+     "sahipsiz": 39652,
+     "n": 1000,
+     "kati": 0.01,
+     "esnek": 0.01,
+     "esiksiz": 0.065,
+     "kati_ilk300": 0.016666666666666666,
+     "kati_gorulen30": 0.022167487684729065,
+     "n_gorulen30": 406
+    }
+   },
+   "ayar": {
+    "acuity": 0.1,
+    "cutoff": 0.03
+   }
+  }
+ }
+}

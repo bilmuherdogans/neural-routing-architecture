@@ -1,0 +1,35 @@
+dünya: 100 kategori (70 yaprak), akış 10000 karşılaşma; akışta görülen kategori 70/100; >=10 kez 65, >=30 kez 61
+sondaların payı: akışta hiç görülmeyen kategoriden 0.250, iç (yaprak olmayan) kategoriden 0.330
+  [etiketli tavan, kimlik eşlemesi] kavram 76, kök 5, kavramı olan kategori 70, doğruluk (b, katı) 0.650, esnek 0.833
+  [etiketli tavan, çoğunluk eşlemesi (rapordaki kural)] kavram 76, kök 5, kavramı olan kategori 70, doğruluk (b, katı) 0.523, esnek 0.560
+  etiketli tavan süresi 0.8 sn
+  [NRA (öğrenilmiş)] kavram 87, kök 22, kavramı olan kategori 44, doğruluk (b, katı) 0.393, esnek 0.530
+  NRA: öğrenme 37.8 sn (3.8 sn / 1.000 karşılaşma), DCR 0.518, havuz 4088
+COBWEB acuity=0.1 cutoff=0.01: öğrenme 14.8 sn (1.48 sn / 1.000), skor hesabı 99/karşılaşma, {'dugum': 12561, 'yaprak': 8356, 'kok_cocugu': 3, 'derinlik': 15, 'en_genis': 9}, doğum 15880, DCR 0.996, işlemler {'yaprak_bolundu': 3510, 'yeni': 4845, 'bol': 3319, 'birlestir': 4015, 'emildi_yaprak': 221, 'emildi_ic': 1423}
+  [yerel sınıflandırma] doğruluk 0.640, skor hesabı 54/sorgu
+  [COBWEB en kalabalık 87 düğüme budanmış (hiyerarşi korunur)] kavram 87, kök 3, kavramı olan kategori 48, doğruluk (b, katı) 0.360, esnek 0.433
+  [COBWEB 87 düğümlü kesit (düz)] kavram 87, kök 87, kavramı olan kategori 48, doğruluk (b, katı) 0.447, esnek 0.663
+  [COBWEB en kalabalık 90 düğüme budanmış (hiyerarşi korunur)] kavram 90, kök 3, kavramı olan kategori 49, doğruluk (b, katı) 0.373, esnek 0.447
+  [COBWEB 90 düğümlü kesit (düz)] kavram 90, kök 90, kavramı olan kategori 48, doğruluk (b, katı) 0.450, esnek 0.667
+COBWEB acuity=0.1 cutoff=0.03: öğrenme 9.3 sn (0.93 sn / 1.000), skor hesabı 63/karşılaşma, {'dugum': 1557, 'yaprak': 1039, 'kok_cocugu': 3, 'derinlik': 12, 'en_genis': 7}, doğum 2052, DCR 0.968, işlemler {'yaprak_bolundu': 441, 'yeni': 597, 'bol': 495, 'birlestir': 573, 'emildi_yaprak': 28, 'emildi_ic': 8933}
+  [yerel sınıflandırma] doğruluk 0.570, skor hesabı 42/sorgu
+  [COBWEB tam ağaç, ortak puanlayıcı] kavram 1557, kök 3, kavramı olan kategori 65, doğruluk (b, katı) 0.590, esnek 0.727
+  dönüşüm + puanlama 6.2 sn
+  [COBWEB en kalabalık 87 düğüme budanmış (hiyerarşi korunur)] kavram 87, kök 3, kavramı olan kategori 50, doğruluk (b, katı) 0.447, esnek 0.573
+  [COBWEB 87 düğümlü kesit (düz)] kavram 87, kök 87, kavramı olan kategori 43, doğruluk (b, katı) 0.283, esnek 0.420
+  [COBWEB en kalabalık 90 düğüme budanmış (hiyerarşi korunur)] kavram 90, kök 3, kavramı olan kategori 51, doğruluk (b, katı) 0.447, esnek 0.573
+  [COBWEB 90 düğümlü kesit (düz)] kavram 90, kök 90, kavramı olan kategori 45, doğruluk (b, katı) 0.313, esnek 0.520
+COBWEB acuity=0.1 cutoff=0.1: öğrenme 1.8 sn (0.18 sn / 1.000), skor hesabı 9/karşılaşma, {'dugum': 41, 'yaprak': 29, 'kok_cocugu': 2, 'derinlik': 4, 'en_genis': 9}, doğum 50, DCR 0.520, işlemler {'yaprak_bolundu': 8, 'yeni': 20, 'emildi_yaprak': 14, 'bol': 9, 'birlestir': 14, 'emildi_ic': 9957}
+  [yerel sınıflandırma] doğruluk 0.240, skor hesabı 24/sorgu
+  [COBWEB tam ağaç, ortak puanlayıcı] kavram 41, kök 2, kavramı olan kategori 24, doğruluk (b, katı) 0.103, esnek 0.077
+  dönüşüm + puanlama 0.3 sn
+COBWEB acuity=0.3 cutoff=0.03: öğrenme 3.7 sn (0.37 sn / 1.000), skor hesabı 23/karşılaşma, {'dugum': 67, 'yaprak': 43, 'kok_cocugu': 2, 'derinlik': 6, 'en_genis': 4}, doğum 84, DCR 0.643, işlemler {'yaprak_bolundu': 17, 'yeni': 25, 'emildi_yaprak': 14, 'birlestir': 25, 'bol': 17, 'emildi_ic': 9943}
+  [yerel sınıflandırma] doğruluk 0.190, skor hesabı 23/sorgu
+  [COBWEB tam ağaç, ortak puanlayıcı] kavram 67, kök 2, kavramı olan kategori 31, doğruluk (b, katı) 0.163, esnek 0.183
+  dönüşüm + puanlama 0.4 sn
+COBWEB acuity=0.03 cutoff=0.03: öğrenme 14.5 sn (1.45 sn / 1.000), skor hesabı 110/karşılaşma, {'dugum': 14651, 'yaprak': 9999, 'kok_cocugu': 3, 'derinlik': 12, 'en_genis': 25}, doğum 18502, DCR 0.996, işlemler {'yaprak_bolundu': 4103, 'yeni': 5895, 'bol': 3851, 'birlestir': 4401, 'emildi_yaprak': 1}
+  [yerel sınıflandırma] doğruluk 0.623, skor hesabı 69/sorgu
+  [COBWEB en kalabalık 87 düğüme budanmış (hiyerarşi korunur)] kavram 87, kök 3, kavramı olan kategori 48, doğruluk (b, katı) 0.357, esnek 0.453
+  [COBWEB 87 düğümlü kesit (düz)] kavram 87, kök 87, kavramı olan kategori 46, doğruluk (b, katı) 0.437, esnek 0.600
+  [COBWEB en kalabalık 90 düğüme budanmış (hiyerarşi korunur)] kavram 90, kök 3, kavramı olan kategori 48, doğruluk (b, katı) 0.357, esnek 0.453
+  [COBWEB 90 düğümlü kesit (düz)] kavram 90, kök 90, kavramı olan kategori 46, doğruluk (b, katı) 0.437, esnek 0.600

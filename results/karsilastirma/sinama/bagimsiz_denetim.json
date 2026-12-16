@@ -1,0 +1,1679 @@
+[
+ {
+  "tamam": true,
+  "denetim": "sınama dosyası sayısı",
+  "yeniden_hesap": "110 dosya",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "başarısız sınama işi yok",
+  "yeniden_hesap": "0 başarısız",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "bütün sınama dosyaları dondurmadan sonra yazıldı",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "sınama dosyalarındaki tohumlar 9000–9009",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "geliştirme dosyalarındaki tohumlar 1000–1003",
+  "yeniden_hesap": "196 dosya",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "geliştirme dosyaları dondurmadan önce yazıldı",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "nra/ dosyaları dondurma anındakiyle aynı",
+  "yeniden_hesap": "32 dosya",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "ölçümleri üreten karsilastirma/ dosyaları dondurma anındakiyle aynı",
+  "yeniden_hesap": "10 dosya",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "ozet.json, dondurulmuş çözümleme kodunun ilk çıktısıyla (ozet_ilk.json) ortak alanlarda birebir aynı",
+  "yeniden_hesap": "0 fark",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: NRA doğruluk",
+  "yeniden_hesap": 0.4242,
+  "ozet_json": 0.4242000000000001
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K1 doğruluk",
+  "yeniden_hesap": 0.5428,
+  "ozet_json": 0.5428
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K2 doğruluk",
+  "yeniden_hesap": 0.6392,
+  "ozet_json": 0.6392
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: COBWEB'in kendi sınıflandırması",
+  "yeniden_hesap": 0.6216999999999999,
+  "ozet_json": 0.6216999999999999
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: NRA kavram",
+  "yeniden_hesap": 85.8,
+  "ozet_json": 85.8
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K2 kavram",
+  "yeniden_hesap": 1678.2,
+  "ozet_json": 1678.2
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: etiketli referans (çoğunluk)",
+  "yeniden_hesap": 0.5145000000000001,
+  "ozet_json": 0.5145000000000001
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: etiketli referans (kimlik)",
+  "yeniden_hesap": 0.659,
+  "ozet_json": 0.659
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K1 farkı",
+  "yeniden_hesap": -0.1186,
+  "ozet_json": -0.1186
+ },
+ {
+  "tamam": "True",
+  "denetim": "S1 100: K1 güven aralığı altı",
+  "yeniden_hesap": -0.15345843177386675,
+  "ozet_json": -0.15345843177386675
+ },
+ {
+  "tamam": "True",
+  "denetim": "S1 100: K1 güven aralığı üstü",
+  "yeniden_hesap": -0.08374156822613324,
+  "ozet_json": -0.08374156822613324
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K1 etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K2 farkı",
+  "yeniden_hesap": -0.215,
+  "ozet_json": -0.215
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K2 etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: kendi sınıflandırmasıyla etiket",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: 'puanlayıcıya bağlı' işareti",
+  "yeniden_hesap": "kendi − ortak = -0.0175",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: hüküm K1 ve K2 etiketleriyle tutarlı",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K1 ağacı NRA'nın kavram sayısını aşmıyor",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: K2 kavramlarının belleği NRA'nın öğrenme belleğini aşmıyor",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 100: puanlayıcı NRA'nın ölçüm koduyla aynı (ilk 300 sonda)",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: NRA doğruluk",
+  "yeniden_hesap": 0.0692,
+  "ozet_json": 0.0692
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K1 doğruluk",
+  "yeniden_hesap": 0.11479999999999999,
+  "ozet_json": 0.11479999999999999
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K2 doğruluk",
+  "yeniden_hesap": 0.0634,
+  "ozet_json": 0.0634
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: COBWEB'in kendi sınıflandırması",
+  "yeniden_hesap": 0.1163,
+  "ozet_json": 0.11630000000000003
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: NRA kavram",
+  "yeniden_hesap": 121.5,
+  "ozet_json": 121.5
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K2 kavram",
+  "yeniden_hesap": 557.4,
+  "ozet_json": 557.4
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: etiketli referans (çoğunluk)",
+  "yeniden_hesap": 0.49729999999999996,
+  "ozet_json": 0.4972999999999999
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: etiketli referans (kimlik)",
+  "yeniden_hesap": 0.6584000000000001,
+  "ozet_json": 0.6584000000000001
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K1 farkı",
+  "yeniden_hesap": -0.0456,
+  "ozet_json": -0.045599999999999995
+ },
+ {
+  "tamam": "True",
+  "denetim": "S1 1000: K1 güven aralığı altı",
+  "yeniden_hesap": -0.052626862036623465,
+  "ozet_json": -0.05262686203662346
+ },
+ {
+  "tamam": "True",
+  "denetim": "S1 1000: K1 güven aralığı üstü",
+  "yeniden_hesap": -0.03857313796337654,
+  "ozet_json": -0.03857313796337653
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K1 etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K2 farkı",
+  "yeniden_hesap": 0.005799999999999997,
+  "ozet_json": 0.005799999999999997
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K2 etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: kendi sınıflandırmasıyla etiket",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: 'puanlayıcıya bağlı' işareti",
+  "yeniden_hesap": "kendi − ortak = 0.0529",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: hüküm K1 ve K2 etiketleriyle tutarlı",
+  "yeniden_hesap": "eşit",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K1 ağacı NRA'nın kavram sayısını aşmıyor",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: K2 kavramlarının belleği NRA'nın öğrenme belleğini aşmıyor",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: puanlayıcı NRA'nın ölçüm koduyla aynı (ilk 300 sonda)",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: ek satır K2 doğruluk",
+  "yeniden_hesap": 0.4237,
+  "ozet_json": 0.4237
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: ek satır K1 doğruluk",
+  "yeniden_hesap": 0.0993,
+  "ozet_json": 0.0993
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: ek satır K2 etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S1 1000: ek satır K1 etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: iki işte de aynı sorgular (bilinen sorgu sayısı aynı)",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: HNSW 0,95 noktası donmuş nokta (ef 1); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9985",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: HNSW 0,99 noktası donmuş nokta (ef 1); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9985",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: HNSW skor hesabı (ef 1)",
+  "yeniden_hesap": 72.3218,
+  "ozet_json": 72.3218
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: HNSW Recall@1",
+  "yeniden_hesap": 0.9985277463193658,
+  "ozet_json": 0.9985277463193658
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: HNSW 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": {
+   "donmus": "1",
+   "donmus_recall": 0.9985277463193658,
+   "kullanilan": "1",
+   "ulasti": true,
+   "recall": 0.9985277463193658,
+   "en_yuksek_recall": 1.0
+  },
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: HNSW'nin bağlantı belleği NRA-Ü'nün dizin belleğini aşmıyor",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: toplu tam arama ve üretim denetimleri farksız",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100: ikinci HNSW ayarı 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: NRA 0,95 noktası donmuş nokta (bütçe 24); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 1.0000",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: NRA skor hesabı (bütçe 24)",
+  "yeniden_hesap": 39.2271,
+  "ozet_json": 39.22709999999999
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: NRA düğüm açma (bütçe 24)",
+  "yeniden_hesap": 8.610299999999999,
+  "ozet_json": 8.6103
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: NRA 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: kesin rejimde Recall@1 = 1 ve rakip kümesi eksiksiz",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: skor hesabı oranı",
+  "yeniden_hesap": 0.525885836178429,
+  "ozet_json": 0.5258858361784289
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 0.11510415623676888,
+  "ozet_json": 0.11510415623676883
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: hüküm",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: ikinci ayar, skor hesabı oranı",
+  "yeniden_hesap": 0.821110192535331,
+  "ozet_json": 0.821110192535331
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: ikinci ayar, skor hesabı etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: ikinci ayar, düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 0.17972188902445083,
+  "ozet_json": 0.17972188902445083
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: ikinci ayar, düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: kesin rejim / HNSW 0,99, skor hesabı oranı",
+  "yeniden_hesap": 0.525885836178429,
+  "ozet_json": 0.5258858361784289
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 U: kesin rejim / HNSW 0,99, etiket",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: NRA 0,95 noktası donmuş nokta (bütçe 16); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 1.0000",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: NRA skor hesabı (bütçe 16)",
+  "yeniden_hesap": 30.1624,
+  "ozet_json": 30.162399999999998
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: NRA düğüm açma (bütçe 16)",
+  "yeniden_hesap": 6.620099999999999,
+  "ozet_json": 6.620099999999999
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: NRA 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: kesin rejimde Recall@1 = 1 ve rakip kümesi eksiksiz",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: skor hesabı oranı",
+  "yeniden_hesap": 0.4039017301434916,
+  "ozet_json": 0.4039017301434916
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 0.08844752574282816,
+  "ozet_json": 0.08844752574282816
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: hüküm",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: ikinci ayar, skor hesabı oranı",
+  "yeniden_hesap": 0.6306460539297548,
+  "ozet_json": 0.6306460539297548
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: ikinci ayar, skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: ikinci ayar, düğüm açma oranı (HNSW birimi: açılan düğüm)",
+  "yeniden_hesap": 0.9467152734920227,
+  "ozet_json": 0.9467152734920227
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: ikinci ayar, düğüm açma etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: kesin rejim / HNSW 0,99, skor hesabı oranı",
+  "yeniden_hesap": 0.4039122190333326,
+  "ozet_json": 0.4039122190333326
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 100 D: kesin rejim / HNSW 0,99, etiket",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: iki işte de aynı sorgular (bilinen sorgu sayısı aynı)",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: HNSW 0,95 noktası donmuş nokta (ef 3); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9774",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: HNSW 0,99 noktası donmuş nokta (ef 16); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9987",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: HNSW skor hesabı (ef 3)",
+  "yeniden_hesap": 167.1109,
+  "ozet_json": 167.11090000000002
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: HNSW Recall@1",
+  "yeniden_hesap": 0.9774136946874658,
+  "ozet_json": 0.9774136946874658
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: HNSW 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": {
+   "donmus": "3",
+   "donmus_recall": 0.9774136946874658,
+   "kullanilan": "3",
+   "ulasti": true,
+   "recall": 0.9774136946874658,
+   "en_yuksek_recall": 1.0
+  },
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: HNSW'nin bağlantı belleği NRA-Ü'nün dizin belleğini aşmıyor",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: toplu tam arama ve üretim denetimleri farksız",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000: ikinci HNSW ayarı 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: NRA 0,95 noktası donmuş nokta (bütçe 128); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 1.0000",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: NRA skor hesabı (bütçe 128)",
+  "yeniden_hesap": 336.1681,
+  "ozet_json": 336.1681
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: NRA düğüm açma (bütçe 128)",
+  "yeniden_hesap": 74.4122,
+  "ozet_json": 74.4122
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: NRA 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: kesin rejimde Recall@1 = 1 ve rakip kümesi eksiksiz",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: skor hesabı oranı",
+  "yeniden_hesap": 2.005354550678542,
+  "ozet_json": 2.005354550678542
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 0.44419229439502356,
+  "ozet_json": 0.44419229439502356
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: hüküm",
+  "yeniden_hesap": "birime bağlı (skor hesabı: NRA daha kötü; düğüm açma: NRA daha iyi)",
+  "ozet_json": "birime bağlı (skor hesabı: NRA daha kötü; düğüm açma: NRA daha iyi)"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: ikinci ayar, skor hesabı oranı",
+  "yeniden_hesap": 1.8888887509872683,
+  "ozet_json": 1.888888750987268
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: ikinci ayar, skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: ikinci ayar, düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 0.41839475611636195,
+  "ozet_json": 0.4183947561163619
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: ikinci ayar, düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: kesin rejim / HNSW 0,99, skor hesabı oranı",
+  "yeniden_hesap": 1.0823794346209807,
+  "ozet_json": 1.0823794346209807
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 U: kesin rejim / HNSW 0,99, etiket",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: NRA 0,95 noktası donmuş nokta (bütçe 48); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9995",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: NRA skor hesabı (bütçe 48)",
+  "yeniden_hesap": 155.438,
+  "ozet_json": 155.43800000000002
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: NRA düğüm açma (bütçe 48)",
+  "yeniden_hesap": 33.754599999999996,
+  "ozet_json": 33.7546
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: NRA 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: kesin rejimde Recall@1 = 1 ve rakip kümesi eksiksiz",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: skor hesabı oranı",
+  "yeniden_hesap": 0.9297340598103829,
+  "ozet_json": 0.9297340598103829
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: skor hesabı etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 0.20200437624935347,
+  "ozet_json": 0.2020043762493535
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: hüküm",
+  "yeniden_hesap": "birime bağlı (skor hesabı: eşit; düğüm açma: NRA daha iyi)",
+  "ozet_json": "birime bağlı (skor hesabı: eşit; düğüm açma: NRA daha iyi)"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: ikinci ayar, skor hesabı oranı",
+  "yeniden_hesap": 0.8757375130454272,
+  "ozet_json": 0.8757375130454272
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: ikinci ayar, skor hesabı etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: ikinci ayar, düğüm açma oranı (HNSW birimi: açılan düğüm)",
+  "yeniden_hesap": 2.9804296890280404,
+  "ozet_json": 2.9804296890280404
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: ikinci ayar, düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: kesin rejim / HNSW 0,99, skor hesabı oranı",
+  "yeniden_hesap": 0.5051619502549404,
+  "ozet_json": 0.5051619502549404
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 1000 D: kesin rejim / HNSW 0,99, etiket",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: iki işte de aynı sorgular (bilinen sorgu sayısı aynı)",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: HNSW 0,95 noktası donmuş nokta (ef 6); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9554",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: HNSW 0,99 noktası donmuş nokta (ef 64); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9942",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: HNSW skor hesabı (ef 6)",
+  "yeniden_hesap": 334.1623,
+  "ozet_json": 334.1623
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: HNSW Recall@1",
+  "yeniden_hesap": 0.9554217249010785,
+  "ozet_json": 0.9554217249010785
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: HNSW 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": {
+   "donmus": "6",
+   "donmus_recall": 0.9554217249010785,
+   "kullanilan": "6",
+   "ulasti": true,
+   "recall": 0.9554217249010785,
+   "en_yuksek_recall": 0.9987948440101743
+  },
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: HNSW'nin bağlantı belleği NRA-Ü'nün dizin belleğini aşmıyor",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: toplu tam arama ve üretim denetimleri farksız",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000: ikinci HNSW ayarı 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: NRA 0,95 noktası donmuş nokta (bütçe 768); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9582",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: NRA skor hesabı (bütçe 768)",
+  "yeniden_hesap": 2764.6545,
+  "ozet_json": 2764.6545
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: NRA düğüm açma (bütçe 768)",
+  "yeniden_hesap": 619.4443,
+  "ozet_json": 619.4442999999999
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: NRA 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: kesin rejimde Recall@1 = 1 ve rakip kümesi eksiksiz",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: skor hesabı oranı",
+  "yeniden_hesap": 8.277236221246602,
+  "ozet_json": 8.277236221246602
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 1.8545878122151662,
+  "ozet_json": 1.8545878122151662
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: hüküm",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: ikinci ayar, skor hesabı oranı",
+  "yeniden_hesap": 6.26203943456878,
+  "ozet_json": 6.26203943456878
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: ikinci ayar, skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: ikinci ayar, düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 1.4030651904257176,
+  "ozet_json": 1.4030651904257176
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: ikinci ayar, düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: kesin rejim / HNSW 0,99, skor hesabı oranı",
+  "yeniden_hesap": 2.660232236835313,
+  "ozet_json": 2.660232236835313
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 U: kesin rejim / HNSW 0,99, etiket",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: NRA 0,95 noktası donmuş nokta (bütçe 128); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9676",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: NRA skor hesabı (bütçe 128)",
+  "yeniden_hesap": 402.8861,
+  "ozet_json": 402.8861
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: NRA düğüm açma (bütçe 128)",
+  "yeniden_hesap": 89.09270000000001,
+  "ozet_json": 89.09270000000001
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: NRA 0,95 noktasında Recall@1 >= 0,95",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: kesin rejimde Recall@1 = 1 ve rakip kümesi eksiksiz",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: skor hesabı oranı",
+  "yeniden_hesap": 1.2065610065453884,
+  "ozet_json": 1.2065610065453884
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: skor hesabı etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: düğüm açma oranı (HNSW birimi: skor hesabı)",
+  "yeniden_hesap": 0.26683009200810015,
+  "ozet_json": 0.26683009200810015
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: hüküm",
+  "yeniden_hesap": "birime bağlı (skor hesabı: eşit; düğüm açma: NRA daha iyi)",
+  "ozet_json": "birime bağlı (skor hesabı: eşit; düğüm açma: NRA daha iyi)"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: ikinci ayar, skor hesabı oranı",
+  "yeniden_hesap": 0.912808623705355,
+  "ozet_json": 0.912808623705355
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: ikinci ayar, skor hesabı etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: ikinci ayar, düğüm açma oranı (HNSW birimi: açılan düğüm)",
+  "yeniden_hesap": 3.9678388475318163,
+  "ozet_json": 3.9678388475318163
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: ikinci ayar, düğüm açma etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: kesin rejim / HNSW 0,99, skor hesabı oranı",
+  "yeniden_hesap": 0.5602600818898416,
+  "ozet_json": 0.5602600818898416
+ },
+ {
+  "tamam": true,
+  "denetim": "S2 10000 D: kesin rejim / HNSW 0,99, etiket",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: büyüme üssü HNSW (0,95)",
+  "yeniden_hesap": 0.33260330539483485,
+  "ozet_json": 0.33260330539483485
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: büyüme üssü HNSW (0,99)",
+  "yeniden_hesap": 0.5801048174644043,
+  "ozet_json": 0.5801048174644043
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: büyüme üssü NRA-U (0,95)",
+  "yeniden_hesap": 0.9311002431726759,
+  "ozet_json": 0.9311002431726763
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: büyüme üssü NRA-U (kesin)",
+  "yeniden_hesap": 0.9321188564424023,
+  "ozet_json": 0.9321188564424026
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı U|A|n95",
+  "yeniden_hesap": 0.5984969377778412,
+  "ozet_json": 0.5984969377778413
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı etiketi U|A|n95",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı U|A|kesin",
+  "yeniden_hesap": 0.3520140389779981,
+  "ozet_json": 0.35201403897799827
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı etiketi U|A|kesin",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı, ikinci ayar U|A",
+  "yeniden_hesap": 0.44115717755252737,
+  "ozet_json": 0.44115717755252765
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı etiketi, ikinci ayar U|A",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: büyüme üssü NRA-D (0,95)",
+  "yeniden_hesap": 0.5702400915134525,
+  "ozet_json": 0.5702400915134525
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: büyüme üssü NRA-D (kesin)",
+  "yeniden_hesap": 0.6511561619128072,
+  "ozet_json": 0.6511561619128072
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı D|A|n95",
+  "yeniden_hesap": 0.23763678611861763,
+  "ozet_json": 0.23763678611861763
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı etiketi D|A|n95",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı D|A|kesin",
+  "yeniden_hesap": 0.07105134444840283,
+  "ozet_json": 0.07105134444840286
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı etiketi D|A|kesin",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı, ikinci ayar D|A",
+  "yeniden_hesap": 0.0802970258933039,
+  "ozet_json": 0.08029702589330391
+ },
+ {
+  "tamam": true,
+  "denetim": "S2: üs farkı etiketi, ikinci ayar D|A",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 nra/nra_U: donmuş nokta (12); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9703",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 nra/nra_D: donmuş nokta (12); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9851",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 nra/hnsw: donmuş nokta (1); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9903",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 cw_k2/nra_U: donmuş nokta (64); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9808",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 cw_k2/nra_D: donmuş nokta (48); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9734",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 cw_k2/hnsw: donmuş nokta (2); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9591",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 cw_k1/nra_U: donmuş nokta (24); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 1.0000",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 cw_k1/nra_D: donmuş nokta (16); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9999",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 cw_k1/hnsw: donmuş nokta (1); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9975",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: doğruluk farkı",
+  "yeniden_hesap": -0.2209,
+  "ozet_json": -0.2209
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: doğruluk etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: skor hesabı oranı",
+  "yeniden_hesap": 0.24922912943434583,
+  "ozet_json": 0.2492291294343459
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: hüküm (protokol 9.4)",
+  "yeniden_hesap": "ödünleşim",
+  "ozet_json": "ödünleşim"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: K1 ağacıyla doğruluk farkı",
+  "yeniden_hesap": -0.1269,
+  "ozet_json": -0.12689999999999999
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: K1 ağacıyla doğruluk etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: K1 ağacıyla skor hesabı oranı",
+  "yeniden_hesap": 0.5037740499164177,
+  "ozet_json": 0.5037740499164177
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 U: K1 ağacıyla skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: doğruluk farkı",
+  "yeniden_hesap": -0.2169,
+  "ozet_json": -0.2169
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: doğruluk etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: skor hesabı oranı",
+  "yeniden_hesap": 0.21089635730151082,
+  "ozet_json": 0.21089635730151082
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: hüküm (protokol 9.4)",
+  "yeniden_hesap": "ödünleşim",
+  "ozet_json": "ödünleşim"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: K1 ağacıyla doğruluk farkı",
+  "yeniden_hesap": -0.12290000000000001,
+  "ozet_json": -0.12289999999999998
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: K1 ağacıyla doğruluk etiketi",
+  "yeniden_hesap": "NRA daha kötü",
+  "ozet_json": "NRA daha kötü"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: K1 ağacıyla skor hesabı oranı",
+  "yeniden_hesap": 0.42629090857691954,
+  "ozet_json": 0.42629090857691954
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100 D: K1 ağacıyla skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 100: çevrilen graflarda NRA'nın kesin araması tam aramayla aynı",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 nra/nra_U: donmuş nokta (12); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9664",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 nra/nra_D: donmuş nokta (12); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9923",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 nra/hnsw: donmuş nokta (1); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9960",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 cw_k2/nra_U: donmuş nokta (48); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9721",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 cw_k2/nra_D: donmuş nokta (48); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9897",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 cw_k2/hnsw: donmuş nokta (2); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9820",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 cw_k1/nra_U: donmuş nokta (24); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 1.0000",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 cw_k1/nra_D: donmuş nokta (16); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9869",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 cw_k1/hnsw: donmuş nokta (1); yedek kural yalnızca gerekiyorsa",
+  "yeniden_hesap": "sınama Recall@1 0.9843",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: doğruluk farkı",
+  "yeniden_hesap": 0.002099999999999999,
+  "ozet_json": 0.002100000000000002
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: doğruluk etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: skor hesabı oranı",
+  "yeniden_hesap": 0.3531019265272032,
+  "ozet_json": 0.3531019265272033
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: hüküm (protokol 9.4)",
+  "yeniden_hesap": "NRA birleşimden daha iyi",
+  "ozet_json": "NRA birleşimden daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: K1 ağacıyla doğruluk farkı",
+  "yeniden_hesap": -0.048299999999999996,
+  "ozet_json": -0.048299999999999996
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: K1 ağacıyla doğruluk etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: K1 ağacıyla skor hesabı oranı",
+  "yeniden_hesap": 0.46006810134716236,
+  "ozet_json": 0.46006810134716236
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 U: K1 ağacıyla skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: doğruluk farkı",
+  "yeniden_hesap": 0.005199999999999998,
+  "ozet_json": 0.005199999999999998
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: doğruluk etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: skor hesabı oranı",
+  "yeniden_hesap": 0.27216007426441075,
+  "ozet_json": 0.2721600742644108
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: hüküm (protokol 9.4)",
+  "yeniden_hesap": "NRA birleşimden daha iyi",
+  "ozet_json": "NRA birleşimden daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: K1 ağacıyla doğruluk farkı",
+  "yeniden_hesap": -0.045200000000000004,
+  "ozet_json": -0.045200000000000004
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: K1 ağacıyla doğruluk etiketi",
+  "yeniden_hesap": "eşit",
+  "ozet_json": "eşit"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: K1 ağacıyla skor hesabı oranı",
+  "yeniden_hesap": 0.3546063026639525,
+  "ozet_json": 0.35460630266395254
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000 D: K1 ağacıyla skor hesabı etiketi",
+  "yeniden_hesap": "NRA daha iyi",
+  "ozet_json": "NRA daha iyi"
+ },
+ {
+  "tamam": true,
+  "denetim": "S3 1000: çevrilen graflarda NRA'nın kesin araması tam aramayla aynı",
+  "yeniden_hesap": "",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 100: NRA doğruluk ve kavram",
+  "yeniden_hesap": "NRA'nın doğruluğu 0,424 ± 0,045 (86 kavram)",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 100: COBWEB K1 ve K2",
+  "yeniden_hesap": "COBWEB aynı kavram sayısıyla 0,543 ± 0,037, aynı bellekle 0,639 ± 0,031 (1.678 kavram) veriyor",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 100: etiketli referans",
+  "yeniden_hesap": "Etiketleri bilen referans aynı ölçüyle 0,515 ± 0,036",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 100: hüküm",
+  "yeniden_hesap": "**Hüküm: NRA daha kötü.**",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 1000: NRA doğruluk ve kavram",
+  "yeniden_hesap": "NRA'nın doğruluğu 0,069 ± 0,016 (122 kavram)",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 1000: COBWEB K1 ve K2",
+  "yeniden_hesap": "COBWEB aynı kavram sayısıyla 0,115 ± 0,023, aynı bellekle 0,063 ± 0,076 (557 kavram) veriyor",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 1000: etiketli referans",
+  "yeniden_hesap": "Etiketleri bilen referans aynı ölçüyle 0,497 ± 0,018",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S1 1000: hüküm",
+  "yeniden_hesap": "**Hüküm: eşit.**",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 U: maliyetler",
+  "yeniden_hesap": "sorgu başına 2.765 skor hesabı ve 619 düğüm açma; HNSW 334 skor hesabı",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 U: skor hesabı oranı ve etiketi",
+  "yeniden_hesap": "skor hesabında 8,28 [",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 U: düğüm açma oranı",
+  "yeniden_hesap": "düğüm açmada 1,85 [",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 U: hüküm",
+  "yeniden_hesap": "**Hüküm: NRA daha kötü.**",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 U: kesin rejim / HNSW 0,99",
+  "yeniden_hesap": "NRA-Ü 2,66 (",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 D: maliyetler",
+  "yeniden_hesap": "sorgu başına 403 skor hesabı ve 89 düğüm açma; HNSW 334 skor hesabı",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 D: skor hesabı oranı ve etiketi",
+  "yeniden_hesap": "skor hesabında 1,21 [",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 D: düğüm açma oranı",
+  "yeniden_hesap": "düğüm açmada 0,27 [",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 D: hüküm",
+  "yeniden_hesap": "**Hüküm: birime bağlı (skor hesabı: eşit; düğüm açma: NRA daha iyi).**",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 D: kesin rejim / HNSW 0,99",
+  "yeniden_hesap": "NRA-D 0,56 (",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2 10.000 D: ikinci ayar",
+  "yeniden_hesap": "skor hesabı oranı 0,91 (eşit), düğüm açma oranı 3,97 (NRA daha kötü)",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S2: büyüme üsleri",
+  "yeniden_hesap": "NRA-Ü 0,93, NRA-D 0,57, HNSW 0,33",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S3 100: doğruluk farkları",
+  "yeniden_hesap": "Doğruluk farkı -0,221 (NRA-Ü) ve -0,217 (NRA-D)",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S3 100: skor hesabı oranları",
+  "yeniden_hesap": "Sorgu başına skor hesabı oranı 0,25 ve 0,21",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S3 100: hüküm",
+  "yeniden_hesap": "**Hüküm: ödünleşim.**",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S3 1000: doğruluk farkları",
+  "yeniden_hesap": "Doğruluk farkı 0,002 (NRA-Ü) ve 0,005 (NRA-D)",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S3 1000: skor hesabı oranları",
+  "yeniden_hesap": "Sorgu başına skor hesabı oranı 0,35 ve 0,27",
+  "ozet_json": ""
+ },
+ {
+  "tamam": true,
+  "denetim": "rapor (Özet): S3 1000: hüküm",
+  "yeniden_hesap": "**Hüküm: NRA birleşimden daha iyi.**",
+  "ozet_json": ""
+ }
+]

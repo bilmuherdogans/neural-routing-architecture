@@ -1,0 +1,17 @@
+dünya: 1000 kategori (662 yaprak), akış 40000 karşılaşma; akışta görülen kategori 688/1000; >=10 kez 582, >=30 kez 412
+sondaların payı: akışta hiç görülmeyen kategoriden 0.277, iç (yaprak olmayan) kategoriden 0.360
+  [etiketli tavan, kimlik eşlemesi] kavram 786, kök 16, kavramı olan kategori 688, doğruluk (b, katı) 0.683, esnek 0.927
+  [etiketli tavan, çoğunluk eşlemesi (rapordaki kural)] kavram 786, kök 16, kavramı olan kategori 688, doğruluk (b, katı) 0.473, esnek 0.503
+  etiketli tavan süresi 6.3 sn
+COBWEB acuity=0.1 cutoff=0.03: öğrenme 51.7 sn (1.29 sn / 1.000), skor hesabı 87/karşılaşma, {'dugum': 5740, 'yaprak': 3653, 'kok_cocugu': 3, 'derinlik': 16, 'en_genis': 10}, doğum 8053, DCR 0.923, işlemler {'yaprak_bolundu': 1580, 'yeni': 2072, 'bol': 2313, 'birlestir': 2821, 'emildi_yaprak': 2959, 'emildi_ic': 33388}
+  [yerel sınıflandırma] doğruluk 0.520, skor hesabı 49/sorgu
+  [COBWEB tam ağaç, ortak puanlayıcı] kavram 5740, kök 3, kavramı olan kategori 617, doğruluk (b, katı) 0.570, esnek 0.620
+  dönüşüm + puanlama 23.2 sn
+  [COBWEB en kalabalık 90 düğüme budanmış (hiyerarşi korunur)] kavram 90, kök 3, kavramı olan kategori 72, doğruluk (b, katı) 0.063, esnek 0.067
+  [COBWEB 90 düğümlü kesit (düz)] kavram 90, kök 90, kavramı olan kategori 90, doğruluk (b, katı) 0.090, esnek 0.093
+COBWEB acuity=0.1 cutoff=0.05: öğrenme 8.7 sn (0.22 sn / 1.000), skor hesabı 15/karşılaşma, {'dugum': 143, 'yaprak': 95, 'kok_cocugu': 3, 'derinlik': 6, 'en_genis': 8}, doğum 200, DCR 0.615, işlemler {'yaprak_bolundu': 41, 'yeni': 53, 'bol': 57, 'birlestir': 65, 'emildi_yaprak': 17, 'emildi_ic': 39888}
+  [yerel sınıflandırma] doğruluk 0.060, skor hesabı 32/sorgu
+  [COBWEB tam ağaç, ortak puanlayıcı] kavram 143, kök 3, kavramı olan kategori 77, doğruluk (b, katı) 0.040, esnek 0.027
+  dönüşüm + puanlama 0.8 sn
+  [COBWEB en kalabalık 90 düğüme budanmış (hiyerarşi korunur)] kavram 90, kök 3, kavramı olan kategori 65, doğruluk (b, katı) 0.037, esnek 0.027
+  [COBWEB 90 düğümlü kesit (düz)] kavram 90, kök 90, kavramı olan kategori 75, doğruluk (b, katı) 0.000, esnek 0.000

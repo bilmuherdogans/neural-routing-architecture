@@ -1,0 +1,12 @@
+15:52:10 bitti S1 N=1000 tohum=1000 246s
+15:52:12 bitti S2 N=100 tohum=1001 247s
+15:52:15 bitti S1 N=1000 tohum=1001 250s
+15:52:26 bitti S1 N=1000 tohum=1003 261s
+15:52:32 bitti S2 N=100 tohum=1002 267s
+15:52:32 bitti S1 N=1000 tohum=1002 268s
+15:52:39 bitti S2 N=100 tohum=1000 274s
+15:52:40 bitti S2 N=100 tohum=1003 276s
+16:04:53 bitti S1 N=10000 tohum=1003 1008s
+16:05:08 bitti S1 N=10000 tohum=1000 1023s
+16:05:24 bitti S1 N=10000 tohum=1001 1040s
+16:05:47 bitti S1 N=10000 tohum=1002 1062s

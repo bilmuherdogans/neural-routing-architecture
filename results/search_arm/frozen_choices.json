@@ -1,0 +1,32 @@
+{
+ "G": 128,
+ "batch": 8,
+ "G_means_V_total_10000": {
+  "8": 694.3816666666667,
+  "16": 508.7175,
+  "32": 408.885,
+  "64": 354.59583333333336,
+  "128": 325.12166666666667
+ },
+ "batch_means_V_total_10000": {
+  "box|1": 399.03166666666664,
+  "box|2": 399.03166666666664,
+  "box|4": 399.03166666666664,
+  "box|8": 399.03666666666663,
+  "functional|1": 130.10583333333335,
+  "functional|2": 130.11833333333334,
+  "functional|4": 130.45583333333335,
+  "functional|8": 134.28583333333336
+ },
+ "criteria": {
+  "G": "functional+level, kesin, 10.000 kavram, geliştirme ortalaması: bir sonraki G V_toplam'ı %5'ten fazla düşürmüyorsa o G (azalan getiri)",
+  "batch": "iki zarfta da 10.000 kavramda V_toplam katı sıranın en çok %10 üstünde kalan en büyük b ∈ {2, 4, 8}"
+ },
+ "dev_seeds": [
+  1000,
+  1001,
+  1002,
+  1003
+ ],
+ "frozen_at": "2026-11-15 13:20:11"
+}

@@ -1,0 +1,13 @@
+{
+ "setup": "S1",
+ "N": 1000,
+ "seed": 4000,
+ "phase": "test",
+ "policies": [
+  "P1",
+  "P2"
+ ],
+ "differences": 0,
+ "examples": [],
+ "seconds": 272.0
+}

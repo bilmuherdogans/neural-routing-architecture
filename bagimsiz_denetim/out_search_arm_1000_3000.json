@@ -1,0 +1,45 @@
+{
+ "N": 1000,
+ "seed": 3000,
+ "queries": 300,
+ "G": 128,
+ "safety": {
+  "checked": 63420,
+  "violations": 0,
+  "smallest_margin": 0.18688
+ },
+ "box_level_vs_production_mismatch": 0,
+ "arms": {
+  "box+level": {
+   "V": 78.24,
+   "rounds": 0.0,
+   "hops": 484.4,
+   "exactness_errors": 0
+  },
+  "box+best_first": {
+   "V": 51.97,
+   "rounds": 0.0,
+   "hops": 346.4,
+   "exactness_errors": 0
+  },
+  "functional+level": {
+   "V": 46.62,
+   "rounds": 0.0,
+   "hops": 262.5,
+   "exactness_errors": 0
+  },
+  "functional+best_first": {
+   "V": 21.06,
+   "rounds": 0.0,
+   "hops": 127.6,
+   "exactness_errors": 0
+  },
+  "functional+best_first(toplu 8)": {
+   "V": 35.86,
+   "rounds": 0.0,
+   "hops": 201.8,
+   "exactness_errors": 0
+  }
+ },
+ "seconds": 25.8
+}

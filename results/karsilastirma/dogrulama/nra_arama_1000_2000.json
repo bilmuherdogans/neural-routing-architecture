@@ -1,0 +1,76 @@
+{
+ "is": "arama_nra",
+ "N": 1000,
+ "seed": 2000,
+ "asama": "dogrulama",
+ "kavram": 1000,
+ "dizin": 6,
+ "sorgu": 300,
+ "bilinen": 266,
+ "kurulum_sn": 1.6684205532073975,
+ "tam_arama_fark": 0,
+ "uretimle_ayni": {
+  "denetlenen": 100,
+  "fark": 0
+ },
+ "siki_zarf_kurulum_sn": 0.06666398048400879,
+ "dizin_bellegi": {
+  "U": {
+   "kayit": 1070,
+   "toplam": 69550,
+   "kavram_basina": 69.55
+  },
+  "D": {
+   "kayit": 1070,
+   "toplam": 1130990,
+   "kavram_basina": 1130.99
+  }
+ },
+ "kollar": {
+  "U": {
+   "kesin": {
+    "recall": 1.0,
+    "rakip_tam": 1.0,
+    "A": 361.3233333333333,
+    "A_bilinen": 365.22556390977445,
+    "B": 82.24333333333334,
+    "B_bilinen": 83.20676691729324,
+    "V_kavram": 78.22333333333333,
+    "V_dizin": 4.02,
+    "sinir_hesabi": 283.1,
+    "yerel_hesap": 29442.4,
+    "mesaj": 212.62333333333333,
+    "atlama": 496.36,
+    "tur": 5.796666666666667,
+    "durum": {
+     "COMPLETED": 266,
+     "NO_MATCH": 34
+    }
+   }
+  },
+  "D": {
+   "kesin": {
+    "recall": 1.0,
+    "rakip_tam": 1.0,
+    "A": 165.43,
+    "A_bilinen": 164.4812030075188,
+    "B": 36.86333333333334,
+    "B_bilinen": 36.744360902255636,
+    "V_kavram": 32.85,
+    "V_dizin": 4.013333333333334,
+    "sinir_hesabi": 132.58,
+    "yerel_hesap": 2121.28,
+    "mesaj": 97.48666666666666,
+    "atlama": 207.5,
+    "tur": 5.84,
+    "durum": {
+     "COMPLETED": 266,
+     "NO_MATCH": 34
+    }
+   }
+  }
+ },
+ "sure_U": 1.3462114334106445,
+ "sure_D": 0.39502978324890137,
+ "sure": 5.1000657081604
+}

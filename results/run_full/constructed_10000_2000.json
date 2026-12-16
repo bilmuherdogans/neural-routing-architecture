@@ -1,0 +1,169 @@
+{
+ "kind": "constructed",
+ "N": 10000,
+ "seed": 2000,
+ "concepts": 10000,
+ "index_nodes": 20,
+ "build_seconds": 64.20306158065796,
+ "build_cost": {
+  "PROTOTYPE_UPDATE": 14392,
+  "hops:PROTOTYPE_UPDATE": 14392,
+  "index_created": 20,
+  "index_split": 12
+ },
+ "structure": {
+  "concepts": 10000,
+  "index_nodes": 20,
+  "roots": 50,
+  "max_depth": 15,
+  "multi_parent": 515,
+  "ops": {},
+  "candidates_active": 0,
+  "retired_ids": 0,
+  "weak_specialization_links": 0
+ },
+ "exact": {
+  "n": 300,
+  "equivalent_rate": 1.0,
+  "best_equal_rate_recognized": 1.0,
+  "best_equal_rate_all": 1.0,
+  "recognized_frac": 0.9133333333333333,
+  "V_concept": {
+   "mean": 630.6433333333333,
+   "median": 629.0,
+   "p90": 776.0,
+   "max": 950.0
+  },
+  "V_index": {
+   "mean": 17.5,
+   "median": 17.0,
+   "p90": 18.0,
+   "max": 19.0
+  },
+  "V_total": {
+   "mean": 648.1433333333333,
+   "median": 646.5,
+   "p90": 794.0,
+   "max": 968.0
+  },
+  "messages": {
+   "mean": 1694.6733333333334,
+   "median": 1693.5,
+   "p90": 2089.2,
+   "max": 2566.0
+  },
+  "hops": {
+   "mean": 5922.343333333333,
+   "median": 5971.0,
+   "p90": 7588.4000000000015,
+   "max": 9690.0
+  },
+  "msg_per_query": {
+   "RECOGNIZE": 648.1433333333333,
+   "hops:RECOGNIZE": 648.1433333333333,
+   "REPORT": 648.1433333333333,
+   "hops:REPORT": 3408.59,
+   "V_index": 17.5,
+   "EXPAND": 398.38666666666666,
+   "hops:EXPAND": 1865.61,
+   "V_concept": 630.6433333333333,
+   "attempts": 1.0
+  },
+  "status": {
+   "NO_MATCH": 26,
+   "COMPLETED": 274
+  },
+  "seconds": 168.57169198989868
+ },
+ "exhaustive_V": 10000,
+ "budgeted": {
+  "32->32": {
+   "n": 274,
+   "recall@1": 0.0036496350364963502,
+   "V_mean": 32.0,
+   "msg_mean": 74.71167883211679,
+   "hops_mean": 127.42335766423358,
+   "attempts_mean": 1.0
+  },
+  "64->64": {
+   "n": 274,
+   "recall@1": 0.0036496350364963502,
+   "V_mean": 64.0,
+   "msg_mean": 144.12408759124088,
+   "hops_mean": 266.4963503649635,
+   "attempts_mean": 1.0
+  },
+  "128->128": {
+   "n": 274,
+   "recall@1": 0.010948905109489052,
+   "V_mean": 128.2189781021898,
+   "msg_mean": 306.6350364963504,
+   "hops_mean": 691.1678832116788,
+   "attempts_mean": 1.0
+  },
+  "8->64": {
+   "n": 274,
+   "recall@1": 0.0036496350364963502,
+   "V_mean": 120.0,
+   "msg_mean": 270.93065693430657,
+   "hops_mean": 464.014598540146,
+   "attempts_mean": 4.0
+  },
+  "16->256": {
+   "n": 274,
+   "recall@1": 0.0364963503649635,
+   "V_mean": 496.56934306569343,
+   "msg_mean": 1193.3065693430658,
+   "hops_mean": 2817.3722627737225,
+   "attempts_mean": 5.0
+  },
+  "32->1024": {
+   "n": 274,
+   "recall@1": 1.0,
+   "V_mean": 1567.2080291970804,
+   "msg_mean": 3968.8430656934306,
+   "hops_mean": 12207.872262773722,
+   "attempts_mean": 5.864963503649635
+  }
+ },
+ "oracle_accuracy": {
+  "n": 266,
+  "acc_best_strict": 0.8045112781954887,
+  "acc_exhaustive_strict": 0.8045112781954887,
+  "acc_reported_lenient": 0.849624060150376
+ },
+ "ablations": {
+  "s_min=0": {
+   "V_total": {
+    "mean": 638.9933333333333,
+    "median": 641.0,
+    "p90": 791.5999999999999,
+    "max": 939.0
+   },
+   "best_equal_rate_all": 1.0
+  },
+  "no_INDEX": {
+   "V_total": {
+    "mean": 641.6466666666666,
+    "median": 641.0,
+    "p90": 783.3,
+    "max": 950.0
+   },
+   "messages": {
+    "mean": 1671.8933333333334,
+    "median": 1667.5,
+    "p90": 2060.4,
+    "max": 2512.0
+   },
+   "hops": {
+    "mean": 3890.326666666667,
+    "median": 3873.0,
+    "p90": 5078.0,
+    "max": 6458.0
+   },
+   "equivalent_rate": 1.0,
+   "entry_table": 50
+  }
+ },
+ "seconds": 16193.597379207611
+}

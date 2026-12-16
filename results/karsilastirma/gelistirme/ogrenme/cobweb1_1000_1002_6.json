@@ -1,0 +1,270 @@
+{
+ "is": "ogrenme_cobweb",
+ "K": 1000,
+ "seed": 1002,
+ "n_enc": 40000,
+ "asama": "gelistirme",
+ "ayarlar": {
+  "acuity0.2|cutoff0.02": {
+   "cpu_sn": 101.515625,
+   "cpu_sn_1000": 2.537890625,
+   "skor_hesabi_karsilasma": 57.04435,
+   "agac": {
+    "dugum": 2926,
+    "yaprak": 1908,
+    "kok_cocugu": 4,
+    "derinlik": 13,
+    "en_genis": 10
+   },
+   "bellek": 149277,
+   "dcr": {
+    "births": 4091,
+    "unnecessary_at_birth": 3620,
+    "DCR": 0.8848692251283304
+   },
+   "islemler": {
+    "yaprak_bolundu": 684,
+    "yeni": 1223,
+    "birlestir": 1500,
+    "bol": 1165,
+    "emildi_yaprak": 499,
+    "emildi_ic": 37593
+   },
+   "hedef_n": 155,
+   "bellek_siniri": 345946,
+   "bellek_asimi": false,
+   "yerel": {
+    "kati": 0.293,
+    "kati_ilk300": 0.31333333333333335,
+    "kati_gorulen30": 0.547979797979798,
+    "skor_hesabi": 42.732
+   },
+   "K2": {
+    "kavram": 2926,
+    "kok": 4,
+    "derinlik": 12,
+    "kavrami_olan_kategori": 474,
+    "yinelenen_oran": 0.8380041011619959,
+    "sahipsiz": 0,
+    "n": 1000,
+    "kati": 0.353,
+    "esnek": 0.372,
+    "esiksiz": 0.355,
+    "kati_ilk300": 0.37333333333333335,
+    "kati_gorulen30": 0.6792929292929293,
+    "n_gorulen30": 396,
+    "indirildi": false
+   },
+   "K1": {
+    "kalabalik": {
+     "kavram": 155,
+     "kok": 4,
+     "derinlik": 7,
+     "kavrami_olan_kategori": 105,
+     "yinelenen_oran": 0.32258064516129037,
+     "sahipsiz": 0,
+     "n": 1000,
+     "kati": 0.07,
+     "esnek": 0.084,
+     "esiksiz": 0.07,
+     "kati_ilk300": 0.08,
+     "kati_gorulen30": 0.17676767676767677,
+     "n_gorulen30": 396
+    },
+    "kesit": {
+     "kavram": 155,
+     "kok": 155,
+     "derinlik": 0,
+     "kavrami_olan_kategori": 127,
+     "yinelenen_oran": 0.1806451612903226,
+     "sahipsiz": 30001,
+     "n": 1000,
+     "kati": 0.078,
+     "esnek": 0.098,
+     "esiksiz": 0.079,
+     "kati_ilk300": 0.08666666666666667,
+     "kati_gorulen30": 0.1893939393939394,
+     "n_gorulen30": 396
+    }
+   },
+   "ayar": {
+    "acuity": 0.2,
+    "cutoff": 0.02
+   }
+  },
+  "acuity0.2|cutoff0.025": {
+   "cpu_sn": 82.375,
+   "cpu_sn_1000": 2.059375,
+   "skor_hesabi_karsilasma": 46.3969,
+   "agac": {
+    "dugum": 1151,
+    "yaprak": 760,
+    "kok_cocugu": 4,
+    "derinlik": 13,
+    "en_genis": 9
+   },
+   "bellek": 58752,
+   "dcr": {
+    "births": 1609,
+    "unnecessary_at_birth": 1288,
+    "DCR": 0.800497203231821
+   },
+   "islemler": {
+    "yaprak_bolundu": 285,
+    "yeni": 474,
+    "birlestir": 565,
+    "bol": 458,
+    "emildi_yaprak": 145,
+    "emildi_ic": 39095
+   },
+   "hedef_n": 155,
+   "bellek_siniri": 345946,
+   "bellek_asimi": false,
+   "yerel": {
+    "kati": 0.209,
+    "kati_ilk300": 0.23,
+    "kati_gorulen30": 0.42676767676767674,
+    "skor_hesabi": 37.208
+   },
+   "K2": {
+    "kavram": 1151,
+    "kok": 4,
+    "derinlik": 12,
+    "kavrami_olan_kategori": 335,
+    "yinelenen_oran": 0.7089487402258905,
+    "sahipsiz": 0,
+    "n": 1000,
+    "kati": 0.246,
+    "esnek": 0.255,
+    "esiksiz": 0.247,
+    "kati_ilk300": 0.26,
+    "kati_gorulen30": 0.5025252525252525,
+    "n_gorulen30": 396,
+    "indirildi": false
+   },
+   "K1": {
+    "kalabalik": {
+     "kavram": 155,
+     "kok": 4,
+     "derinlik": 9,
+     "kavrami_olan_kategori": 102,
+     "yinelenen_oran": 0.3419354838709677,
+     "sahipsiz": 0,
+     "n": 1000,
+     "kati": 0.073,
+     "esnek": 0.089,
+     "esiksiz": 0.073,
+     "kati_ilk300": 0.08333333333333333,
+     "kati_gorulen30": 0.1717171717171717,
+     "n_gorulen30": 396
+    },
+    "kesit": {
+     "kavram": 155,
+     "kok": 155,
+     "derinlik": 0,
+     "kavrami_olan_kategori": 117,
+     "yinelenen_oran": 0.2451612903225806,
+     "sahipsiz": 38834,
+     "n": 1000,
+     "kati": 0.051,
+     "esnek": 0.057,
+     "esiksiz": 0.066,
+     "kati_ilk300": 0.056666666666666664,
+     "kati_gorulen30": 0.11616161616161616,
+     "n_gorulen30": 396
+    }
+   },
+   "ayar": {
+    "acuity": 0.2,
+    "cutoff": 0.025
+   }
+  },
+  "acuity0.2|cutoff0.03": {
+   "cpu_sn": 25.859375,
+   "cpu_sn_1000": 0.646484375,
+   "skor_hesabi_karsilasma": 14.655275,
+   "agac": {
+    "dugum": 130,
+    "yaprak": 89,
+    "kok_cocugu": 3,
+    "derinlik": 6,
+    "en_genis": 7
+   },
+   "bellek": 6681,
+   "dcr": {
+    "births": 193,
+    "unnecessary_at_birth": 127,
+    "DCR": 0.6580310880829016
+   },
+   "islemler": {
+    "yaprak_bolundu": 40,
+    "yeni": 48,
+    "birlestir": 65,
+    "bol": 63,
+    "emildi_yaprak": 17,
+    "emildi_ic": 39894
+   },
+   "hedef_n": 155,
+   "bellek_siniri": 345946,
+   "bellek_asimi": false,
+   "yerel": {
+    "kati": 0.057,
+    "kati_ilk300": 0.056666666666666664,
+    "kati_gorulen30": 0.12626262626262627,
+    "skor_hesabi": 29.954
+   },
+   "K2": {
+    "kavram": 130,
+    "kok": 3,
+    "derinlik": 5,
+    "kavrami_olan_kategori": 66,
+    "yinelenen_oran": 0.49230769230769234,
+    "sahipsiz": 39892,
+    "n": 1000,
+    "kati": 0.04,
+    "esnek": 0.048,
+    "esiksiz": 0.052,
+    "kati_ilk300": 0.043333333333333335,
+    "kati_gorulen30": 0.09343434343434344,
+    "n_gorulen30": 396,
+    "indirildi": false
+   },
+   "K1": {
+    "kalabalik": {
+     "kavram": 130,
+     "kok": 3,
+     "derinlik": 5,
+     "kavrami_olan_kategori": 66,
+     "yinelenen_oran": 0.49230769230769234,
+     "sahipsiz": 39892,
+     "n": 1000,
+     "kati": 0.04,
+     "esnek": 0.048,
+     "esiksiz": 0.052,
+     "kati_ilk300": 0.043333333333333335,
+     "kati_gorulen30": 0.09343434343434344,
+     "n_gorulen30": 396
+    },
+    "kesit": {
+     "kavram": 130,
+     "kok": 3,
+     "derinlik": 5,
+     "kavrami_olan_kategori": 66,
+     "yinelenen_oran": 0.49230769230769234,
+     "sahipsiz": 39892,
+     "n": 1000,
+     "kati": 0.04,
+     "esnek": 0.048,
+     "esiksiz": 0.052,
+     "kati_ilk300": 0.043333333333333335,
+     "kati_gorulen30": 0.09343434343434344,
+     "n_gorulen30": 396
+    }
+   },
+   "ayar": {
+    "acuity": 0.2,
+    "cutoff": 0.03
+   }
+  }
+ }
+}

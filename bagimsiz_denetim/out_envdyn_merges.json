@@ -1,0 +1,119 @@
+{
+ "rows": [
+  {
+   "seed": 4000,
+   "concepts": 77,
+   "decisions": {
+    "birth": 77,
+    "promotion": 1,
+    "retire": 3
+   },
+   "merges_cost_counter": 1,
+   "merge_trials_created": 9,
+   "merge_trials_open_at_end": 4,
+   "status_merged_into": 1,
+   "id_events_merged_into": 1,
+   "production_pu_counter": 33890,
+   "seconds": 22.3,
+   "same_run_as_stored": true,
+   "stored": {
+    "concepts": 77,
+    "birth": 77,
+    "production_pu_counter": 33890
+   }
+  },
+  {
+   "seed": 4001,
+   "concepts": 95,
+   "decisions": {
+    "birth": 95,
+    "retire": 18
+   },
+   "merges_cost_counter": 0,
+   "merge_trials_created": 6,
+   "merge_trials_open_at_end": 4,
+   "status_merged_into": 0,
+   "id_events_merged_into": 0,
+   "production_pu_counter": 28666,
+   "seconds": 26.3,
+   "same_run_as_stored": true,
+   "stored": {
+    "concepts": 95,
+    "birth": 95,
+    "production_pu_counter": 28666
+   }
+  },
+  {
+   "seed": 4002,
+   "concepts": 89,
+   "decisions": {
+    "birth": 90,
+    "promotion": 1,
+    "retire": 3
+   },
+   "merges_cost_counter": 2,
+   "merge_trials_created": 10,
+   "merge_trials_open_at_end": 4,
+   "status_merged_into": 2,
+   "id_events_merged_into": 2,
+   "production_pu_counter": 29683,
+   "seconds": 30.5,
+   "same_run_as_stored": true,
+   "stored": {
+    "concepts": 89,
+    "birth": 90,
+    "production_pu_counter": 29683
+   }
+  },
+  {
+   "seed": 4003,
+   "concepts": 85,
+   "decisions": {
+    "birth": 84,
+    "promotion": 2,
+    "retire": 4
+   },
+   "merges_cost_counter": 1,
+   "merge_trials_created": 9,
+   "merge_trials_open_at_end": 4,
+   "status_merged_into": 1,
+   "id_events_merged_into": 1,
+   "production_pu_counter": 32880,
+   "seconds": 26.1,
+   "same_run_as_stored": true,
+   "stored": {
+    "concepts": 85,
+    "birth": 84,
+    "production_pu_counter": 32880
+   }
+  },
+  {
+   "seed": 4004,
+   "concepts": 99,
+   "decisions": {
+    "birth": 101,
+    "retire": 8,
+    "promotion": 1
+   },
+   "merges_cost_counter": 3,
+   "merge_trials_created": 10,
+   "merge_trials_open_at_end": 4,
+   "status_merged_into": 3,
+   "id_events_merged_into": 3,
+   "production_pu_counter": 31430,
+   "seconds": 36.6,
+   "same_run_as_stored": true,
+   "stored": {
+    "concepts": 99,
+    "birth": 101,
+    "production_pu_counter": 31430
+   }
+  }
+ ],
+ "total": {
+  "merges_cost_counter": 7,
+  "status_merged_into": 7,
+  "id_events_merged_into": 7,
+  "merge_trials_created": 44
+ }
+}

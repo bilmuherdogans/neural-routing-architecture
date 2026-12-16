@@ -1,0 +1,96 @@
+{
+ "is": "ogrenme_cobweb",
+ "K": 1000,
+ "seed": 9002,
+ "n_enc": 40000,
+ "asama": "sinama",
+ "ayarlar": {
+  "acuity0.1|cutoff0.03": {
+   "cpu_sn": 175.625,
+   "cpu_sn_1000": 4.390625,
+   "skor_hesabi_karsilasma": 82.3967,
+   "agac": {
+    "dugum": 4885,
+    "yaprak": 3382,
+    "kok_cocugu": 4,
+    "derinlik": 14,
+    "en_genis": 14
+   },
+   "bellek": 249186,
+   "dcr": {
+    "births": 7082,
+    "unnecessary_at_birth": 6537,
+    "DCR": 0.9230443377576956
+   },
+   "islemler": {
+    "yaprak_bolundu": 854,
+    "yeni": 2527,
+    "bol": 2197,
+    "birlestir": 2847,
+    "emildi_ic": 36449,
+    "emildi_yaprak": 169
+   },
+   "hedef_n": 124,
+   "bellek_siniri": 294982,
+   "bellek_asimi": false,
+   "yerel": {
+    "kati": 0.452,
+    "kati_ilk300": 0.46,
+    "kati_gorulen30": 0.7717948717948718,
+    "skor_hesabi": 48.826
+   },
+   "K2": {
+    "kavram": 4885,
+    "kok": 4,
+    "derinlik": 13,
+    "kavrami_olan_kategori": 548,
+    "yinelenen_oran": 0.8878198567041965,
+    "sahipsiz": 1,
+    "n": 1000,
+    "kati": 0.486,
+    "esnek": 0.523,
+    "esiksiz": 0.486,
+    "kati_ilk300": 0.47333333333333333,
+    "kati_gorulen30": 0.8384615384615385,
+    "n_gorulen30": 390,
+    "indirildi": false
+   },
+   "K1": {
+    "kalabalik": {
+     "kavram": 124,
+     "kok": 4,
+     "derinlik": 6,
+     "kavrami_olan_kategori": 96,
+     "yinelenen_oran": 0.22580645161290325,
+     "sahipsiz": 1,
+     "n": 1000,
+     "kati": 0.069,
+     "esnek": 0.064,
+     "esiksiz": 0.07,
+     "kati_ilk300": 0.07,
+     "kati_gorulen30": 0.17692307692307693,
+     "n_gorulen30": 390
+    },
+    "kesit": {
+     "kavram": 124,
+     "kok": 124,
+     "derinlik": 0,
+     "kavrami_olan_kategori": 123,
+     "yinelenen_oran": 0.008064516129032251,
+     "sahipsiz": 5641,
+     "n": 1000,
+     "kati": 0.11,
+     "esnek": 0.115,
+     "esiksiz": 0.11,
+     "kati_ilk300": 0.10333333333333333,
+     "kati_gorulen30": 0.2794871794871795,
+     "n_gorulen30": 390
+    }
+   },
+   "ayar": {
+    "acuity": 0.1,
+    "cutoff": 0.03
+   }
+  }
+ }
+}

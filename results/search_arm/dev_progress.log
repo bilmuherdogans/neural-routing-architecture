@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo>\nra\search_arm_exp.py", line 290, in <module>
+    main()
+    ~~~~^^
+  File "<repo>\nra\search_arm_exp.py", line 216, in main
+    print("donduruldu:", frozen)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local>", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2208' in position 692: character maps to <undefined>
+donduruldu: 

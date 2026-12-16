@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Göz · Nesne öğrenme</title>
+<style>
+  :root { --bg:#f6f5f2; --panel:#ffffff; --ink:#1c1b19; --mute:#6b6a66; --line:#dddbd5; --accent:#1f6fd1; --accent-ink:#ffffff;
+          --good:#1d7a46; --warn:#9a6200; --bad:#b3261e; --soft:#eef3fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161614; --panel:#1f1f1c; --ink:#eceae4; --mute:#a3a19a; --line:#34332f; --accent:#6aa7f5; --accent-ink:#0d1b2e;
+            --good:#6fcf97; --warn:#e2b25b; --bad:#f2998f; --soft:#1b2534; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:18px 16px 6px; max-width:1180px; margin:0 auto; }
+  h1 { margin:0; font-size:22px; }
+  .sub { margin:4px 0 0; color:var(--mute); }
+  main { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:16px; padding:12px 16px 32px; max-width:1180px; margin:0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns:1fr; } }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .stage { position:relative; background:#000; border-radius:10px; overflow:hidden; aspect-ratio:4 / 3; }
+  .stage video, .stage canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .stage canvas { image-rendering:pixelated; pointer-events:none; }
+  .stageInfo { position:absolute; left:10px; right:10px; bottom:10px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; pointer-events:none; }
+  #stageHint { padding:3px 9px; border-radius:12px; background:rgba(0,0,0,.6); color:#fff; font-size:13px; }
+  #camName { position:absolute; left:10px; top:10px; max-width:calc(100% - 20px); padding:3px 9px; border-radius:999px; background:rgba(0,0,0,.6); color:#fff; font-size:13px;
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #stageHint.warn { background:#8a5700; }
+  #liveLabel { max-width:100%; padding:4px 12px; border-radius:999px; background:rgba(0,0,0,.72); color:#fff;
+               font-size:17px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #liveLabel.good { background:#1d7a46; } #liveLabel.warn { background:#8a5700; }
+  .note { margin-top:8px; padding:8px 12px; border-radius:10px; border-left:4px solid var(--warn); background:var(--soft); font-size:14px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { font:inherit; padding:8px 13px; border-radius:9px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  button.danger { color:var(--bad); margin-top:14px; }
+  button.small { padding:3px 9px; font-size:13px; }
+  label.check, label.slider { display:flex; align-items:center; gap:8px; margin-top:10px; color:var(--mute); font-size:14px; }
+  label.slider input { flex:1; max-width:220px; }
+  .answer { margin-top:12px; padding:12px 14px; border-radius:10px; background:var(--soft); font-size:17px; min-height:52px; }
+  .answer.good { border-left:4px solid var(--good); } .answer.warn { border-left:4px solid var(--warn); } .answer.bad { border-left:4px solid var(--bad); }
+  .events { margin:6px 0 0; padding-left:18px; color:var(--good); font-size:14px; }
+  details { margin-top:12px; } summary { cursor:pointer; color:var(--mute); }
+  table { border-collapse:collapse; width:100%; margin-top:6px; font-size:13px; }
+  td { padding:3px 6px; border-bottom:1px solid var(--line); } td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .stats { display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--mute); font-size:14px; }
+  .stats b { color:var(--ink); }
+  h2 { font-size:15px; margin:16px 0 6px; }
+  .concept { border:1px solid var(--line); border-radius:9px; padding:8px 10px; margin-bottom:6px; }
+  .concept .top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .concept input { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--ink); width:150px; }
+  .concept .meta, .muted { color:var(--mute); font-size:13px; }
+  .concept .recall { margin-top:6px; font-size:14px; }
+  ul#log { margin:0; padding-left:18px; font-size:14px; color:var(--mute); max-height:150px; overflow:auto; }
+  .help p, .help li { font-size:14px; } .help ol, .help ul { padding-left:20px; margin:6px 0; }
+  .memory { font-size:14px; }
+  .memory .gauge { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:3px 10px; align-items:center; margin-top:7px; }
+  .memory .bar { grid-column:1 / -1; height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+  .memory .bar i { display:block; height:100%; background:var(--accent); }
+  .memory .gauge.full .bar i { background:var(--warn); } .memory .gauge.full b { color:var(--warn); }
+  .memory .where { margin-top:9px; } .memory .path { color:var(--mute); font-size:13px; overflow-wrap:anywhere; }
+  .memory .muted { margin-top:6px; }
+  .thumbs { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+  .thumbs figure { margin:0; width:56px; text-align:center; font-size:11px; line-height:1.25; color:var(--mute); overflow:hidden; }
+  .thumbs img { display:block; width:56px; height:56px; border-radius:7px; border:1px solid var(--line); object-fit:cover; background:#000; }
+  .thumbs figure.auto img { border:2px solid var(--warn); }
+  #liveLabel.learn { background:#1f4fa8; }
+  body { background:var(--bg); }
+  header { padding-top:26px; }
+  .header-row, .section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { font-size:28px; letter-spacing:-.7px; } h1 span { color:var(--mute); font-size:16px; font-weight:400; letter-spacing:0; }
+  .sub { max-width:660px; margin-top:7px; }
+  .badge { display:inline-flex; align-items:center; padding:5px 10px; border:1px solid var(--line); border-radius:999px; font-size:12px; color:var(--mute); white-space:nowrap; }
+  .badge.good { color:var(--good); background:var(--soft); }
+  .badge.bad { color:var(--bad); }
+  .steps { display:flex; list-style:none; gap:8px; padding:0; margin:20px 0 10px; }
+  .steps li { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:10px; color:var(--mute); background:var(--panel); font-size:13px; }
+  .steps li.active { border-color:var(--accent); color:var(--accent); background:var(--soft); font-weight:600; }
+  .steps li.done { color:var(--good); }
+  main { grid-template-columns:minmax(0, 1.45fr) minmax(300px, 1fr); align-items:start; }
+  section { padding:20px; border-radius:16px; }
+  .section-heading { margin-bottom:14px; } .section-heading h2 { margin:0; font-size:17px; }
+  .stage { background:#131c2b; }
+  .camera-empty { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#e1e8f5; gap:10px; padding:32px; }
+  .camera-empty svg { width:44px; height:44px; color:#91b9f0; margin-bottom:4px; }
+  .camera-empty p { margin:0; max-width:300px; color:#b3c1d5; font-size:14px; }
+  [hidden] { display:none !important; }
+  button, input { font:inherit; }
+  button { min-height:42px; transition:background .15s, border-color .15s; }
+  button.small { min-height:36px; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  input[type="checkbox"] { width:18px; height:18px; flex-shrink:0; accent-color:var(--accent); }
+  .camera-actions button { flex:1; padding:8px; font-size:13px; }
+  .setup-hint { margin:10px 0 0; color:var(--mute); font-size:13px; }
+  .task-block { margin-top:20px; padding-top:18px; border-top:1px solid var(--line); }
+  .task-block h2 { margin:0 0 5px; font-size:17px; }
+  .task-block p { margin:0 0 12px; }
+  .field-label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .name-row { display:flex; gap:8px; }
+  #teachName { min-width:0; width:100%; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:9px; padding:11px 12px; }
+  #btnShow { width:100%; margin-top:10px; }
+  .teach-feedback { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; color:var(--mute); font-size:12px; }
+  .teach-feedback progress { width:90px; height:7px; flex-shrink:0; accent-color:var(--accent); }
+  .recognize-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+  .recognize-row .check { margin:0; }
+  .answer { font-size:16px; line-height:1.6; }
+  details { border-top:1px solid var(--line); padding-top:13px; margin-top:18px; }
+  summary { font-size:14px; padding:3px 0; }
+  .stats { margin-bottom:16px; font-size:12px; }
+  .object-card { padding:14px; margin-bottom:10px; }
+  .object-title { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+  .object-title strong { overflow-wrap:anywhere; font-size:15px; }
+  .object-card .thumbs { margin:12px 0; }
+  .object-card .thumbs figure, .object-card .thumbs img { width:64px; }
+  .object-card .thumbs img { height:64px; }
+  .object-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .object-actions input { width:100%; min-width:0; }
+  .object-actions details { width:100%; margin:0; padding:0; border:0; }
+  .empty-state { padding:26px 16px; text-align:center; border:1px dashed var(--line); border-radius:12px; color:var(--mute); }
+  .empty-state strong { display:block; color:var(--ink); margin-bottom:6px; }
+  .danger-area { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
+  @media (max-width:860px) { main { grid-template-columns:1fr; } }
+  @media (max-width:480px) { header { padding-top:18px; } section { padding:14px; } h1 span { display:block; margin-top:3px; } .steps li { padding:9px 6px; text-align:center; font-size:12px; } .camera-actions { gap:6px; } .camera-actions button { flex-basis:40%; } .header-row { align-items:start; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-row"><h1>Göz <span>· Nesne öğrenme</span></h1><span id="connection" class="badge" role="status">Bağlanıyor…</span></div>
+  <p class="sub">Göster, öğret, yeniden tanı. Öğrettiklerin bu bilgisayarda saklanır.</p>
+  <ol class="steps" aria-label="Başlangıç adımları">
+    <li id="stepCamera" class="active" aria-current="step">1 · Kamerayı aç</li>
+    <li id="stepBackground">2 · Arka planı hazırla</li>
+    <li id="stepTeach">3 · Öğret ve tanı</li>
+  </ol>
+</header>
+<main>
+  <section>
+    <div class="section-heading"><h2>Kamera</h2><span id="cameraStatus" class="badge">Kapalı</span></div>
+    <div class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay" width="160" height="120"></canvas>
+      <div id="cameraEmpty" class="camera-empty">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="13" width="38" height="29" rx="6"/><path d="m15 13 4-7h10l4 7"/><circle cx="24" cy="27" r="8"/></svg>
+        <strong>İlk nesneni öğretmeye hazır mısın?</strong>
+        <p>Aşağıdan kamerayı aç. Tarayıcı izin isterse kameraya erişime izin ver.</p>
+      </div>
+      <div id="camName" hidden></div>
+      <div class="stageInfo">
+        <div id="liveLabel" aria-live="polite" hidden></div>
+        <div id="stageHint">Kamera kapalı</div>
+      </div>
+    </div>
+    <div class="row camera-actions">
+      <button id="btnCam" class="primary">Kamerayı aç</button>
+      <button id="btnSwitch" disabled>Kamerayı değiştir</button>
+      <button id="btnBg" disabled>Boş arka planı kaydet</button>
+    </div>
+    <p id="setupHint" class="setup-hint" aria-live="polite">Önce kamerayı açarak başlayalım.</p>
+    <div class="task-block">
+      <h2>Nesne öğret</h2>
+      <p class="muted">Bir ad ver, nesneyi biraz çevirerek birkaç örnek kaydet.</p>
+      <label class="field-label" for="teachName">Nesnenin adı</label>
+      <div class="name-row"><input id="teachName" list="objectNames" maxlength="40" placeholder="Örn. cep telefonu" aria-describedby="teachHint" autocomplete="off"><button id="btnNew" class="small" title="Başka bir nesne öğretmek için adı temizle">Yeni nesne</button></div>
+      <datalist id="objectNames"></datalist>
+      <button id="btnShow" class="primary" disabled>Göster ve öğret</button>
+      <div class="teach-feedback"><span id="teachHint">En az 3 örnekle başla; 6–10 farklı açı daha iyi sonuç verir.</span><progress id="teachProgress" value="0" max="3" aria-label="İlk üç öğretim örneği"></progress></div>
+    </div>
+    <div class="task-block">
+      <h2>Şimdi tanımayı dene</h2>
+      <p id="recognizeHint" class="muted">Nesneyi kameraya göster. Bu bölüm yeni örnek kaydetmez.</p>
+      <div class="recognize-row"><button id="btnAsk" disabled>Bu ne?</button><label class="check"><input type="checkbox" id="live"> Sürekli tanı</label></div>
+    </div>
+    <div id="answer" class="answer" aria-live="polite">Önce kamerayı aç, sonra kadrajda nesne yokken boş arka planı kaydet.</div>
+    <div id="note" class="note" aria-live="polite" hidden></div>
+    <ul id="events" class="events"></ul>
+    <details>
+      <summary>Kamera ve otomatik öğrenme ayarları</summary>
+      <label class="slider">Ayırma hassasiyeti <input type="range" id="thresh" min="25" max="90" value="45"> <span id="threshVal" class="muted">45</span></label>
+      <p class="muted">Mavi alan yalnızca nesneyi kaplamalı. Fazla alan seçiliyorsa boş arka planı yeniden kaydet.</p>
+      <label class="check"><input type="checkbox" id="autoLearn" disabled> Tanımadıklarını otomatik öğren</label>
+      <p class="muted">Sürekli tanı açıkken kullanılabilir. Her girişte en fazla 3 örnek kaydeder ve görüntüleri benzerliğe göre gruplar. Belirli bir adla öğretmek için Göster ve öğret düğmesini kullan.</p>
+      <div id="autoNote" class="note" hidden></div>
+      <label class="check"><input type="checkbox" id="autoScene" checked> <span>Her <b id="sceneLimitLabel">3</b> öğretimde sahneyi kapat</span></label>
+      <label class="slider" for="sceneLimit">Öğretim sayısı <input type="range" id="sceneLimit" min="1" max="30" step="1" value="3" aria-describedby="sceneLimitHint"> <output id="sceneLimitValue" for="sceneLimit">3</output></label>
+      <p id="sceneLimitHint" class="muted">1–30 arasında ayarla. Elle öğretirken uygulanır; değişiklik bir sonraki öğretimde geçerli olur. Otomatik öğrenmede sahne, nesne kadrajdan çıkınca kapanır.</p>
+      <button id="btnScene" class="small" disabled>Sahneyi kapat</button>
+    </details>
+    <details>
+      <summary>Gözün baktığı parça ve 64 sayısı (son bakış)</summary>
+      <table id="featTable"></table>
+    </details>
+  </section>
+
+  <section>
+    <div class="section-heading"><h2>Öğrettiğin nesneler</h2><span id="objectCount" class="badge">0 nesne</span></div>
+    <div id="stats" class="stats">Sunucuya bağlanılıyor…</div>
+    <div id="objects" class="muted">Henüz nesne yok.</div>
+    <h2>Son kaydedilen örnekler</h2>
+    <div id="recent" class="muted">Henüz resim yok.</div>
+    <details>
+    <summary>Teknik ayrıntılar ve bellek</summary>
+    <h2>NRA kavramları</h2>
+    <div id="concepts" class="muted">Henüz kavram yok.</div>
+    <h2>Sınanan adaylar</h2>
+    <div id="cands" class="muted">Aday yok.</div>
+    <h2>Bellek</h2>
+    <div id="memory" class="memory muted">Sunucuya bağlanılıyor…</div>
+    <h2>Olanlar</h2>
+    <ul id="log"></ul>
+    <div class="danger-area"><p class="muted">Sıfırlama, öğrettiğin nesneleri ve kayıtlı örnekleri siler.</p><button id="btnReset" class="danger">Tüm öğrenilenleri sil</button></div>
+    </details>
+    <details class="help">
+      <summary>Nasıl kullanılır?</summary>
+      <ol>
+        <li>Kamerayı aç; nesne kadrajda yokken <b>Boş arka planı kaydet</b>.</li>
+        <li>Nesneyi göster. Mavi alan yalnızca nesneyi kaplamalı; kamera ve ışık sabit kalmalı.</li>
+        <li><b>Nesnenin adı</b> alanını doldur; aynı adla en az 3, tercihen 6–10 farklı görünümü <b>Göster ve öğret</b> ile kaydet.</li>
+        <li>Başka nesneye geçerken adı değiştir. Önceki nesnenin yeni bir açısını öğretirken onun adını seç.</li>
+        <li><b>Bu ne?</b> ve <b>Sürekli tanı</b> öğretmeden tanır. Otomatik öğretimi ayrıca açabilirsin.</li>
+      </ol>
+      <ul>
+        <li>Ad boşsa benzer görüntüler otomatik gruplanır. Öğretilen nesnelerin adını sağdaki kutulardan değiştirebilirsin.</li>
+        <li>Otomatik öğretim her kadraja girişte en fazla 3 örnek alır. Devam etmek için nesneyi çıkarıp yeniden göster. Kararsız sonuçta doğru adı seçerek elle öğret.</li>
+        <li>Örnek sayısının yeterli olması bütün açılardan tanıma garantisi değildir. Benzer nesnelerde, farklı ışıkta veya kamera değişince ek örnek gerekebilir.</li>
+        <li>Öğretilenler her gösterimden sonra bu bilgisayara kaydedilir; sunucuyu kapatıp açınca korunur. <b>Her şeyi sil</b> mevcut belleği ve resimleri siler.</li>
+        <li>Kamera değişince boş arka planı yeniden kaydet.</li>
+        <li>NRA kavramları ayrıca öğrenilir; birlikte görülen kavramları sahneler üzerinden hatırlar. Kamera ve otomatik öğrenme ayarlarından sahne başına öğretim sayısını 1–30 arasında seçebilir veya <b>Sahneyi kapat</b> düğmesini kullanabilirsin.</li>
+        <li id="paramNote"></li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+
+<div id="dnyBar" hidden style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#0f3d8a;color:#fff;padding:12px 18px;box-shadow:0 2px 12px rgba(0,0,0,.35);font-family:system-ui,sans-serif">
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px">
+      <div id="dnyPhase" style="font-size:13px;opacity:.85;letter-spacing:.04em"></div>
+      <div id="dnyText" style="font-size:24px;font-weight:700;line-height:1.25;margin-top:2px"></div>
+      <div id="dnyNote" style="font-size:14px;opacity:.9;margin-top:4px;min-height:18px"></div>
+    </div>
+    <button id="dnyReady" style="font-size:18px;font-weight:700;padding:12px 22px;border-radius:10px;border:0;background:#fff;color:#0f3d8a;cursor:pointer">Hazır (Boşluk)</button>
+    <button id="dnySkip" style="padding:10px 14px;border-radius:10px;border:1px solid #9db7e8;background:transparent;color:#fff;cursor:pointer">Bu nesne yok, atla</button>
+    <button id="dnyStop" style="padding:10px 14px;border-radius:10px;border:1px solid #9db7e8;background:transparent;color:#fff;cursor:pointer">Durdur</button>
+  </div>
+</div>
+<div id="dnyResult" hidden style="position:fixed;inset:6% 8%;z-index:10000;background:#fff;color:#111;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);padding:22px 26px;overflow:auto;font-family:system-ui,sans-serif">
+  <h2 style="margin:0 0 6px">Deney sonucu</h2>
+  <div id="dnyTable"></div>
+  <p class="muted" id="dnySaved"></p>
+  <button id="dnyClose">Kapat</button>
+</div>
+<button id="dnyStart" title="Nesneleri grup ve sıra numarasıyla isteyen kılavuzlu deney" style="position:fixed;right:16px;bottom:16px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#0f3d8a;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)">Deney modu</button>
+<script>
+"use strict";
+const W = 160, H = 120, N = W * H;
+const $ = id => document.getElementById(id);
+const video = $("video"), overlay = $("overlay"), octx = overlay.getContext("2d");
+const work = document.createElement("canvas"); work.width = W; work.height = H;
+const wctx = work.getContext("2d", { willReadFrequently: true });
+let bg = null, camOn = false, busy = false, featMeta = [], lastRaw = null, lastThumb = null;
+let stream = null, camCount = 0, loopGen = 0;
+let learnedObjects = [], lastTaughtId = null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+// ---------------------------------------------------------------- görüntüden sayılara
+// Kare, ekranda görünen 4:3 kesitle aynı yerden alınır: geniş ya da dik görüntü veren kamerada ortadan kırpılır.
+// 640×480 veren kamerada kırpma olmaz; ölçüm eskisiyle aynıdır.
+function grab() {
+  const vw = video.videoWidth || W, vh = video.videoHeight || H;
+  let sw = vw, sh = vh;
+  if (vw * H > vh * W) sw = vh * W / H; else sh = vw * H / W;
+  wctx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, W, H);
+  return wctx.getImageData(0, 0, W, H).data;
+}
+
+function segment(d, th) {
+  const th2 = th * th, m = new Uint8Array(N);
+  for (let i = 0, p = 0, q = 0; i < N; i++, p += 4, q += 3) {
+    const dr = d[p] - bg[q], dg = d[p + 1] - bg[q + 1], db = d[p + 2] - bg[q + 2];
+    if (dr * dr + dg * dg + db * db > th2) m[i] = 1;
+  }
+  const f = new Uint8Array(N);                      // 3×3 çoğunluk süzgeci: tek tük pikselleri at
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * W + x;
+    if (m[i - W - 1] + m[i - W] + m[i - W + 1] + m[i - 1] + m[i] + m[i + 1] + m[i + W - 1] + m[i + W] + m[i + W + 1] >= 5) f[i] = 1;
+  }
+  const lab = new Int32Array(N), stack = new Int32Array(N);   // en büyük bağlı bölge
+  let best = 0, bestN = 0, cur = 0;
+  for (let s0 = 0; s0 < N; s0++) {
+    if (!f[s0] || lab[s0]) continue;
+    cur++; let sp = 0, cnt = 0; stack[sp++] = s0; lab[s0] = cur;
+    while (sp) {
+      const i = stack[--sp], x = i % W; cnt++;
+      if (x > 0 && f[i - 1] && !lab[i - 1]) { lab[i - 1] = cur; stack[sp++] = i - 1; }
+      if (x < W - 1 && f[i + 1] && !lab[i + 1]) { lab[i + 1] = cur; stack[sp++] = i + 1; }
+      if (i >= W && f[i - W] && !lab[i - W]) { lab[i - W] = cur; stack[sp++] = i - W; }
+      if (i < N - W && f[i + W] && !lab[i + W]) { lab[i + W] = cur; stack[sp++] = i + W; }
+    }
+    if (cnt > bestN) { bestN = cnt; best = cur; }
+  }
+  const out = new Uint8Array(N);
+  if (best) for (let i = 0; i < N; i++) if (lab[i] === best) out[i] = 1;
+  return { mask: out, count: bestN };
+}
+
+function features(d, mask, n) {
+  let sr = 0, sg = 0, srr = 0, sgg = 0, sv = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, tex = 0, texN = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x; if (!mask[i]) continue;
+    const p = i * 4, R = d[p], G = d[p + 1], B = d[p + 2], s = R + G + B + 1, r = R / s, g = G / s;
+    sr += r; sg += g; srr += r * r; sgg += g * g; sv += (R + G + B) / 765;
+    sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y;
+    if (x < W - 1 && y < H - 1 && mask[i + 1] && mask[i + W]) {
+      const Y = R + G + B, Yr = d[p + 4] + d[p + 5] + d[p + 6], q = p + 4 * W, Yd = d[q] + d[q + 1] + d[q + 2];
+      tex += (Math.abs(Yr - Y) + Math.abs(Yd - Y)) / 765; texN++;
+    }
+  }
+  const mr = sr / n, mg = sg / n, mx = sx / n, my = sy / n;
+  const cxx = Math.max(sxx / n - mx * mx, 0.25), cyy = Math.max(syy / n - my * my, 0.25), cxy = sxy / n - mx * my;
+  const tr = (cxx + cyy) / 2, det = Math.max(cxx * cyy - cxy * cxy, 0.0625), disc = Math.sqrt(Math.max(tr * tr - det, 0));
+  const l1 = tr + disc, l2 = Math.max(tr - disc, 0.25);
+  return [mr, mg, sv / n, Math.sqrt(n / N), 0.5 * Math.log(l1 / l2),
+          Math.min(n / (4 * Math.PI * Math.sqrt(l1 * l2)), 1.5), texN ? tex / texN : 0,
+          Math.sqrt(Math.max(srr / n - mr * mr, 0) + Math.max(sgg / n - mg * mg, 0))];
+}
+
+// Kavram resimleri: her gösterimde, mavi bölgeyi saran kare parçanın küçük bir resmi (96×96 JPEG) sunucuya yollanır.
+// Resim NRA'ya verilmez; yalnızca sayfada kavramların ne olduğunu göstermek için bu bilgisayarda saklanır.
+const THUMB = 96, thumbCv = document.createElement("canvas");
+thumbCv.width = THUMB; thumbCv.height = THUMB;
+const tctx = thumbCv.getContext("2d");
+function thumbOf(mask) {
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (mask[y * W + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return null;
+  const vw = video.videoWidth || W, vh = video.videoHeight || H;
+  let sw = vw, sh = vh;
+  if (vw * H > vh * W) sw = vh * W / H; else sh = vw * H / W;        // grab() ile aynı 4:3 kesit
+  const ox = (vw - sw) / 2, oy = (vh - sh) / 2, k = sw / W;
+  const cx = ox + (x0 + x1 + 1) / 2 * k, cy = oy + (y0 + y1 + 1) / 2 * k;
+  let side = Math.max(x1 - x0 + 1, y1 - y0 + 1) * k * 1.3;           // nesnenin çevresinden biraz pay
+  side = Math.min(Math.max(side, sh * 0.2), sh);
+  const sx = Math.min(Math.max(cx - side / 2, ox), ox + sw - side), sy = Math.min(Math.max(cy - side / 2, oy), oy + sh - side);
+  try {
+    tctx.drawImage(video, sx, sy, side, side, 0, 0, THUMB, THUMB);
+    const url = thumbCv.toDataURL("image/jpeg", 0.8);
+    return url.startsWith("data:image/jpeg;base64,") && url.length < 26000 ? url : null;   // sunucunun sınırı 20 kB
+  } catch (e) { return null; }
+}
+
+// Gerçek göz: sunucuya sekiz sayı yerine nesnenin kırpılmış görüntüsü yollanır. Göz, mavi bölgenin sınır kutusunu saran
+// kare bir parçaya bakar. Parça kameranın o anki karesinden tam çözünürlükte alınır, 224×224'e küçültülür ve bu
+// bilgisayardaki sunucuya PNG olarak yollanır (kayıpsız: sıkıştırma gözün sayılarını oynatmasın). Sekiz sayı bu sayfada
+// yalnızca ölçümün oturup oturmadığını anlamak için hesaplanır; NRA'ya gitmez.
+const CROP = 224, cropCv = document.createElement("canvas");
+cropCv.width = CROP; cropCv.height = CROP; cropCv.style.cssText = "width:112px;height:112px;border-radius:8px;display:block;margin-top:6px;background:#000";
+const cctx = cropCv.getContext("2d");
+function cropBox(mask) {
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (mask[y * W + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return null;
+  const vw = video.videoWidth || W, vh = video.videoHeight || H;
+  let sw = vw, sh = vh;
+  if (vw * H > vh * W) sw = vh * W / H; else sh = vw * H / W;        // grab() ile aynı 4:3 kesit
+  const ox = (vw - sw) / 2, oy = (vh - sh) / 2, k = sw / W;
+  const cx = ox + (x0 + x1 + 1) / 2 * k, cy = oy + (y0 + y1 + 1) / 2 * k;
+  let side = Math.max(x1 - x0 + 1, y1 - y0 + 1) * k * 1.3;           // nesnenin çevresinden biraz pay
+  side = Math.min(Math.max(side, sh * 0.2), sh);                       // çok küçük bölgeye aşırı yaklaşma; kesitten taşma
+  const sx = Math.min(Math.max(cx - side / 2, ox), ox + sw - side), sy = Math.min(Math.max(cy - side / 2, oy), oy + sh - side);
+  return { sx, sy, side };
+}
+function snapImage(mask) {
+  const c = cropBox(mask);
+  if (!c) return null;
+  cctx.drawImage(video, c.sx, c.sy, c.side, c.side, 0, 0, CROP, CROP);
+  return cropCv.toDataURL("image/png");
+}
+
+async function measure() {
+  const th = +$("thresh").value;
+  let seen = 0;
+  lastThumb = null;
+  for (let k = 0; k < 4; k++) {                                        // nesne birkaç kare boyunca kadrajda mı?
+    const seg = segment(grab(), th);
+    if (seg.count >= 0.012 * N && seg.count <= 0.7 * N) seen++;
+    await sleep(90);
+  }
+  if (seen < 3) return null;
+  const seg = segment(grab(), th);
+  if (seg.count < 0.012 * N || seg.count > 0.7 * N) return null;
+  const image = snapImage(seg.mask);
+  if (!image) return null;
+  lastThumb = thumbOf(seg.mask);
+  return { image, frac: seg.count / N };
+}
+
+// ---------------------------------------------------------------- canlı önizleme
+// Mavi bölge karenin bu payını aşarsa uyarılır: büyük olasılıkla nesneden fazlasını (kol, gölge, kaymış zemin) kaplıyordur.
+// 16 Kasım 2026'da gerçek kamerayla yapılan bir derste bölge hep %29–60 çıktı, bütün gösterimler aynı ölçüldü ve kavram doğmadı.
+const BIG = 0.25;
+function hint(text, warn) { const h = $("stageHint"); h.textContent = text; h.classList.toggle("warn", !!warn); }
+function showNote(text) { const n = $("note"); n.textContent = text; n.hidden = !text; }
+
+async function previewLoop() {
+  const gen = ++loopGen;                              // kamera kapanıp yeniden açılırsa eski döngü durur
+  while (camOn && gen === loopGen) {
+    if (bg && !busy && video.readyState >= 2) {
+      const d = grab(), seg = segment(d, +$("thresh").value), img = octx.createImageData(W, H);
+      for (let i = 0; i < N; i++) if (seg.mask[i]) { const p = i * 4; img.data[p] = 40; img.data[p + 1] = 150; img.data[p + 2] = 255; img.data[p + 3] = 120; }
+      octx.putImageData(img, 0, 0);
+      const frac = seg.count / N, big = frac > BIG && frac <= 0.7;
+      hint(frac < 0.012 ? "Nesne görünmüyor" : frac > 0.7 ? "Çok büyük bir alan değişti: arka planı yeniden kaydet" :
+           big ? "Mavi bölge büyük (%" + Math.round(frac * 100) + "): yalnızca nesneyi kaplıyor mu?" : "Nesne görünüyor", big || frac > 0.7);
+      liveStep(d, seg, frac);
+    }
+    await sleep(160);
+  }
+}
+
+// ---------------------------------------------------------------- sürekli bakma
+// İşaretliyken sayfa, kadraja giren nesneyi düğmeye basılmadan tanımaya çalışır ve cevabı görüntünün üstüne yazar.
+// Yalnızca sorar (/api/recognize): hiçbir şey öğretmez, hiçbir sayaç değişmez. Öğretmek hâlâ "Göster ve öğret" iledir.
+const LIVE_KEY = "nra-demo-surekli-bak", LIVE_FRAMES = 7, LIVE_EVERY = 1200;
+let liveRows = [], livePos = [], liveBusy = false, liveLast = 0, liveGen = 0;
+function liveShow(text, kind) { const el = $("liveLabel"); el.textContent = text; el.className = kind || ""; el.hidden = !text; }
+function liveClear() { liveRows.length = 0; livePos.length = 0; liveGen++; liveShow(""); }
+function eyeIdle(text) { hint(text); liveClear(); }    // kamera kapandı, değişti ya da arka plan yok
+function liveText(r) {
+  if (r.recognition_source === "visual") return r.tone === "known" ? r.object_label : "Emin değilim: " + r.object_label;
+  if (r.tone === "unknown") return "Tanımıyorum";
+  const id = r.tone === "known" ? (r.reported || r.best) : r.best, c = (r.concepts || []).find(x => x.id === id);
+  const name = c && c.name ? "“" + c.name + "”" : String(id).replace("CONCEPT_", "kavram "), kin = namedAncestor(r, id);
+  const full = kin ? name + " (" + kin + " türü)" : name;
+  return r.tone === "known" ? full : "Emin değilim: " + full + " olabilir";
+}
+// ---------------------------------------------------------------- kendiliğinden öğrenme
+// "Tanımadığını kendiliğinden öğren" işaretliyken (yalnızca Sürekli bak açıkken; her sayfa açılışında kapalı başlar)
+// sayfa, kadraja giren şeye önce sorar. Cevap "tanımıyorum" ise ve ölçüm oturmuşsa o bakışı öğretir (/api/observe).
+// Bir kadraja girişte en çok AUTO_SHOWS gösterim öğrenir, sonra nesne çıkana kadar bekler; nesne çıkınca sahneyi
+// kapatır (her giriş ayrı bir sahne: bir kavramın doğması için en az iki sahne gerekir). Tanıdığını ve emin
+// olamadığını öğrenmez. Geri alma yoktur; öğrenilen her gösterim görüntünün üstünde ve Olanlar listesinde yazar.
+const AUTO_SHOWS = 3;            // bir girişte öğrenilen gösterim (benzetimle seçildi: kavram 4–7. girişte tanınır oluyor)
+const AUTO_GONE = 6;             // nesne bu kadar kare (yaklaşık bir saniye) görünmezse giriş bitmiş sayılır
+// Ölçüm oturdu mu? Son karelerde bölgenin merkezi SETTLE_MOVE pikselden, alanı SETTLE_AREA katından, sekiz sayının
+// pencerenin iki yarısındaki ortancaları SETTLE_FEAT ölçekli birimden fazla oynamamalı. Kazançlar core.FEATURES'takilerdir.
+const FEAT_GAIN = [20, 20, 4, 4, 2.5, 5, 12, 25], SETTLE_MOVE = 4, SETTLE_AREA = 1.3, SETTLE_FEAT = 1.0;
+let autoApp = { taken: 0, gone: 0, active: false, opened: false };
+const localAuto = [];            // eski sunucu olanlar listesine yazmaz; o zaman sayfa kendi satırını gösterir
+function centroid(mask) {
+  let sx = 0, sy = 0, n = 0;
+  for (let i = 0; i < N; i++) if (mask[i]) { sx += i % W; sy += (i / W) | 0; n++; }
+  return n ? [sx / n, sy / n] : [0, 0];
+}
+function settled() {
+  if (liveRows.length < LIVE_FRAMES) return false;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, a0 = 1e9, a1 = 0;
+  for (const [x, y, a] of livePos) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); a0 = Math.min(a0, a); a1 = Math.max(a1, a); }
+  if (Math.hypot(x1 - x0, y1 - y0) > SETTLE_MOVE || a1 > a0 * SETTLE_AREA) return false;
+  const half = liveRows.length >> 1, first = liveRows.slice(0, half), last = liveRows.slice(half);
+  for (let j = 0; j < FEAT_GAIN.length; j++)
+    if (Math.abs(median(first.map(r => r[j])) - median(last.map(r => r[j]))) * FEAT_GAIN[j] > SETTLE_FEAT) return false;
+  return true;
+}
+function memoryFull(s) {
+  const m = s.memory || {}, pm = m.pool_max || POOL_MAX, cm = m.candidates_max || CAND_MAX;
+  return (s.candidates || []).length >= cm ? "aday yuvaları dolu" : s.pool >= pm ? "bekleme alanı dolu" : "";
+}
+// "" → bu bakışı öğren; "-" → söylenecek bir şey yok; başka metin → neden öğrenilmediği
+function autoWhy(r, frac, calm) {
+  if (!$("autoLearn").checked || r.tone !== "unknown") return "-";
+  if (autoApp.taken >= AUTO_SHOWS) return autoApp.taken + " gösterim öğrenildi; nesneyi çekip yeniden göster";
+  // NRA havuzu bir döner örnek belleğidir; dolması yeni öğretimi engellemez.
+  if (frac > BIG) return "mavi bölge büyük: öğrenmiyorum";
+  if (!calm) return "nesne durunca öğreneceğim";
+  return "";
+}
+function autoGone(liveOn) {
+  if (!autoApp.active) return;
+  if (liveOn && ++autoApp.gone < AUTO_GONE) return;                   // kısa süreli kayıp: giriş sürüyor
+  const opened = autoApp.opened;
+  autoApp = { taken: 0, gone: 0, active: false, opened: false };
+  if (opened) api("/api/close_scene", {}).then(r => { if (!typingName()) render(r); }).catch(() => { });   // her kadraja giriş ayrı bir sahne
+}
+// Kullanıcı bir kavrama ad yazarken liste yeniden çizilmez (yazdığı silinmesin); bir sonraki güncellemede çizilir.
+function typingName() { const a = document.activeElement; return !!(a && a.tagName === "INPUT" && a.closest && a.closest("#concepts, #objects")); }
+function autoNote() {
+  const n = $("autoNote"), on = $("autoLearn").checked;
+  $("recognizeHint").textContent = on ? "Otomatik öğrenme açık: tanınmayan nesneler de belleğe kaydedilir." : "Nesneyi kameraya göster. Bu bölüm yeni örnek kaydetmez.";
+  n.hidden = !on;
+  if (on) n.textContent = "Kendiliğinden öğrenme açık: kadraja giren ve tanınmayan her şeyin üç gösterimi belleğe yazılır. Geri alınamaz. " +
+                          "Nesne dururken ve mavi bölge küçükken öğrenir; tanıdığını yeniden öğrenmez.";
+}
+function syncAuto() { const on = $("live").checked; $("autoLearn").disabled = !on; if (!on) $("autoLearn").checked = false; autoNote(); }
+
+function liveStep(d, seg, frac) {
+  if (busy) return;
+  const liveOn = $("live").checked && !document.hidden, present = frac >= 0.012 && frac <= 0.7;
+  if (!liveOn || !present) {                                         // nesne yok, arka plan kaymış ya da kip kapalı
+    if (liveRows.length || !$("liveLabel").hidden) liveClear();
+    autoGone(liveOn);
+    return;
+  }
+  autoApp.active = true; autoApp.gone = 0;
+  liveRows.push(features(d, seg.mask, seg.count)); livePos.push([...centroid(seg.mask), frac]);
+  if (liveRows.length > LIVE_FRAMES) { liveRows.shift(); livePos.shift(); }
+  if (liveRows.length < LIVE_FRAMES || liveBusy || performance.now() - liveLast < LIVE_EVERY) return;
+  const raw = liveRows[0].map((_, j) => median(liveRows.map(r => r[j]))), gen = liveGen;   // son yaklaşık bir saniyenin ortancası
+  const calm = settled(), mask = seg.mask, image = snapImage(mask), thumb = thumbOf(mask);
+  if (!image) return;
+  liveBusy = true; liveLast = performance.now();
+  api("/api/recognize", { image, area: frac, live: true }).then(async r => {
+    if (gen !== liveGen || !$("live").checked) return;                // nesne bu arada kadrajdan çıktı ya da kutu kapatıldı
+    if (!r.ok) { liveShow(r.message || "Tanıma başarısız oldu.", "warn"); return; }
+    const why = autoWhy(r, frac, calm);
+    if (why !== "") {
+      liveShow(liveText(r) + (why === "-" ? "" : " (" + why + ")"), r.tone === "known" ? "good" : r.tone === "unsure" ? "warn" : "");
+      return;
+    }
+    const o = await api("/api/observe", { image, area: frac, thumb: thumb || undefined, auto: true });
+    if (!o.ok) { liveShow("Öğrenemedim: " + (o.message || "bir sorun oldu"), "warn"); return; }
+    autoApp.taken++; autoApp.opened = true;
+    if (o.auto !== true) { localAuto.push("Kendiliğinden öğrenildi: " + o.encounters + ". gösterim."); if (localAuto.length > 12) localAuto.shift(); }
+    lastRaw = o.vector || null; renderFeatures(lastRaw); if (!typingName()) render(o);
+    if (o.events && o.events.length) showEvents(o.events);
+    liveRows.length = 0; livePos.length = 0;                          // sonraki gösterim için yeni bir pencere dolsun
+    if (gen === liveGen) liveShow(o.tone === "known" ? liveText(o) : "Örnek kaydedildi (" + autoApp.taken + " / " + AUTO_SHOWS + ")", o.tone === "known" ? "good" : "learn");
+  }).catch(() => liveShow("Sunucuya ulaşılamadı; bağlantıyı kontrol edin.", "warn")).finally(() => { liveBusy = false; });
+}
+
+// ---------------------------------------------------------------- sunucu
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  try {
+    const r = await fetch(path, opt), data = await r.json();
+    $("connection").textContent = "Bağlı · Bu bilgisayarda"; $("connection").className = "badge good";
+    return data;
+  } catch (e) {
+    $("connection").textContent = "Bağlantı kesildi"; $("connection").className = "badge bad";
+    throw e;
+  }
+}
+function say(text, kind) { const a = $("answer"); a.textContent = text; a.className = "answer" + (kind ? " " + kind : ""); }
+
+// Adı verilmemiş bir kavramın, adı verilmiş en yakın üst kavramı (“el” gibi); yoksa boş. Adlar yalnızca bu sayfanın
+// etiketidir: bir kavram zamanla alt türlere bölününce cevapta "kavram 4" yazar; bu, onun hangi adın altında olduğunu söyler.
+function namedAncestor(s, id) {
+  const all = s.concepts || [], label = c => c.name ? "“" + c.name + "”" : c.id.replace("CONCEPT_", "kavram ");
+  const byLabel = new Map(all.map(c => [label(c), c])), seen = new Set();
+  const start = all.find(c => c.id === id);
+  if (!start || start.name) return "";
+  for (let queue = [start]; queue.length;) {
+    const next = [];
+    for (const n of queue) {
+      if (seen.has(n.id)) continue;
+      seen.add(n.id);
+      for (const p of n.parents || []) { const pc = byLabel.get(p); if (pc && pc.name) return label(pc); if (pc) next.push(pc); }
+    }
+    queue = next;
+  }
+  return "";
+}
+function nraNote(r) { return r.nra && r.nra.text ? "  [NRA: " + r.nra.text + "]" : ""; }
+function answerText(r) {
+  let t = r.message;
+  if (r.recognition_source === "visual") return t + nraNote(r);
+  const kin = r.tone === "unknown" ? "" : namedAncestor(r, r.tone === "known" ? (r.reported || r.best) : r.best);
+  if (kin) t += r.tone === "known" ? " Bu, " + kin + " kavramının bir alt türü." : " En yakın aday, " + kin + " kavramının bir alt türü.";
+  if (r.evidence !== null && r.tone !== "unknown") t += "  (kanıt " + r.evidence + ", " + r.visited + " düğüme bakıldı)";
+  return t;
+}
+function showEvents(list) { const ul = $("events"); ul.replaceChildren(); (list || []).forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); }
+
+function renderFeatures(raw) {
+  const t = $("featTable"); t.replaceChildren();
+  if (!raw) return;
+  raw.forEach((v, i) => {
+    const tr = document.createElement("tr"), a = document.createElement("td"), b = document.createElement("td");
+    a.textContent = featMeta[i] ? featMeta[i].label : "özellik " + (i + 1); b.textContent = v.toFixed(3); b.className = "num";
+    tr.append(a, b); t.appendChild(tr);
+  });
+}
+
+// Bir dizi küçük resim. Resimler sunucudan gösterim numarasıyla istenir; yoksa (silinmişse) o kutu kaldırılır.
+function thumbRow(list) {
+  const row = document.createElement("div"); row.className = "thumbs";
+  list.forEach(t => {
+    const fig = document.createElement("figure"), img = document.createElement("img");
+    img.src = "/api/thumb?obs=" + t.obs; img.alt = ""; img.width = 56; img.height = 56;
+    img.title = t.obs + ". gösterim" + (t.auto ? " (kendiliğinden öğrenildi)" : "") + (t.label ? " · " + t.label : "");
+    img.addEventListener("error", () => fig.remove());
+    if (t.auto) fig.className = "auto";
+    fig.appendChild(img);
+    if (t.caption) { const cap = document.createElement("figcaption"); cap.textContent = t.caption; fig.appendChild(cap); }
+    row.appendChild(fig);
+  });
+  return row;
+}
+
+function render(s) {
+  if (!s || !s.concepts) return;
+  featMeta = s.features || featMeta;
+  renderObjects(s.objects || []);
+  const st = $("stats"); st.replaceChildren();
+  [["Kaydedilen örnek", s.encounters], ["Saklama", "Bu bilgisayar"]]
+    .forEach(([k, v]) => { const sp = document.createElement("span"), b = document.createElement("b"); b.textContent = v; sp.append(k + ": ", b); st.appendChild(sp); });
+  const box = $("concepts"); box.replaceChildren();
+  if (!s.concepts.length) { box.textContent = "Henüz kavram yok."; box.className = "muted"; } else box.className = "";
+  s.concepts.forEach(c => {
+    const div = document.createElement("div"); div.className = "concept";
+    const top = document.createElement("div"); top.className = "top";
+    const inp = document.createElement("input"); inp.value = c.name; inp.placeholder = "ad ver"; inp.maxLength = 40;
+    inp.addEventListener("change", async () => render(await api("/api/name", { concept: c.id, name: inp.value })));
+    const meta = document.createElement("span"); meta.className = "meta";
+    meta.textContent = c.id.replace("CONCEPT_", "kavram ") + " · " + c.encounters + " gösterim · " + c.scenes + " sahne" + (c.parents.length ? " · üstü: " + c.parents.join(", ") : "");
+    const btn = document.createElement("button"); btn.className = "small"; btn.textContent = "Ne hatırlıyorsun?";
+    const rec = document.createElement("div"); rec.className = "recall";
+    btn.addEventListener("click", async () => {
+      const r = await api("/api/recall?concept=" + encodeURIComponent(c.id));
+      if (!r.ok) { rec.textContent = r.message; return; }
+      const parts = r.associations.map(h => h.label + " (" + h.together + " sahnede birlikte)");
+      rec.textContent = (parts.length ? "Birlikte gördüklerim: " + parts.join(", ") + ". " : "Başka bir kavramla birlikte görmedim. ") +
+        "Toplam " + r.total_encounters + " gösterim; " + r.stored_episodes + " olayı saklıyorum.";
+    });
+    top.append(inp, meta, btn); div.append(top, rec);
+    if (c.thumbs && c.thumbs.length) div.appendChild(thumbRow(c.thumbs.map(o => ({ obs: o }))));
+    box.appendChild(div);
+  });
+  // Bir aday, bağlı olduğu yere gelen gösterimlerle sınanır: girişteki aday her gösterimle, bir kavramın altındaki aday
+  // yalnızca o kavramın gösterimleriyle. Sınama penceresi dolana kadar doğmazsa düşer; o zamana kadar bir yuva tutar.
+  const cb = $("cands"), win = (s.memory && s.memory.trial_window) || (s.params && s.params.demo.trial_window) || 0; cb.replaceChildren();
+  if (!s.candidates.length) { cb.textContent = "Aday yok."; } else s.candidates.forEach(k => {
+    const d = document.createElement("div"), atEntry = k.host === "giriş", left = Math.max(0, win - k.trials);
+    let t = (atEntry ? "Girişte " : k.host + " altında ") + k.members + " benzer gözlemden bir aday sınanıyor: " + Math.min(k.trials, k.need) + " / " + k.need +
+      " gösterim, kazanç " + k.gain.toFixed(2);
+    if (win && k.trials >= k.need) t += atEntry ? "; kazancı artıya geçmezse en geç " + left + " gösterim sonra düşer" :
+      "; kazancı artıya geçmezse " + k.host + " " + left + " kez daha gösterilince düşer";
+    d.textContent = t + ".";
+    cb.appendChild(d);
+  });
+  renderMemory(s);
+  const rc = $("recent"); rc.replaceChildren();
+  if (s.recent && s.recent.length) { rc.className = ""; rc.appendChild(thumbRow(s.recent.map(t => ({ obs: t.obs, auto: t.auto, label: t.label, caption: t.label || "kavramsız" })))); }
+  else { rc.className = "muted"; rc.textContent = s.recent ? "Henüz resim yok." : "Resimler, sunucu bir kez kapatılıp açılınca saklanmaya ve görünmeye başlar."; }
+  const log = $("log"); log.replaceChildren();
+  [...localAuto].reverse().concat([...s.log].reverse()).forEach(t => { const li = document.createElement("li"); li.textContent = t; log.appendChild(li); });
+  if (s.params) $("paramNote").textContent = "Bu sayfa hızlı öğrenme ayarlarıyla çalışır: önsel ağırlığı " + s.params.demo.kappa + ", aday için " +
+    s.params.demo.n_candidate + ", sınama için " + s.params.demo.n_min + " gösterim. Şartnamedeki dondurulmuş deney değerleri " +
+    s.params.spec.kappa + ", " + s.params.spec.n_candidate + " ve " + s.params.spec.n_min + ".";
+}
+
+function renderObjects(objects) {
+  learnedObjects = objects;
+  $("objectCount").textContent = objects.length + " nesne";
+  const box = $("objects"), names = $("objectNames"); box.replaceChildren(); names.replaceChildren();
+  box.className = "";
+  if (!objects.length) {
+    const empty = document.createElement("div"); empty.className = "empty-state";
+    const title = document.createElement("strong"); title.textContent = "İlk nesnen burada görünecek";
+    empty.append(title, "Kamerayı hazırla, bir ad yaz ve Göster ve öğret düğmesine bas."); box.appendChild(empty);
+  }
+  objects.forEach(o => {
+    if (o.name) { const opt = document.createElement("option"); opt.value = o.name; names.appendChild(opt); }
+    const div = document.createElement("div"); div.className = "concept object-card";
+    const top = document.createElement("div"); top.className = "object-title";
+    const title = document.createElement("strong"); title.textContent = o.label;
+    const badge = document.createElement("span"); badge.className = "badge" + (o.ready ? " good" : "");
+    badge.textContent = o.ready ? "Örnekler hazır" : "Öğreniyor"; top.append(title, badge); div.appendChild(top);
+    const inp = document.createElement("input"); inp.value = o.name; inp.placeholder = o.label; inp.maxLength = 40;
+    inp.setAttribute("aria-label", o.label + " için yeni ad");
+    inp.addEventListener("change", async () => {
+      try {
+        const r = await api("/api/object_name", { object: o.id, name: inp.value });
+        if (!r.ok) { say(r.message, "warn"); inp.value = o.name; }
+        else { if ($("teachName").value === o.name) $("teachName").value = inp.value; render(r); say("Nesnenin adı güncellendi.", "good"); }
+      }
+      catch (e) { say("Ad kaydedilemedi; sunucu bağlantısını kontrol edin.", "warn"); }
+    });
+    const meta = document.createElement("span"); meta.className = "meta";
+    meta.textContent = o.samples + " kayıtlı örnek" + (o.ready ? " · Farklı açılarla geliştirebilirsin." : " · " + (3 - o.samples) + " örnek daha ekle.");
+    div.appendChild(meta);
+    if (o.thumbs.length) div.appendChild(thumbRow(o.thumbs.map(obs => ({ obs }))));
+    const actions = document.createElement("div"); actions.className = "object-actions";
+    const teach = document.createElement("button"); teach.className = "small"; teach.textContent = "Bu nesneye örnek ekle";
+    teach.addEventListener("click", () => { $("teachName").value = o.name || o.label; updateTeachFeedback(); $("teachName").focus(); $("teachName").scrollIntoView({ block: "center", behavior: "smooth" }); });
+    const rename = document.createElement("details"), summary = document.createElement("summary"); summary.textContent = "Adını değiştir";
+    rename.append(summary, inp); actions.append(teach, rename); div.appendChild(actions);
+    box.appendChild(div);
+  });
+  updateTeachFeedback();
+}
+
+function updateTeachFeedback() {
+  const name = $("teachName").value.trim().toLocaleLowerCase("tr"), obj = name
+    ? learnedObjects.find(o => o.name.toLocaleLowerCase("tr") === name)
+    : learnedObjects.find(o => o.id === lastTaughtId);
+  const count = obj ? obj.samples : 0;
+  $("teachProgress").value = Math.min(3, count);
+  $("teachHint").textContent = obj
+    ? obj.label + ": " + count + " örnek. " + (count < 3 ? (3 - count) + " farklı görünüm daha ekle." : "Tanımayı deneyebilir veya yeni bir açı ekleyebilirsin.")
+    : name ? "Yeni nesne: en az 3 örnek kaydet. Her seferinde açısını biraz değiştir." : "En az 3 örnekle başla. Adı boş bırakırsan benzer görüntüler otomatik gruplanır.";
+}
+$("teachName").addEventListener("input", updateTeachFeedback);
+$("btnNew").addEventListener("click", () => { $("teachName").value = ""; lastTaughtId = null; updateTeachFeedback(); $("teachName").focus(); });
+
+// ---------------------------------------------------------------- bellek
+// Öğrenilenlerin nerede durduğu ve ne kadar yer tuttuğu. Sayılar sunucunun durum yanıtından gelir. Dosyanın yeri, boyutu
+// ve son kayıt zamanı yanıtın "memory" alanındadır; bu alanı vermeyen eski bir sunucu çalışıyorsa sayfa yalnızca sayıları
+// gösterir. 64 ve 8, NRA'nın bekleme alanı ve aynı anda sınanan aday kotalarıdır (nra/config.py: reservoir_quota,
+// candidate_quota); sunucu bildirmezse bu değerler kullanılır.
+const POOL_MAX = 64, CAND_MAX = 8;
+function sizeText(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1).replace(".", ",") + " MB"; }
+function gauge(box, label, value, max) {
+  const g = document.createElement("div"), a = document.createElement("span"), b = document.createElement("b"), bar = document.createElement("div"), fill = document.createElement("i");
+  g.className = "gauge" + (value >= max ? " full" : ""); a.textContent = label; b.textContent = value + " / " + max;
+  fill.style.width = Math.min(100, 100 * value / max) + "%"; bar.className = "bar"; bar.appendChild(fill);
+  g.append(a, b, bar); box.appendChild(g);
+}
+function renderMemory(s) {
+  const box = $("memory"), m = s.memory || null; box.replaceChildren(); box.className = "memory";
+  const add = (text, cls) => { const d = document.createElement("div"); d.textContent = text; if (cls) d.className = cls; box.appendChild(d); };
+  const named = s.concepts.filter(c => c.name).length, candMax = m ? m.candidates_max : CAND_MAX, poolMax = m ? m.pool_max : POOL_MAX;
+  add("Öğrenilenler: " + s.encounters + " gösterim, " + s.concepts.length + " kavram" + (s.concepts.length ? " (" + named + " tanesi adlı)" : "") +
+      ". Bu ikisi için sabit bir üst sınır yok.");
+  gauge(box, "Tanınmayıp bekleyen gözlem", s.pool, poolMax);
+  gauge(box, "Aynı anda sınanan aday", s.candidates.length, candMax);
+  if (s.candidates.length >= candMax) add("Aday yuvaları dolu: yer açılana kadar yeni şeyler kavram olamaz. Bir aday, bağlı olduğu kavram gösterildikçe sınanır; " +
+                                          "“Sınanan adaylar” listesindeki kavramları yeniden göster.", "note");
+  if (m) {
+    const when = m.saved ? ", son kayıt " + new Date(m.saved * 1000).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" }) : "";
+    add(m.bytes ? "Diskte: " + sizeText(m.bytes) + when : "Diskte: henüz kayıt yok; ilk gösterimde oluşur.", "where");
+    add(m.file, "path");
+    if (m.samples_bytes) add("Ölçüm kaydı (her bakışın 2048 ham sayısı; görüntü değil): " + sizeText(m.samples_bytes), "path");
+    if (m.thumbs) add("Resimler: " + m.thumbs.count + " adet" + (m.thumbs.bytes ? ", " + sizeText(m.thumbs.bytes) : "") + " (en çok " + m.thumbs.max + "; dolunca en eski, gösterilmeyenler silinir)", "path");
+  } else add("Diskteki yeri: bu bilgisayarda, demo_webcam klasöründeki durum.pkl dosyası (ilk gösterimde oluşur). Boyutunu burada görmek için sunucuyu bir kez kapatıp aç.", "where");
+  add("Her gösterimden sonra diske yazılır; sunucu kapanıp açılınca geri okunur. NRA'nın belleğine her gösterimden 64 sayı yazılır; nesnenin küçük resmi ayrı bir klasörde, modelin 2048 ham sayısı da ölçüm için ayrı bir dosyada durur.", "muted");
+}
+
+// ---------------------------------------------------------------- kamera
+const CAM_KEY = "nra-demo-kamera";
+// Yüz tanıma için konan kızılötesi kameralar renk vermez; geçişte atlanır.
+const IR_CAM = /(^|[^a-zçğıöşü])ir([^a-zçğıöşü]|$)|infrared|k[ıi]z[ıi]l[öo]tesi/i;
+let camId = "";                                       // açık kameranın kimliği
+const camInfo = () => {
+  const t = stream ? stream.getVideoTracks()[0] : null, s = t && t.getSettings ? t.getSettings() : {};
+  return { id: s.deviceId || camId, facing: s.facingMode || "", label: t ? t.label : "" };
+};
+function remembered() { try { return localStorage.getItem(CAM_KEY) || ""; } catch (e) { return ""; } }
+function remember(id) { try { if (id) localStorage.setItem(CAM_KEY, id); } catch (e) { /* depolama kapalıysa seçim yalnızca hatırlanmaz */ } }
+function stopCam() { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; }
+async function startCam(want) {
+  const next = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, ...want }, audio: false });
+  stopCam(); stream = next; video.srcObject = next;
+  next.getVideoTracks()[0].addEventListener("ended", () => { if (stream === next) camLost(); });   // kamera çıkarıldı ya da izin geri alındı
+  await video.play();
+  camId = (want.deviceId && want.deviceId.exact) || ""; camId = camInfo().id;
+}
+function camLost() {
+  if (!camOn) return;
+  stopCam(); camOn = false; bg = null; octx.clearRect(0, 0, W, H); eyeIdle("Kamera kapalı");
+  say("Kameranın bağlantısı kesildi. “Kamerayı aç”a yeniden bas.", "bad"); refreshCams();
+}
+async function tryCam(want) { try { await startCam(want); return true; } catch (e) { stopCam(); return false; } }
+async function usableCams() {
+  const all = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput" && d.deviceId);
+  const color = all.filter(d => !IR_CAM.test(d.label));
+  return color.length ? color : all;
+}
+function showCamName() {
+  const el = $("camName");
+  if (!camOn) { el.hidden = true; return; }
+  const c = camInfo(), side = c.facing === "user" ? "Ön kamera" : c.facing === "environment" ? "Arka kamera" : "";
+  let name = c.label.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)\s*$/i, "");      // Windows adın sonuna üretici kodunu ekler
+  if (side && /facing|front|back|rear/i.test(name)) name = "";                 // telefon adı zaten yönü söyler
+  el.textContent = [side, name].filter(Boolean).join(" · ") || "Kamera";
+  el.hidden = false;
+}
+async function refreshCams() {
+  try { camCount = camOn ? (await usableCams()).length : 0; } catch (e) { camCount = 0; }
+  showCamName(); setReady();
+}
+
+// Ön ↔ arka kamera; yön bilgisi vermeyen cihazda (masaüstü) takılı kameralar arasında sırayla geçer.
+async function switchCam() {
+  if (!camOn || busy) return;
+  busy = true; setReady(); say("Kamera değiştiriliyor…");
+  const prev = camInfo();
+  let ok = false;
+  try {
+    stopCam();                                        // telefon, açık kamera kapanmadan ötekini açmaz
+    if (prev.facing === "user" || prev.facing === "environment") {
+      ok = await tryCam({ facingMode: { exact: prev.facing === "user" ? "environment" : "user" } }) && camInfo().facing !== prev.facing;
+    }
+    if (!ok) {
+      stopCam();
+      const ids = (await usableCams()).map(d => d.deviceId);
+      const next = ids.length ? ids[(ids.indexOf(prev.id) + 1) % ids.length] : "";
+      ok = !!next && next !== prev.id && await tryCam({ deviceId: { exact: next } });
+    }
+    if (ok) {
+      bg = null; octx.clearRect(0, 0, W, H); eyeIdle("Arka plan kaydedilmedi"); remember(camId);
+      say("Kamera değişti. Kadrajda nesne yokken boş arka planı yeniden kaydet. Renk ve büyüklük kameradan kameraya farklı ölçülür; bir nesneyi hangi kamerayla öğrettiysen onunla sor.");
+    } else if (await tryCam(prev.id ? { deviceId: { exact: prev.id } } : {})) {
+      say("Öteki kamera açılamadı; önceki kamerayla devam ediliyor.", "warn");
+    } else {
+      camOn = false; bg = null; octx.clearRect(0, 0, W, H); eyeIdle("Kamera kapalı");
+      say("Kamera açılamadı. “Kamerayı aç”a yeniden bas.", "bad");
+    }
+  } finally { busy = false; await refreshCams(); }
+}
+
+// ---------------------------------------------------------------- düğmeler
+function setReady() {
+  const ok = camOn && !!bg && !busy;
+  $("btnShow").disabled = !ok; $("btnAsk").disabled = !ok; $("btnScene").disabled = busy; $("btnBg").disabled = !camOn || busy;
+  $("btnSwitch").disabled = !camOn || busy || camCount < 2;
+  $("btnSwitch").title = camOn && camCount < 2 ? "Bu cihazda başka kamera görünmüyor" : "Ön ve arka kamera ya da takılı öteki kamera arasında geçer";
+  $("btnCam").disabled = camOn || busy;
+  $("btnCam").textContent = camOn ? "Kamera açık" : "Kamerayı aç";
+  $("btnBg").classList.toggle("primary", camOn && !bg);
+  $("cameraEmpty").hidden = camOn;
+  $("cameraStatus").textContent = camOn ? (bg ? "Hazır" : "Arka plan bekleniyor") : "Kapalı";
+  $("cameraStatus").className = "badge" + (camOn && bg ? " good" : "");
+  $("setupHint").textContent = !camOn ? "Önce kamerayı açarak başlayalım." : !bg
+    ? "Nesneyi kadrajdan çıkar ve Boş arka planı kaydet düğmesine bas."
+    : "Hazır. Nesneyi kameraya göster; mavi alan yalnızca nesneyi kaplamalı.";
+  const step = !camOn ? 0 : !bg ? 1 : 2;
+  ["stepCamera", "stepBackground", "stepTeach"].forEach((id, i) => {
+    $(id).className = i === step ? "active" : i < step ? "done" : "";
+    if (i === step) $(id).setAttribute("aria-current", "step"); else $(id).removeAttribute("aria-current");
+  });
+}
+
+$("btnCam").addEventListener("click", async () => {
+  if (camOn || busy) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say("Bu tarayıcı kameraya erişemiyor. Sayfayı http://localhost adresinden aç.", "bad"); return; }
+  busy = true; setReady();
+  try {
+    const id = remembered();                          // en son seçilen kamera varsa onunla aç
+    await startCam(id ? { deviceId: { ideal: id } } : {});
+    camOn = true; eyeIdle("Arka plan kaydedilmedi");
+    say("Kamera açık. Kadrajda nesne yokken boş arka planı kaydet."); previewLoop();
+  } catch (e) {
+    stopCam();
+    say(e && e.name === "NotAllowedError" ? "Kamera izni verilmedi. Tarayıcının adres çubuğundan izin verip yeniden dene." :
+        e && e.name === "NotFoundError" ? "Kamera bulunamadı." : "Kamera açılamadı: " + (e && e.name ? e.name : "bilinmeyen hata"), "bad");
+  } finally { busy = false; await refreshCams(); }
+});
+$("btnSwitch").addEventListener("click", switchCam);
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+  navigator.mediaDevices.addEventListener("devicechange", () => { if (camOn && !busy) refreshCams(); });   // kamera takılıp çıkarılınca
+}
+
+$("btnBg").addEventListener("click", async () => {
+  busy = true; setReady(); say("Arka plan kaydediliyor; kadrajı boş tut…");
+  const acc = new Float32Array(N * 3), K = 15;
+  for (let k = 0; k < K; k++) { const d = grab(); for (let i = 0, p = 0, q = 0; i < N; i++, p += 4, q += 3) { acc[q] += d[p]; acc[q + 1] += d[p + 1]; acc[q + 2] += d[p + 2]; } await sleep(70); }
+  for (let i = 0; i < acc.length; i++) acc[i] /= K;
+  bg = acc; busy = false; setReady(); say("Arka plan kaydedildi. Bir nesne koy ve “Göster ve öğret”e bas.");
+});
+
+async function act(learn) {
+  if (busy || liveBusy || !camOn || !bg) return;
+  busy = true; setReady(); $(learn ? "btnShow" : "btnAsk").textContent = learn ? "Örnek kaydediliyor…" : "Tanımaya çalışıyorum…"; say("Bakıyorum…"); showNote("");
+  try {
+    const shot = await measure();
+    if (!shot) { say("Nesneyi göremedim. Nesne kadrajda mı, arka plan kaydı güncel mi?", "warn"); showEvents([]); return; }
+    const area = shot.frac;
+    if (area > BIG) showNote("Dikkat: bu bakışta mavi bölge karenin %" + Math.round(area * 100) + " kadarını kaplıyordu. Yalnızca nesneyi kaplamalı; " +
+                             "nesne bu kadar büyük değilse nesneyi çekip boş arka planı yeniden kaydet.");
+    let r = await api(learn ? "/api/observe" : "/api/recognize", learn ? { image: shot.image, area, name: $("teachName").value.trim(), thumb: lastThumb || undefined } : { image: shot.image, area });
+    if (!r.ok) { say(r.message || "Bir sorun oldu.", "bad"); render(r); return; }
+    if (learn) lastTaughtId = r.learned_object || null;
+    lastRaw = r.vector || null; renderFeatures(lastRaw);
+    const kind = r.tone === "known" ? "good" : "warn";
+    say(answerText(r), kind);
+    showEvents(r.events); render(r);
+    if (learn && $("autoScene").checked && r.in_scene >= Number($("sceneLimit").value)) render(await api("/api/close_scene", {}));
+  } catch (e) { say("Sunucuya ulaşılamadı. demo_webcam/goz_server.py çalışıyor mu?", "bad"); }
+  finally { busy = false; $("btnShow").textContent = "Göster ve öğret"; $("btnAsk").textContent = "Bu ne?"; setReady(); }
+}
+$("btnShow").addEventListener("click", () => act(true));
+$("btnAsk").addEventListener("click", () => act(false));
+$("btnScene").addEventListener("click", async () => { const r = await api("/api/close_scene", {}); say(r.message); render(r); });
+$("btnReset").addEventListener("click", async () => {
+  if (!confirm("Öğrenilen her şey silinecek. Emin misin?")) return;
+  const r = await api("/api/reset", {}); say(r.message); showEvents([]); render(r);
+});
+$("thresh").addEventListener("input", e => { $("threshVal").textContent = e.target.value; });
+const SCENE_LIMIT_KEY = "nra-goz-scene-limit";
+try {
+  const saved = Number(localStorage.getItem(SCENE_LIMIT_KEY));
+  if (Number.isInteger(saved) && saved >= 1 && saved <= 30) $("sceneLimit").value = saved;
+} catch (e) { /* Depolama kapalıysa varsayılan değer kullanılır. */ }
+function syncSceneLimit() {
+  $("sceneLimitLabel").textContent = $("sceneLimit").value;
+  $("sceneLimitValue").textContent = $("sceneLimit").value;
+  $("sceneLimit").disabled = !$("autoScene").checked;
+}
+$("sceneLimit").addEventListener("input", () => {
+  syncSceneLimit();
+  try { localStorage.setItem(SCENE_LIMIT_KEY, $("sceneLimit").value); } catch (e) { /* Oturum içinde geçerlidir. */ }
+});
+$("autoScene").addEventListener("change", syncSceneLimit);
+syncSceneLimit();
+try { $("live").checked = localStorage.getItem(LIVE_KEY) === "1"; } catch (e) { /* depolama kapalıysa kutu her açılışta boş başlar */ }
+$("live").addEventListener("change", e => {
+  try { localStorage.setItem(LIVE_KEY, e.target.checked ? "1" : "0"); } catch (err) { /* seçim yalnızca hatırlanmaz */ }
+  if (!e.target.checked) liveClear();
+  syncAuto();
+});
+$("autoLearn").addEventListener("change", autoNote);
+syncAuto();
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !["INPUT", "BUTTON", "TEXTAREA", "SUMMARY"].includes(document.activeElement.tagName)) { e.preventDefault(); act(true); }
+});
+
+$("featTable").before(cropCv);
+setReady();
+api("/api/status").then(render).catch(() => { $("stats").textContent = "Sunucuya ulaşılamadı."; $("memory").textContent = "Sunucuya ulaşılamadı."; });
+
+// ---------------------------------------------------------------- deney modu (22 Kasım 2026)
+// Kılavuzlu deney: nesneler adla değil GRUP ve SIRA numarasıyla istenir. İki tur öğretim (nesne başına 3 + 3 gösterim),
+// sonra sınav (öğretilen her nesne 3 kez, yabancılar 2 kez; rastgele sırada). Sınavda hiçbir şey öğretilmez ve cevap
+// gösterilmez. Sonuç tablosu örnek belleği ve NRA için ayrı çıkar ve sunucuya yazılır (deney_kayitlari/).
+const DNY_GROUPS = [
+  { key: "K", title: "KOLAY grup", items: ["1", "2", "3", "4"], taught: true, kind: "kolay",
+    pick: "Birbirine HİÇ BENZEMEYEN 4 nesne seçin (örn. oyuncak araba, kupa, kitap, kumanda) ve soldan sağa 1-2-3-4 diye dizin." },
+  { key: "A", title: "ÇİFT A", items: ["1", "2"], taught: true, kind: "cift",
+    pick: "Birbirine BENZEYEN 2 nesne seçin (örn. iki farklı oyuncak araba). Biri 1, öteki 2." },
+  { key: "B", title: "ÇİFT B", items: ["1", "2"], taught: true, kind: "cift",
+    pick: "Birbirine benzeyen 2 nesne daha seçin (örn. iki farklı kupa ya da bardak). Biri 1, öteki 2." },
+  { key: "C", title: "ÇİFT C", items: ["1", "2"], taught: true, kind: "cift",
+    pick: "Birbirine benzeyen 2 nesne daha seçin (örn. cam şişe ve plastik şişe). Biri 1, öteki 2." },
+  { key: "D", title: "ÇİFT D", items: ["1", "2"], taught: true, kind: "cift",
+    pick: "Son benzer ikili (örn. iki kaşık, iki kutu, iki oyuncak). Yoksa nesne istenince 'atla' deyin." },
+  { key: "Y", title: "BENZER YABANCI grubu", items: ["1", "2", "3"], taught: false, kind: "benzer",
+    pick: "Öğrettiklerinize BENZEYEN ama HİÇ ÖĞRETMEDİĞİNİZ 3 nesne seçin (örn. başka bir araba, başka bir kupa, başka bir şişe). 1-2-3 diye dizin." },
+  { key: "F", title: "FARKLI YABANCI grubu", items: ["1", "2", "3"], taught: false, kind: "farkli",
+    pick: "Öğrettiklerinizin HİÇBİRİNE benzemeyen, öğretmediğiniz 3 nesne seçin (örn. terlik, meyve, anahtarlık). 1-2-3 diye dizin." },
+];
+const DNY_KEY = "nra-deney-durum-v2", DNY_SHOTS = 3, DNY_ASK_TAUGHT = 3, DNY_ASK_NOVEL = 2;
+let dny = null, dnyBusy = false;
+function dnyRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function dnyShuffle(list, rnd) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function dnyObjects() {
+  const out = [];
+  DNY_GROUPS.forEach(g => g.items.forEach(n => out.push({ id: g.key + n, group: g.key, kind: g.kind, taught: g.taught,
+    where: g.title + ", " + n + ". nesne", name: (g.kind === "kolay" ? "kolay " + n : g.kind === "cift" ? "çift " + g.key + n : "") })));
+  return out;
+}
+function dnyNoRepeat(list, rnd) {                    // aynı nesne art arda gelmesin
+  for (let tries = 0; tries < 200; tries++) { const a = dnyShuffle(list, rnd); if (a.every((x, i) => i === 0 || x !== a[i - 1])) return a; }
+  return dnyShuffle(list, rnd);
+}
+function dnyPlan(seed) {
+  const rnd = dnyRng(seed), objs = dnyObjects(), taught = objs.filter(o => o.taught).map(o => o.id), novel = objs.filter(o => !o.taught).map(o => o.id);
+  const steps = [{ t: "bg" }];
+  for (let round = 1; round <= 2; round++) {
+    if (round === 2) steps.push({ t: "info", text: "İKİNCİ TUR: aynı nesneler, aynı sırayla bir kez daha. Bu kez farklı yüzlerini gösterin. Hazır'a basın." });
+    DNY_GROUPS.filter(g => g.taught).forEach(g => {
+      if (round === 1) steps.push({ t: "info", g: g.key, text: g.title + " için nesne seçin, sonra Hazır'a basın.", note: g.pick });
+      g.items.forEach(n => { for (let s = 1; s <= DNY_SHOTS; s++) steps.push({ t: "teach", id: g.key + n, round, shot: s }); });
+    });
+  }
+  DNY_GROUPS.filter(g => !g.taught).forEach(g => steps.push({ t: "info", g: g.key, text: g.title + " için nesne seçin (kameraya göstermeden), sonra Hazır'a basın.", note: g.pick }));
+  steps.push({ t: "pause" });
+  const asks = [];
+  taught.forEach(id => { for (let k = 0; k < DNY_ASK_TAUGHT; k++) asks.push(id); });
+  novel.forEach(id => { for (let k = 0; k < DNY_ASK_NOVEL; k++) asks.push(id); });
+  dnyNoRepeat(asks, rnd).forEach(id => steps.push({ t: "ask", id }));
+  return steps;
+}
+function dnySave() { try { localStorage.setItem(DNY_KEY, JSON.stringify(dny)); } catch (e) { /* yalnızca yeniden yüklemede kaldığı yer hatırlanmaz */ } }
+function dnyObj(id) { return dnyObjects().find(o => o.id === id); }
+function dnyShow() {
+  const bar = $("dnyBar"); bar.hidden = !dny; $("dnyStart").hidden = !!dny; document.body.style.paddingTop = dny ? "120px" : "";
+  if (!dny) return;
+  const st = dny.steps[dny.i], total = dny.steps.length, o = st && st.id ? dnyObj(st.id) : null;
+  const nTeach = dny.steps.filter(s => s.t === "teach").length, nAsk = dny.steps.filter(s => s.t === "ask").length;
+  const doneTeach = dny.steps.slice(0, dny.i).filter(s => s.t === "teach").length, doneAsk = dny.steps.slice(0, dny.i).filter(s => s.t === "ask").length;
+  $("dnySkip").hidden = !(st && (st.t === "teach" || st.t === "ask" || (st.t === "info" && st.g)));
+  $("dnySkip").textContent = (st && st.t === "info") ? "Bu grup yok, atla" : "Bu nesne yok, atla";
+  if (!st) { $("dnyPhase").textContent = "BİTTİ"; $("dnyText").textContent = "Deney tamamlandı."; return; }
+  if (st.t === "bg") { $("dnyPhase").textContent = "HAZIRLIK · adım " + (dny.i + 1) + "/" + total; $("dnyText").textContent = "Masayı BOŞALTIN, elinizi çekin, sonra Hazır'a basın."; }
+  else if (st.t === "info") { $("dnyPhase").textContent = "HAZIRLIK · adım " + (dny.i + 1) + "/" + total; $("dnyText").textContent = st.text; dnyNote(st.note || ""); }
+  else if (st.t === "teach") {
+    $("dnyPhase").textContent = "ÖĞRETİM · tur " + st.round + "/2 · " + (doneTeach + 1) + "/" + nTeach;
+    $("dnyText").textContent = st.shot === 1 ? o.where + ": masaya KOYUN, elinizi çekin → Hazır (1/" + DNY_SHOTS + ")"
+      : "Aynı nesneyi biraz ÇEVİRİN, elinizi çekin → Hazır (" + st.shot + "/" + DNY_SHOTS + ")";
+  } else if (st.t === "pause") { $("dnyPhase").textContent = "ARA"; $("dnyText").textContent = "Öğretim bitti. Masayı boşaltın. Sınava başlamak için Hazır'a basın."; }
+  else { $("dnyPhase").textContent = "SINAV · " + (doneAsk + 1) + "/" + nAsk + " · cevap gösterilmez"; $("dnyText").textContent = o.where + ": masaya KOYUN, elinizi çekin → Hazır"; }
+}
+function dnyNote(t) { $("dnyNote").textContent = t || ""; }
+async function dnyBegin() {
+  if (!camOn) { say("Önce kamerayı aç.", "warn"); return; }
+  const seed = (Date.now() % 2147483647) | 0;
+  dny = { seed, started: new Date().toISOString(), steps: dnyPlan(seed), i: 0, rows: [], skipped: [], liveWas: $("live").checked };
+  if ($("live").checked) { $("live").checked = false; $("live").dispatchEvent(new Event("change")); }   // sürekli tanıma deneyde kapalı
+  dnySave(); dnyShow();
+  dnyNote("Nesneleri önceden hazırlamanız gerekmiyor; her grubun başında hangi nesneleri seçeceğinizi yazacağım.");
+}
+async function dnyReady() {
+  if (!dny || dnyBusy) return;
+  const st = dny.steps[dny.i]; if (!st) return;
+  dnyBusy = true; $("dnyReady").disabled = true;
+  try {
+    if (st.t === "bg") { $("btnBg").click(); await sleep(1200); dnyNote("Arka plan kaydedildi."); dny.i++; }
+    else if (st.t === "info") { dnyNote(""); dny.i++; }
+    else if (st.t === "pause") { await api("/api/close_scene", {}); dnyNote("Sınav başladı: nesneler KARIŞIK sırayla istenecek, yabancılar da dahil."); dny.i++; }
+    else {
+      const o = dnyObj(st.id), shot = await measure();
+      if (!shot) { dnyNote("Nesneyi göremedim. Masaya koyup elinizi çekin, yeniden Hazır'a basın. (Gerekirse masayı boşaltıp arka planı yeniden kaydedin.)"); return; }
+      const big = shot.frac > BIG ? " Uyarı: mavi bölge karenin %" + Math.round(shot.frac * 100) + " kadarı; el ya da gölge giriyor olabilir." : "";
+      if (st.t === "teach") {
+        const r = await api("/api/observe", { image: shot.image, area: shot.frac, name: o.name, thumb: lastThumb || undefined });
+        if (!r.ok) { dnyNote("Öğretilemedi: " + (r.message || "bir sorun oldu") + " Yeniden deneyin."); return; }
+        render(r);
+        dny.rows.push({ t: "teach", id: o.id, round: st.round, shot: st.shot, area: +shot.frac.toFixed(3), tone: r.tone, label: r.object_label || "", nra: r.nra ? r.nra.tone : "", nraName: r.nra ? r.nra.name : "", nraProv: !!(r.nra && r.nra.provisional) });
+        if (st.shot === DNY_SHOTS) { await api("/api/close_scene", {}); dnyNote("Kaydedildi. Bu nesneyi KALDIRIN." + big); } else dnyNote("Kaydedildi." + big);
+      } else {
+        const r = await api("/api/recognize", { image: shot.image, area: shot.frac });
+        if (!r.ok) { dnyNote("Soru sorulamadı: " + (r.message || "bir sorun oldu") + " Yeniden deneyin."); return; }
+        const visual = r.recognition_source === "visual";
+        dny.rows.push({ t: "ask", id: o.id, kind: o.kind, expect: o.name, area: +shot.frac.toFixed(3),
+          vTone: visual ? r.tone : "unknown", vLabel: visual ? (r.object_label || "") : "", sim: r.similarity || null,
+          nTone: r.nra ? r.nra.tone : r.tone, nName: r.nra ? r.nra.name : "", nProv: !!(r.nra && r.nra.provisional) });
+        dnyNote("Kaydedildi. Bu nesneyi KALDIRIN." + big);
+      }
+      dny.i++;
+    }
+    dnySave();
+    if (dny.i >= dny.steps.length) await dnyFinish(); else dnyShow();
+  } catch (e) { dnyNote("Bağlantı sorunu; yeniden Hazır'a basın."); }
+  finally { dnyBusy = false; $("dnyReady").disabled = false; }
+}
+function dnySkipObject() {
+  if (!dny || dnyBusy) return;
+  const st = dny.steps[dny.i]; if (!st || (!st.id && !st.g)) return;
+  if (st.t === "info") {                                                     // grubun tamamı atlanır
+    const g = st.g; dny.skipped.push("grup " + g);
+    dny.steps = dny.steps.filter((s, k) => k < dny.i || !((s.id && s.id[0] === g) || s.g === g));
+    dnyNote("Grup atlandı; bir daha istenmeyecek."); dnySave();
+    if (dny.i >= dny.steps.length) dnyFinish(); else dnyShow();
+    return;
+  }
+  const id = st.id; dny.skipped.push(id);
+  dny.steps = dny.steps.filter((s, k) => k < dny.i || s.id !== id);          // bu nesnenin kalan bütün adımları çıkar
+  dnyNote(dnyObj(id).where + " atlandı; bir daha istenmeyecek."); dnySave();
+  if (dny.i >= dny.steps.length) dnyFinish(); else dnyShow();
+}
+function dnyNorm(s) { return String(s || "").replace(/[“”"]/g, "").trim().toLocaleLowerCase("tr"); }
+function dnyScore(rows) {
+  const asks = rows.filter(r => r.t === "ask"), kinds = [["kolay", "Kolay grup"], ["cift", "Zor çiftler"], ["benzer", "Benzer yabancı"], ["farkli", "Farklı yabancı"]];
+  const partner = id => id[0] + (id[1] === "1" ? "2" : "1");
+  const out = [];
+  kinds.forEach(([k, title]) => {
+    const rs = asks.filter(r => r.kind === k); if (!rs.length) return;
+    ["v", "n"].forEach(w => {
+      const c = { n: rs.length, dogru: 0, emin: 0, yanlis: 0, es: 0, bilmiyor: 0 };
+      rs.forEach(r => {
+        const tone = w === "v" ? r.vTone : r.nTone, lab = dnyNorm(w === "v" ? r.vLabel : r.nName), want = dnyNorm(r.expect);
+        const mate = (k === "cift") ? dnyNorm(dnyObj(partner(r.id)).name) : null;
+        if (k === "benzer" || k === "farkli") { if (tone === "known") c.yanlis++; else if (tone === "unsure") c.emin++; else c.bilmiyor++; return; }
+        if (tone === "known" && lab === want) c.dogru++;
+        else if (tone === "known") { c.yanlis++; if (mate && lab === mate) c.es++; }
+        else if (tone === "unsure") c.emin++; else c.bilmiyor++;
+      });
+      out.push({ grup: title, yol: w === "v" ? "Örnek belleği" : "NRA", yabanci: k === "benzer" || k === "farkli", ...c });
+    });
+  });
+  return out;
+}
+function dnyTableHtml(score) {
+  const h = "<table style='border-collapse:collapse;width:100%;font-size:15px'><tr>" + ["Grup", "Yol", "Soru", "Doğru tanıdı", "Emin değilim", "Yanlış \"tanıyorum\"", "…çift eşiyle karıştı", "Tanımıyorum"].map(x => "<th style='text-align:left;border-bottom:2px solid #ccc;padding:6px 8px'>" + x + "</th>").join("") + "</tr>";
+  return h + score.map(r => "<tr>" + [r.grup, r.yol, r.n, r.yabanci ? "—" : r.dogru, r.emin, r.yanlis, r.yabanci ? "—" : r.es, r.bilmiyor + (r.yabanci ? " (doğrusu bu)" : "")].map(x => "<td style='border-bottom:1px solid #eee;padding:6px 8px'>" + x + "</td>").join("") + "</tr>").join("") + "</table>";
+}
+async function dnyFinish() {
+  const score = dnyScore(dny.rows), rec = { started: dny.started, finished: new Date().toISOString(), seed: dny.seed, skipped: dny.skipped, score, rows: dny.rows };
+  $("dnyTable").innerHTML = dnyTableHtml(score) + (dny.skipped.length ? "<p>Atlanan nesneler: " + dny.skipped.join(", ") + "</p>" : "");
+  $("dnyResult").hidden = false;
+  try { const r = await api("/api/exam_log", rec); $("dnySaved").textContent = r.ok ? "Kayıt: " + r.file : "Kaydedilemedi: " + (r.message || ""); }
+  catch (e) { $("dnySaved").textContent = "Sunucuya kaydedilemedi; sonuç bu tarayıcıda duruyor."; }
+  try { localStorage.setItem(DNY_KEY + "-son", JSON.stringify(rec)); localStorage.removeItem(DNY_KEY); } catch (e) { /* yok */ }
+  if (dny.liveWas) { $("live").checked = true; $("live").dispatchEvent(new Event("change")); }
+  dny = null; dnyShow();
+}
+$("dnyStart").addEventListener("click", dnyBegin);
+$("dnyReady").addEventListener("click", dnyReady);
+$("dnySkip").addEventListener("click", dnySkipObject);
+$("dnyStop").addEventListener("click", () => { if (!dny || dnyBusy) return; if (dny.rows.some(r => r.t === "ask")) { dnyFinish(); return; } try { localStorage.removeItem(DNY_KEY); } catch (e) { /* yok */ } dny = null; dnyShow(); say("Deney durduruldu.", "warn"); });
+$("dnyClose").addEventListener("click", () => { $("dnyResult").hidden = true; });
+document.addEventListener("keydown", e => { if (!dny || e.code !== "Space" || e.repeat) return; const tag = (e.target && e.target.tagName) || ""; if (tag === "INPUT" || tag === "TEXTAREA") return; e.preventDefault(); dnyReady(); });
+try { const saved = JSON.parse(localStorage.getItem(DNY_KEY) || "null"); if (saved && saved.steps && saved.i < saved.steps.length) { dny = saved; dnyShow(); dnyNote("Yarım kalan deney kaldığı yerden sürüyor. Kamerayı açıp gerekirse arka planı yeniden kaydedin."); } } catch (e) { /* yok */ }
+</script>
+</body>
+</html>

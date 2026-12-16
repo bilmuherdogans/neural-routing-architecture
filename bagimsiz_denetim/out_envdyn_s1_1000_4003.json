@@ -1,0 +1,291 @@
+{
+ "N": 1000,
+ "seed": 4003,
+ "encounters": 5000,
+ "nodes": 1004,
+ "records": 1046,
+ "edge_max_abs_diff_vs_sim": 3.552713678800501e-15,
+ "update_set_mismatch_encounters": 0,
+ "stats_changed_without_count": 0,
+ "production_pu_counter": 27049,
+ "my_box_msgs": 27049,
+ "tables_mine_vs_sim": {
+  "checks": 160,
+  "max_abs": {
+   "P1": 7.619860298291314e-11,
+   "P2": 7.619860298291314e-11
+  },
+  "over_1e-9": {
+   "P1": 0,
+   "P2": 0
+  },
+  "id_mismatch": 0
+ },
+ "safety": {
+  "probes": 1200,
+  "my_checked": 2409600,
+  "my_viol": {
+   "P1": 0,
+   "P2": 0
+  },
+  "sim_checked": 2510400,
+  "sim_viol": {
+   "P1": 0,
+   "P2": 0
+  },
+  "min_margin": {
+   "P1": 1.9554238456009898e-05,
+   "P2": 1.9554238456009898e-05
+  }
+ },
+ "exactness_errors": {
+  "box": 0,
+  "simP2": 0,
+  "myP2": 0
+ },
+ "simP2_vs_myP2_answer_differs": 0,
+ "mine_update_per_encounter": {
+  "box": {
+   "msgs": 5.4098,
+   "entries": 126.5986,
+   "bytes_full": 3159.3232,
+   "bytes_delta": 1505.916,
+   "learn:msgs": 5.4098,
+   "refresh:msgs": 0.0
+  },
+  "P1": {
+   "msgs": 5.7478,
+   "entries": 2029.5124,
+   "bytes_full": 48971.256,
+   "bytes_delta": 19151.2142,
+   "learn:msgs": 5.7478,
+   "refresh:msgs": 0.0
+  },
+  "P2": {
+   "msgs": 8.165,
+   "entries": 1465.0366,
+   "bytes_full": 69565.8,
+   "bytes_delta": 14439.469,
+   "learn:msgs": 5.59,
+   "refresh:msgs": 2.575
+  }
+ },
+ "mine_search_per_encounter": {
+  "box": {
+   "V": 60.2322,
+   "messages": 153.4206,
+   "hops": 343.8946,
+   "bytes_link": 56395.2898,
+   "bytes_msg": 31853.2278,
+   "rounds": 5.5984
+  },
+  "simP2": {
+   "V": 30.1386,
+   "messages": 76.8956,
+   "hops": 160.9648,
+   "bytes_link": 26750.8204,
+   "bytes_msg": 15966.5614,
+   "rounds": 5.5516
+  },
+  "myP2": {
+   "V": 30.1386,
+   "messages": 76.895,
+   "hops": 160.962,
+   "bytes_link": 26750.6106,
+   "bytes_msg": 15966.523,
+   "rounds": 5.5516
+  }
+ },
+ "mine_vs_stored": {
+  "update:box": {
+   "msgs": [
+    5.4098,
+    5.4098
+   ],
+   "learn:msgs": [
+    5.4098,
+    5.4098
+   ],
+   "refresh:msgs": [
+    0.0,
+    0.0
+   ],
+   "entries": [
+    126.5986,
+    126.5986
+   ],
+   "bytes_full": [
+    3159.3232,
+    3159.3232
+   ],
+   "bytes_delta": [
+    1505.916,
+    1505.916
+   ]
+  },
+  "update:P1": {
+   "msgs": [
+    5.7478,
+    5.7478
+   ],
+   "learn:msgs": [
+    5.7478,
+    5.7478
+   ],
+   "refresh:msgs": [
+    0.0,
+    0.0
+   ],
+   "entries": [
+    2029.5124,
+    2029.5124
+   ],
+   "bytes_full": [
+    48971.256,
+    48971.256
+   ],
+   "bytes_delta": [
+    19151.2142,
+    19151.2142
+   ]
+  },
+  "update:P2": {
+   "msgs": [
+    8.165,
+    8.165
+   ],
+   "learn:msgs": [
+    5.59,
+    5.59
+   ],
+   "refresh:msgs": [
+    2.575,
+    2.575
+   ],
+   "entries": [
+    1465.0366,
+    1465.0366
+   ],
+   "bytes_full": [
+    69565.8,
+    69565.8
+   ],
+   "bytes_delta": [
+    14439.469,
+    14439.469
+   ]
+  },
+  "search:box": {
+   "V_total": [
+    60.2322,
+    60.2322
+   ],
+   "messages": [
+    153.4206,
+    153.4206
+   ],
+   "hops": [
+    343.8946,
+    343.8946
+   ],
+   "bytes_link": [
+    56395.2898,
+    56395.2898
+   ],
+   "bytes_msg": [
+    31853.2278,
+    31853.2278
+   ],
+   "rounds": [
+    5.5984,
+    5.5984
+   ]
+  },
+  "search:simP2": {
+   "V_total": [
+    30.1386,
+    30.1386
+   ],
+   "messages": [
+    76.8956,
+    76.8956
+   ],
+   "hops": [
+    160.9648,
+    160.9648
+   ],
+   "bytes_link": [
+    26750.8204,
+    26750.8204
+   ],
+   "bytes_msg": [
+    15966.5614,
+    15966.5614
+   ],
+   "rounds": [
+    5.5516,
+    5.5516
+   ]
+  },
+  "search:myP2": {
+   "V_total": [
+    30.1386,
+    30.1386
+   ],
+   "messages": [
+    76.895,
+    76.8956
+   ],
+   "hops": [
+    160.962,
+    160.9648
+   ],
+   "bytes_link": [
+    26750.6106,
+    26750.8204
+   ],
+   "bytes_msg": [
+    15966.523,
+    15966.5614
+   ],
+   "rounds": [
+    5.5516,
+    5.5516
+   ]
+  }
+ },
+ "worst_relative_difference_vs_stored": 1.7395107501812104e-05,
+ "my_totals": {
+  "box": {
+   "hops": 349.30440000000004,
+   "link_delta": 57901.205799999996,
+   "link_full": 59554.613,
+   "msg_delta": 33359.1438,
+   "msg_full": 35012.551
+  },
+  "P2": {
+   "hops": 169.12699999999998,
+   "link_delta": 41190.0796,
+   "link_full": 96316.4106,
+   "msg_delta": 30405.992,
+   "msg_full": 85532.323
+  }
+ },
+ "criterion_ii_with_my_numbers": {
+  "hops": [
+   169.12699999999998,
+   349.30440000000004
+  ],
+  "link_bytes": [
+   41190.0796,
+   57901.205799999996
+  ],
+  "msg_bytes": [
+   30405.992,
+   33359.1438
+  ],
+  "ok": true,
+  "full_payload_ok": false
+ },
+ "seconds": 296.2
+}

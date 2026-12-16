@@ -1,0 +1,15 @@
+{
+  "goz.py": "fd21de635707cf7485ced89aec421867df0279e6b89363563325fb41fafbe8fe",
+  "goz_core.py": "b6711923c607cd3df91327d3f3c55072ab6adf4b23b66e4d252556a18f6ece65",
+  "goz_server.py": "b6ee409b514837574e9788a54f1a387155a5f6dcdfd58fee401040d39ccdb3d3",
+  "visual_memory.py": "1407a0f2f42e1d604421fac2b66c7bf0aa633001a912eb3ffe73fd82714823ba",
+  "goz.html": "33601e85c414562bf1ce2f3eeebac2cfee60d1095338f7f56ded38ca7b79cc41",
+  "core.py": "29a5540713d51b0b4b91de38f2f62760ac0891492131886cb26626ba2f886b41",
+  "test_data/phone_regression.npz": "dbd44495a35131581d85a6d4fa4e72930a3b6ebcaf5a9bcc6b607cb8d7bbe580",
+  "../nra/system.py": "7f1d8966c2957739fe3bf7cef28c27387184e559b808d7bd84f6d452af50e05b",
+  "../nra/candidates.py": "1e11cd31dbfbbd5619708a4e547037a0ff5bda12c565bc5c4c9cca150e981007",
+  "../nra/recognition.py": "82af7b661d78de91a3a1f01ad340c7ac015a22d668d0c87f4d3e0e526797927a",
+  "../nra/selection.py": "91acc7b255bfb45c7d0582973ea468271e5d457d1afb8c6c5df2f35ea1dfc4e4",
+  "../nra/learning.py": "9ff745aa6696d7973b11d780ed312ff81705f4896a9c41492685037c4d6befda",
+  "../nra/model.py": "afb154d7fce36ff3d369ad99aa4a795be0d0a0d893dc790fe529f88a21faf4ac"
+}

@@ -1,0 +1,21 @@
+N=10000 tohum=801 graf kuruldu: 69.0 sn; kavram 10000, INDEX 24
+tam arama (toplu): 1.05 sn; bilinen sorgu 185/200
+  NRA üretim (kutu + düzey düzey): V_toplam 614.0, V_kavram 594.3, sınır hesabı 2127.0, toplam skor hesabı 2721.3; tam aramayla aynı 200/200
+  NRA deney kolu (sıkı zarf + b=8): V_toplam 123.8, V_kavram 106.7, sınır hesabı 450.8, toplam skor hesabı 557.5; tam aramayla aynı 200/200
+NRA kolları: 30.4 sn
+uzaklık matrisleri: 48.7 sn
+  KL-geri    M= 8: inşa  36.6 sn, inşa uzaklık hesabı    1370/kavram, bağlantı  13.5/kavram, sorgu   0.7 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.416/66/10  2: 0.562/88/13  4: 0.649/107/16  8: 0.746/140/21  16: 0.811/186/29  32: 0.854/266/45  64: 0.892/395/76  128: 0.924/595/139
+  KL-geri    M=16: inşa  70.2 sn, inşa uzaklık hesabı    3477/kavram, bağlantı  26.0/kavram, sorgu   0.7 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.524/122/10  2: 0.654/147/11  4: 0.768/175/14  8: 0.870/218/18  16: 0.914/290/25  32: 0.930/415/40  64: 0.951/607/72  128: 0.968/887/136
+  Jeffreys   M= 8: inşa  48.5 sn, inşa uzaklık hesabı    1649/kavram, bağlantı  13.8/kavram, sorgu   0.5 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.200/71/11  2: 0.319/83/12  4: 0.395/99/14  8: 0.470/123/18  16: 0.514/167/25  32: 0.568/252/40  64: 0.643/394/72  128: 0.724/604/136
+  Jeffreys   M=16: inşa  73.7 sn, inşa uzaklık hesabı    2873/kavram, bağlantı  26.4/kavram, sorgu   0.8 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.308/112/9  2: 0.362/128/10  4: 0.470/150/12  8: 0.562/187/16  16: 0.638/252/24  32: 0.697/370/39  64: 0.746/550/70  128: 0.816/792/134
+  L2-merkez  M= 8: inşa  44.3 sn, inşa uzaklık hesabı    1927/kavram, bağlantı  14.0/kavram, sorgu   0.7 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.243/70/11  2: 0.400/89/12  4: 0.568/114/15  8: 0.719/155/20  16: 0.827/219/28  32: 0.870/340/43  64: 0.924/568/74  128: 0.935/1005/137
+  L2-merkez  M=16: inşa  28.1 sn, inşa uzaklık hesabı    4118/kavram, bağlantı  26.6/kavram, sorgu   0.4 sn
+     ef: Recall@1 / skor hesabı / açılan düğüm →  1: 0.373/124/9  2: 0.568/156/11  4: 0.762/196/14  8: 0.892/255/18  16: 0.962/355/26  32: 0.989/554/40  64: 0.995/956/71  128: 0.995/1690/135
+  L2 + yeniden sıralama (k=5): 16: 0.616/279  32: 0.611/421  64: 0.605/671  128: 0.605/1089
+  L2 + yeniden sıralama (k=20): 16: 0.789/330  32: 0.789/436  64: 0.789/686  128: 0.789/1104
+toplam: 494.4 sn

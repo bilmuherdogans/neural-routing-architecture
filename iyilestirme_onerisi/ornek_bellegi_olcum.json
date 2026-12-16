@@ -1,0 +1,92 @@
+[
+ {
+  "duzenek": "D: NRA 64 + ornek bellegi, adli",
+  "dim": 64,
+  "ad": "cep telefonu",
+  "ogretim_sirasinda": {
+   "unknown/nra": 2,
+   "known/visual": 22
+  },
+  "ogretim_sonrasi_known": 24,
+  "ogretim_sonrasi": {
+   "known/visual": 24
+  },
+  "sorgu": {
+   "ton": "known",
+   "kaynak": "visual",
+   "nesne": "cep telefonu",
+   "benzerlik": 0.8332
+  },
+  "nesneler": [
+   {
+    "id": "OBJECT_1",
+    "name": "cep telefonu",
+    "samples": 24,
+    "encounters": 24
+   }
+  ],
+  "nra_kavram": 1,
+  "hata": 0,
+  "gozlem_ms": 3.2
+ },
+ {
+  "duzenek": "E: NRA 64 + ornek bellegi, adsiz",
+  "dim": 64,
+  "ad": "(bos)",
+  "ogretim_sirasinda": {
+   "unknown/nra": 2,
+   "known/visual": 22
+  },
+  "ogretim_sonrasi_known": 24,
+  "ogretim_sonrasi": {
+   "known/visual": 24
+  },
+  "sorgu": {
+   "ton": "known",
+   "kaynak": "visual",
+   "nesne": "nesne 1",
+   "benzerlik": 0.8332
+  },
+  "nesneler": [
+   {
+    "id": "OBJECT_1",
+    "name": "",
+    "samples": 24,
+    "encounters": 24
+   }
+  ],
+  "nra_kavram": 1,
+  "hata": 0,
+  "gozlem_ms": 3.1
+ },
+ {
+  "duzenek": "F: NRA 2048 + ornek bellegi, adli",
+  "dim": 2048,
+  "ad": "cep telefonu",
+  "ogretim_sirasinda": {
+   "unknown/nra": 2,
+   "known/visual": 22
+  },
+  "ogretim_sonrasi_known": 24,
+  "ogretim_sonrasi": {
+   "known/visual": 24
+  },
+  "sorgu": {
+   "ton": "known",
+   "kaynak": "visual",
+   "nesne": "cep telefonu",
+   "benzerlik": 0.8332
+  },
+  "nesneler": [
+   {
+    "id": "OBJECT_1",
+    "name": "cep telefonu",
+    "samples": 24,
+    "encounters": 24
+   }
+  ],
+  "nra_kavram": 0,
+  "hata": 0,
+  "gozlem_ms": 15.0
+ }
+]

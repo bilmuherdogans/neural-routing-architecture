@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use NRA in your research, please cite it as below."
+title: "NRA — Neural Routing Architecture (Sinirsel Yönlendirme Mimarisi)"
+abstract: "A research prototype that turns the decentralised routing logic of computer networks into a content-routed, incrementally learning concept memory: every concept is a node, nodes exchange safe upper-bound summaries with neighbours, observations are routed hop by hop, and the system can answer 'I don't recognise this'."
+authors:
+  - family-names: "Erdoğan"
+    given-names: "İbrahim"
+repository-code: "https://github.com/bilmuherdogans/neural-routing-architecture"
+url: "https://github.com/bilmuherdogans/neural-routing-architecture/wiki"
+license: "PolyForm-Noncommercial-1.0.0"
+version: "0.1.0"
+date-released: "2026-12-16"
+keywords:
+  - incremental learning
+  - concept formation
+  - routing
+  - open-set recognition
+  - decentralised memory

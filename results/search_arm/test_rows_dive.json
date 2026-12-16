@@ -1,0 +1,2072 @@
+[
+ {
+  "phase": "test",
+  "N": 100,
+  "seed": 3000,
+  "G": 128,
+  "batch": 8,
+  "concepts": 100,
+  "index_nodes": 0,
+  "functional_build_seconds": 0.09996962547302246,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 104,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 6.45,
+    "V_index": 0.0,
+    "messages": 17.026666666666667,
+    "hops": 27.31,
+    "rounds_search": 5.12,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 2476.5866666666666,
+    "records": 23.813333333333333,
+    "V_total": 6.45,
+    "exact_rate": 1.0,
+    "rounds_dive": 3.466666666666667,
+    "budget": {
+     "n_known": 258,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.8837209302325582,
+       "V_mean": 5.810077519379845,
+       "evaluations_mean": 0.007751937984496124
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 6.5,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 6.5,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 6.5,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 6.5,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 6.5,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 6.5,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 6.5,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 16
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 4.163333333333333,
+    "V_index": 0.0,
+    "messages": 11.18,
+    "hops": 19.013333333333332,
+    "rounds_search": 3.966666666666667,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 261.12,
+    "records": 16.32,
+    "V_total": 4.163333333333333,
+    "exact_rate": 1.0,
+    "rounds_dive": 3.2866666666666666,
+    "budget": {
+     "n_known": 258,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.9922480620155039,
+       "V_mean": 4.387596899224806,
+       "evaluations_mean": 0.003875968992248062
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 4.422480620155039,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 4.422480620155039,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 4.422480620155039,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 4.422480620155039,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 4.422480620155039,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 4.422480620155039,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 4.422480620155039,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 8
+    }
+   }
+  },
+  "seconds": 13.918949365615845
+ },
+ {
+  "phase": "test",
+  "N": 100,
+  "seed": 3001,
+  "G": 128,
+  "batch": 8,
+  "concepts": 100,
+  "index_nodes": 4,
+  "functional_build_seconds": 0.040350914001464844,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 109,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 6.226666666666667,
+    "V_index": 1.44,
+    "messages": 20.38,
+    "hops": 38.81333333333333,
+    "rounds_search": 6.173333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 3026.7466666666664,
+    "records": 29.10333333333333,
+    "V_total": 7.666666666666667,
+    "exact_rate": 1.0,
+    "rounds_dive": 3.6233333333333335,
+    "budget": {
+     "n_known": 266,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.7969924812030075,
+       "V_mean": 6.7819548872180455,
+       "evaluations_mean": 0.03007518796992481
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 8.030075187969924,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 8.041353383458647,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 8.041353383458647,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 8.041353383458647,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 8.041353383458647,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 8.041353383458647,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 8.041353383458647,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 16
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 4.656666666666666,
+    "V_index": 1.02,
+    "messages": 15.4,
+    "hops": 30.456666666666667,
+    "rounds_search": 5.096666666666667,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 343.36,
+    "records": 21.46,
+    "V_total": 5.676666666666667,
+    "exact_rate": 1.0,
+    "rounds_dive": 3.6966666666666668,
+    "budget": {
+     "n_known": 266,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.9323308270676691,
+       "V_mean": 5.567669172932331,
+       "evaluations_mean": 0.02631578947368421
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 6.086466165413534,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 6.086466165413534,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 6.086466165413534,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 6.086466165413534,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 6.086466165413534,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 6.086466165413534,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 6.086466165413534,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 16
+    }
+   }
+  },
+  "seconds": 10.716217517852783
+ },
+ {
+  "phase": "test",
+  "N": 100,
+  "seed": 3002,
+  "G": 128,
+  "batch": 8,
+  "concepts": 100,
+  "index_nodes": 0,
+  "functional_build_seconds": 0.025646209716796875,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 101,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 4.903333333333333,
+    "V_index": 0.0,
+    "messages": 12.626666666666667,
+    "hops": 19.03,
+    "rounds_search": 4.283333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 2122.64,
+    "records": 20.41,
+    "V_total": 4.903333333333333,
+    "exact_rate": 1.0,
+    "rounds_dive": 2.96,
+    "budget": {
+     "n_known": 269,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.9962825278810409,
+       "V_mean": 5.070631970260223,
+       "evaluations_mean": 0.0
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 5.137546468401487,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 5.137546468401487,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 5.137546468401487,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 5.137546468401487,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 5.137546468401487,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 5.137546468401487,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 5.137546468401487,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 8
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 3.7466666666666666,
+    "V_index": 0.0,
+    "messages": 10.01,
+    "hops": 16.03,
+    "rounds_search": 3.5966666666666667,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 243.2,
+    "records": 15.2,
+    "V_total": 3.7466666666666666,
+    "exact_rate": 1.0,
+    "rounds_dive": 3.0566666666666666,
+    "budget": {
+     "n_known": 269,
+     "by_budget": {
+      "8": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 4.048327137546468,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 8
+    }
+   }
+  },
+  "seconds": 8.87996220588684
+ },
+ {
+  "phase": "test",
+  "N": 100,
+  "seed": 3003,
+  "G": 128,
+  "batch": 8,
+  "concepts": 100,
+  "index_nodes": 0,
+  "functional_build_seconds": 0.022713661193847656,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 106,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 8.893333333333333,
+    "V_index": 0.0,
+    "messages": 22.423333333333332,
+    "hops": 33.416666666666664,
+    "rounds_search": 5.696666666666666,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 3554.0266666666666,
+    "records": 34.17333333333333,
+    "V_total": 8.893333333333333,
+    "exact_rate": 1.0,
+    "rounds_dive": 3.2333333333333334,
+    "budget": {
+     "n_known": 260,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.6,
+       "V_mean": 7.35,
+       "evaluations_mean": 0.019230769230769232
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 9.088461538461539,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 9.088461538461539,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 9.088461538461539,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 9.088461538461539,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 9.088461538461539,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 9.088461538461539,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 9.088461538461539,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 16
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 5.206666666666667,
+    "V_index": 0.0,
+    "messages": 13.466666666666667,
+    "hops": 21.04,
+    "rounds_search": 4.5,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 343.5733333333333,
+    "records": 21.473333333333333,
+    "V_total": 5.206666666666667,
+    "exact_rate": 1.0,
+    "rounds_dive": 3.1933333333333334,
+    "budget": {
+     "n_known": 260,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.9884615384615385,
+       "V_mean": 5.311538461538461,
+       "evaluations_mean": 0.007692307692307693
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 5.461538461538462,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 5.461538461538462,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 5.461538461538462,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 5.461538461538462,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 5.461538461538462,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 5.461538461538462,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 5.461538461538462,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 8
+    }
+   }
+  },
+  "seconds": 9.920199871063232
+ },
+ {
+  "phase": "test",
+  "N": 100,
+  "seed": 3004,
+  "G": 128,
+  "batch": 8,
+  "concepts": 100,
+  "index_nodes": 0,
+  "functional_build_seconds": 0.023385047912597656,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 102,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 5.42,
+    "V_index": 0.0,
+    "messages": 13.423333333333334,
+    "hops": 19.093333333333334,
+    "rounds_search": 4.2,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 2650.6133333333332,
+    "records": 25.486666666666668,
+    "V_total": 5.42,
+    "exact_rate": 1.0,
+    "rounds_dive": 2.756666666666667,
+    "budget": {
+     "n_known": 262,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.9083969465648855,
+       "V_mean": 5.3893129770992365,
+       "evaluations_mean": 0.003816793893129771
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 5.576335877862595,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 5.576335877862595,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 5.576335877862595,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 5.576335877862595,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 5.576335877862595,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 5.576335877862595,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 5.576335877862595,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 16
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 3.533333333333333,
+    "V_index": 0.0,
+    "messages": 9.293333333333333,
+    "hops": 14.613333333333333,
+    "rounds_search": 3.3366666666666664,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 260.85333333333335,
+    "records": 16.303333333333335,
+    "V_total": 3.533333333333333,
+    "exact_rate": 1.0,
+    "rounds_dive": 2.8733333333333335,
+    "budget": {
+     "n_known": 262,
+     "by_budget": {
+      "8": {
+       "recall@1": 1.0,
+       "V_mean": 3.866412213740458,
+       "evaluations_mean": 0.0
+      },
+      "16": {
+       "recall@1": 1.0,
+       "V_mean": 3.8740458015267176,
+       "evaluations_mean": 0.0
+      },
+      "32": {
+       "recall@1": 1.0,
+       "V_mean": 3.8740458015267176,
+       "evaluations_mean": 0.0
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 3.8740458015267176,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 3.8740458015267176,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 3.8740458015267176,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 3.8740458015267176,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 3.8740458015267176,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 8
+    }
+   }
+  },
+  "seconds": 7.557535886764526
+ },
+ {
+  "phase": "test",
+  "N": 1000,
+  "seed": 3003,
+  "G": 128,
+  "batch": 8,
+  "concepts": 1000,
+  "index_nodes": 6,
+  "functional_build_seconds": 0.39232802391052246,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 1061,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 67.27333333333333,
+    "V_index": 4.81,
+    "messages": 191.35333333333332,
+    "hops": 462.04,
+    "rounds_search": 12.206666666666667,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 26939.466666666667,
+    "records": 259.03333333333336,
+    "V_total": 72.08333333333333,
+    "exact_rate": 1.0,
+    "rounds_dive": 6.713333333333333,
+    "budget": {
+     "n_known": 270,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.18518518518518517,
+       "V_mean": 8.52962962962963,
+       "evaluations_mean": 0.5296296296296297
+      },
+      "16": {
+       "recall@1": 0.24074074074074073,
+       "V_mean": 16.196296296296296,
+       "evaluations_mean": 0.1962962962962963
+      },
+      "32": {
+       "recall@1": 0.26296296296296295,
+       "V_mean": 31.974074074074075,
+       "evaluations_mean": 0.0962962962962963
+      },
+      "64": {
+       "recall@1": 0.5,
+       "V_mean": 59.36666666666667,
+       "evaluations_mean": 0.022222222222222223
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 71.44814814814815,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 71.44814814814815,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 71.44814814814815,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 71.44814814814815,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 128
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 26.413333333333334,
+    "V_index": 3.6533333333333333,
+    "messages": 80.10666666666667,
+    "hops": 176.41333333333333,
+    "rounds_search": 10.633333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 1790.4,
+    "records": 111.9,
+    "V_total": 30.066666666666666,
+    "exact_rate": 1.0,
+    "rounds_dive": 6.03,
+    "budget": {
+     "n_known": 270,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.6148148148148148,
+       "V_mean": 8.674074074074074,
+       "evaluations_mean": 0.774074074074074
+      },
+      "16": {
+       "recall@1": 0.6518518518518519,
+       "V_mean": 14.551851851851852,
+       "evaluations_mean": 0.16296296296296298
+      },
+      "32": {
+       "recall@1": 0.7037037037037037,
+       "V_mean": 22.614814814814814,
+       "evaluations_mean": 0.007407407407407408
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 28.807407407407407,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 28.81851851851852,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 28.81851851851852,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 28.81851851851852,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 28.81851851851852,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 64
+    }
+   }
+  },
+  "seconds": 91.88606524467468
+ },
+ {
+  "phase": "test",
+  "N": 1000,
+  "seed": 3001,
+  "G": 128,
+  "batch": 8,
+  "concepts": 1000,
+  "index_nodes": 4,
+  "functional_build_seconds": 0.25785136222839355,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 1054,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 56.21666666666667,
+    "V_index": 3.703333333333333,
+    "messages": 155.88333333333333,
+    "hops": 367.68,
+    "rounds_search": 11.353333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 22595.04,
+    "records": 217.26,
+    "V_total": 59.92,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.816666666666666,
+    "budget": {
+     "n_known": 267,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.2397003745318352,
+       "V_mean": 8.47940074906367,
+       "evaluations_mean": 0.4794007490636704
+      },
+      "16": {
+       "recall@1": 0.24344569288389514,
+       "V_mean": 16.16104868913858,
+       "evaluations_mean": 0.18726591760299627
+      },
+      "32": {
+       "recall@1": 0.27715355805243447,
+       "V_mean": 30.61423220973783,
+       "evaluations_mean": 0.052434456928838954
+      },
+      "64": {
+       "recall@1": 0.704119850187266,
+       "V_mean": 54.43071161048689,
+       "evaluations_mean": 0.02247191011235955
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 59.18352059925093,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 59.18352059925093,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 59.18352059925093,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 59.18352059925093,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 128
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 20.39,
+    "V_index": 2.5866666666666664,
+    "messages": 60.66,
+    "hops": 134.33,
+    "rounds_search": 9.63,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 1389.9733333333334,
+    "records": 86.87333333333333,
+    "V_total": 22.976666666666667,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.573333333333333,
+    "budget": {
+     "n_known": 267,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.7153558052434457,
+       "V_mean": 8.284644194756554,
+       "evaluations_mean": 0.4868913857677903
+      },
+      "16": {
+       "recall@1": 0.7265917602996255,
+       "V_mean": 13.123595505617978,
+       "evaluations_mean": 0.15355805243445692
+      },
+      "32": {
+       "recall@1": 0.8277153558052435,
+       "V_mean": 18.689138576779026,
+       "evaluations_mean": 0.011235955056179775
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 21.771535580524343,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 21.771535580524343,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 21.771535580524343,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 21.771535580524343,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 21.771535580524343,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 64
+    }
+   }
+  },
+  "seconds": 95.03372550010681
+ },
+ {
+  "phase": "test",
+  "N": 1000,
+  "seed": 3002,
+  "G": 128,
+  "batch": 8,
+  "concepts": 1000,
+  "index_nodes": 4,
+  "functional_build_seconds": 0.3737955093383789,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 1048,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 52.516666666666666,
+    "V_index": 3.9833333333333334,
+    "messages": 147.81,
+    "hops": 326.42,
+    "rounds_search": 10.703333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 20224.18666666667,
+    "records": 194.46333333333334,
+    "V_total": 56.5,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.346666666666667,
+    "budget": {
+     "n_known": 272,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.3088235294117647,
+       "V_mean": 8.316176470588236,
+       "evaluations_mean": 0.3161764705882353
+      },
+      "16": {
+       "recall@1": 0.3125,
+       "V_mean": 16.172794117647058,
+       "evaluations_mean": 0.22058823529411764
+      },
+      "32": {
+       "recall@1": 0.36764705882352944,
+       "V_mean": 30.386029411764707,
+       "evaluations_mean": 0.10294117647058823
+      },
+      "64": {
+       "recall@1": 0.7389705882352942,
+       "V_mean": 51.57720588235294,
+       "evaluations_mean": 0.022058823529411766
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 55.55882352941177,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 55.55882352941177,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 55.55882352941177,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 55.55882352941177,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 128
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 16.19,
+    "V_index": 3.07,
+    "messages": 50.85,
+    "hops": 105.02666666666667,
+    "rounds_search": 8.986666666666666,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 1142.8266666666666,
+    "records": 71.42666666666666,
+    "V_total": 19.26,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.296666666666667,
+    "budget": {
+     "n_known": 272,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.8272058823529411,
+       "V_mean": 8.169117647058824,
+       "evaluations_mean": 0.375
+      },
+      "16": {
+       "recall@1": 0.8455882352941176,
+       "V_mean": 12.525735294117647,
+       "evaluations_mean": 0.08823529411764706
+      },
+      "32": {
+       "recall@1": 0.9411764705882353,
+       "V_mean": 16.496323529411764,
+       "evaluations_mean": 0.003676470588235294
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 17.966911764705884,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 17.966911764705884,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 17.966911764705884,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 17.966911764705884,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 17.966911764705884,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 64
+    }
+   }
+  },
+  "seconds": 95.04839205741882
+ },
+ {
+  "phase": "test",
+  "N": 1000,
+  "seed": 3004,
+  "G": 128,
+  "batch": 8,
+  "concepts": 1000,
+  "index_nodes": 6,
+  "functional_build_seconds": 0.8361220359802246,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 1049,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 54.82333333333333,
+    "V_index": 4.8133333333333335,
+    "messages": 157.67666666666668,
+    "hops": 365.47333333333336,
+    "rounds_search": 11.303333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 22335.386666666665,
+    "records": 214.76333333333332,
+    "V_total": 59.63666666666666,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.463333333333333,
+    "budget": {
+     "n_known": 263,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.2737642585551331,
+       "V_mean": 8.23574144486692,
+       "evaluations_mean": 0.23574144486692014
+      },
+      "16": {
+       "recall@1": 0.2737642585551331,
+       "V_mean": 16.015209125475284,
+       "evaluations_mean": 0.08745247148288973
+      },
+      "32": {
+       "recall@1": 0.2813688212927757,
+       "V_mean": 30.254752851711025,
+       "evaluations_mean": 0.11406844106463879
+      },
+      "64": {
+       "recall@1": 0.6501901140684411,
+       "V_mean": 52.11787072243346,
+       "evaluations_mean": 0.034220532319391636
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 58.35361216730038,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 58.35361216730038,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 58.35361216730038,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 58.35361216730038,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 128
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 19.643333333333334,
+    "V_index": 3.43,
+    "messages": 61.28,
+    "hops": 130.76666666666668,
+    "rounds_search": 9.41,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 1348.9066666666668,
+    "records": 84.30666666666667,
+    "V_total": 23.073333333333334,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.33,
+    "budget": {
+     "n_known": 263,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.7224334600760456,
+       "V_mean": 8.079847908745247,
+       "evaluations_mean": 0.28517110266159695
+      },
+      "16": {
+       "recall@1": 0.7262357414448669,
+       "V_mean": 12.802281368821292,
+       "evaluations_mean": 0.03802281368821293
+      },
+      "32": {
+       "recall@1": 0.7908745247148289,
+       "V_mean": 18.20532319391635,
+       "evaluations_mean": 0.06463878326996197
+      },
+      "64": {
+       "recall@1": 1.0,
+       "V_mean": 21.619771863117872,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 21.619771863117872,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 21.619771863117872,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 21.619771863117872,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 21.619771863117872,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 64
+    }
+   }
+  },
+  "seconds": 99.295325756073
+ },
+ {
+  "phase": "test",
+  "N": 1000,
+  "seed": 3000,
+  "G": 128,
+  "batch": 8,
+  "concepts": 1000,
+  "index_nodes": 6,
+  "functional_build_seconds": 0.8185880184173584,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 1057,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 64.8,
+    "V_index": 5.016666666666667,
+    "messages": 183.97666666666666,
+    "hops": 438.04333333333335,
+    "rounds_search": 11.1,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 24503.093333333334,
+    "records": 235.60666666666665,
+    "V_total": 69.81666666666666,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.476666666666667,
+    "budget": {
+     "n_known": 265,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.27169811320754716,
+       "V_mean": 8.358490566037736,
+       "evaluations_mean": 0.3584905660377358
+      },
+      "16": {
+       "recall@1": 0.27547169811320754,
+       "V_mean": 16.20754716981132,
+       "evaluations_mean": 0.21132075471698114
+      },
+      "32": {
+       "recall@1": 0.2943396226415094,
+       "V_mean": 31.369811320754717,
+       "evaluations_mean": 0.08679245283018867
+      },
+      "64": {
+       "recall@1": 0.5622641509433962,
+       "V_mean": 56.47547169811321,
+       "evaluations_mean": 0.03773584905660377
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 69.3433962264151,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 69.3433962264151,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 69.3433962264151,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 69.3433962264151,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 128
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 24.406666666666666,
+    "V_index": 3.4233333333333333,
+    "messages": 73.81,
+    "hops": 161.68,
+    "rounds_search": 9.656666666666666,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 1559.4133333333334,
+    "records": 97.46333333333334,
+    "V_total": 27.83,
+    "exact_rate": 1.0,
+    "rounds_dive": 5.446666666666666,
+    "budget": {
+     "n_known": 265,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.6716981132075471,
+       "V_mean": 8.407547169811322,
+       "evaluations_mean": 0.6452830188679245
+      },
+      "16": {
+       "recall@1": 0.6792452830188679,
+       "V_mean": 13.58867924528302,
+       "evaluations_mean": 0.26037735849056604
+      },
+      "32": {
+       "recall@1": 0.7471698113207547,
+       "V_mean": 20.38490566037736,
+       "evaluations_mean": 0.04905660377358491
+      },
+      "64": {
+       "recall@1": 0.9962264150943396,
+       "V_mean": 26.49811320754717,
+       "evaluations_mean": 0.0
+      },
+      "128": {
+       "recall@1": 1.0,
+       "V_mean": 26.60754716981132,
+       "evaluations_mean": 0.0
+      },
+      "256": {
+       "recall@1": 1.0,
+       "V_mean": 26.60754716981132,
+       "evaluations_mean": 0.0
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 26.60754716981132,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 26.60754716981132,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 64
+    }
+   }
+  },
+  "seconds": 111.13903713226318
+ },
+ {
+  "phase": "test",
+  "N": 10000,
+  "seed": 3000,
+  "G": 128,
+  "batch": 8,
+  "concepts": 10000,
+  "index_nodes": 24,
+  "functional_build_seconds": 2.0759084224700928,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 10487,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 599.4733333333334,
+    "V_index": 18.85333333333333,
+    "messages": 1628.91,
+    "hops": 5631.4366666666665,
+    "rounds_search": 18.113333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 225538.90666666668,
+    "records": 2168.6433333333334,
+    "V_total": 618.3266666666667,
+    "exact_rate": 1.0,
+    "rounds_dive": 10.113333333333333,
+    "budget": {
+     "n_known": 272,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.003676470588235294,
+       "V_mean": 8.455882352941176,
+       "evaluations_mean": 0.45588235294117646
+      },
+      "16": {
+       "recall@1": 0.025735294117647058,
+       "V_mean": 16.830882352941178,
+       "evaluations_mean": 0.8308823529411765
+      },
+      "32": {
+       "recall@1": 0.025735294117647058,
+       "V_mean": 32.22794117647059,
+       "evaluations_mean": 0.22794117647058823
+      },
+      "64": {
+       "recall@1": 0.029411764705882353,
+       "V_mean": 64.11397058823529,
+       "evaluations_mean": 0.11397058823529412
+      },
+      "128": {
+       "recall@1": 0.03676470588235294,
+       "V_mean": 128.38235294117646,
+       "evaluations_mean": 0.38235294117647056
+      },
+      "256": {
+       "recall@1": 0.0625,
+       "V_mean": 255.78676470588235,
+       "evaluations_mean": 0.31985294117647056
+      },
+      "512": {
+       "recall@1": 0.3602941176470588,
+       "V_mean": 501.74264705882354,
+       "evaluations_mean": 0.16911764705882354
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 613.7647058823529,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 1024
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 249.98,
+    "V_index": 16.17,
+    "messages": 699.9833333333333,
+    "hops": 2215.306666666667,
+    "rounds_search": 17.94,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 15369.813333333334,
+    "records": 960.6133333333333,
+    "V_total": 266.15,
+    "exact_rate": 1.0,
+    "rounds_dive": 10.203333333333333,
+    "budget": {
+     "n_known": 272,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.2426470588235294,
+       "V_mean": 8.544117647058824,
+       "evaluations_mean": 0.5441176470588235
+      },
+      "16": {
+       "recall@1": 0.2977941176470588,
+       "V_mean": 17.393382352941178,
+       "evaluations_mean": 1.3933823529411764
+      },
+      "32": {
+       "recall@1": 0.2977941176470588,
+       "V_mean": 32.54044117647059,
+       "evaluations_mean": 0.75
+      },
+      "64": {
+       "recall@1": 0.30514705882352944,
+       "V_mean": 60.43382352941177,
+       "evaluations_mean": 0.4117647058823529
+      },
+      "128": {
+       "recall@1": 0.31985294117647056,
+       "V_mean": 108.73161764705883,
+       "evaluations_mean": 0.38235294117647056
+      },
+      "256": {
+       "recall@1": 0.4889705882352941,
+       "V_mean": 196.12867647058823,
+       "evaluations_mean": 0.17647058823529413
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 257.69117647058823,
+       "evaluations_mean": 0.003676470588235294
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 257.7757352941176,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 512
+    }
+   }
+  },
+  "seconds": 396.7860143184662
+ },
+ {
+  "phase": "test",
+  "N": 10000,
+  "seed": 3001,
+  "G": 128,
+  "batch": 8,
+  "concepts": 10000,
+  "index_nodes": 30,
+  "functional_build_seconds": 2.0340116024017334,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 10523,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 613.8633333333333,
+    "V_index": 18.13,
+    "messages": 1658.23,
+    "hops": 5743.803333333333,
+    "rounds_search": 18.92,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 229041.28,
+    "records": 2202.32,
+    "V_total": 631.9933333333333,
+    "exact_rate": 1.0,
+    "rounds_dive": 10.916666666666666,
+    "budget": {
+     "n_known": 276,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.0,
+       "V_mean": 8.155797101449275,
+       "evaluations_mean": 0.15579710144927536
+      },
+      "16": {
+       "recall@1": 0.0,
+       "V_mean": 16.416666666666668,
+       "evaluations_mean": 0.4166666666666667
+      },
+      "32": {
+       "recall@1": 0.0,
+       "V_mean": 32.130434782608695,
+       "evaluations_mean": 0.13043478260869565
+      },
+      "64": {
+       "recall@1": 0.0,
+       "V_mean": 64.08695652173913,
+       "evaluations_mean": 0.08695652173913043
+      },
+      "128": {
+       "recall@1": 0.007246376811594203,
+       "V_mean": 128.09420289855072,
+       "evaluations_mean": 0.09420289855072464
+      },
+      "256": {
+       "recall@1": 0.036231884057971016,
+       "V_mean": 256.19565217391306,
+       "evaluations_mean": 0.1956521739130435
+      },
+      "512": {
+       "recall@1": 0.3188405797101449,
+       "V_mean": 506.75,
+       "evaluations_mean": 0.10869565217391304
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 628.0579710144928,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 1024
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 216.16666666666666,
+    "V_index": 16.116666666666667,
+    "messages": 605.91,
+    "hops": 1842.4,
+    "rounds_search": 15.643333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 13469.44,
+    "records": 841.84,
+    "V_total": 232.28333333333333,
+    "exact_rate": 1.0,
+    "rounds_dive": 8.083333333333334,
+    "budget": {
+     "n_known": 276,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.32608695652173914,
+       "V_mean": 8.684782608695652,
+       "evaluations_mean": 0.6847826086956522
+      },
+      "16": {
+       "recall@1": 0.3695652173913043,
+       "V_mean": 16.88768115942029,
+       "evaluations_mean": 0.8913043478260869
+      },
+      "32": {
+       "recall@1": 0.3695652173913043,
+       "V_mean": 32.19927536231884,
+       "evaluations_mean": 0.42391304347826086
+      },
+      "64": {
+       "recall@1": 0.37318840579710144,
+       "V_mean": 60.72826086956522,
+       "evaluations_mean": 0.16304347826086957
+      },
+      "128": {
+       "recall@1": 0.39492753623188404,
+       "V_mean": 106.96014492753623,
+       "evaluations_mean": 0.09782608695652174
+      },
+      "256": {
+       "recall@1": 0.5869565217391305,
+       "V_mean": 184.05434782608697,
+       "evaluations_mean": 0.05434782608695652
+      },
+      "512": {
+       "recall@1": 0.9963768115942029,
+       "V_mean": 223.27898550724638,
+       "evaluations_mean": 0.0036231884057971015
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 223.41304347826087,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 512
+    }
+   }
+  },
+  "seconds": 400.0867922306061
+ },
+ {
+  "phase": "test",
+  "N": 10000,
+  "seed": 3002,
+  "G": 128,
+  "batch": 8,
+  "concepts": 10000,
+  "index_nodes": 25,
+  "functional_build_seconds": 2.1786677837371826,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 10510,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 604.3166666666667,
+    "V_index": 22.19333333333333,
+    "messages": 1654.6933333333334,
+    "hops": 5768.556666666666,
+    "rounds_search": 20.223333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 226547.36,
+    "records": 2178.34,
+    "V_total": 626.51,
+    "exact_rate": 1.0,
+    "rounds_dive": 12.166666666666666,
+    "budget": {
+     "n_known": 281,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.02491103202846975,
+       "V_mean": 9.088967971530248,
+       "evaluations_mean": 1.0889679715302492
+      },
+      "16": {
+       "recall@1": 0.03914590747330961,
+       "V_mean": 20.256227758007118,
+       "evaluations_mean": 4.2562277580071175
+      },
+      "32": {
+       "recall@1": 0.03914590747330961,
+       "V_mean": 36.01067615658363,
+       "evaluations_mean": 4.01067615658363
+      },
+      "64": {
+       "recall@1": 0.03914590747330961,
+       "V_mean": 64.26690391459074,
+       "evaluations_mean": 0.2669039145907473
+      },
+      "128": {
+       "recall@1": 0.046263345195729534,
+       "V_mean": 128.40213523131672,
+       "evaluations_mean": 0.4483985765124555
+      },
+      "256": {
+       "recall@1": 0.07829181494661921,
+       "V_mean": 255.54804270462634,
+       "evaluations_mean": 0.3202846975088968
+      },
+      "512": {
+       "recall@1": 0.28825622775800713,
+       "V_mean": 500.0996441281139,
+       "evaluations_mean": 0.14590747330960854
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 621.2384341637011,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 1024
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 230.02666666666667,
+    "V_index": 20.14666666666667,
+    "messages": 656.59,
+    "hops": 2053.193333333333,
+    "rounds_search": 17.003333333333334,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 14106.346666666666,
+    "records": 881.6466666666666,
+    "V_total": 250.17333333333335,
+    "exact_rate": 1.0,
+    "rounds_dive": 9.193333333333333,
+    "budget": {
+     "n_known": 281,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.302491103202847,
+       "V_mean": 8.87900355871886,
+       "evaluations_mean": 0.8790035587188612
+      },
+      "16": {
+       "recall@1": 0.3594306049822064,
+       "V_mean": 17.672597864768683,
+       "evaluations_mean": 1.6725978647686832
+      },
+      "32": {
+       "recall@1": 0.36298932384341637,
+       "V_mean": 32.83985765124555,
+       "evaluations_mean": 1.0711743772241993
+      },
+      "64": {
+       "recall@1": 0.36298932384341637,
+       "V_mean": 61.04982206405694,
+       "evaluations_mean": 0.3096085409252669
+      },
+      "128": {
+       "recall@1": 0.37722419928825623,
+       "V_mean": 107.00355871886121,
+       "evaluations_mean": 0.16725978647686832
+      },
+      "256": {
+       "recall@1": 0.5160142348754448,
+       "V_mean": 187.4306049822064,
+       "evaluations_mean": 0.08185053380782918
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 241.864768683274,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 241.864768683274,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 512
+    }
+   }
+  },
+  "seconds": 410.6554214954376
+ },
+ {
+  "phase": "test",
+  "N": 10000,
+  "seed": 3003,
+  "G": 128,
+  "batch": 8,
+  "concepts": 10000,
+  "index_nodes": 24,
+  "functional_build_seconds": 2.078416347503662,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 10526,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 664.1666666666666,
+    "V_index": 20.2,
+    "messages": 1805.0866666666666,
+    "hops": 6351.03,
+    "rounds_search": 18.29,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 242174.4,
+    "records": 2328.6,
+    "V_total": 684.3666666666667,
+    "exact_rate": 1.0,
+    "rounds_dive": 10.293333333333333,
+    "budget": {
+     "n_known": 272,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.007352941176470588,
+       "V_mean": 8.238970588235293,
+       "evaluations_mean": 0.23897058823529413
+      },
+      "16": {
+       "recall@1": 0.025735294117647058,
+       "V_mean": 17.209558823529413,
+       "evaluations_mean": 1.2095588235294117
+      },
+      "32": {
+       "recall@1": 0.029411764705882353,
+       "V_mean": 33.02205882352941,
+       "evaluations_mean": 1.0220588235294117
+      },
+      "64": {
+       "recall@1": 0.029411764705882353,
+       "V_mean": 64.31617647058823,
+       "evaluations_mean": 0.3161764705882353
+      },
+      "128": {
+       "recall@1": 0.03308823529411765,
+       "V_mean": 128.2610294117647,
+       "evaluations_mean": 0.2610294117647059
+      },
+      "256": {
+       "recall@1": 0.0625,
+       "V_mean": 255.7389705882353,
+       "evaluations_mean": 0.2426470588235294
+      },
+      "512": {
+       "recall@1": 0.23529411764705882,
+       "V_mean": 507.65808823529414,
+       "evaluations_mean": 0.14338235294117646
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 677.5919117647059,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 1024
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 254.6,
+    "V_index": 18.94333333333333,
+    "messages": 717.3066666666666,
+    "hops": 2261.2966666666666,
+    "rounds_search": 16.993333333333332,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 15234.186666666666,
+    "records": 952.1366666666667,
+    "V_total": 273.54333333333335,
+    "exact_rate": 1.0,
+    "rounds_dive": 9.433333333333334,
+    "budget": {
+     "n_known": 272,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.31985294117647056,
+       "V_mean": 9.1875,
+       "evaluations_mean": 1.1875
+      },
+      "16": {
+       "recall@1": 0.34558823529411764,
+       "V_mean": 17.591911764705884,
+       "evaluations_mean": 1.6029411764705883
+      },
+      "32": {
+       "recall@1": 0.3492647058823529,
+       "V_mean": 32.54044117647059,
+       "evaluations_mean": 0.9411764705882353
+      },
+      "64": {
+       "recall@1": 0.3492647058823529,
+       "V_mean": 59.67279411764706,
+       "evaluations_mean": 0.3897058823529412
+      },
+      "128": {
+       "recall@1": 0.375,
+       "V_mean": 105.78308823529412,
+       "evaluations_mean": 0.09558823529411764
+      },
+      "256": {
+       "recall@1": 0.5110294117647058,
+       "V_mean": 188.69117647058823,
+       "evaluations_mean": 0.09558823529411764
+      },
+      "512": {
+       "recall@1": 0.9852941176470589,
+       "V_mean": 259.79411764705884,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 261.6654411764706,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 512
+    }
+   }
+  },
+  "seconds": 411.2582597732544
+ },
+ {
+  "phase": "test",
+  "N": 10000,
+  "seed": 3004,
+  "G": 128,
+  "batch": 8,
+  "concepts": 10000,
+  "index_nodes": 32,
+  "functional_build_seconds": 2.25569486618042,
+  "bytes_per_record": {
+   "box": 512,
+   "functional": 8448
+  },
+  "records_total": 10495,
+  "arms": {
+   "box+dive_then_level": {
+    "V_concept": 590.2333333333333,
+    "V_index": 21.493333333333332,
+    "messages": 1608.3766666666668,
+    "hops": 5564.036666666667,
+    "rounds_search": 15.853333333333333,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 222309.36,
+    "records": 2137.59,
+    "V_total": 611.7266666666667,
+    "exact_rate": 1.0,
+    "rounds_dive": 7.656666666666666,
+    "budget": {
+     "n_known": 271,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.007380073800738007,
+       "V_mean": 8.088560885608857,
+       "evaluations_mean": 0.08856088560885608
+      },
+      "16": {
+       "recall@1": 0.01107011070110701,
+       "V_mean": 16.273062730627306,
+       "evaluations_mean": 0.2730627306273063
+      },
+      "32": {
+       "recall@1": 0.01107011070110701,
+       "V_mean": 32.09225092250922,
+       "evaluations_mean": 0.09225092250922509
+      },
+      "64": {
+       "recall@1": 0.01107011070110701,
+       "V_mean": 64.02952029520296,
+       "evaluations_mean": 0.02952029520295203
+      },
+      "128": {
+       "recall@1": 0.02952029520295203,
+       "V_mean": 128.22878228782287,
+       "evaluations_mean": 0.23247232472324722
+      },
+      "256": {
+       "recall@1": 0.055350553505535055,
+       "V_mean": 255.71586715867159,
+       "evaluations_mean": 0.2029520295202952
+      },
+      "512": {
+       "recall@1": 0.41697416974169743,
+       "V_mean": 501.00738007380073,
+       "evaluations_mean": 0.08487084870848709
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 602.7564575645756,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 1024
+    }
+   },
+   "functional+dive_then_level": {
+    "V_concept": 202.53,
+    "V_index": 19.31,
+    "messages": 582.0033333333333,
+    "hops": 1776.2533333333333,
+    "rounds_search": 15.126666666666667,
+    "rounds_eval": 0.0,
+    "evaluations": 0.0,
+    "local_ops": 12653.813333333334,
+    "records": 790.8633333333333,
+    "V_total": 221.84,
+    "exact_rate": 1.0,
+    "rounds_dive": 7.863333333333333,
+    "budget": {
+     "n_known": 271,
+     "by_budget": {
+      "8": {
+       "recall@1": 0.3837638376383764,
+       "V_mean": 8.55350553505535,
+       "evaluations_mean": 0.5535055350553506
+      },
+      "16": {
+       "recall@1": 0.4354243542435424,
+       "V_mean": 16.653136531365313,
+       "evaluations_mean": 0.6678966789667896
+      },
+      "32": {
+       "recall@1": 0.43911439114391143,
+       "V_mean": 31.771217712177123,
+       "evaluations_mean": 0.33579335793357934
+      },
+      "64": {
+       "recall@1": 0.44280442804428044,
+       "V_mean": 57.91512915129151,
+       "evaluations_mean": 0.15129151291512916
+      },
+      "128": {
+       "recall@1": 0.46494464944649444,
+       "V_mean": 99.75645756457564,
+       "evaluations_mean": 0.1881918819188192
+      },
+      "256": {
+       "recall@1": 0.6568265682656826,
+       "V_mean": 170.47970479704796,
+       "evaluations_mean": 0.0996309963099631
+      },
+      "512": {
+       "recall@1": 1.0,
+       "V_mean": 207.72324723247232,
+       "evaluations_mean": 0.0
+      },
+      "1024": {
+       "recall@1": 1.0,
+       "V_mean": 207.75645756457564,
+       "evaluations_mean": 0.0
+      }
+     },
+     "min_budget_95": 512
+    }
+   }
+  },
+  "seconds": 418.31484270095825
+ }
+]

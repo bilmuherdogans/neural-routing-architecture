@@ -1,0 +1,30 @@
+== grid
+A 3 concepts 89.0 DCR 0.601 dup 45.0 cats 44.0 acc 0.348 acc_len 0.389 V 8.99 t 48.0
+B 3 concepts 88.667 DCR 0.601 dup 44.667 cats 44.0 acc 0.348 acc_len 0.389 V 8.962 t 47.833
+C 3 concepts 85.333 DCR 0.58 dup 38.667 cats 46.667 acc 0.372 acc_len 0.447 V 8.529 t 48.833
+D 3 concepts 84.333 DCR 0.583 dup 40.0 cats 44.333 acc 0.358 acc_len 0.433 V 8.02 t 42.7
+base 3 concepts 88.0 DCR 0.582 dup 41.0 cats 46.667 acc 0.366 acc_len 0.411 V 9.878 t 50.8
+== grid2
+bic 3 concepts 100.333 DCR 0.604 dup 55.667 cats 44.333 acc 0.381 acc_len 0.464 V 9.976 t 53.9
+bic_d02 3 concepts 101.0 DCR 0.627 dup 54.333 cats 46.333 acc 0.39 acc_len 0.48 V 10.675 t 51.9
+bic_d02_mq 3 concepts 99.667 DCR 0.606 dup 50.667 cats 48.333 acc 0.393 acc_len 0.481 V 10.299 t 52.633
+bic_d02_s075 3 concepts 95.333 DCR 0.607 dup 48.667 cats 46.0 acc 0.38 acc_len 0.437 V 9.968 t 43.833
+bic_d02_s075_mq 3 concepts 96.333 DCR 0.617 dup 50.0 cats 45.667 acc 0.386 acc_len 0.456 V 10.056 t 43.8
+bic_d02_s075_mq_dm 3 concepts 92.333 DCR 0.611 dup 47.0 cats 44.667 acc 0.373 acc_len 0.452 V 9.841 t 42.067
+== grid3
+r_base 3 concepts 90.0 DCR 0.543 dup 42.0 cats 48.0 acc 0.386 acc_len 0.451 V 8.836 t 33.967
+r_d02 3 concepts 87.667 DCR 0.544 dup 43.667 cats 44.0 acc 0.373 acc_len 0.421 V 8.564 t 32.3
+r_d02_mq 3 concepts 87.667 DCR 0.542 dup 43.0 cats 44.667 acc 0.381 acc_len 0.434 V 8.605 t 32.633
+r_d02_s075_mq 3 concepts 89.333 DCR 0.562 dup 42.667 cats 46.333 acc 0.388 acc_len 0.456 V 8.277 t 29.0
+== grid4
+T8 4 concepts 130.5 DCR 0.687 dup 84.5 cats 46.0 acc 0.351 acc_len 0.385 V 11.646 t 51.3
+k6 4 concepts 88.0 DCR 0.513 dup 36.75 cats 50.75 acc 0.428 acc_len 0.488 V 8.343 t 47.475
+n20 4 concepts 88.25 DCR 0.555 dup 41.75 cats 46.25 acc 0.376 acc_len 0.424 V 7.585 t 46.65
+r_base 4 concepts 90.75 DCR 0.55 dup 42.25 cats 48.5 acc 0.406 acc_len 0.46 V 9.048 t 46.35
+split02 4 concepts 75.25 DCR 0.518 dup 33.5 cats 41.0 acc 0.348 acc_len 0.374 V 7.805 t 45.975
+== grid5
+T8 4 concepts 130.5 DCR 0.687 dup 84.5 cats 46.0 acc 0.351 acc_len 0.385 V 11.646 t 50.9
+k6 4 concepts 88.0 DCR 0.513 dup 36.75 cats 50.75 acc 0.428 acc_len 0.488 V 8.343 t 47.975
+n20 4 concepts 88.25 DCR 0.555 dup 41.75 cats 46.25 acc 0.376 acc_len 0.424 V 7.585 t 46.75
+r_base 4 concepts 90.75 DCR 0.55 dup 42.25 cats 48.5 acc 0.406 acc_len 0.46 V 9.048 t 48.3
+split02 4 concepts 75.25 DCR 0.518 dup 33.5 cats 41.0 acc 0.348 acc_len 0.374 V 7.805 t 47.05

@@ -1,0 +1,45 @@
+{
+ "0.1.0": {
+  "tanidi_dogru": 0.37,
+  "tanidi_yanlis": 0.0,
+  "emin_degil": 0.63,
+  "tanimadi": 0.0,
+  "taniyorum_kaynagi": {
+   "visual": 71
+  },
+  "yeni_yanlis_taniyorum": 0.056,
+  "nra_tek_basina_dogru": 0.0,
+  "nra_tek_basina_yanlis": 0.812,
+  "nra_kavram": 17,
+  "ogretim_hatasi": 0
+ },
+ "0.2 (uzlasma kapali)": {
+  "tanidi_dogru": 0.37,
+  "tanidi_yanlis": 0.0,
+  "emin_degil": 0.63,
+  "tanimadi": 0.0,
+  "taniyorum_kaynagi": {
+   "visual": 71
+  },
+  "yeni_yanlis_taniyorum": 0.056,
+  "nra_tek_basina_dogru": 0.885,
+  "nra_tek_basina_yanlis": 0.052,
+  "nra_kavram": 48,
+  "ogretim_hatasi": 0
+ },
+ "0.2 (uzlasma acik)": {
+  "tanidi_dogru": 0.891,
+  "tanidi_yanlis": 0.021,
+  "emin_degil": 0.089,
+  "tanimadi": 0.0,
+  "taniyorum_kaynagi": {
+   "visual": 71,
+   "visual+nra": 104
+  },
+  "yeni_yanlis_taniyorum": 0.306,
+  "nra_tek_basina_dogru": 0.885,
+  "nra_tek_basina_yanlis": 0.052,
+  "nra_kavram": 48,
+  "ogretim_hatasi": 0
+ }
+}

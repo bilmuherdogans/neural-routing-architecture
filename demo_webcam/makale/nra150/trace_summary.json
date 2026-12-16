@@ -1,0 +1,481 @@
+{
+  "135": {
+    "mode": "natural",
+    "result": {
+      "status": "NO_MATCH",
+      "best": null,
+      "reported": null,
+      "canonical_owner": null,
+      "evidence_score": null,
+      "rivals": [],
+      "Q": [],
+      "M": [],
+      "evidences": {},
+      "execution_path": [],
+      "unopened": [],
+      "pruned": [],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "136": {
+    "mode": "natural",
+    "result": {
+      "status": "NO_MATCH",
+      "best": null,
+      "reported": null,
+      "canonical_owner": null,
+      "evidence_score": null,
+      "rivals": [],
+      "Q": [],
+      "M": [],
+      "evidences": {},
+      "execution_path": [],
+      "unopened": [],
+      "pruned": [],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "137": {
+    "mode": "natural",
+    "result": {
+      "status": "NO_MATCH",
+      "best": null,
+      "reported": null,
+      "canonical_owner": null,
+      "evidence_score": null,
+      "rivals": [],
+      "Q": [],
+      "M": [],
+      "evidences": {},
+      "execution_path": [],
+      "unopened": [],
+      "pruned": [],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "138": {
+    "mode": "natural",
+    "result": {
+      "status": "NO_MATCH",
+      "best": null,
+      "reported": null,
+      "canonical_owner": null,
+      "evidence_score": null,
+      "rivals": [],
+      "Q": [],
+      "M": [],
+      "evidences": {},
+      "execution_path": [],
+      "unopened": [],
+      "pruned": [
+        [
+          "CONCEPT_1",
+          -13.297410379354593,
+          6.0,
+          "ENTRY-1"
+        ],
+        [
+          "CONCEPT_2",
+          -281.02972417851583,
+          6.0,
+          "ENTRY-1"
+        ]
+      ],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "139": {
+    "mode": "natural",
+    "result": {
+      "status": "NO_MATCH",
+      "best": null,
+      "reported": null,
+      "canonical_owner": null,
+      "evidence_score": null,
+      "rivals": [],
+      "Q": [],
+      "M": [],
+      "evidences": {},
+      "execution_path": [],
+      "unopened": [],
+      "pruned": [
+        [
+          "CONCEPT_2",
+          -299.4672477419739,
+          6.0,
+          "ENTRY-1"
+        ],
+        [
+          "CONCEPT_1",
+          -1119.0399051089494,
+          6.0,
+          "ENTRY-1"
+        ]
+      ],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "140": {
+    "mode": "natural",
+    "result": null,
+    "evidence": null
+  },
+  "141": {
+    "mode": "synthetic_view_change",
+    "result": {
+      "status": "COMPLETED",
+      "best": "CONCEPT_1",
+      "reported": "CONCEPT_1",
+      "canonical_owner": "CONCEPT_1",
+      "evidence_score": 26.850747097715825,
+      "rivals": [],
+      "Q": [
+        "CONCEPT_1"
+      ],
+      "M": [
+        "CONCEPT_1"
+      ],
+      "evidences": {
+        "CONCEPT_1": 26.850747097715825,
+        "CONCEPT_3": 26.73021599925124
+      },
+      "execution_path": [
+        [
+          0,
+          "ENTRY-1",
+          "CONCEPT_1"
+        ],
+        [
+          1,
+          "CONCEPT_1",
+          "CONCEPT_3"
+        ]
+      ],
+      "unopened": [],
+      "pruned": [
+        [
+          "CONCEPT_2",
+          -289.4072414873737,
+          6.0,
+          "ENTRY-1"
+        ]
+      ],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "hops_merged:EXPAND": 1,
+        "RECOGNIZE": 2,
+        "hops:RECOGNIZE": 2,
+        "REPORT": 2,
+        "hops:REPORT": 3,
+        "V_concept": 2,
+        "hops_merged:REPORT": 3,
+        "EXPAND": 1,
+        "hops:EXPAND": 1,
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "142": {
+    "mode": "synthetic_embedding_not_camera",
+    "result": null,
+    "evidence": null
+  },
+  "143": {
+    "mode": "constructed_fixture; rival=5 and shadow update sets supplied explicitly",
+    "result": null,
+    "evidence": {
+      "Nv": 12,
+      "Nc": 12,
+      "Gv": -2.0037505915183877,
+      "Gc": 0.0
+    }
+  },
+  "144": {
+    "mode": "constructed pool and prospective eligible observations",
+    "result": null,
+    "evidence": null
+  },
+  "145": {
+    "mode": "constructed retained unresolved record in real pre-birth state; real observe/birth/audit",
+    "result": {
+      "status": "NO_MATCH",
+      "best": null,
+      "reported": null,
+      "canonical_owner": null,
+      "evidence_score": null,
+      "rivals": [],
+      "Q": [],
+      "M": [],
+      "evidences": {},
+      "execution_path": [],
+      "unopened": [],
+      "pruned": [],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "146": {
+    "mode": "constructed multi-parent graph; real System.observe",
+    "result": {
+      "status": "COMPLETED",
+      "best": "CONCEPT_4",
+      "reported": "CONCEPT_4",
+      "canonical_owner": "CONCEPT_4",
+      "evidence_score": 28.63306557768378,
+      "rivals": [],
+      "Q": [
+        "CONCEPT_4"
+      ],
+      "M": [
+        "CONCEPT_4"
+      ],
+      "evidences": {
+        "CONCEPT_1": -0.058940180586154245,
+        "CONCEPT_3": 3.4876402989723463,
+        "CONCEPT_2": 1.997751412035159,
+        "CONCEPT_4": 28.63306557768378
+      },
+      "execution_path": [
+        [
+          0,
+          "ENTRY-1",
+          "CONCEPT_1"
+        ],
+        [
+          1,
+          "CONCEPT_1",
+          "CONCEPT_3"
+        ],
+        [
+          1,
+          "CONCEPT_1",
+          "CONCEPT_2"
+        ],
+        [
+          2,
+          "CONCEPT_2",
+          "CONCEPT_4"
+        ]
+      ],
+      "unopened": [],
+      "pruned": [],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "hops_merged:EXPAND": 3,
+        "RECOGNIZE": 4,
+        "hops:RECOGNIZE": 4,
+        "REPORT": 4,
+        "hops:REPORT": 8,
+        "V_concept": 4,
+        "hops_merged:REPORT": 7,
+        "EXPAND": 2,
+        "hops:EXPAND": 3,
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "147": {
+    "mode": "constructed graph; budget=budget_max=1",
+    "result": {
+      "status": "PARTIAL_BUDGET",
+      "best": "CONCEPT_1",
+      "reported": null,
+      "canonical_owner": null,
+      "evidence_score": -0.0583452711232999,
+      "rivals": [],
+      "Q": [],
+      "M": [],
+      "evidences": {
+        "CONCEPT_1": -0.0583452711232999
+      },
+      "execution_path": [
+        [
+          0,
+          "ENTRY-1",
+          "CONCEPT_1"
+        ]
+      ],
+      "unopened": [
+        {
+          "node_id": "CONCEPT_3",
+          "bound": 28.89088839292098,
+          "reason": "budget",
+          "parent": "CONCEPT_1",
+          "anchor": "CONCEPT_1"
+        },
+        {
+          "node_id": "CONCEPT_2",
+          "bound": 28.805080438945424,
+          "reason": "budget",
+          "parent": "CONCEPT_1",
+          "anchor": "CONCEPT_1"
+        }
+      ],
+      "pruned": [],
+      "shortcut_uses": [],
+      "attempts": 1,
+      "cost": {
+        "hops_merged:EXPAND": 0,
+        "RECOGNIZE": 1,
+        "hops:RECOGNIZE": 1,
+        "REPORT": 1,
+        "hops:REPORT": 1,
+        "V_concept": 1,
+        "hops_merged:REPORT": 1,
+        "attempts": 1
+      }
+    },
+    "evidence": null
+  },
+  "148": {
+    "mode": "constructed graph; hit_tracker=5 supplied",
+    "result": null,
+    "evidence": null
+  },
+  "149": {
+    "mode": "isolated synthetic GozBrain snapshot",
+    "result": {
+      "ok": true,
+      "status": "COMPLETED",
+      "best": "OBJECT_1",
+      "reported": "OBJECT_1",
+      "evidence": null,
+      "visited": 0,
+      "tone": "known",
+      "message": "Bunu tanıyorum: “kitap”.",
+      "encounters": 3,
+      "scene": 1,
+      "in_scene": 3,
+      "concepts": [],
+      "candidates": [],
+      "pool": 3,
+      "unresolved": 0,
+      "log": [],
+      "params": {
+        "demo": {
+          "kappa": 0.05,
+          "n_candidate": 6,
+          "n_min": 8,
+          "consolidation_trigger": 4,
+          "trial_window": 80,
+          "cooldown": 20
+        },
+        "spec": {
+          "kappa": 4.0,
+          "n_candidate": 10,
+          "n_min": 30,
+          "consolidation_trigger": 50,
+          "trial_window": 400,
+          "cooldown": 1000
+        }
+      },
+      "features": [
+        {
+          "key": "g01",
+          "label": "göz sayısı 1"
+        },
+        {
+          "key": "g02",
+          "label": "göz sayısı 2"
+        },
+        {
+          "key": "g03",
+          "label": "göz sayısı 3"
+        },
+        {
+          "key": "g04",
+          "label": "göz sayısı 4"
+        },
+        {
+          "key": "g05",
+          "label": "göz sayısı 5"
+        },
+        {
+          "key": "g06",
+          "label": "göz sayısı 6"
+        },
+        {
+          "key": "g07",
+          "label": "göz sayısı 7"
+        },
+        {
+          "key": "g08",
+          "label": "göz sayısı 8"
+        }
+      ],
+      "memory": {
+        "file": "<repo>\\demo_webcam\\goz_durum.pkl",
+        "bytes": 836528,
+        "saved": 1794866708.968168,
+        "pool_max": 64,
+        "candidates_max": 64,
+        "trial_window": 80,
+        "samples_file": "<repo>\\demo_webcam\\goz_ornekler.f32",
+        "samples_bytes": 191846
+      },
+      "recent": [],
+      "eye": {
+        "kind": "resnet50",
+        "dim": 8,
+        "calibration": "synthetic-fixture"
+      },
+      "objects": [
+        {
+          "id": "OBJECT_1",
+          "name": "kitap",
+          "label": "kitap",
+          "samples": 3,
+          "encounters": 3,
+          "ready": true,
+          "thumbs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "recognition_source": "visual",
+      "object_label": "kitap",
+      "similarity": 1.0
+    },
+    "evidence": null
+  },
+  "150": {
+    "mode": "numeric core only",
+    "result": null,
+    "evidence": null
+  }
+}
