@@ -134,14 +134,14 @@ PowerShell:
 
 ```powershell
 cd apps/webcam-demo
-python -m unittest test_learning test_api
+python -m unittest test_learning test_api test_i18n
 ```
 
 bash:
 
 ```bash
 cd apps/webcam-demo
-python -m unittest test_learning test_api
+python -m unittest test_learning test_api test_i18n
 ```
 
 Add `-v` for verbose output. Expected result with the files in the repository:

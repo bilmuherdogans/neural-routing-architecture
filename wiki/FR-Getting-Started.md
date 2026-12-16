@@ -25,6 +25,8 @@ L’ancien dispositif à huit caractéristiques (`apps/webcam-demo/server.py`, p
 PowerShell (Windows) :
 
 ```powershell
+
+**Langue de l’interface.** Les deux pages ont un sélecteur de langue en haut à droite : Türkçe, English, Deutsch, Français, Español, 中文, العربية (de droite à gauche), 日本語. Le navigateur mémorise le choix. Seul l’affichage change : ce que vous apprenez au système, la mémoire et le serveur sont identiques dans toutes les langues, et les noms saisis s’affichent tels quels.
 git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
 cd neural-routing-architecture
 python -m venv .venv

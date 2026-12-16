@@ -27,6 +27,8 @@
 ### ‏PowerShell (Windows)
 
 ```powershell
+
+**لغة الواجهة.** في أعلى كل من الصفحتين منتقٍ للغة: Türkçe وEnglish وDeutsch وFrançais وEspañol و中文 والعربية (من اليمين إلى اليسار) و日本語. يتذكّر المتصفح الاختيار. يتغيّر العرض فقط: ما تعلّمه للنظام والذاكرة والخادم واحدة في كل اللغات، وتظهر الأسماء التي تكتبها كما كتبتها.
 git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
 cd neural-routing-architecture
 python -m venv .venv

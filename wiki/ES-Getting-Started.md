@@ -25,6 +25,8 @@ El montaje antiguo de ocho rasgos (`apps/webcam-demo/server.py`, puerto 8765) no
 PowerShell (Windows):
 
 ```powershell
+
+**Idioma de la interfaz.** Las dos páginas tienen un selector de idioma arriba a la derecha: Türkçe, English, Deutsch, Français, Español, 中文, العربية (de derecha a izquierda), 日本語. El navegador recuerda la elección. Solo cambia la presentación: lo que enseñas, la memoria y el servidor son iguales en todos los idiomas, y los nombres que escribes se muestran tal cual.
 git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
 cd neural-routing-architecture
 python -m venv .venv

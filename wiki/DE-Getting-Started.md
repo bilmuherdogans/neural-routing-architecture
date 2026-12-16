@@ -25,6 +25,8 @@ Der ältere Aufbau mit acht Merkmalen (`apps/webcam-demo/server.py`, Port 8765) 
 PowerShell (Windows):
 
 ```powershell
+
+**Sprache der Oberfläche.** Beide Seiten haben oben rechts eine Sprachauswahl: Türkçe, English, Deutsch, Français, Español, 中文, العربية (von rechts nach links), 日本語. Der Browser merkt sich die Wahl. Nur die Anzeige ändert sich: Was du beibringst, der Speicher und der Server sind in jeder Sprache gleich, und eingegebene Namen erscheinen so, wie du sie geschrieben hast.
 git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
 cd neural-routing-architecture
 python -m venv .venv

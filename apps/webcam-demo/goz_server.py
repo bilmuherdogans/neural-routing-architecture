@@ -159,6 +159,9 @@ class Handler(BaseHTTPRequestHandler):
         if url.path in ("/", "/index.html", "/goz.html"):
             with open(os.path.join(HERE, "goz.html"), "rb") as f:
                 self._send(200, f.read(), "text/html; charset=utf-8")
+        elif url.path in ("/i18n.js", "/i18n-strings.js"):   # arayüz dili (yalnızca görüntü; NRA'ya dokunmaz)
+            with open(os.path.join(HERE, url.path[1:]), "rb") as f:
+                self._send(200, f.read(), "text/javascript; charset=utf-8")
         elif url.path == "/api/status":
             with _lock:
                 self._json({"ok": True, **brain.status()})

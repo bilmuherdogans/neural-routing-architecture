@@ -34,6 +34,8 @@ Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neur
 **Komut satırında:**
 
 ```bash
+
+**Arayüz dili.** İki sayfanın da sağ üstünde dil seçici vardır: Türkçe, English, Deutsch, Français, Español, 中文, العربية (sağdan sola), 日本語. Seçim tarayıcıda hatırlanır. Yalnızca görünüm değişir: öğrettikleriniz, bellek ve sunucu her dilde aynıdır; yazdığınız adlar yazdığınız gibi gösterilir.
 cd apps/webcam-demo
 python goz_server.py        # gerçek göz  -> http://localhost:8766
 python server.py            # sekiz sayı  -> http://localhost:8765

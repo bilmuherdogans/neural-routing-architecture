@@ -38,6 +38,8 @@ First complete the installation: [[Installation and Testing|EN-Installation-and-
 **From the command line:**
 
 ```bash
+
+**Interface language.** Both pages have a language selector at the top right: Türkçe, English, Deutsch, Français, Español, 中文, العربية (right to left), 日本語. The choice is remembered by the browser. Only the display changes: what you teach, the memory and the server are the same in every language, and names you type are shown as you typed them.
 cd apps/webcam-demo
 python goz_server.py        # gerçek göz  -> http://localhost:8766
 python server.py            # sekiz sayı  -> http://localhost:8765

@@ -75,10 +75,18 @@ geçiş yedeği ayrı kalır.
 Python ortamında `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` ve üst klasörde `nra` paketi gereklidir.
 Yerel model `goz_modeli/resnet50-0676ba61.pth`, kalibrasyon `goz_kalibrasyon_v1.npz` dosyasından yüklenir.
 
+## Arayüz dili / Interface language
+
+**Arayüz dili.** İki sayfanın da sağ üstünde dil seçici vardır: Türkçe, English, Deutsch, Français, Español, 中文, العربية (sağdan sola), 日本語. Seçim tarayıcıda hatırlanır. Yalnızca görünüm değişir: öğrettikleriniz, bellek ve sunucu her dilde aynıdır; yazdığınız adlar yazdığınız gibi gösterilir.
+
+**Interface language.** Both pages have a language selector at the top right: Türkçe, English, Deutsch, Français, Español, 中文, العربية (right to left), 日本語. The choice is remembered by the browser. Only the display changes: what you teach, the memory and the server are the same in every language, and names you type are shown as you typed them.
+
+`i18n.js` sayfada görünen Türkçe metni `i18n-strings.js` içindeki şablon kataloğuyla çevirir; sayfa kodu, sunucular ve NRA değişmez. / `i18n.js` translates the Turkish text shown in the page with the template catalog in `i18n-strings.js`; the page code, the servers and NRA are unchanged. `test_i18n.py` checks the catalog and that the messages the servers really produce are translated (needs Node.js).
+
 ## Kontrol
 
 ```powershell
-python -m unittest -v test_learning test_api
+python -m unittest -v test_learning test_api test_i18n
 ```
 
 Telefon regresyon testi `test_data/phone_regression.npz` içindeki 24 öğretim ve ayrı sorgu özelliklerini yeniden oynatır;

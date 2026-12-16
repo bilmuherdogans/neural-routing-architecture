@@ -25,6 +25,8 @@
 ### PowerShell（Windows）
 
 ```powershell
+
+**表示言語。** 両方のページの右上に言語の選択欄があります：Türkçe、English、Deutsch、Français、Español、中文、العربية（右から左）、日本語。選択はブラウザーに記憶されます。変わるのは表示だけです。教えた内容、メモリ、サーバーはどの言語でも同じで、入力した名前は入力したとおりに表示されます。
 git clone https://github.com/bilmuherdogans/neural-routing-architecture.git
 cd neural-routing-architecture
 python -m venv .venv
