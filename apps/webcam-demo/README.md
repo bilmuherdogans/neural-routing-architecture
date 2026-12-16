@@ -27,7 +27,7 @@ Nesne öğretmek için `eye_server.py` → 8766 sürümünü kullanın.
 
 Ad boşsa benzer görüntüler otomatik gruplanır. Öğretilen nesneler bölümünden ad verilebilir.
 Nesne kartındaki **Bu nesneye örnek ekle** düğmesi, öğretim alanına o nesnenin adını getirir.
-**Kamera ve otomatik öğrenme ayarları** bölümünde sahne başına öğretim sayısını kaydırıcıyla
+**Ayarlar** → **Sahne** bölümünde sahne başına öğretim sayısını kaydırıcıyla
 1–30 arasında seçebilirsiniz (varsayılan 3). Değer tarayıcıda hatırlanır ve bir sonraki elle öğretimde
 uygulanır. Otomatik sahne kapatma kutusunu kaldırırsanız sahneyi elle kapatabilirsiniz.
 Otomatik öğretim, kararlı görüntüde ve her kadraja girişte en fazla 3 örnek alır;

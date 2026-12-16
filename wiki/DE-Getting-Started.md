@@ -161,12 +161,12 @@ Unter Windows startet `apps/webcam-demo\start.cmd` (Doppelklick) den Server mit 
 2. Sorgen Sie für gleichmäßiges Licht und einen schlichten, einfarbigen Hintergrund.
 3. Räumen Sie das Bild frei und klicken Sie auf **Boş arka planı kaydet** („Leeren Hintergrund speichern“). Die Seite findet das Objekt über den Unterschied zu diesem leeren Bild.
 4. Zeigen Sie das Objekt. Der **blau eingefärbte Bereich** sollte das Objekt abdecken; Arm und Schatten bleiben außerhalb.
-5. Deckt der blaue Bereich das Objekt nicht ab oder läuft er auf den Untergrund über, verstellen Sie den Regler **Ayırma hassasiyeti** („Trennempfindlichkeit“).
+5. Deckt der blaue Bereich das Objekt nicht ab oder läuft er auf den Untergrund über, öffnen Sie **Ayarlar** („Einstellungen“) und verschieben Sie den Regler unter **Mavi alan** („Blauer Bereich“): nach rechts wird er enger, nach links breiter.
 6. Tragen Sie im Feld **Nesnenin adı** („Name des Objekts“) einen Namen ein (z. B. `kupa`).
 7. Klicken Sie mindestens dreimal auf **Göster ve öğret** („Zeigen und lernen“) und drehen oder verschieben Sie das Objekt dabei jedes Mal etwas. Empfohlen sind 6–10 verschiedene Winkel, Abstände und Ansichten unter demselben Namen.
 8. Für ein anderes Objekt ändern Sie den Namen. Um ein altes Objekt zu verbessern, geben Sie seinen Namen erneut ein oder nutzen auf seiner Karte **Bu nesneye örnek ekle** („Beispiel zu diesem Objekt hinzufügen“).
 
-Drei Beispiele sind eine Untergrenze, keine Garantie für Erkennung aus jedem Winkel. Unter **Kamera ve otomatik öğrenme ayarları** („Kamera- und Auto-Lern-Einstellungen“) lässt sich die Zahl der Lernvorgänge pro Szene zwischen 1 und 30 wählen (Standard 3). Verwenden Sie in einer Lektion nur eine Kamera; dasselbe Objekt liefert in verschiedenen Kameras verschiedene Zahlen.
+Drei Beispiele sind eine Untergrenze, keine Garantie für Erkennung aus jedem Winkel. Unter **Ayarlar** („Einstellungen“) → **Sahne** („Szene“) lässt sich die Zahl der Lernvorgänge pro Szene zwischen 1 und 30 wählen (Standard 3). Verwenden Sie in einer Lektion nur eine Kamera; dasselbe Objekt liefert in verschiedenen Kameras verschiedene Zahlen.
 
 ## 6. Erkennen und testen
 

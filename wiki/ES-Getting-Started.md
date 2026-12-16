@@ -161,12 +161,12 @@ En Windows, `apps/webcam-demo\start.cmd` (doble clic) arranca el servidor con oj
 2. Use una luz estable y un fondo sencillo de un solo color.
 3. Deje el encuadre vacío y pulse **Boş arka planı kaydet** («Guardar el fondo vacío»). La página localiza el objeto por diferencia con esta imagen vacía.
 4. Muestre el objeto. La **zona coloreada de azul** debe cubrirlo; el brazo y la sombra deben quedar fuera.
-5. Si la zona azul no cubre el objeto o se desborda sobre la superficie, ajuste el control deslizante **Ayırma hassasiyeti** («Sensibilidad de separación»).
+5. Si la zona azul no cubre el objeto o se desborda sobre la superficie, abra **Ayarlar** («Ajustes») y mueva el control deslizante de **Mavi alan** («Zona azul»): a la derecha la zona se ajusta más, a la izquierda se amplía.
 6. Escriba un nombre en el campo **Nesnenin adı** («Nombre del objeto»), por ejemplo `kupa`.
 7. Pulse **Göster ve öğret** («Mostrar y enseñar») al menos tres veces, girando o desplazando un poco el objeto cada vez. Se recomienda enseñar con el mismo nombre de 6 a 10 ángulos, distancias y aspectos distintos.
 8. Para pasar a otro objeto, cambie el nombre. Para mejorar un objeto ya aprendido, vuelva a escribir su nombre o use el botón **Bu nesneye örnek ekle** («Añadir un ejemplo a este objeto») de su ficha.
 
-Tres ejemplos son el mínimo, no una garantía de reconocimiento desde cualquier ángulo. En **Kamera ve otomatik öğrenme ayarları** («Ajustes de cámara y aprendizaje automático») puede elegirse entre 1 y 30 aprendizajes por escena (3 por defecto). Use una sola cámara por sesión: el mismo objeto genera números distintos en cámaras distintas.
+Tres ejemplos son el mínimo, no una garantía de reconocimiento desde cualquier ángulo. En **Ayarlar** («Ajustes») → **Sahne** («Escena») puede elegirse entre 1 y 30 aprendizajes por escena (3 por defecto). Use una sola cámara por sesión: el mismo objeto genera números distintos en cámaras distintas.
 
 ## 6. Reconocer y probar
 

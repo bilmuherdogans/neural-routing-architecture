@@ -47,7 +47,7 @@ Bir de sahneler var. Aynı sahnede gösterdiğiniz nesneleri "birlikte gördüm"
 4. Görüntü istediğiniz kameradan gelmiyorsa **Kamerayı değiştir**'e basın. Telefon ve tablette ön ile arka kamera arasında, bilgisayarda takılı kameralar arasında (örneğin dahili kamera ile USB kamera) geçer. Yüz tanıma için konan kızılötesi kamera atlanır. Sayfa son seçtiğiniz kamerayı hatırlar ve bir dahaki açılışta onunla başlar.
 5. Kadrajda hiçbir nesne yokken **Boş arka planı kaydet**'e basın. Öğrenci "boş sahne böyle görünür" bilgisini buradan alır; nesneyi, bu boş görüntüden farka bakarak bulur. Kamerayı her değiştirdiğinizde bu adımı yeniden yapın; sayfa da bunu ister.
 6. Kupayı kadraja koyun. Görüntüde **maviye boyanan bölge**, öğrencinin "nesne" saydığı yerdir. Altında "Nesne görünüyor" yazmalı.
-   - Mavi bölge nesneyi kaplamıyorsa ya da zemine taşıyorsa **Ayırma hassasiyeti** sürgüsünü oynatın.
+   - Mavi bölge nesneyi kaplamıyorsa ya da zemine taşıyorsa **Ayırma hassasiyeti** sürgüsünü oynatın (8766 sayfasında: **Ayarlar** → **Mavi alan**).
    - "Çok büyük bir alan değişti" yazıyorsa kamera ya da ışık kaymıştır: nesneyi çekip arka planı yeniden kaydedin.
    - Mavi bölge **yalnızca nesneyi** kaplamalı. Sayfa, boş arka plandan ayrışan en büyük tek bölgeyi "nesne" sayar; kolunuz, gölgeniz ya da kaymış bir zemin de boyanıyorsa öğrenci nesneyi değil onları ölçer. Karenin dörtte birinden fazlası maviyse sayfa uyarır: görüntünün altındaki yazı kehribar rengine döner ve *"Mavi bölge büyük (%45): yalnızca nesneyi kaplıyor mu?"* der; o hâlde gösterir ya da sorarsanız cevabın altında bir "Dikkat" notu çıkar. Uyarı engellemez; nesnenin kendisi gerçekten o kadar büyükse devam edebilirsiniz. Değilse boyanan yer nesneden fazlasıdır. **Ölçülen sayılar** kutusundaki *görüntüdeki büyüklük* 0,5 ise karenin dörtte biri boyanmıştır.
    - Nesneyi kadrajdan çekince "Nesne görünmüyor" yazmalı. Yazmıyorsa sahnede boş arka plandan ayrışan bir yer kalmıştır: arka planı yeniden kaydedin.
@@ -93,7 +93,7 @@ Buraya kadar her sahnede tek bir nesne vardı; öğrenci hiçbir nesneyi bir ba�
 
 - kupayı gösterin, kaldırın;
 - limonu gösterin, kaldırın;
-- **Sahneyi kapat**'a basın.
+- **Sahneyi kapat**'a basın (8766 sayfasında: **Ayarlar** → **Sahneyi şimdi kapat**).
 
 Kalemi bu sahnelere hiç sokmayın. Böylece öğrenci "kupa ile limon birlikte görülür, kalem ayrı" bilgisini edinir. Beş altı sahne yeterlidir. Bitince kutuyu yeniden işaretleyin.
 

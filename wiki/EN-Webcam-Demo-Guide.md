@@ -62,7 +62,7 @@ On 8766, three cards under "Ne yapmak istiyorsun?" (What do you want to do?) cho
 2. Use steady lighting and a plain, single-colour background.
 3. Clear the frame. Press "Boş arka planı kaydet" (Save empty background). The page finds the object by looking at how the image differs from this empty view.
 4. Show the object. The **region painted blue** in the image should cover the object. Keep your arm and your shadow outside this region.
-5. If the blue region does not cover the object, or spills onto the surface, adjust the "Ayırma hassasiyeti" (Separation sensitivity) slider.
+5. If the blue region does not cover the object, or spills onto the surface, open "Ayarlar" (Settings) and move the slider under "Mavi alan" (Blue area): right makes the area tighter, left makes it wider.
 6. Type a name in the "Nesnenin adı" (Object name) field (for example `kupa`, "mug").
 7. Press "Göster ve öğret" (Show and teach) at least 3 times. Turn or shift the object slightly with each press. Teaching 6–10 different angles, distances and views under the same name is recommended.
 8. Change the name when you move on to another object. To improve an earlier object, type its name again or use the "Bu nesneye örnek ekle" (Add an example to this object) button on its object card.
@@ -70,8 +70,9 @@ On 8766, three cards under "Ne yapmak istiyorsun?" (What do you want to do?) cho
 Notes:
 
 - Three examples are a lower bound; they do not guarantee recognition from every angle.
-- In the "Kamera ve otomatik öğrenme ayarları" (Camera and automatic learning settings) section you can set the number of teachings per scene between 1 and 30 (default 3). The value is remembered by the browser.
-- If the "Her 3 öğretimde sahneyi kapat" (Close the scene every 3 teachings) box is ticked, scenes close automatically. If you untick it, you close them by hand with "Sahneyi kapat" (Close scene).
+- Under "Ayarlar" (Settings) → "Sahne" (Scene) you can set the number of teachings per scene between 1 and 30 (default 3). The value is remembered by the browser.
+- If the "Sahneyi kendiliğinden kapat" (Close the scene automatically) box is ticked, scenes close automatically. If you untick it, you close them by hand with "Sahneyi şimdi kapat" (Close the scene now).
+- "Varsayılana dön" (Reset to default) restores each setting.
 - Use a single camera within one lesson. The same object produces different numbers on different cameras.
 
 ## 4. Recognition and testing

@@ -56,7 +56,7 @@ python server.py            # sekiz sayı  -> http://localhost:8765
 2. Sabit ışık ve sade, tek renk bir arka plan kullanın.
 3. Kadrajı boşaltın. **Boş arka planı kaydet**'e basın. Sayfa nesneyi bu boş görüntüden farka bakarak bulur.
 4. Nesneyi gösterin. Görüntüde **maviye boyanan bölge** nesneyi kaplamalı. Kolunuz ve gölgeniz bu bölgenin dışında kalsın.
-5. Mavi bölge nesneyi kaplamıyorsa ya da zemine taşıyorsa **Ayırma hassasiyeti** sürgüsünü oynatın.
+5. Mavi bölge nesneyi kaplamıyorsa ya da zemine taşıyorsa **Ayarlar** bölümündeki **Mavi alan** sürgüsünü oynatın: sağa kaydırınca alan daralır, sola kaydırınca genişler.
 6. **Nesnenin adı** alanına bir ad yazın (örneğin `kupa`).
 7. **Göster ve öğret**'e en az 3 kez basın. Her basışta nesneyi biraz çevirin ya da kaydırın. Aynı adla 6–10 farklı açı, mesafe ve görünüm öğretmek önerilir.
 8. Başka bir nesneye geçerken adı değiştirin. Eski bir nesneyi geliştirmek için onun adını yeniden yazın ya da nesne kartındaki **Bu nesneye örnek ekle** düğmesini kullanın.
@@ -64,8 +64,9 @@ python server.py            # sekiz sayı  -> http://localhost:8765
 Notlar:
 
 - Üç örnek alt sınırdır; her açıdan tanıma garantisi değildir.
-- **Kamera ve otomatik öğrenme ayarları** bölümünde sahne başına öğretim sayısını 1–30 arasında seçebilirsiniz (varsayılan 3). Değer tarayıcıda hatırlanır.
-- **Her 3 öğretimde sahneyi kapat** kutusu işaretliyse sahneler kendiliğinden kapanır. Kaldırırsanız **Sahneyi kapat** ile elle kapatırsınız.
+- **Ayarlar** → **Sahne** bölümünde sahne başına öğretim sayısını 1–30 arasında seçebilirsiniz (varsayılan 3). Değer tarayıcıda hatırlanır.
+- **Sahneyi kendiliğinden kapat** kutusu işaretliyse sahneler kendiliğinden kapanır. Kaldırırsanız **Sahneyi şimdi kapat** ile elle kapatırsınız.
+- **Varsayılana dön** düğmesi ayarı ilk değerine getirir.
 - Bir derste tek kamera kullanın. Aynı nesne farklı kameralarda farklı sayılar üretir.
 
 ## 4. Tanıma ve sınama

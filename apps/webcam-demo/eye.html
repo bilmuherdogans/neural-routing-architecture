@@ -136,6 +136,15 @@
   #modePill { position:absolute; right:10px; top:10px; padding:3px 10px; border-radius:999px; background:rgba(0,0,0,.6); color:#fff; font-size:13px; font-weight:600; }
   #modePill.recognize { background:#1d7a46; } #modePill.auto { background:#8a5700; }
   #camName { max-width:calc(60% - 20px); }
+  details.settings summary .muted { font-size:13px; }
+  .setting { margin-top:12px; padding:14px; border:1px solid var(--line); border-radius:12px; }
+  .setting h3 { margin:0 0 4px; font-size:15px; }
+  .setting p { margin:6px 0 0; }
+  .range-row { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:13px; color:var(--mute); }
+  .range-row input[type="range"] { flex:1; min-width:0; accent-color:var(--accent); }
+  .range-row output, .range-row b { min-width:2ch; text-align:right; color:var(--ink); font-weight:600; }
+  .setting-foot { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .setting .check { margin-top:10px; color:var(--ink); }
   @media (max-width:860px) { main { grid-template-columns:1fr; } }
   @media (max-width:560px) { .modes { grid-template-columns:1fr; } .mode { flex-direction:row; align-items:center; flex-wrap:wrap; } .mode span { flex-basis:100%; } }
   @media (max-width:480px) { header { padding-top:18px; } section { padding:14px; } h1 span { display:block; margin-top:3px; } .steps li { padding:9px 6px; text-align:center; font-size:12px; } .camera-actions { gap:6px; } .camera-actions button { flex-basis:40%; } .header-row { align-items:start; } }
@@ -204,21 +213,27 @@
       <button id="btnBackTeach" class="small" type="button" style="margin-top:10px">Durdur ve öğretmeye dön</button>
       <span hidden><input type="checkbox" id="live"><input type="checkbox" id="autoLearn" disabled></span>
     </div>
-    <div id="answer" class="answer" aria-live="polite">Önce kamerayı aç, sonra kadrajda nesne yokken boş arka planı kaydet.</div>
+    <div id="answer" class="answer" aria-live="polite">Sistemin cevabı burada görünecek.</div>
     <div id="note" class="note" aria-live="polite" hidden></div>
     <ul id="events" class="events"></ul>
-    <details>
-      <summary>Kamera ve otomatik öğrenme ayarları</summary>
-      <label class="slider">Ayırma hassasiyeti <input type="range" id="thresh" min="25" max="90" value="45"> <span id="threshVal" class="muted">45</span></label>
-      <p class="muted">Mavi alan yalnızca nesneyi kaplamalı. Fazla alan seçiliyorsa boş arka planı yeniden kaydet.</p>
-      <label class="check"><input type="checkbox" id="autoScene" checked> <span>Her <b id="sceneLimitLabel">3</b> öğretimde sahneyi kapat</span></label>
-      <label class="slider" for="sceneLimit">Öğretim sayısı <input type="range" id="sceneLimit" min="1" max="30" step="1" value="3" aria-describedby="sceneLimitHint"> <output id="sceneLimitValue" for="sceneLimit">3</output></label>
-      <p id="sceneLimitHint" class="muted">1–30 arasında ayarla. Elle öğretirken uygulanır; değişiklik bir sonraki öğretimde geçerli olur. Otomatik öğrenmede sahne, nesne kadrajdan çıkınca kapanır.</p>
-      <button id="btnScene" class="small" disabled>Sahneyi kapat</button>
-    </details>
-    <details>
-      <summary>Gözün baktığı parça ve 64 sayısı (son bakış)</summary>
-      <table id="featTable"></table>
+    <details class="settings">
+      <summary>Ayarlar <span class="muted">· çoğu zaman gerekmez</span></summary>
+      <div class="setting">
+        <h3>Mavi alan</h3>
+        <p class="muted">Sistem nesneyi boş arka plandan farkına bakarak bulur ve maviye boyar. Mavi alan yalnızca nesneyi kaplamalı.</p>
+        <div class="range-row" dir="ltr"><span>Daha geniş</span><input type="range" id="thresh" min="25" max="90" value="45" aria-label="Mavi alanın genişliği"><span>Daha dar</span><b id="threshVal">45</b></div>
+        <p class="muted">Mavi alan masaya ya da gölgeye taşıyorsa sağa, nesneyi tam kaplamıyorsa sola kaydır. Düzelmezse boş arka planı yeniden kaydet.</p>
+        <div class="setting-foot"><button id="btnThreshReset" class="small" type="button">Varsayılana dön</button></div>
+      </div>
+      <div class="setting">
+        <h3>Sahne</h3>
+        <p class="muted">Sahne, art arda gösterdiğin nesnelerin birlikte sayıldığı bir gruptur. NRA aynı sahnede görülen nesneleri birlikte hatırlar. Çoğu zaman değiştirmen gerekmez.</p>
+        <label class="check"><input type="checkbox" id="autoScene" checked> Sahneyi kendiliğinden kapat</label>
+        <label class="range-row" for="sceneLimit"><span>Kaç öğretimde bir</span><input type="range" id="sceneLimit" min="1" max="30" step="1" value="3" aria-describedby="sceneLimitHint"><output id="sceneLimitValue" for="sceneLimit">3</output></label>
+        <p id="sceneLimitHint" class="muted">Elle öğretirken geçerlidir. Kendi kendine öğrenmede her giriş ayrı bir sahnedir.</p>
+        <div class="setting-foot"><button id="btnScene" class="small" disabled>Sahneyi şimdi kapat</button><button id="btnSceneReset" class="small" type="button">Varsayılana dön</button></div>
+        <b id="sceneLimitLabel" hidden>3</b>
+      </div>
     </details>
   </section>
 
@@ -236,6 +251,9 @@
     <div id="cands" class="muted">Aday yok.</div>
     <h2>Bellek</h2>
     <div id="memory" class="memory muted">Sunucuya bağlanılıyor…</div>
+    <h2>Sistemin gördüğü son görüntü</h2>
+    <p class="muted">Kameradan kesilen parça ve sistemin ondan çıkardığı 64 sayı. Yalnızca merak edenler için.</p>
+    <table id="featTable"></table>
     <h2>Olanlar</h2>
     <ul id="log"></ul>
     <div class="danger-area"><p class="muted">Sıfırlama, öğrettiğin nesneleri ve kayıtlı örnekleri siler.</p><button id="btnReset" class="danger">Tüm öğrenilenleri sil</button></div>
@@ -255,7 +273,8 @@
         <li>Örnek sayısının yeterli olması bütün açılardan tanıma garantisi değildir. Benzer nesnelerde, farklı ışıkta veya kamera değişince ek örnek gerekebilir.</li>
         <li>Öğretilenler her gösterimden sonra bu bilgisayara kaydedilir; sunucuyu kapatıp açınca korunur. <b>Her şeyi sil</b> mevcut belleği ve resimleri siler.</li>
         <li>Kamera değişince boş arka planı yeniden kaydet.</li>
-        <li>NRA kavramları ayrıca öğrenilir; birlikte görülen kavramları sahneler üzerinden hatırlar. Kamera ve otomatik öğrenme ayarlarından sahne başına öğretim sayısını 1–30 arasında seçebilir veya <b>Sahneyi kapat</b> düğmesini kullanabilirsin.</li>
+        <li>NRA kavramları ayrıca öğrenilir; birlikte görülen kavramları sahneler üzerinden hatırlar.</li>
+        <li>Ayarlar bölümünden sahne başına öğretim sayısını 1–30 arasında seçebilir veya <b>Sahneyi şimdi kapat</b> düğmesini kullanabilirsin.</li>
         <li id="paramNote"></li>
       </ul>
     </details>
@@ -518,10 +537,9 @@ function autoGone(liveOn) {
 function typingName() { const a = document.activeElement; return !!(a && a.tagName === "INPUT" && a.closest && a.closest("#concepts, #objects")); }
 function autoNote() {
   const n = $("autoNote"), on = $("autoLearn").checked;
-  $("recognizeHint").textContent = on ? "Otomatik öğrenme açık: tanınmayan nesneler de belleğe kaydedilir." : "Nesneyi kameraya göster ve bir saniye sabit tut. Cevap görüntünün üstünde yazar.";
   n.hidden = !on;
-  if (on) n.textContent = "Kendiliğinden öğrenme açık: kadraja giren ve tanınmayan her şeyin üç gösterimi belleğe yazılır. Geri alınamaz. " +
-                          "Nesne dururken ve mavi bölge küçükken öğrenir; tanıdığını yeniden öğrenmez.";
+  if (on) n.textContent = "Nesneyi kameraya çok yaklaştırma; elin ve kolun kadrajda az görünsün, çünkü onları da öğrenebilir. " +
+                          "Her girişte en çok 3 görüntü kaydeder. Yeni örnek için nesneyi çıkarıp yeniden göster.";
 }
 function syncAuto() { const on = $("live").checked; $("autoLearn").disabled = !on; if (!on) $("autoLearn").checked = false; autoNote(); syncMode(); }
 // Kip seçici: Öğret (ikisi kapalı), Tanı (Sürekli tanı açık), Kendi kendine öğren (ikisi açık). Kutular asıl durumdur;
@@ -940,6 +958,11 @@ $("btnReset").addEventListener("click", async () => {
   const r = await api("/api/reset", {}); say(r.message); showEvents([]); render(r);
 });
 $("thresh").addEventListener("input", e => { $("threshVal").textContent = e.target.value; });
+$("btnThreshReset").addEventListener("click", () => { $("thresh").value = 45; $("thresh").dispatchEvent(new Event("input")); });
+$("btnSceneReset").addEventListener("click", () => {
+  $("autoScene").checked = true; $("autoScene").dispatchEvent(new Event("change"));
+  $("sceneLimit").value = 3; $("sceneLimit").dispatchEvent(new Event("input"));
+});
 const SCENE_LIMIT_KEY = "nra-goz-scene-limit";
 try {
   const saved = Number(localStorage.getItem(SCENE_LIMIT_KEY));

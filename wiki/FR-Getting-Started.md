@@ -161,12 +161,12 @@ Sous Windows, `apps/webcam-demo\start.cmd` (double-clic) lance le serveur avec �
 2. Prévoyez un éclairage stable et un fond simple et uni.
 3. Videz le champ et cliquez sur **Boş arka planı kaydet** (« Enregistrer le fond vide »). La page trouve l’objet par différence avec cette image vide.
 4. Montrez l’objet. La **zone colorée en bleu** doit le recouvrir ; votre bras et votre ombre doivent rester en dehors.
-5. Si la zone bleue ne couvre pas l’objet ou déborde sur le support, ajustez le curseur **Ayırma hassasiyeti** (« Sensibilité de séparation »).
+5. Si la zone bleue ne couvre pas l’objet ou déborde sur le support, ouvrez **Ayarlar** (« Réglages ») et déplacez le curseur sous **Mavi alan** (« Zone bleue ») : vers la droite la zone se resserre, vers la gauche elle s’élargit.
 6. Saisissez un nom dans le champ **Nesnenin adı** (« Nom de l’objet »), par exemple `kupa`.
 7. Cliquez au moins trois fois sur **Göster ve öğret** (« Montrer et apprendre »), en tournant ou déplaçant légèrement l’objet à chaque fois. Il est recommandé d’enseigner 6 à 10 angles, distances et aspects différents sous le même nom.
 8. Pour passer à un autre objet, changez le nom. Pour améliorer un objet existant, saisissez de nouveau son nom ou utilisez le bouton **Bu nesneye örnek ekle** (« Ajouter un exemple à cet objet ») sur sa fiche.
 
-Trois exemples constituent un minimum, pas une garantie de reconnaissance sous tous les angles. Dans **Kamera ve otomatik öğrenme ayarları** (« Réglages de la caméra et de l’apprentissage automatique »), on peut choisir entre 1 et 30 apprentissages par scène (3 par défaut). Utilisez une seule caméra par leçon : le même objet produit des nombres différents selon la caméra.
+Trois exemples constituent un minimum, pas une garantie de reconnaissance sous tous les angles. Dans **Ayarlar** (« Réglages ») → **Sahne** (« Scène »), on peut choisir entre 1 et 30 apprentissages par scène (3 par défaut). Utilisez une seule caméra par leçon : le même objet produit des nombres différents selon la caméra.
 
 ## 6. Reconnaître et tester
 
