@@ -20,6 +20,10 @@ import numpy as np
 from core import DEMO_IMPL, DEMO_PARAMS, MAX_THUMBS, SPEC_PARAMS, DemoBrain, ThumbStore
 from nra import Config
 from nra import extensions as nra_ext
+
+import sys
+# Memory files saved before 16 December 2026 name this module by its old file name, goz_core.
+sys.modules.setdefault("goz_core", sys.modules[__name__])
 from nra.config import Ext
 from nra.model import background_base_prior
 from nra.schema import EncounterRecord, FeatureSchema
