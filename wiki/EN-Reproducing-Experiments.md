@@ -202,7 +202,7 @@ The private phone recording (`demo_webcam/test_data/phone_regression.npz`) and `
 | Comparison | `results/karsilastirma/` | [Comparison report](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Karsilastirma_Raporu.md) |
 | Independent verification | `bagimsiz_denetim/out_*.json` | Simulation and comparison reports |
 | 0.2 measurements | `iyilestirme_onerisi/*.json`, `*.log` | [Improvement proposal](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Iyilestirme_Onerisi.md) |
-| Test outputs | `reports/management-review/_pytest_cikti.txt`, `_unittest_cikti.txt` | [Evidence register](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) |
+| Test outputs | `reports/management-review/test-ciktisi-pytest.txt`, `test-ciktisi-unittest.txt` | [Evidence register](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) |
 
 (The linked reports are in Turkish.)
 

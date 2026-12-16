@@ -366,7 +366,7 @@ Hiçbir ölçek için "sınırsız ölçeklenebilir" denemez: ölçülen en büy
 
 ## 5. Test ve kalite incelemesi
 
-Testler bu inceleme sırasında çalıştırıldı; ham çıktılar `_pytest_cikti.txt` (107 geçti, 367 sn) ve `_unittest_cikti.txt` (9 geçti) dosyalarındadır. Aşağıdaki sayılar o çıktılardan sayılmıştır.
+Testler bu inceleme sırasında çalıştırıldı; ham çıktılar `test-ciktisi-pytest.txt` (107 geçti, 367 sn) ve `test-ciktisi-unittest.txt` (9 geçti) dosyalarındadır. Aşağıdaki sayılar o çıktılardan sayılmıştır.
 
 | Test grubu | Dosya | Test sayısı | Başarılı | Başarısız | Tür | Kapsadığı özellik |
 |---|---|---:|---:|---:|---|---|

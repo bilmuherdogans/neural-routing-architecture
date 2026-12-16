@@ -16,7 +16,7 @@
 <p>IP adresi iki bölümden oluşur: ağ bölümü ve cihaz bölümü. Bu iki bölümün sınırını alt ağ maskesi belirler. <code>192.168.1.10/24</code> yazımında ilk 24 bit ağı (192.168.1.0), kalan 8 bit ise cihazı gösterir. Bir bilgisayar paket göndermeden önce hedef adresi kendi maskesiyle karşılaştırır ve tek bir karar verir: hedef kendi ağında mıdır, değil midir?</p>
 
 <h2>2. Tarayıcınıza bir alan adı yazdığınızda neler olur?</h2>
-<p><img src="https://celsushub.com/api/images/nra_sekil2_alan_adi.png" alt="Alan adı yazıldığında mesaj akışı"></p>
+<p><img src="sekil-01-alan-adi.png" alt="Alan adı yazıldığında mesaj akışı"></p>
 <p><em>Şekil 1. Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi.</em></p>
 
 <h3>Adım 0: Bilgisayar kendi adresini nereden alır? (DHCP)</h3>
@@ -51,7 +51,7 @@ Vlan    Mac Address       Type        Ports
 
 <h3>Adım 3: Yönlendirici çıkış kapısını bulur</h3>
 <p>Paket ağ geçidine ulaşmıştır. Yönlendirici çerçeveyi açar, içindeki IP paketinin hedef adresine bakar ve tek bir soru sorar: bu hedef için paket hangi komşuya, hangi arayüzden gönderilmelidir? Bu sorunun yanıtı <strong>yönlendirme tablosundadır</strong>.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil3_yonlendirme_tablosu.png" alt="Yönlendirme tablosunda en uzun önek eşleşmesi"></p>
+<p><img src="sekil-02-yonlendirme-tablosu.png" alt="Yönlendirme tablosunda en uzun önek eşleşmesi"></p>
 <p><em>Şekil 2. Yönlendirme tablosunda en uzun önek eşleşmesi.</em></p>
 <p>Cisco yönlendiricilerde bu tablo <code>show ip route</code> komutuyla görüntülenir:</p>
 <pre><code>R1# show ip route
@@ -73,7 +73,7 @@ B     203.0.113.0/24 [20/0] via 198.51.100.13, 2d04h</code></pre>
 </ol>
 <p>Hedefe hiçbir özgül satır uymuyorsa paket varsayılan rotaya (<code>0.0.0.0/0</code>, Cisco terminolojisinde “gateway of last resort”) gönderilir. Varsayılan rota da yoksa paket düşürülür ve gönderene ICMP (Internet Control Message Protocol, hata ve durum bildirim protokolü) ile “hedefe ulaşılamıyor” mesajı iletilir.</p>
 <p>Karar verildikten sonra yönlendirici üç işlem yapar. Birincisi, paketin TTL (Time To Live, yaşam süresi) sayacını bir azaltır; sayacı sıfıra düşen paket atılır ve böylece döngüye giren paketlerin sonsuza kadar dolaşması önlenir. İkincisi, eski çerçeveyi atar. Üçüncüsü, paketi bir sonraki durağın MAC adresini taşıyan yeni bir çerçeveye yerleştirir. Evinizdeki yönlendirici bunlara ek olarak NAT (Network Address Translation, ağ adresi çevirisi) uygular: özel kaynak adresinizi (192.168.1.10) internette geçerli olan dış adresle değiştirir. Hedef IP adresi ise yol boyunca değişmez.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil1_paket_yolculugu.png" alt="Bir paketin yolculuğu"></p>
+<p><img src="sekil-03-paket-yolculugu.png" alt="Bir paketin yolculuğu"></p>
 <p><em>Şekil 3. IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır.</em></p>
 <p>Cisco cihazları bu aramayı her paket için baştan yapmaz. CEF (Cisco Express Forwarding), yönlendirme tablosundan önceden hesaplanmış bir iletim tablosu (FIB, Forwarding Information Base) ve komşuların 2. katman bilgilerini tutan bir komşuluk tablosu oluşturur; paketler bu hazır yapılar kullanılarak iletilir.</p>
 
@@ -87,7 +87,7 @@ B     203.0.113.0/24 [20/0] via 198.51.100.13, 2d04h</code></pre>
 <tr><td>BGP (Border Gateway Protocol)</td><td>Yol vektörü</td><td>Özerk sistemler (AS), hangi ağlara kendileri üzerinden ve hangi AS'lerden geçilerek ulaşılabileceğini birbirine bildirir; karar ilkelere ve AS yoluna göre verilir</td><td>İnternetin omurgası; servis sağlayıcılar arası</td></tr>
 </table>
 <p>OSPF'in çalışma biçimi, “merkezi bir yönetici olmadan ortak bilgi nasıl oluşturulur?” sorusunun en açık yanıtlarından biridir.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil10_ospf_komsuluk.png" alt="OSPF komşuluğunun kurulması"></p>
+<p><img src="sekil-04-ospf-komsuluk.png" alt="OSPF komşuluğunun kurulması"></p>
 <p><em>Şekil 4. İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister.</em></p>
 <p>Aynı bağlantıya bağlanan iki yönlendirici önce Hello mesajlarıyla birbirini fark eder. Ardından ellerindeki bağlantı kayıtlarının yalnızca özet listesini birbirine gönderir (DBD, Database Description). Her yönlendirici kendisinde bulunmayan kayıtları ayrıca ister (LSR, Link State Request) ve alır (LSU, Link State Update). Bu sürecin sonunda iki yönlendiricide de alanın aynı haritası bulunur. Her yönlendirici bu haritada kendisini başlangıç noktası kabul eder, Dijkstra algoritmasıyla en kısa yolları hesaplar ve sonucu yönlendirme tablosuna yazar. Komşuluğun durumu şu komutla görüntülenir:</p>
 <pre><code>R1# show ip ospf neighbor
@@ -146,13 +146,13 @@ Neighbor ID     Pri   State        Dead Time   Address      Interface
 <p>Kırmızı bir araba hayal edin. Görüntü hemen zihninizde belirir; onunla birlikte belki bir yol, bir motor sesi ya da çocukluğunuzdan bir oyuncak da aklınıza gelir. Yeşil bir erik ise gelmez.</p>
 <p>Bu sıradan olay aslında bir ağ sorusudur. Beyinde yaklaşık seksen altı milyar nöron (sinir hücresi) [1] ve bunları birbirine bağlayan, sayıca çok daha fazla sinaps (bağlantı noktası) vardır. “Araba” bilgisi bu yapının içindedir, ancak bir dosya gibi tek bir hücrede durmaz. Sinirbilimde yaygın görüşe göre bir kavram, birlikte etkinleşen dağınık bir nöron topluluğunun örüntüsüdür; anı ve bilgi de bu nöronlar arasındaki bağlantıların gücünde saklanır [2]. Bu nedenle “bilgi şurada tutuluyor” demek hem doğrudur hem yanlıştır: bilgi bir yerdedir, ancak tek bir yerde değildir.</p>
 <p>Bilindiği kadarıyla beyinde her kavramın yerini gösteren, veritabanı tablosuna benzer merkezi bir kayıt da yoktur. Hipokampusun anılar için bir tür dizin görevi gördüğünü öne süren kuramlar vardır [3]; ancak bu dizin, yönlendirme tablosu gibi satır satır okunan bir liste değildir. Hiçbir nöron beynin tamamını bilmez; her nöron yalnızca bağlı olduğu komşularıyla haberleşir. Buna rağmen düşünce hedefine ulaşır. Durum internettekine benzer: merkezi bir tablo yoktur ve her durak yalnızca komşusunu tanır, ancak <code>abc.com</code> yazan kişi <code>xyz.org</code> adresine ulaşmaz.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil4_ag_ve_zihin.png" alt="Ağda adres, zihinde içerik"></p>
+<p><img src="sekil-05-ag-ve-zihin.png" alt="Ağda adres, zihinde içerik"></p>
 <p><em>Şekil 5. Ağda adres, zihinde içerik hedefi belirler.</em></p>
 <p>Benzetmenin geçerli olmadığı noktayı da belirtmek gerekir. Ağda hedefi bir <strong>adres</strong> belirler; sorulan soru “nerede?” sorusudur. Zihinde ise hedefi <strong>içerik</strong> belirler: “kırmızı, tekerlekli, camlı” dediğinizde bu özelliklere uyan kavram etkinleşir. Hiç kimse beynine “4.817 numaralı kavramı getir” demez. Ayrıca beynin kavramları tam olarak nasıl sakladığı ve bulduğu, sinirbilimde hâlâ açık bir sorudur. Bu yazıda beynin böyle çalıştığını iddia etmiyoruz; yalnızca şu soruyu ciddiye alıyoruz: <strong>ağların merkezsiz yönlendirme mantığı, adres yerine içerikle çalışacak biçimde bir öğrenme modeline dönüştürülebilir mi?</strong></p>
 
 <h2>4. NRA: yönlendirme mantığını öğrenmeye taşımak</h2>
 <p>NRA, bu soruya yanıt arayan somut bir denemedir. Sistemde her kavram bir düğümle temsil edilir. Düğümler yalnızca bağlı oldukları komşularla mesajlaşır. Bir gözlem (örneğin kameradan gelen bir nesnenin sayısal özellikleri) ağa girer ve bir paket gibi durak durak ilerleyerek ait olduğu kavramı arar. Ağ paketinden farkı şudur: tanıma mesajının bir hedef adresi yoktur; mesaj, içeriğine göre yönlendirilir.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil5_tanima.png" alt="NRA'da tanıma"></p>
+<p><img src="sekil-06-tanima.png" alt="NRA'da tanıma"></p>
 <p><em>Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.</em></p>
 <p>Ağ kavramlarının NRA'daki karşılıkları şöyledir:</p>
 <table>
@@ -171,7 +171,7 @@ Neighbor ID     Pri   State        Dead Time   Address      Interface
 
 <h2>5. NRA yapay sinir ağlarından nasıl ayrılır?</h2>
 <p>Adında “sinirsel” sözcüğü geçse de NRA bir yapay sinir ağı değildir. Aradaki fark, bilginin nerede durduğu ve nasıl değiştiği sorularında ortaya çıkar.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil6_ysa_ve_nra.png" alt="Yapay sinir ağı ve NRA"></p>
+<p><img src="sekil-07-ysa-ve-nra.png" alt="Yapay sinir ağı ve NRA"></p>
 <p><em>Şekil 7. Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür.</em></p>
 
 <h3>Çorba ve kütüphane</h3>
@@ -199,7 +199,7 @@ Neighbor ID     Pri   State        Dead Time   Address      Interface
 
 <h2>6. NRA düzeneğindeki ResNet'in görevi nedir?</h2>
 <p>NRA'nın kameralı deneme düzeneğinde bir yapay sinir ağı da bulunur: ResNet-50 [6]. Bu ağ, görüntü tanıma amacıyla milyonlarca fotoğrafla önceden eğitilmiş, 50 katmanlı ve yaygın olarak kullanılan bir ağdır. Bu durum bir çelişki değildir, çünkü iki bileşenin görevi birbirinden ayrıdır.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil7_resnet.png" alt="ResNet ve NRA'nın iş bölümü"></p>
+<p><img src="sekil-08-resnet.png" alt="ResNet ve NRA'nın iş bölümü"></p>
 <p><em>Şekil 8. ResNet algılar, NRA öğrenir ve tanır.</em></p>
 <p>ResNet bu düzenekte bir göz, ağ terimleriyle ifade edilirse bir ağ kartı gibi çalışır. Ağ kartı kablodaki elektrik sinyalini alır ve bitlere çevirir; paketin nereye gideceğine karar vermez. ResNet de kameradan gelen görüntüyü alır ve 2048 sayıya çevirir (düzenek bu sayıyı 64'e indirir). Kullandığımız ResNet hazır eğitilmiş ve dondurulmuştur; nesnelere ad veren son sınıflandırma katmanı çıkarılmıştır. Dolayısıyla “bu bir kupadır” demez, gösterilen nesnelerden bir şey öğrenmez ve ağırlıkları değişmez.</p>
 <p>Kavramı oluşturan, hangi gözlemin hangi kavrama ait olduğuna karar veren ve “tanıyorum” ya da “tanımıyorum” yanıtını veren bileşen NRA'dır. Göz, değiştirilebilir bir parçadır: düzeneğin ilk sürümünde ResNet yoktu; onun yerine görüntüden çıkarılan sekiz basit ölçüm (renk payı, parlaklık, büyüklük, kenar yoğunluğu gibi) kullanılıyordu. Gözün kalitesi sonucu doğrudan etkiler: iyi bir göz NRA'nın işini kolaylaştırır; zayıf bir gözün ayırt edemediği nesneleri NRA da ayırt edemez.</p>
@@ -207,7 +207,7 @@ Neighbor ID     Pri   State        Dead Time   Address      Interface
 <h2>7. Bir kupa öğrenildi: bu bilgi nerede duruyor?</h2>
 <p>Kameraya bir kupa gösterdiniz, adını söylediniz ve sistem bu kavramı öğrendi. Ertesi gün aynı kupayı gösterdiğinizde sistem “kupa” yanıtını veriyor. Bu noktada şu soru haklı olarak sorulabilir: merkezi bir veritabanı yoksa bu bilgi nerede duruyor? Kupanın resmi bir yerde saklanıp yeni görüntüyle mi karşılaştırılıyor?</p>
 <p>Resimler karşılaştırılmıyor. Burada bir ayrımı netleştirmek gerekir: “merkezi tablo yok” demek, “hiçbir şey saklanmıyor” demek değildir. Yönlendiricilerin de belleği vardır; bulunmayan şey, bütün internetin tek bir yerde tutulan listesidir. NRA'da da saklanan bilgi vardır; bulunmayan şey, “şu resim = kupa” biçiminde eşleştirme yapan merkezi bir kayıt tablosudur.</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil9_kupa_nerede.png" alt="Öğrenilen kupa nerede durur"></p>
+<p><img src="sekil-09-kupa-nerede.png" alt="Öğrenilen kupa nerede durur"></p>
 <p><em>Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.</em></p>
 
 <h3>Ağırlık tutulmuyorsa ne tutuluyor?</h3>
@@ -287,7 +287,7 @@ Neighbor ID     Pri   State        Dead Time   Address      Interface
 
 <h2>10. Çalışmanın bugünkü durumu</h2>
 <p>NRA; çalışan bir Python simülasyonu, otomatik sınamalar ve kameralı bir deneme düzeneğiyle birlikte geliştirilen bir araştırma prototipidir. Bugüne kadar ölçtüklerimiz şunlardır:</p>
-<p><img src="https://celsushub.com/api/images/nra_sekil8_ziyaret.png" alt="Sorgu başına ziyaret edilen düğüm sayısı"></p>
+<p><img src="sekil-10-ziyaret.png" alt="Sorgu başına ziyaret edilen düğüm sayısı"></p>
 <p><em>Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.</em></p>
 <ul>
 <li><strong>Yönlendirme doğru çalışıyor.</strong> Sınanan 6.100 sorgunun tamamında NRA, bütün kavramlara tek tek bakan tam aramayla aynı tanıma sonucunu verdi. 10.000 kavramlık hazır ağda bu sonuca sorgu başına ortalama 642 düğüm ziyaret edilerek ulaşıldı; daha sıkı özet kullanan deney kolunda bu sayı 131'e indi.</li>

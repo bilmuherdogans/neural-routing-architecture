@@ -41,7 +41,7 @@ Makale, beyin hakkında yalnızca aşağıdaki genel bilgilere dayanır. Her bir
 
 ## 3. Ağ ile beyin arasındaki ortak nokta
 
-![Şekil 5. Ağda adres, zihinde içerik hedefi belirler.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil4_ag_ve_zihin.png)
+![Şekil 5. Ağda adres, zihinde içerik hedefi belirler.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
 
 *Şekil 5. Ağda adres, zihinde içerik hedefi belirler.*
 

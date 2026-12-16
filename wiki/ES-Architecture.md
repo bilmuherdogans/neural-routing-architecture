@@ -17,7 +17,7 @@ En NRA:
 - Una observación (por ejemplo, los rasgos numéricos de un objeto captado por la cámara) entra en la red y busca, **parada a parada** como un paquete, el concepto al que pertenece.
 - Diferencia con un paquete de red: **el mensaje de reconocimiento no tiene dirección de destino; se encamina según su contenido.**
 
-![Figura 6. Reconocimiento en NRA: no se abre una rama cuya cota superior queda por debajo del umbral de reconocimiento. Los valores son ilustrativos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil5_tanima.png)
+![Figura 6. Reconocimiento en NRA: no se abre una rama cuya cota superior queda por debajo del umbral de reconocimiento. Los valores son ilustrativos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
 
 *Figura 6. Reconocimiento en NRA: no se abre una rama cuya cota superior queda por debajo del umbral de reconocimiento. Los valores son ilustrativos (rótulos en turco).*
 
@@ -376,7 +376,7 @@ Guía detallada del código: [Code Guide](EN-Code-Guide) (en inglés).
 
 ## 16. Estado medido y límites
 
-![Figura 10. Número medio de nodos visitados por consulta en la red preconstruida de 10 000 conceptos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil8_ziyaret.png)
+![Figura 10. Número medio de nodos visitados por consulta en la red preconstruida de 10 000 conceptos.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
 
 *Figura 10. Número medio de nodos visitados por consulta en la red preconstruida de 10 000 conceptos (rótulos en turco).*
 

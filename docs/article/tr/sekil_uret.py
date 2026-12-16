@@ -416,9 +416,9 @@ def fig10():
     return svg(h, b, "İki yönlendirici nasıl komşu olur? (OSPF)")
 
 
-FIGS = {"nra_sekil1_paket_yolculugu": fig1, "nra_sekil2_alan_adi": fig2, "nra_sekil3_yonlendirme_tablosu": fig3,
-        "nra_sekil4_ag_ve_zihin": fig4, "nra_sekil5_tanima": fig5, "nra_sekil6_ysa_ve_nra": fig6,
-        "nra_sekil7_resnet": fig7, "nra_sekil8_ziyaret": fig8, "nra_sekil9_kupa_nerede": fig9, "nra_sekil10_ospf_komsuluk": fig10}
+FIGS = {"sekil-03-paket-yolculugu": fig1, "sekil-01-alan-adi": fig2, "sekil-02-yonlendirme-tablosu": fig3,
+        "sekil-05-ag-ve-zihin": fig4, "sekil-06-tanima": fig5, "sekil-07-ysa-ve-nra": fig6,
+        "sekil-08-resnet": fig7, "sekil-10-ziyaret": fig8, "sekil-09-kupa-nerede": fig9, "sekil-04-ospf-komsuluk": fig10}
 
 if __name__ == "__main__":
     only = sys.argv[1:]

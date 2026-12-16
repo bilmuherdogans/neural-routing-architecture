@@ -271,7 +271,7 @@ All of these are **single sessions by a single user**. The results indicate a di
 
 | Observation | Figure | Setup | Source |
 |---|---|---|---|
-| First live trial: bottle and mug were learned; the pen did not become a reliable concept | no figure | 0.2, 22 November | `docs/article/tr/makale_v3_son.html` §9–10; no log file [B-14] |
+| First live trial: bottle and mug were learned; the pen did not become a reliable concept | no figure | 0.2, 22 November | `docs/article/tr/makale.html` §9–10; no log file [B-14] |
 | On a similar untaught object (plastic bottle), the exemplar memory was wrong and NRA rejected it | no figure | 0.2 | Session note only; the only observation that contradicts D-11 [D-15] |
 | Lesson showing only a hand: 7 of 24 showings recognised; 19 after a pen was taught in between | 7/24 → 19/24 | 8765, 0.1.0 | `NRA_Webcam_Deneme_Rehberi.md`, second act |
 | Auto-learning: the same pen was learned 32 times, two concepts were born, 12 were recognised | 12/32 | 8765 | Same guide, "Takılırsanız" ("If you get stuck") |

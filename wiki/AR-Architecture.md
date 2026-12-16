@@ -15,7 +15,7 @@
 - تدخل الملاحظة (مثل الخصائص العددية لجسم ملتقَط بالكاميرا) إلى الشبكة و**تتقدّم قفزةً قفزةً** كالحزمة باحثةً عن المفهوم الذي تنتمي إليه.
 - الفرق عن حزمة الشبكة: **ليس لرسالة التعرّف عنوان وجهة؛ إنها تُوجَّه بحسب محتواها.**
 
-![الشكل 6: التعرّف في NRA — الفرع الذي يقع حدّه الأعلى دون عتبة التعرّف لا يُفتح. الأرقام توضيحية.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil5_tanima.png)
+![الشكل 6: التعرّف في NRA — الفرع الذي يقع حدّه الأعلى دون عتبة التعرّف لا يُفتح. الأرقام توضيحية.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
 
 *الشكل 6: التعرّف في NRA — الفرع الذي يقع حدّه الأعلى دون عتبة التعرّف لا يُفتح. الأرقام توضيحية (تسميات الشكل بالتركية).*
 
@@ -378,7 +378,7 @@ G < δ_birleş               → merged structure preferred
 
 (التفاصيل في [النتائج والقيود](AR-Results-and-Limitations).)
 
-![الشكل 10: متوسط عدد العقد المُزارة لكل استعلام في شبكة مبنية مسبقًا من 10,000 مفهوم.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil8_ziyaret.png)
+![الشكل 10: متوسط عدد العقد المُزارة لكل استعلام في شبكة مبنية مسبقًا من 10,000 مفهوم.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
 
 *الشكل 10: متوسط عدد العقد المُزارة لكل استعلام في شبكة مبنية مسبقًا من 10,000 مفهوم (تسميات الشكل بالتركية).*
 

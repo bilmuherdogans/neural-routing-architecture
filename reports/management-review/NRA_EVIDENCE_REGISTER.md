@@ -45,7 +45,7 @@ Bu dosya, `NRA_EXECUTIVE_REPORT.md`, `NRA_TECHNICAL_ASSESSMENT.md` ve `NRA_MANAG
 
 ## T — Test kanıtları
 
-Bu incelemede çalıştırıldı: `reports/management-review/_pytest_cikti.txt` (107 geçti, 0 kaldı, 367 sn) ve `_unittest_cikti.txt` (9 geçti, 0 kaldı).
+Bu incelemede çalıştırıldı: `reports/management-review/test-ciktisi-pytest.txt` (107 geçti, 0 kaldı, 367 sn) ve `test-ciktisi-unittest.txt` (9 geçti, 0 kaldı).
 
 | ID | İddia | Kanıt türü | Test | Sürüm | Durum | Güven |
 |---|---|---|---|---|---|---|

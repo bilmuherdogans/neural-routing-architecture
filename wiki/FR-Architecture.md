@@ -17,7 +17,7 @@ Dans NRA :
 - Une observation (par exemple les caractéristiques numériques d’un objet vu par la caméra) entre dans le réseau et cherche, **étape par étape** comme un paquet, le concept auquel elle appartient.
 - Différence avec un paquet réseau : **le message de reconnaissance n’a pas d’adresse de destination ; il est acheminé selon son contenu.**
 
-![Figure 6. Reconnaissance dans NRA : une branche dont la borne supérieure est inférieure au seuil de reconnaissance n’est pas ouverte. Les valeurs sont illustratives.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil5_tanima.png)
+![Figure 6. Reconnaissance dans NRA : une branche dont la borne supérieure est inférieure au seuil de reconnaissance n’est pas ouverte. Les valeurs sont illustratives.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
 
 *Figure 6. Reconnaissance dans NRA : une branche dont la borne supérieure est inférieure au seuil de reconnaissance n’est pas ouverte. Les valeurs sont illustratives (légendes en turc).*
 
@@ -376,7 +376,7 @@ Guide détaillé du code : [Code Guide](EN-Code-Guide) (en anglais).
 
 ## 16. État mesuré et limites
 
-![Figure 10. Nombre moyen de nœuds visités par requête dans le réseau préconstruit de 10 000 concepts.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil8_ziyaret.png)
+![Figure 10. Nombre moyen de nœuds visités par requête dans le réseau préconstruit de 10 000 concepts.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
 
 *Figure 10. Nombre moyen de nœuds visités par requête dans le réseau préconstruit de 10 000 concepts (légendes en turc).*
 

@@ -32,7 +32,7 @@ NRA'da:
 - Bir gözlem (örneğin kameradan gelen bir nesnenin sayısal özellikleri) ağa girer ve bir paket gibi **durak durak ilerleyerek** ait olduğu kavramı arar.
 - Ağ paketinden farkı: **tanıma mesajının bir hedef adresi yoktur; mesaj içeriğine göre yönlendirilir.**
 
-![Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil5_tanima.png)
+![Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
 
 *Şekil 6. NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir.*
 
@@ -441,7 +441,7 @@ Ayrıntılı kod rehberi: [[Kod Rehberi|TR-Kod-Rehberi]].
 
 Makalenin 10. bölümündeki özet (ayrıntı: [[Sonuçlar ve Değerlendirme|TR-Sonuclar-ve-Degerlendirme]]):
 
-![Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil8_ziyaret.png)
+![Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
 
 *Şekil 10. Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı.*
 

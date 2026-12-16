@@ -105,7 +105,7 @@ python -m pytest tests
 ```
 
 - 107 tests: 95 tests for 0.1.0 and 12 tests for the 0.2 extensions (`tests/test_ext_v02.py`).
-- Expected result: `107 passed`. While this wiki was being written it took about 2.5 minutes on one machine; in the management review package's record the same suite took 367 seconds (`reports/management-review/_pytest_cikti.txt`). Run time varies by machine.
+- Expected result: `107 passed`. While this wiki was being written it took about 2.5 minutes on one machine; in the management review package's record the same suite took 367 seconds (`reports/management-review/test-ciktisi-pytest.txt`). Run time varies by machine.
 - Add `-q` for shorter output. A single file: `python -m pytest tests/test_invariants.py -q` (INV-1 … INV-15).
 
 | File | What it tests |

@@ -83,7 +83,7 @@ Before sending a packet, a computer compares the destination address with its ow
 
 ## 4. What happens when you type a domain name? (overall flow)
 
-![Figure 1. The message exchange on the local network, in name resolution and in the connection before a page opens.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil2_alan_adi.png)
+![Figure 1. The message exchange on the local network, in name resolution and in the connection before a page opens.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-01-alan-adi.png)
 
 *Figure 1. The message exchange on the local network, in name resolution and in the connection before a page opens (figure labels in Turkish).*
 
@@ -192,7 +192,7 @@ Nobody writes these tables by hand; devices learn from the traffic they see and 
 
 The packet has reached the gateway. The router opens the frame, looks at the destination address of the IP packet inside, and asks a single question: **to which neighbour, through which interface, should the packet be sent for this destination?** The answer is in the **routing table**.
 
-![Figure 2. Longest prefix match in the routing table.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil3_yonlendirme_tablosu.png)
+![Figure 2. Longest prefix match in the routing table.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-02-yonlendirme-tablosu.png)
 
 *Figure 2. Longest prefix match in the routing table.*
 
@@ -258,7 +258,7 @@ When deciding, the router applies three rules:
 
 In addition, the home router performs **NAT** (Network Address Translation): it replaces the private source address (`192.168.1.10`) with an external address that is valid on the internet. **The destination IP address, however, does not change along the path.**
 
-![Figure 3. The IP address stays constant end to end; the frame is rewritten at every hop.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil1_paket_yolculugu.png)
+![Figure 3. The IP address stays constant end to end; the frame is rewritten at every hop.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-03-paket-yolculugu.png)
 
 *Figure 3. The IP address stays constant end to end; the frame is rewritten at every hop.*
 
@@ -288,7 +288,7 @@ Apart from static routes in small networks, the routing table is not written by 
 
 The way OSPF works is one of the clearest answers to the question "how is shared knowledge built without a central administrator?"
 
-![Figure 4. Two OSPF routers first recognise each other, then compare their summary lists and request only the missing entries.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil10_ospf_komsuluk.png)
+![Figure 4. Two OSPF routers first recognise each other, then compare their summary lists and request only the missing entries.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-04-ospf-komsuluk.png)
 
 *Figure 4. Two OSPF routers first recognise each other, then compare their summary lists and request only the missing entries.*
 

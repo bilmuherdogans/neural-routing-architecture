@@ -43,7 +43,7 @@ The knowledge "car" is inside this structure, but it does not sit in a single ce
 
 ## 3. What networks and the brain have in common
 
-![Figure 5. In a network the address determines the destination; in the mind, the content does.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil4_ag_ve_zihin.png)
+![Figure 5. In a network the address determines the destination; in the mind, the content does.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
 
 *Figure 5. In a network the address determines the destination; in the mind, the content does (figure labels in Turkish).*
 

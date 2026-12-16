@@ -8,7 +8,7 @@
 
 > **لا يخدعنّك الاسم:** مع أن في اسمه كلمة «عصبي»، فإن NRA ليس شبكة عصبية اصطناعية. يظهر الفرق في سؤالين: **أين تقيم المعرفة**، و**كيف تتغيّر**.
 
-![الشكل 7: في الشبكة العصبية الاصطناعية تتوزّع المعرفة على الأوزان؛ وفي NRA كل مفهوم عقدة مستقلة.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil6_ysa_ve_nra.png)
+![الشكل 7: في الشبكة العصبية الاصطناعية تتوزّع المعرفة على الأوزان؛ وفي NRA كل مفهوم عقدة مستقلة.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
 
 *الشكل 7: في الشبكة العصبية الاصطناعية تتوزّع المعرفة على الأوزان؛ وفي NRA كل مفهوم عقدة مستقلة (تسميات الشكل بالتركية).*
 
@@ -131,7 +131,7 @@
 
 في عرض الكاميرا تُستخدم شبكة عصبية مدرَّبة مسبقًا ومجمَّدة هي **ResNet-50** (خمسون طبقة، دُرّبت مسبقًا على ملايين الصور لأغراض التعرّف على الصور، وبحسب تعليق الشيفرة على ImageNet) لتحويل الصورة إلى أرقام. وليس في ذلك تناقض: **‏ResNet يُدرك، وNRA يتعلّم ويتعرّف.**
 
-![الشكل 8: ResNet يُدرك، وNRA يتعلّم ويتعرّف.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil7_resnet.png)
+![الشكل 8: ResNet يُدرك، وNRA يتعلّم ويتعرّف.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
 
 *الشكل 8: ResNet يُدرك، وNRA يتعلّم ويتعرّف (تسميات الشكل بالتركية).*
 
@@ -150,7 +150,7 @@
 
 ما يُتعلَّم ليس صورة، بل ملخّص صغير من العدّادات والمجاميع تحفظه عقدة الكوب في داخلها. **لا تُقارَن الصور.** وعبارة «لا يوجد جدول مركزي» تعني غياب سجل مركزي يطابق «هذه الصورة = كوب»، لا أنّ «لا شيء يُحفظ».
 
-![الشكل 9: ما يُتعلَّم ليس صورة، بل ملخّص صغير تحفظه عقدة الكوب في داخلها.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil9_kupa_nerede.png)
+![الشكل 9: ما يُتعلَّم ليس صورة، بل ملخّص صغير تحفظه عقدة الكوب في داخلها.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
 
 *الشكل 9: ما يُتعلَّم ليس صورة، بل ملخّص صغير تحفظه عقدة الكوب في داخلها (تسميات الشكل بالتركية).*
 

@@ -6,7 +6,7 @@
 
 > **别被名字误导：** 虽然名字里有“神经”二字，NRA 并不是人工神经网络。区别体现在知识**存放在哪里**以及**如何改变**这两个问题上。
 
-![图 7：在人工神经网络中，知识分散在权重里；在 NRA 中，每个概念都是一个独立节点。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil6_ysa_ve_nra.png)
+![图 7：在人工神经网络中，知识分散在权重里；在 NRA 中，每个概念都是一个独立节点。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
 
 *图 7：在人工神经网络中，知识分散在权重里；在 NRA 中，每个概念都是一个独立节点（图中标注为土耳其语）。*
 
@@ -129,7 +129,7 @@
 
 NRA 的摄像头演示用一个预训练并冻结的神经网络 **ResNet-50**（50 层，为图像识别在数百万张照片上预训练过，据代码注释是在 ImageNet 上）把图像转换为数字。这并不矛盾：**ResNet 负责感知，NRA 负责学习和识别。**
 
-![图 8：ResNet 负责感知，NRA 负责学习和识别。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil7_resnet.png)
+![图 8：ResNet 负责感知，NRA 负责学习和识别。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
 
 *图 8：ResNet 负责感知，NRA 负责学习和识别（图中标注为土耳其语）。*
 
@@ -148,7 +148,7 @@ NRA 的摄像头演示用一个预训练并冻结的神经网络 **ResNet-50**�
 
 学到的不是一张图片，而是杯子节点自己保存的一份小小的计数与累加摘要。**系统不比较图片。** “没有中央表”的意思是：不存在一个把“这张图 = 杯子”对应起来的中央登记表，而不是“什么都不存”。
 
-![图 9：学到的不是一张图片，而是杯子节点自身保存的小摘要。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil9_kupa_nerede.png)
+![图 9：学到的不是一张图片，而是杯子节点自身保存的小摘要。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
 
 *图 9：学到的不是一张图片，而是杯子节点自身保存的小摘要（图中标注为土耳其语）。*
 

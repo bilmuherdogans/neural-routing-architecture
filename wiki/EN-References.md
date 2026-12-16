@@ -53,23 +53,23 @@ The frozen specification (`docs/tr/NRA_v0.1_Sozlesme.md`, Section 18) additional
 
 | File | Description |
 |---|---|
-| [`docs/article/tr/makale_v3_son.html`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/makale_v3_son.html) | The HTML body of the article published on Celsus Hub on 14 December 2026 (in Turkish); the primary source for this wiki's concept pages |
+| [`docs/article/tr/makale.html`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/makale.html) | The HTML body of the article published on Celsus Hub on 14 December 2026 (in Turkish); the primary source for this wiki's concept pages |
 | [`docs/article/tr/sekil_uret.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/sekil_uret.py) | The script that generates the article's figures (SVG/PNG) |
 
-The figure numbers in the article are **not the same** as the numbers in the file names. Mapping (figure labels in Turkish):
+The numbers in the file names match the figure numbers in the article (figure labels in Turkish):
 
 | In the article | File | Caption | Wiki page |
 |---|---|---|---|
-| Figure 1 | `nra_sekil2_alan_adi.png` | The message exchange on the local network, in name resolution and in the connection before a page opens | [Networking Primer](EN-Networking-Primer) |
-| Figure 2 | `nra_sekil3_yonlendirme_tablosu.png` | Longest prefix match in the routing table | [Networking Primer](EN-Networking-Primer) |
-| Figure 3 | `nra_sekil1_paket_yolculugu.png` | The IP address stays constant end to end; the frame is rewritten at every hop | [Networking Primer](EN-Networking-Primer) |
-| Figure 4 | `nra_sekil10_ospf_komsuluk.png` | Two OSPF routers first recognise each other, then compare their summary lists and request only the missing entries | [Networking Primer](EN-Networking-Primer) |
-| Figure 5 | `nra_sekil4_ag_ve_zihin.png` | In a network the address determines the destination; in the mind, the content does | [Brain and Routing Analogy](EN-Brain-and-Routing-Analogy) |
-| Figure 6 | `nra_sekil5_tanima.png` | Recognition in NRA: a branch whose upper bound stays below the recognition threshold is not opened. The numbers are illustrative | [Architecture](EN-Architecture) |
-| Figure 7 | `nra_sekil6_ysa_ve_nra.png` | In an artificial neural network knowledge is spread across the weights; in NRA every concept is a separate node | [NRA vs Neural Networks](EN-NRA-vs-Neural-Networks) |
-| Figure 8 | `nra_sekil7_resnet.png` | ResNet perceives, NRA learns and recognizes | [Eye, ResNet and Memory](EN-Vision-Eye-and-Memory) |
-| Figure 9 | `nra_sekil9_kupa_nerede.png` | What is learned is not a picture but a small summary held inside the mug node itself | [Eye, ResNet and Memory](EN-Vision-Eye-and-Memory) |
-| Figure 10 | `nra_sekil8_ziyaret.png` | Mean number of nodes visited per query in a pre-built network of 10,000 concepts | [Results and Evaluation](EN-Results-and-Evaluation) |
+| Figure 1 | `sekil-01-alan-adi.png` | The message exchange on the local network, in name resolution and in the connection before a page opens | [Networking Primer](EN-Networking-Primer) |
+| Figure 2 | `sekil-02-yonlendirme-tablosu.png` | Longest prefix match in the routing table | [Networking Primer](EN-Networking-Primer) |
+| Figure 3 | `sekil-03-paket-yolculugu.png` | The IP address stays constant end to end; the frame is rewritten at every hop | [Networking Primer](EN-Networking-Primer) |
+| Figure 4 | `sekil-04-ospf-komsuluk.png` | Two OSPF routers first recognise each other, then compare their summary lists and request only the missing entries | [Networking Primer](EN-Networking-Primer) |
+| Figure 5 | `sekil-05-ag-ve-zihin.png` | In a network the address determines the destination; in the mind, the content does | [Brain and Routing Analogy](EN-Brain-and-Routing-Analogy) |
+| Figure 6 | `sekil-06-tanima.png` | Recognition in NRA: a branch whose upper bound stays below the recognition threshold is not opened. The numbers are illustrative | [Architecture](EN-Architecture) |
+| Figure 7 | `sekil-07-ysa-ve-nra.png` | In an artificial neural network knowledge is spread across the weights; in NRA every concept is a separate node | [NRA vs Neural Networks](EN-NRA-vs-Neural-Networks) |
+| Figure 8 | `sekil-08-resnet.png` | ResNet perceives, NRA learns and recognizes | [Eye, ResNet and Memory](EN-Vision-Eye-and-Memory) |
+| Figure 9 | `sekil-09-kupa-nerede.png` | What is learned is not a picture but a small summary held inside the mug node itself | [Eye, ResNet and Memory](EN-Vision-Eye-and-Memory) |
+| Figure 10 | `sekil-10-ziyaret.png` | Mean number of nodes visited per query in a pre-built network of 10,000 concepts | [Results and Evaluation](EN-Results-and-Evaluation) |
 
 An SVG version of each figure is also in the same folder.
 

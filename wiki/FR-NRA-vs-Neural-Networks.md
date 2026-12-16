@@ -10,7 +10,7 @@ La version de référence est la page turque [TR-NRA-ve-Yapay-Sinir-Aglari](TR-N
 
 ---
 
-![Figure 7. Dans un réseau de neurones, le savoir est réparti dans les poids ; dans NRA, chaque concept est un nœud distinct.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil6_ysa_ve_nra.png)
+![Figure 7. Dans un réseau de neurones, le savoir est réparti dans les poids ; dans NRA, chaque concept est un nœud distinct.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
 
 *Figure 7. Dans un réseau de neurones, le savoir est réparti dans les poids ; dans NRA, chaque concept est un nœud distinct (légendes en turc).*
 
@@ -135,7 +135,7 @@ Le domaine des réseaux de neurones propose aussi des méthodes visant à comble
 
 Le dispositif caméra de NRA utilise un réseau de neurones préentraîné et gelé (ResNet-50) pour convertir l’image en nombres. Ce n’est pas une contradiction : **ResNet perçoit, NRA apprend et reconnaît.**
 
-![Figure 8. ResNet perçoit, NRA apprend et reconnaît.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil7_resnet.png)
+![Figure 8. ResNet perçoit, NRA apprend et reconnaît.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
 
 *Figure 8. ResNet perçoit, NRA apprend et reconnaît (légendes en turc).*
 
@@ -152,7 +152,7 @@ L’œil est interchangeable : la première version n’avait **pas** de ResNet 
 
 Supposons qu’on ait montré une tasse à la caméra, donné son nom, et que le système ait appris le concept. **Les images ne sont pas comparées.** « Pas de table centrale » ne veut pas dire « rien n’est stocké », mais qu’il n’existe aucun enregistrement central du type **« cette image = tasse »** – de même que les routeurs ont une mémoire, sans qu’existe une liste unique de tout Internet tenue en un seul lieu.
 
-![Figure 9. Ce qui est appris n’est pas une image, mais un petit résumé que le nœud « tasse » conserve en lui-même.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil9_kupa_nerede.png)
+![Figure 9. Ce qui est appris n’est pas une image, mais un petit résumé que le nœud « tasse » conserve en lui-même.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
 
 *Figure 9. Ce qui est appris n’est pas une image, mais un petit résumé que le nœud « tasse » conserve en lui-même (légendes en turc).*
 

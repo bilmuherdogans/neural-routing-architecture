@@ -27,7 +27,7 @@ NRA (Neural Routing Architecture, „neuronale Routing-Architektur“) ist ein F
 
 ## NRA auf einen Blick
 
-![Im Netz bestimmt die Adresse das Ziel, im Geist der Inhalt](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil4_ag_ve_zihin.png)
+![Im Netz bestimmt die Adresse das Ziel, im Geist der Inhalt](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
 
 *Im Netz bestimmt die Adresse das Ziel, im Geist der Inhalt (Abbildungsbeschriftungen auf Türkisch).*
 

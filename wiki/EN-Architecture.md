@@ -36,7 +36,7 @@ In NRA:
 - An observation (for example, the numerical features of an object coming from a camera) enters the network and, like a packet, **advances hop by hop** in search of the concept it belongs to.
 - The difference from a network packet: **a recognition message has no destination address; it is routed according to its content.**
 
-![Figure 6. Recognition in NRA: a branch whose upper bound stays below the recognition threshold is not opened. The numbers are illustrative.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil5_tanima.png)
+![Figure 6. Recognition in NRA: a branch whose upper bound stays below the recognition threshold is not opened. The numbers are illustrative.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-06-tanima.png)
 
 *Figure 6. Recognition in NRA: a branch whose upper bound stays below the recognition threshold is not opened. The numbers are illustrative (figure labels in Turkish).*
 
@@ -447,7 +447,7 @@ Detailed code guide: [[Code Guide|EN-Code-Guide]].
 
 The summary from Section 10 of the article (details: [[Results and Evaluation|EN-Results-and-Evaluation]]):
 
-![Figure 10. Mean number of nodes visited per query in a pre-built network of 10,000 concepts.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil8_ziyaret.png)
+![Figure 10. Mean number of nodes visited per query in a pre-built network of 10,000 concepts.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-10-ziyaret.png)
 
 *Figure 10. Mean number of nodes visited per query in a pre-built network of 10,000 concepts.*
 

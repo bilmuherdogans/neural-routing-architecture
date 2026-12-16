@@ -267,7 +267,7 @@ Hepsi **tek kullanıcının tek oturumlarıdır**. Sonuçlar yön gösterir, hü
 
 | Gözlem | Sayı | Düzen | Kaynak |
 |---|---|---|---|
-| İlk canlı deneme: şişe ve kupa öğrenildi; kalem güvenilir bir kavram olmadı | sayı yok | 0.2, 22 Kasım | `docs/article/tr/makale_v3_son.html` §9–10; kayıt dosyası yok [B-14] |
+| İlk canlı deneme: şişe ve kupa öğrenildi; kalem güvenilir bir kavram olmadı | sayı yok | 0.2, 22 Kasım | `docs/article/tr/makale.html` §9–10; kayıt dosyası yok [B-14] |
 | Öğretilmemiş benzer nesnede (plastik şişe) örnek belleği yanıldı, NRA reddetti | sayı yok | 0.2 | Yalnızca oturum notu; D-11 ile çelişen tek gözlem [D-15] |
 | Yalnızca el gösterilen ders: 24 gösterimin 7'si tanındı; araya kalem öğretilince 19'u | 7/24 → 19/24 | 8765, 0.1.0 | `NRA_Webcam_Deneme_Rehberi.md`, ikinci perde |
 | Kendiliğinden öğrenme: aynı kalem 32 kez öğrenildi, iki kavram doğdu, 12'si tanındı | 12/32 | 8765 | Aynı rehber, "Takılırsanız" |

@@ -6,7 +6,7 @@ Bu sayfa NRA'nın bundan sonra neye ihtiyaç duyduğunu ve nasıl katkı verebil
 
 ## 1. Sonraki adımlar (makale)
 
-Makalenin §10 "Sonraki adımlar" bölümü eksikleri aynı zamanda iş listesi olarak verir (`docs/article/tr/makale_v3_son.html`):
+Makalenin §10 "Sonraki adımlar" bölümü eksikleri aynı zamanda iş listesi olarak verir (`docs/article/tr/makale.html`):
 
 1. Sistematik bir literatür taraması ve NRA'nın ilişkili çalışmalar arasındaki yerinin belirlenmesi.
 2. Gerçek görüntülerde, dondurulmuş göz üzerine kurulan basit yöntemlerle (örneğin en yakın komşu) doğrudan karşılaştırma.

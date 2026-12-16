@@ -200,7 +200,7 @@ Rapordaki iddiaları ayrı yazılmış kodla yeniden hesaplayan betikler. Doğru
 | Karşılaştırma | `results/karsilastirma/` | [Karşılaştırma raporu](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Karsilastirma_Raporu.md) |
 | Bağımsız denetim | `bagimsiz_denetim/out_*.json` | Simülasyon ve karşılaştırma raporları |
 | 0.2 ölçümleri | `iyilestirme_onerisi/*.json`, `*.log` | [İyileştirme önerisi](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/tr/NRA_Iyilestirme_Onerisi.md) |
-| Sınama çıktıları | `reports/management-review/_pytest_cikti.txt`, `_unittest_cikti.txt` | [Kanıt defteri](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) |
+| Sınama çıktıları | `reports/management-review/test-ciktisi-pytest.txt`, `test-ciktisi-unittest.txt` | [Kanıt defteri](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/reports/management-review/NRA_EVIDENCE_REGISTER.md) |
 
 ## Ayrıca bakınız
 

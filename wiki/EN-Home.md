@@ -49,7 +49,7 @@ NRA (Neural Routing Architecture) is a research prototype that carries the decen
 
 ## NRA at a glance
 
-![In a network the address determines the destination; in the mind, the content does](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil4_ag_ve_zihin.png)
+![In a network the address determines the destination; in the mind, the content does](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
 
 *In a network the address determines the destination; in the mind, the content does (figure labels in Turkish).*
 

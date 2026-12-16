@@ -16,7 +16,7 @@ Bu sayfa NRA'nın klasik yapay sinir ağlarından ve büyük dil modellerinden (
 
 ---
 
-![Şekil 7. Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil6_ysa_ve_nra.png)
+![Şekil 7. Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
 
 *Şekil 7. Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür.*
 

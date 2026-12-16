@@ -6,7 +6,7 @@
 
 > **名前に惑わされないでください：** 名前に「ニューラル」とありますが、NRA は人工ニューラルネットワークではありません。違いは、知識が**どこにあるか**、そして**どう変わるか**という問いに現れます。
 
-![図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil6_ysa_ve_nra.png)
+![図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
 
 *図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである（図中のラベルはトルコ語）。*
 
@@ -129,7 +129,7 @@
 
 NRA のカメラデモでは、画像を数値に変換するために、事前学習済みで凍結されたニューラルネットワーク **ResNet-50** を使います（50 層。画像認識のために数百万枚の写真で事前学習されたもので、コードのコメントによれば ImageNet で学習）。これは矛盾ではありません。**ResNet は知覚し、NRA は学習して認識します。**
 
-![図 8：ResNet は知覚し、NRA は学習して認識する。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil7_resnet.png)
+![図 8：ResNet は知覚し、NRA は学習して認識する。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
 
 *図 8：ResNet は知覚し、NRA は学習して認識する（図中のラベルはトルコ語）。*
 
@@ -148,7 +148,7 @@ NRA のカメラデモでは、画像を数値に変換するために、事前�
 
 学習されるのは画像ではなく、カップのノードが内部に保持する小さなカウンタと和の要約です。**画像同士を比較しているのではありません。** 「中央テーブルがない」とは、「この画像＝カップ」のように対応付ける中央の登録表がないという意味であり、「何も保存されない」という意味ではありません。
 
-![図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil9_kupa_nerede.png)
+![図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
 
 *図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である（図中のラベルはトルコ語）。*
 

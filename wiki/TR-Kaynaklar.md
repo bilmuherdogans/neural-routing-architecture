@@ -51,23 +51,23 @@ Dondurulmuş şartname (`docs/tr/NRA_v0.1_Sozlesme.md`, Bölüm 18), karşılaş
 
 | Dosya | Açıklama |
 |---|---|
-| [`docs/article/tr/makale_v3_son.html`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/makale_v3_son.html) | Celsus Hub'da 14 Aralık 2026'da yayımlanan makalenin HTML gövdesi; bu wiki'nin kavramsal sayfalarının birincil kaynağı |
+| [`docs/article/tr/makale.html`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/makale.html) | Celsus Hub'da 14 Aralık 2026'da yayımlanan makalenin HTML gövdesi; bu wiki'nin kavramsal sayfalarının birincil kaynağı |
 | [`docs/article/tr/sekil_uret.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/article/tr/sekil_uret.py) | Makale şekillerini (SVG/PNG) üreten betik |
 
-Makaledeki şekil numaraları dosya adlarındaki numaralarla **aynı değildir**. Eşleme:
+Dosya adlarındaki numaralar makaledeki şekil numaralarıyla aynıdır:
 
 | Makalede | Dosya | Başlık | Wiki sayfası |
 |---|---|---|---|
-| Şekil 1 | `nra_sekil2_alan_adi.png` | Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 2 | `nra_sekil3_yonlendirme_tablosu.png` | Yönlendirme tablosunda en uzun önek eşleşmesi | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 3 | `nra_sekil1_paket_yolculugu.png` | IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 4 | `nra_sekil10_ospf_komsuluk.png` | İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister | [Ağ Temelleri](TR-Ag-Temelleri) |
-| Şekil 5 | `nra_sekil4_ag_ve_zihin.png` | Ağda adres, zihinde içerik hedefi belirler | [Beyin ve Yönlendirme Benzetmesi](TR-Beyin-ve-Yonlendirme-Benzetmesi) |
-| Şekil 6 | `nra_sekil5_tanima.png` | NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir | [Mimari](TR-Mimari) |
-| Şekil 7 | `nra_sekil6_ysa_ve_nra.png` | Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür | [NRA ve Yapay Sinir Ağları](TR-NRA-ve-Yapay-Sinir-Aglari) |
-| Şekil 8 | `nra_sekil7_resnet.png` | ResNet algılar, NRA öğrenir ve tanır | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
-| Şekil 9 | `nra_sekil9_kupa_nerede.png` | Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
-| Şekil 10 | `nra_sekil8_ziyaret.png` | Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı | [Sonuçlar ve Değerlendirme](TR-Sonuclar-ve-Degerlendirme) |
+| Şekil 1 | `sekil-01-alan-adi.png` | Bir sayfa açılmadan önce yerel ağda, ad çözümlemede ve bağlantıda gerçekleşen mesaj alışverişi | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 2 | `sekil-02-yonlendirme-tablosu.png` | Yönlendirme tablosunda en uzun önek eşleşmesi | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 3 | `sekil-03-paket-yolculugu.png` | IP adresi uçtan uca sabit kalır; çerçeve her atlamada yeniden yazılır | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 4 | `sekil-04-ospf-komsuluk.png` | İki OSPF yönlendiricisi önce birbirini tanır, sonra özet listelerini karşılaştırır ve yalnızca eksik kayıtları ister | [Ağ Temelleri](TR-Ag-Temelleri) |
+| Şekil 5 | `sekil-05-ag-ve-zihin.png` | Ağda adres, zihinde içerik hedefi belirler | [Beyin ve Yönlendirme Benzetmesi](TR-Beyin-ve-Yonlendirme-Benzetmesi) |
+| Şekil 6 | `sekil-06-tanima.png` | NRA'da tanıma: üst sınırı tanıma eşiğinin altında kalan dal açılmaz. Sayılar temsilîdir | [Mimari](TR-Mimari) |
+| Şekil 7 | `sekil-07-ysa-ve-nra.png` | Yapay sinir ağında bilgi ağırlıklara dağılır; NRA'da her kavram ayrı bir düğümdür | [NRA ve Yapay Sinir Ağları](TR-NRA-ve-Yapay-Sinir-Aglari) |
+| Şekil 8 | `sekil-08-resnet.png` | ResNet algılar, NRA öğrenir ve tanır | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
+| Şekil 9 | `sekil-09-kupa-nerede.png` | Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir | [Göz, ResNet ve Bellek](TR-Goz-ResNet-ve-Bellek) |
+| Şekil 10 | `sekil-10-ziyaret.png` | Hazır kurulmuş 10.000 kavramlık ağda sorgu başına ziyaret edilen ortalama düğüm sayısı | [Sonuçlar ve Değerlendirme](TR-Sonuclar-ve-Degerlendirme) |
 
 Her şeklin SVG sürümü de aynı klasördedir.
 

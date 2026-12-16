@@ -103,7 +103,7 @@ python -m pytest tests
 ```
 
 - 107 sınama: 0.1.0'ın 95 sınaması ve 0.2 uzantılarının 12 sınaması (`tests/test_ext_v02.py`).
-- Beklenen sonuç: `107 passed`. Bu wiki yazılırken bir makinede yaklaşık 2,5 dakika sürdü; yönetim değerlendirme paketinin kaydında aynı takım 367 saniye sürmüştür (`reports/management-review/_pytest_cikti.txt`). Süre makineye göre değişir.
+- Beklenen sonuç: `107 passed`. Bu wiki yazılırken bir makinede yaklaşık 2,5 dakika sürdü; yönetim değerlendirme paketinin kaydında aynı takım 367 saniye sürmüştür (`reports/management-review/test-ciktisi-pytest.txt`). Süre makineye göre değişir.
 - Daha kısa çıktı için `-q` ekleyin. Tek bir dosya: `python -m pytest tests/test_invariants.py -q` (INV-1 … INV-15).
 
 | Dosya | Ne sınar |

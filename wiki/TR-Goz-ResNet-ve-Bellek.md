@@ -20,7 +20,7 @@ Bu sayfa, NRA'nın kameralı deneme düzeneğinde iki soruyu yanıtlar: (1) Düz
 
 NRA'nın kameralı deneme düzeneğinde bir yapay sinir ağı da bulunur: **ResNet-50** [6]. Bu ağ, görüntü tanıma amacıyla milyonlarca fotoğrafla önceden eğitilmiş, **50 katmanlı** ve yaygın olarak kullanılan bir ağdır. İki bileşenin görevi birbirinden ayrı olduğu için bu bir çelişki değildir.
 
-![Şekil 8. ResNet algılar, NRA öğrenir ve tanır.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil7_resnet.png)
+![Şekil 8. ResNet algılar, NRA öğrenir ve tanır.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
 
 *Şekil 8. ResNet algılar, NRA öğrenir ve tanır.*
 
@@ -89,7 +89,7 @@ Akla gelen sorular: Merkezi bir veritabanı yoksa bu bilgi nerede duruyor? Kupan
 | Ağdaki karşılığı | Yönlendiricilerin de belleği vardır; bulunmayan şey, bütün internetin tek bir yerde tutulan listesidir | — |
 | NRA'daki karşılığı | Saklanan bilgi vardır; bulunmayan şey, **"şu resim = kupa"** biçiminde eşleştirme yapan merkezi bir kayıt tablosudur | — |
 
-![Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil9_kupa_nerede.png)
+![Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
 
 *Şekil 9. Öğrenilen şey bir resim değil, kupa düğümünün kendi içinde tuttuğu küçük bir özettir.*
 

@@ -27,7 +27,7 @@ NRA (Neural Routing Architecture, « architecture de routage neuronal ») est un
 
 ## NRA en un coup d’œil
 
-![Dans un réseau, l’adresse détermine la destination ; dans l’esprit, c’est le contenu](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil4_ag_ve_zihin.png)
+![Dans un réseau, l’adresse détermine la destination ; dans l’esprit, c’est le contenu](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-05-ag-ve-zihin.png)
 
 *Dans un réseau, l’adresse détermine la destination ; dans l’esprit, c’est le contenu (légendes de la figure en turc).*
 

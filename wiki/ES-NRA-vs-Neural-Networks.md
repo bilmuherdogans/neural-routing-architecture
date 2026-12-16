@@ -10,7 +10,7 @@ La versión de referencia es la página en turco [TR-NRA-ve-Yapay-Sinir-Aglari](
 
 ---
 
-![Figura 7. En una red neuronal, el conocimiento se reparte entre los pesos; en NRA, cada concepto es un nodo independiente.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil6_ysa_ve_nra.png)
+![Figura 7. En una red neuronal, el conocimiento se reparte entre los pesos; en NRA, cada concepto es un nodo independiente.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
 
 *Figura 7. En una red neuronal, el conocimiento se reparte entre los pesos; en NRA, cada concepto es un nodo independiente (rótulos en turco).*
 
@@ -135,7 +135,7 @@ En el campo de las redes neuronales también hay métodos que buscan cubrir esta
 
 El montaje con cámara de NRA usa una red neuronal preentrenada y congelada (ResNet-50) para convertir la imagen en números. No es una contradicción: **ResNet percibe; NRA aprende y reconoce.**
 
-![Figura 8. ResNet percibe; NRA aprende y reconoce.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil7_resnet.png)
+![Figura 8. ResNet percibe; NRA aprende y reconoce.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
 
 *Figura 8. ResNet percibe; NRA aprende y reconoce (rótulos en turco).*
 
@@ -152,7 +152,7 @@ El ojo es intercambiable: la primera versión **no** tenía ResNet y entregaba *
 
 Supongamos que se ha mostrado una taza a la cámara, se ha dicho su nombre y el sistema ha aprendido el concepto. **No se comparan imágenes.** «No hay tabla central» no significa «no se guarda nada», sino que no existe un registro central del tipo **«esta imagen = taza»**; igual que los enrutadores tienen memoria, pero no existe una lista de todo Internet guardada en un solo sitio.
 
-![Figura 9. Lo que se aprende no es una imagen, sino un pequeño resumen que el nodo «taza» guarda dentro de sí.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil9_kupa_nerede.png)
+![Figura 9. Lo que se aprende no es una imagen, sino un pequeño resumen que el nodo «taza» guarda dentro de sí.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
 
 *Figura 9. Lo que se aprende no es una imagen, sino un pequeño resumen que el nodo «taza» guarda dentro de sí (rótulos en turco).*
 

@@ -10,7 +10,7 @@ Die maßgebliche Fassung ist die türkische Seite [TR-NRA-ve-Yapay-Sinir-Aglari]
 
 ---
 
-![Abbildung 7. Im neuronalen Netz verteilt sich das Wissen auf die Gewichte; in NRA ist jedes Konzept ein eigener Knoten.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil6_ysa_ve_nra.png)
+![Abbildung 7. Im neuronalen Netz verteilt sich das Wissen auf die Gewichte; in NRA ist jedes Konzept ein eigener Knoten.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-07-ysa-ve-nra.png)
 
 *Abbildung 7. Im neuronalen Netz verteilt sich das Wissen auf die Gewichte; in NRA ist jedes Konzept ein eigener Knoten (Beschriftungen auf Türkisch).*
 
@@ -135,7 +135,7 @@ Auch dort gibt es Methoden, die diese Lücken schließen sollen:
 
 Im Kameraaufbau von NRA wird ein vortrainiertes, eingefrorenes neuronales Netz (ResNet-50) verwendet, um das Bild in Zahlen umzuwandeln. Das ist kein Widerspruch: **ResNet nimmt wahr, NRA lernt und erkennt.**
 
-![Abbildung 8. ResNet nimmt wahr, NRA lernt und erkennt.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil7_resnet.png)
+![Abbildung 8. ResNet nimmt wahr, NRA lernt und erkennt.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-08-resnet.png)
 
 *Abbildung 8. ResNet nimmt wahr, NRA lernt und erkennt (Beschriftungen auf Türkisch).*
 
@@ -152,7 +152,7 @@ Das Auge ist austauschbar: Die erste Version hatte **kein** ResNet und lieferte 
 
 Angenommen, der Kamera wurde eine Tasse gezeigt, ihr Name genannt, und das System hat das Konzept gelernt. **Bilder werden nicht verglichen.** „Keine zentrale Tabelle“ heißt nicht „es wird nichts gespeichert“, sondern: Es gibt keinen zentralen Eintrag der Form **„dieses Bild = Tasse“** – so wie Router durchaus Speicher haben, es aber keine an einem Ort geführte Liste des gesamten Internets gibt.
 
-![Abbildung 9. Gelernt wird kein Bild, sondern eine kleine Zusammenfassung, die der Tassen-Knoten in sich trägt.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/nra_sekil9_kupa_nerede.png)
+![Abbildung 9. Gelernt wird kein Bild, sondern eine kleine Zusammenfassung, die der Tassen-Knoten in sich trägt.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/tr/sekil-09-kupa-nerede.png)
 
 *Abbildung 9. Gelernt wird kein Bild, sondern eine kleine Zusammenfassung, die der Tassen-Knoten in sich trägt (Beschriftungen auf Türkisch).*
 

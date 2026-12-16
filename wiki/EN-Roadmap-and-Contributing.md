@@ -8,7 +8,7 @@ This page describes what NRA needs next and how you can contribute. The roadmap 
 
 ## 1. Next steps (article)
 
-Section §10 of the article, "Sonraki adımlar" (Next steps), presents the gaps as a work list at the same time (`docs/article/tr/makale_v3_son.html`, in Turkish):
+Section §10 of the article, "Sonraki adımlar" (Next steps), presents the gaps as a work list at the same time (`docs/article/tr/makale.html`, in Turkish):
 
 1. A systematic literature review, and establishing NRA's place among related work.
 2. On real images, a direct comparison with simple methods built on top of a frozen eye (for example nearest neighbour).
