@@ -22,7 +22,7 @@ Nesne öğretmek için `eye_server.py` → 8766 sürümünü kullanın.
 3. Nesneyi gösterin. Mavi alan nesneyi kaplamalı; kolunuz ve gölgeleriniz mümkün olduğunca dışında kalsın.
 4. **Nesnenin adı** alanına örneğin `cep telefonu` yazın.
 5. **Göster ve öğret** düğmesine en az 3 kez basın. Tercihen aynı adla 6–10 farklı açı, mesafe ve görünüm öğretin.
-6. **Bu ne?** ile sınayın. **Ne yapmak istiyorsun?** altındaki kartlar sayfanın ne yapacağını seçer: **Öğret** yalnızca düğmeye basınca kaydeder, **Tanı** kadraja gireni sürekli söyler ve hiçbir şey kaydetmez, **Kendi kendine öğren** tanımadıklarını da kaydeder. Son ikisi **Başlat** ile çalışır, **Durdur** ile durur. Öğretmeden sınarken **Tanı** kartını kullanın.
+6. **Bu ne?** ile sınayın. **Ne yapmak istiyorsun?** altındaki kartlar sayfanın ne yapacağını seçer: **Öğret** yalnızca düğmeye basınca kaydeder, **Tanı** kadraja gireni sürekli söyler ve hiçbir şey kaydetmez, **Kendi kendine öğren** tanımadıklarını da kaydeder. Son ikisi yeşil düğmeyle (**Tanımayı başlat**, **Öğrenmeyi başlat**) çalışır ve aynı düğmeyle durur. Öğretmeden sınarken **Tanı** kartını kullanın.
 7. Başka nesne öğretirken adı değiştirin. Önceki nesneyi geliştirmek için onun adını yeniden seçin.
 
 Ad boşsa benzer görüntüler otomatik gruplanır. Öğretilen nesneler bölümünden ad verilebilir.
@@ -30,7 +30,7 @@ Nesne kartındaki **Bu nesneye örnek ekle** düğmesi, öğretim alanına o nes
 **Ayarlar** → **Sahne** bölümünde sahne başına öğretim sayısını kaydırıcıyla
 1–30 arasında seçebilirsiniz (varsayılan 3). Değer tarayıcıda hatırlanır ve bir sonraki elle öğretimde
 uygulanır. Otomatik sahne kapatma kutusunu kaldırırsanız sahneyi elle kapatabilirsiniz.
-Otomatik öğretim, kararlı görüntüde ve her kadraja girişte en fazla 3 örnek alır;
+Otomatik öğretim, kararlı görüntüde ve her kadraja girişte seçilen sayı kadar (1–20, varsayılan 10) örnek alır;
 devam etmek için nesneyi çıkarıp yeniden gösterin. Kararsız sonuçta doğru adı seçip elle öğretin.
 Öğretilenler **Başka bir sistemde kullan** bölümünden dosya olarak indirilir ve `nra_objects.py` ile başka programlarda kullanılır: [Entegrasyon Kılavuzu](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Entegrasyon-Kilavuzu).
 Üç örnek alt sınırdır; her açıdan tanıma garantisi değildir. Benzer nesneler ve farklı kameralar ek örnek gerektirebilir.
