@@ -133,6 +133,8 @@ Quatre tests de `test_learning.py` sont ignorés sans l’enregistrement caméra
 
 ## 4. Démarrer le dispositif caméra
 
+> **Pour tester NRA, utilisez l’Œil (ResNet-50) : lancez `python eye_server.py` dans `apps/webcam-demo` (ou double-cliquez sur `start.cmd`), puis ouvrez http://localhost:8766.** Le dispositif à huit nombres du port 8765 est une expérience plus ancienne, conservée pour mémoire ; ce n’est pas celui à tester.
+
 ```bash
 cd apps/webcam-demo
 python eye_server.py      # œil ResNet-50 : http://localhost:8766

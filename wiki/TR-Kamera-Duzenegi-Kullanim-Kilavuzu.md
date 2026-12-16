@@ -8,6 +8,8 @@ Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neur
 
 ## 1. İki sunucu: hangisini açmalıyım?
 
+> **NRA'yı denemek için Göz düzeneğini (ResNet-50) kullanın: `apps/webcam-demo` klasöründe `python eye_server.py` (ya da `start.cmd` dosyasını çift tıklayın), sonra http://localhost:8766 adresini açın.** 8765 kapısındaki sekiz sayılık düzenek kayıt için tutulan eski bir deneydir; deneme için onu kullanmayın.
+
 | | Sekiz sayılık göz | Gerçek göz (önerilen) |
 |---|---|---|
 | Sunucu | `apps/webcam-demo/server.py` | `apps/webcam-demo/eye_server.py` |

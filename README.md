@@ -59,6 +59,8 @@ python -m pytest                  # core + comparison test suites
 
 Webcam demo (needs `torch`, `torchvision`, `pillow` and the ResNet-50 weights):
 
+> **To test NRA, use the Eye demo (ResNet-50): `python eye_server.py` in `apps/webcam-demo`, or double-click `start.cmd`, then open http://localhost:8766.** The eight-number demo on port 8765 is an older experiment kept for reference; it is not the one to test with.
+
 ```bash
 python -m pip install -r requirements-demo.txt
 curl -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth

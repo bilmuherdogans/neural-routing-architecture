@@ -12,6 +12,8 @@ Sources: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural
 
 ## 1. Two servers: which one should I start?
 
+> **To test NRA, use the Eye demo (ResNet-50): `python eye_server.py` in `apps/webcam-demo`, or double-click `start.cmd`, then open http://localhost:8766.** The eight-number demo on port 8765 is an older experiment kept for reference; it is not the one to test with.
+
 | | Eight-number eye | Real eye (recommended) |
 |---|---|---|
 | Server | `apps/webcam-demo/server.py` | `apps/webcam-demo/eye_server.py` |

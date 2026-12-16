@@ -1,5 +1,7 @@
 # Kamerayla nesne öğretme
 
+> **NRA'yı denemek için Göz düzeneğini (ResNet-50) kullanın: `apps/webcam-demo` klasöründe `python eye_server.py` (ya da `start.cmd` dosyasını çift tıklayın), sonra http://localhost:8766 adresini açın.** 8765 kapısındaki sekiz sayılık düzenek kayıt için tutulan eski bir deneydir; deneme için onu kullanmayın.
+
 Bu klasörde **start.cmd** dosyasını çift tıklayın veya PowerShell'de çalıştırın:
 
 ```powershell

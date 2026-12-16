@@ -140,6 +140,8 @@ OK (skipped=5)
 
 ## 4. تشغيل عرض الكاميرا
 
+> **لتجربة NRA استخدم عرض «العين» (ResNet-50): شغّل `python eye_server.py` في المجلد `apps/webcam-demo` (أو انقر نقرًا مزدوجًا على `start.cmd`)، ثم افتح http://localhost:8766.** عرض الأرقام الثمانية على المنفذ 8765 تجربة أقدم محفوظة للتوثيق فقط، وليس هو المقصود بالتجربة.
+
 ```bash
 cd apps/webcam-demo
 python eye_server.py      # ResNet-50 gözü: http://localhost:8766

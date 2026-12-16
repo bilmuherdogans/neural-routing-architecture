@@ -138,6 +138,8 @@ OK (skipped=5)
 
 ## 4. カメラデモの起動
 
+> **NRA を試すには「目」デモ（ResNet-50）を使ってください：`apps/webcam-demo` で `python eye_server.py` を実行し（または `start.cmd` をダブルクリック）、http://localhost:8766 を開きます。** ポート 8765 の 8 数値デモは記録用に残した以前の実験で、テストには使いません。
+
 ```bash
 cd apps/webcam-demo
 python eye_server.py      # ResNet-50 gözü: http://localhost:8766

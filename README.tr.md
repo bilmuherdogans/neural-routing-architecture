@@ -59,6 +59,8 @@ python -m pytest
 
 Kameralı düzenek (`torch`, `torchvision`, `pillow` ve ResNet-50 ağırlıkları gerekir):
 
+> **NRA'yı denemek için Göz düzeneğini (ResNet-50) kullanın: `apps/webcam-demo` klasöründe `python eye_server.py` (ya da `start.cmd` dosyasını çift tıklayın), sonra http://localhost:8766 adresini açın.** 8765 kapısındaki sekiz sayılık düzenek kayıt için tutulan eski bir deneydir; deneme için onu kullanmayın.
+
 ```powershell
 python -m pip install -r requirements-demo.txt
 curl.exe -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth

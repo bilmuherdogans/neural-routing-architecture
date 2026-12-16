@@ -133,6 +133,8 @@ Cuatro pruebas de `test_learning.py` se omiten sin la grabación privada de cám
 
 ## 4. Arrancar el montaje con cámara
 
+> **Para probar NRA, use el Ojo (ResNet-50): ejecute `python eye_server.py` en `apps/webcam-demo` (o haga doble clic en `start.cmd`) y abra http://localhost:8766.** El montaje de ocho números del puerto 8765 es un experimento anterior que se conserva como referencia; no es el que hay que probar.
+
 ```bash
 cd apps/webcam-demo
 python eye_server.py      # ojo ResNet-50: http://localhost:8766

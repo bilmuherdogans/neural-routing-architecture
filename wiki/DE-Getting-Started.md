@@ -133,6 +133,8 @@ Vier Tests in `test_learning.py` werden ohne die private Kameraaufnahme `test_da
 
 ## 4. Kameraaufbau starten
 
+> **Zum Testen von NRA das Auge (ResNet-50) verwenden: in `apps/webcam-demo` `python eye_server.py` ausführen (oder `start.cmd` doppelklicken) und http://localhost:8766 öffnen.** Der Aufbau mit acht Zahlen auf Port 8765 ist ein älteres, nur zur Dokumentation aufbewahrtes Experiment und nicht zum Testen gedacht.
+
 ```bash
 cd apps/webcam-demo
 python eye_server.py      # ResNet-50-Auge: http://localhost:8766

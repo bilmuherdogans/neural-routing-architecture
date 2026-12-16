@@ -158,6 +158,8 @@ OK (skipped=5)
 
 ## Starting the webcam demos
 
+> **To test NRA, use the Eye demo (ResNet-50): `python eye_server.py` in `apps/webcam-demo`, or double-click `start.cmd`, then open http://localhost:8766.** The eight-number demo on port 8765 is an older experiment kept for reference; it is not the one to test with.
+
 ```bash
 cd apps/webcam-demo
 python eye_server.py      # ResNet-50 eye: http://localhost:8766

@@ -138,6 +138,8 @@ OK (skipped=5)
 
 ## 4. 启动摄像头演示
 
+> **测试 NRA 请使用“眼睛”演示（ResNet-50）：在 `apps/webcam-demo` 中运行 `python eye_server.py`（或双击 `start.cmd`），然后打开 http://localhost:8766。** 端口 8765 上的八数字演示是保留作参考的早期实验，不用于测试。
+
 ```bash
 cd apps/webcam-demo
 python eye_server.py      # ResNet-50 gözü: http://localhost:8766
