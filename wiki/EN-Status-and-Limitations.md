@@ -54,7 +54,7 @@ Details and numbers: [[Results and Evaluation|EN-Results-and-Evaluation]].
 
 ### 3.1 The limit of independence
 
-The 0.2 extensions (P1–P6) and their measurements were designed, implemented and measured **with the same assistant, on the same day** (22 November 2026) as the one that prepared the management review report [B-16]. The acceptance criteria were written before the runs and the test set was used once (`experiments/v02-measurements/ASAMA0_dondurma.json`); even so, this is not an independent evaluation. In addition:
+The 0.2 extensions (P1–P6) and their measurements were designed, implemented and measured **with the same assistant, on the same day** (22 November 2026) as the one that prepared the management review report [B-16]. The acceptance criteria were written before the runs and the test set was used once (`experiments/v02-measurements/STAGE0_freeze.json`); even so, this is not an independent evaluation. In addition:
 
 - The 0.2 image results are from a single run.
 - The development and test sets come from the same generator; what is "independent" is the object catalogue, not the kind of data.

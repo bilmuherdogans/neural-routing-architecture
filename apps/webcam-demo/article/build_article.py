@@ -20,7 +20,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from goz_core import GozBrain
+from eye_core import GozBrain
 from test_learning import Calibration
 
 FIG = HERE / 'figures'
@@ -82,7 +82,7 @@ def replay():
         binary, index = str(Path(tmp)/'samples.f32'), str(Path(tmp)/'samples.jsonl')
         rows.astype('<f4').tofile(binary)
         Path(index).write_text('\n'.join(json.dumps(r) for r in records), encoding='utf-8')
-        with patch('goz_core.SAMPLES_BIN', binary), patch('goz_core.SAMPLES_IDX', index):
+        with patch('eye_core.SAMPLES_BIN', binary), patch('eye_core.SAMPLES_IDX', index):
             imported = b.import_visual_samples(eye)
     after = [b.recognize_image(eye.reduce(raw), raw) for raw in rows]
     scores = sorted((b.visual_memory.ranked(rows[-1]))[0][:2], reverse=True)
@@ -93,7 +93,7 @@ def replay():
                query_similarity=after[-1]['similarity'], query_support=scores[1],
                training_before=before[:-1], training_after=[r['tone'] for r in after[:-1]],
                source='test_data/phone_regression.npz', independent_evaluation=False)
-    (HERE/'olcumler.json').write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
+    (HERE/'measurements.json').write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
     return out
 
 
@@ -109,7 +109,7 @@ def figures(metrics):
     arrow(ax,(8.5,3.55),(8.5,2.72),'2048 boyutlu yol',AMBER)
     box(ax,2.55,.15,4.9,.85,'Sonuç önceliği','Örnek belleği known / unsure ise öncelikli',TEAL)
     arrow(ax,(2.15,1.65),(3.3,1)); arrow(ax,(7.8,1.65),(6.6,1))
-    save(fig,'01-genel-mimari')
+    save(fig,'01-overall-architecture')
 
     fig, ax = canvas(4.2)
     titles=['Girdi','Başlangıç','Evre 1','Evre 2','Evre 3','Evre 4','Havuzlama']
@@ -126,7 +126,7 @@ def figures(metrics):
     ax.plot([1.65,1.65,7.85,7.85],[1.25,1.65,1.65,1.25],color=TEAL,lw=1.4)
     ax.text(4.7,1.72,'Boyut değişirse kısa yolda izdüşüm kullanılır',ha='center',fontsize=10,color=TEAL)
     ax.text(5,.1,'Sınıflandırıcı başlık çıkarılmıştır; bu uygulama ağı yeniden eğitmez.',ha='center',fontsize=10,color=MUTE)
-    save(fig,'02-resnet-omurga')
+    save(fig,'02-resnet-backbone')
 
     fig, ax = canvas(4.8)
     box(ax,3.8,3.7,2.3,.75,'ENTRY','Sorguyu toplar')
@@ -141,7 +141,7 @@ def figures(metrics):
     arrow(ax,(4.45,2),(3.95,1.2)); arrow(ax,(5.5,2),(6.7,1.2))
     ax.text(.4,.45,'Şematik sayılar:\nölçüm sonucu değildir.',fontsize=10,color=MUTE)
     ax.text(8.5,1.2,'Alt düğümler\nziyaret edilmez',ha='center',fontsize=10,color=MUTE)
-    save(fig,'03-nra-yonlendirme')
+    save(fig,'03-nra-routing')
 
     fig, ax = canvas(3.4)
     items=[('Örnek havuzu','Sahip olunan\ngözlemler'),('Küme önerisi','En az 6 üye\nEn az 2 sahne'),('Gölge sınama','Yeni gözlemlerde\nöngörü kazancı'),('Karar','N ≥ 8\nG > 0,05'),('Etkin kavram','Doğrulama\n+ atomik yayın')]
@@ -152,7 +152,7 @@ def figures(metrics):
     arrow(ax,(7,1.5),(7,.85),color=AMBER)
     ax.text(7,.5,'80 sınama sonunda geçemezse emeklilik',ha='center',color=AMBER,fontsize=11)
     ax.text(4.9,3.08,'Canlı demo ayarları • İlk adayın oluşması ve sınama ayrı aşamalardır',ha='center',fontsize=11,color=MUTE)
-    save(fig,'04-kavram-dogumu')
+    save(fig,'04-concept-birth')
 
     fig, ax = canvas(4.8)
     box(ax,.3,3.6,3.3,.9,'Önce NRA sonucu','64 boyutlu sorgu',BLUE)
@@ -166,7 +166,7 @@ def figures(metrics):
     ax.text(5,.8,'NRA tanımış olsa da\nkararsız sonuç gösterilir',ha='center',color=AMBER,fontsize=12)
     ax.text(8.45,.8,'NRA sonucu korunur\n(otomatik ret değildir)',ha='center',color=BLUE,fontsize=12)
     for x in (1.55,5,8.45): arrow(ax,(x,1.65),(x,1.2))
-    save(fig,'05-sonuc-onceligi')
+    save(fig,'05-result-priority')
 
     fig, axes = plt.subplots(1,2,figsize=(10,3.8),gridspec_kw={'width_ratios':[1.4,1]})
     ax=axes[0]
@@ -181,7 +181,7 @@ def figures(metrics):
     axes[1].text(.05,.64,'Önce: tanınmıyor\nSonra: cep telefonu',fontsize=13,color=TEAL,linespacing=1.9)
     axes[1].text(.05,.32,f"En yakın örnek: {metrics['query_similarity']:.4f}\nİlk 3 örnek desteği: {metrics['query_support']:.4f}",fontsize=11,color=INK)
     axes[1].text(.05,.05,'Hata tekrarı kontrolüdür.\nBağımsız doğruluk testi değildir.',fontsize=11,color=AMBER)
-    fig.tight_layout(pad=2);save(fig,'06-telefon-regresyonu')
+    fig.tight_layout(pad=2);save(fig,'06-phone-regression')
 
 
 def rich(s):
@@ -203,7 +203,7 @@ def documents(metrics):
     from docx import Document
     from docx.shared import Inches, Pt, RGBColor
 
-    pages=json.loads((HERE/'icerik.json').read_text(encoding='utf-8'))
+    pages=json.loads((HERE/'content.json').read_text(encoding='utf-8'))
     replacements={'AFTER_KNOWN':str(metrics['after_known']), 'SIM':f"{metrics['query_similarity']:.4f}", 'SUPPORT':f"{metrics['query_support']:.4f}"}
     def expand(s):
         for k,v in replacements.items():s=s.replace('{{'+k+'}}',v)
@@ -220,7 +220,7 @@ def documents(metrics):
     styles.add(ParagraphStyle(name='CaptionTR',fontName='Body',fontSize=8.5,leading=11.5,spaceAfter=11,textColor=MUTE))
     styles.add(ParagraphStyle(name='CellTR',fontName='Body',fontSize=8.6,leading=11.4,textColor=INK))
     styles.add(ParagraphStyle(name='CodeTR',fontName='Mono',fontSize=9,leading=13,backColor='#f0f5fa',borderPadding=9,spaceBefore=5,spaceAfter=13,textColor=INK))
-    pdf=SimpleDocTemplate(str(HERE/'Goz_NRA_Mimarisi.pdf'),pagesize=A4,rightMargin=49,leftMargin=49,topMargin=49,bottomMargin=47,
+    pdf=SimpleDocTemplate(str(HERE/'Eye_NRA_Architecture.pdf'),pagesize=A4,rightMargin=49,leftMargin=49,topMargin=49,bottomMargin=47,
                           title='Göz ve NRA: Görsel Temsil, Kavram Öğrenme ve Örnek Belleği',author='Proje mimarisi teknik incelemesi')
     width=A4[0]-98
     doc=Document();sec=doc.sections[0]
@@ -271,15 +271,15 @@ def documents(metrics):
         c.setFont('Body',8);c.setFillColor(colors.HexColor(MUTE));c.drawString(49,23,'GÖZ / NRA     •     Mimari inceleme     •     16 Kasım 2026')
         c.drawRightString(A4[0]-49,23,str(d.page));c.restoreState()
     pdf.build(flow,onFirstPage=page_decor,onLaterPages=page_decor)
-    doc.save(HERE/'Goz_NRA_Mimarisi.docx')
-    (HERE/'Goz_NRA_Mimarisi.md').write_text('\n'.join(md),encoding='utf-8')
+    doc.save(HERE/'Eye_NRA_Architecture.docx')
+    (HERE/'Eye_NRA_Architecture.md').write_text('\n'.join(md),encoding='utf-8')
 
 
 if __name__=='__main__':
     m=replay();figures(m);documents(m)
-    sources=['goz.py','goz_core.py','goz_server.py','visual_memory.py','goz.html','core.py','test_data/phone_regression.npz',
+    sources=['eye.py','eye_core.py','eye_server.py','visual_memory.py','eye.html','core.py','test_data/phone_regression.npz',
              '../nra/system.py','../nra/candidates.py','../nra/recognition.py','../nra/selection.py','../nra/learning.py','../nra/model.py']
     manifest={s:hashlib.sha256((ROOT/s).read_bytes()).hexdigest() for s in sources}
-    (HERE/'kaynak-surumleri.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+    (HERE/'source-versions.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     print(json.dumps(m,ensure_ascii=True))
     print('PDF, DOCX, Markdown and six SVG/PNG figures generated.')

@@ -10,7 +10,7 @@ La versión de referencia es la página en turco [TR-NRA-ve-Yapay-Sinir-Aglari](
 
 ---
 
-![Figura 7. En una red neuronal, el conocimiento se reparte entre los pesos; en NRA, cada concepto es un nodo independiente.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.png)
+![Figura 7. En una red neuronal, el conocimiento se reparte entre los pesos; en NRA, cada concepto es un nodo independiente.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.es.png)
 
 *Figura 7. En una red neuronal, el conocimiento se reparte entre los pesos; en NRA, cada concepto es un nodo independiente (rótulos en turco).*
 
@@ -135,7 +135,7 @@ En el campo de las redes neuronales también hay métodos que buscan cubrir esta
 
 El montaje con cámara de NRA usa una red neuronal preentrenada y congelada (ResNet-50) para convertir la imagen en números. No es una contradicción: **ResNet percibe; NRA aprende y reconoce.**
 
-![Figura 8. ResNet percibe; NRA aprende y reconoce.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
+![Figura 8. ResNet percibe; NRA aprende y reconoce.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.es.png)
 
 *Figura 8. ResNet percibe; NRA aprende y reconoce (rótulos en turco).*
 
@@ -144,7 +144,7 @@ El montaje con cámara de NRA usa una red neuronal preentrenada y congelada (Res
 | Recibe la señal eléctrica del cable y la convierte en bits | Recibe la imagen de la cámara y la convierte en 2048 números (el montaje los reduce a 64) |
 | **No decide** adónde va el paquete | **No decide** a qué concepto pertenece la imagen |
 
-El ResNet-50 utilizado es una red muy extendida de **50 capas**, preentrenada (en ImageNet, según el comentario del código). Sus pesos están **congelados** y se le ha **quitado** la última capa de clasificación: nunca dice «esto es una taza» ni aprende de los objetos que se le muestran. Cadena de procesamiento según `apps/webcam-demo/goz.py`: el recorte del objeto se lleva a **224×224** → ResNet-50 produce **2048 números** → se normalizan a longitud unidad → una **proyección fija** (primeras componentes principales de los pesos del clasificador; 64×2048) los reduce a **64 números** → se estandarizan con un centro y una escala fijos. A NRA solo le llegan esos 64 números; el paquete `nra` en sí no cambia. Según el comentario del código, la imagen no se escribe en disco ni sale del ordenador. La calibración de la proyección no se calculó con datos reales de cámara, sino con representaciones sustitutas generadas a partir de imágenes de ejemplo locales.
+El ResNet-50 utilizado es una red muy extendida de **50 capas**, preentrenada (en ImageNet, según el comentario del código). Sus pesos están **congelados** y se le ha **quitado** la última capa de clasificación: nunca dice «esto es una taza» ni aprende de los objetos que se le muestran. Cadena de procesamiento según `apps/webcam-demo/eye.py`: el recorte del objeto se lleva a **224×224** → ResNet-50 produce **2048 números** → se normalizan a longitud unidad → una **proyección fija** (primeras componentes principales de los pesos del clasificador; 64×2048) los reduce a **64 números** → se estandarizan con un centro y una escala fijos. A NRA solo le llegan esos 64 números; el paquete `nra` en sí no cambia. Según el comentario del código, la imagen no se escribe en disco ni sale del ordenador. La calibración de la proyección no se calculó con datos reales de cámara, sino con representaciones sustitutas generadas a partir de imágenes de ejemplo locales.
 
 El ojo es intercambiable: la primera versión **no** tenía ResNet y entregaba **8 números** obtenidos con medidas sencillas (proporción de color, brillo, tamaño, densidad de bordes, etc.); la prueba actual con «ojo real» entrega **64**. La calidad del ojo influye **directamente** en el resultado: **lo que un ojo débil no sabe distinguir, NRA tampoco puede distinguirlo.**
 
@@ -152,7 +152,7 @@ El ojo es intercambiable: la primera versión **no** tenía ResNet y entregaba *
 
 Supongamos que se ha mostrado una taza a la cámara, se ha dicho su nombre y el sistema ha aprendido el concepto. **No se comparan imágenes.** «No hay tabla central» no significa «no se guarda nada», sino que no existe un registro central del tipo **«esta imagen = taza»**; igual que los enrutadores tienen memoria, pero no existe una lista de todo Internet guardada en un solo sitio.
 
-![Figura 9. Lo que se aprende no es una imagen, sino un pequeño resumen que el nodo «taza» guarda dentro de sí.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
+![Figura 9. Lo que se aprende no es una imagen, sino un pequeño resumen que el nodo «taza» guarda dentro de sí.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.es.png)
 
 *Figura 9. Lo que se aprende no es una imagen, sino un pequeño resumen que el nodo «taza» guarda dentro de sí (rótulos en turco).*
 

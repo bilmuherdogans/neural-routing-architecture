@@ -11,7 +11,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 
-from goz_core import GozBrain
+from eye_core import GozBrain
 from test_learning import Calibration
 
 
@@ -24,7 +24,7 @@ class ImageApiTests(unittest.TestCase):
         brain.thumb_store = None
         # Import without loading or migrating the user's state.
         with patch.object(GozBrain, 'load', return_value=brain):
-            server = importlib.import_module('goz_server')
+            server = importlib.import_module('eye_server')
         original_save = GozBrain.save
         with tempfile.TemporaryDirectory() as tmp:
             state = str(Path(tmp) / 'state.pkl')

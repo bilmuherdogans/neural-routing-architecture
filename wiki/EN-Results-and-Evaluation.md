@@ -58,7 +58,7 @@ Exact regime, constructed graphs, mean of 5 seeds (simulation report 9.1):
 - The same protocol with the true subtree maximum (oracle bound) would give α ≈ 0.32. According to the report, the bottleneck is not the protocol but the looseness of the box envelope.
 - **Experimental arm** (partitioned functional envelope, best branch first; 14.12 in the 0.2 draft, awaiting approval): at 10,000 concepts, visits drop from 640 to **131** and the exponent from 0.94 to 0.74. The cost is 16.5 times more envelope memory per entry (report Section 1, item 8).
 
-![G2/G7 Number of concepts and query cost](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
+![G2/G7 Number of concepts and query cost](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.en.png)
 
 *G2/G7: constructed graphs; source `results/run_full/constructed_*.json`.*
 
@@ -79,7 +79,7 @@ The target "≥ 95% Recall@1 at lower cost" **did not hold in the production arm
 - No multi-parent concept ever formed in the learned graphs [B-15].
 - The value for 100 categories in the comparison report is 0.424; the difference comes from the seed set (simulation: 5 seeds; comparison: 10 separate test seeds) — `NRA_TECHNICAL_ASSESSMENT.md` 6.2.
 
-![G8 Learning process](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g8_learning_process.png)
+![G8 Learning process](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g8_learning_process.en.png)
 
 *G8: number of concepts and visits; the raw record contains no accuracy-over-time curve. Source `results/run_full/learned_*.json`.*
 
@@ -102,7 +102,7 @@ Exactness and "fewer visits" were achieved; sublinear growth is weak, coordinati
 
 ## 2. Comparison with COBWEB/CLASSIT and HNSW
 
-Source: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md); raw numbers `results/comparison/sinama/ozet.json`; protocol `src/comparison/PROTOKOL.md`.
+Source: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md); raw numbers `results/comparison/test/summary.json`; protocol `src/comparison/PROTOCOL.md`.
 
 ### 2.1 Protocol
 
@@ -131,11 +131,11 @@ Mean ± standard deviation over 10 test seeds; strict accuracy.
 - A COBWEB tuned separately at this scale gives 0.424 ± 0.136 with the same memory. This is not an equal condition; NRA was not tuned at this scale.
 - The verdict is flagged "scorer-dependent": COBWEB's own classification gives 0.116 ± 0.077.
 
-![G3 Method comparison](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
+![G3 Method comparison](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.en.png)
 
-*G3: source `results/comparison/sinama/ozet.json` (soru1); test seeds 9000–9009.*
+*G3: source `results/comparison/test/summary.json` (soru1); test seeds 9000–9009.*
 
-![G1 Number of categories and accuracy](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g1_category_accuracy.png)
+![G1 Number of categories and accuracy](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g1_category_accuracy.en.png)
 
 *G1: at 1,000 categories, the "same memory" COBWEB setting failed to build a tree in 8 of 10 seeds.*
 
@@ -179,7 +179,7 @@ According to the concluding paragraph in Section 1 of the report, NRA did not ou
 
 ## 3. v0.2 extensions (P1–P6)
 
-Source: [`docs/reports/v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md), Section 8; raw results `experiments/v02-measurements/olc_sinama.json`, `olc_gelistirme.json`, `olc_duzenek_cok_nesne_sinama.json`, `p4_sentetik_100.json`, `p4_sentetik_1000.json`; pre-registered criteria `experiments/v02-measurements/ASAMA0_dondurma.json`.
+Source: [`docs/reports/v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md), Section 8; raw results `experiments/v02-measurements/measure_test.json`, `measure_development.json`, `measure_demo_multi_object_test.json`, `p4_synthetic_100.json`, `p4_synthetic_1000.json`; pre-registered criteria `experiments/v02-measurements/STAGE0_freeze.json`.
 
 **How it was measured:** 48 synthetic objects + 12 new, untaught objects. The images were passed through the ResNet-50 eye; the objects are not real but generated shapes. The test set was generated from a separate catalogue and run **once**. Only NRA was measured (no exemplar memory). Single run, single stream order.
 
@@ -196,9 +196,9 @@ Source: [`docs/reports/v0.2-improvement-proposal.tr.md`](https://github.com/bilm
 
 On the development set: named 0.276 → 0.885; unnamed 0.276 → 0.234.
 
-![G4 Version comparison](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
+![G4 Version comparison](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.en.png)
 
-*G4: source `experiments/v02-measurements/olc_sinama.json`; single run; 0.1.0 cannot use the name, so its value in the "named" column is the same as unnamed.*
+*G4: source `experiments/v02-measurements/measure_test.json`; single run; 0.1.0 cannot use the name, so its value in the "named" column is the same as unnamed.*
 
 **How to read it** (`NRA_TECHNICAL_ASSESSMENT.md`, Section 7): most of the 0.33 → 0.88 difference comes from using a piece of information (the name) that 0.1.0 could not use. This is not "better learning under the same conditions". Under the same conditions (unnamed), 0.2 is slightly worse. Rejecting an untaught object is weak in both versions.
 
@@ -225,13 +225,13 @@ On the development set: named 0.276 → 0.885; unnamed 0.276 → 0.234.
 
 Not validated with test seeds. In the multi-object unnamed image test, P4 brings no gain (0.333 → 0.333).
 
-![G9 Candidate queue](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g9_candidate_queue.png)
+![G9 Candidate queue](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g9_candidate_queue.en.png)
 
 *G9: source `experiments/v02-measurements/p4_sentetik_*.json`; development seeds only.*
 
 ### 3.3 Why is the agreement rule off? [D-14]
 
-In the camera application, the answer on screen comes from the exemplar memory. If the `NRA_AGREEMENT_UPGRADE` rule in `goz_core.py` is turned on, an "emin değilim" ("I'm not sure") answer is upgraded to "tanıyorum" ("I recognise this") when the exemplar memory and NRA give the same name. Measurement (`olc_duzenek_cok_nesne_sinama.json`, synthetic test set, named teaching):
+In the camera application, the answer on screen comes from the exemplar memory. If the `NRA_AGREEMENT_UPGRADE` rule in `eye_core.py` is turned on, an "emin değilim" ("I'm not sure") answer is upgraded to "tanıyorum" ("I recognise this") when the exemplar memory and NRA give the same name. Measurement (`measure_demo_multi_object_test.json`, synthetic test set, named teaching):
 
 | Measure | Rule off (as shipped) | Rule on |
 |---|---|---|
@@ -261,7 +261,7 @@ All of these are **single sessions by a single user**. The results indicate a di
 | Untaught objects: not sure | 0 | 3 |
 | Untaught objects: "I don't recognise this" (correct behaviour) | 6 | 5 |
 
-![G5 Real-camera experiment](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
+![G5 Real-camera experiment](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.en.png)
 
 *G5: single session; at least one error is suspected in object placement; low statistical power.*
 

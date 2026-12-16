@@ -18,7 +18,7 @@ No. The word "Neural" in its name describes its source of inspiration; there is 
 
 ### 3. The webcam demo has ResNet-50; isn't a neural network being used, then?
 
-It is used, but as an "eye". The pre-trained ResNet-50 turns the image into numbers; its weights are not retrained. NRA does not learn to see; it builds concepts on top of the 64 numbers the model provides (`apps/webcam-demo/goz.py`). The perceiver is separate from the core [K-17]. See [[Eye: ResNet and Memory|EN-Vision-Eye-and-Memory]].
+It is used, but as an "eye". The pre-trained ResNet-50 turns the image into numbers; its weights are not retrained. NRA does not learn to see; it builds concepts on top of the 64 numbers the model provides (`apps/webcam-demo/eye.py`). The perceiver is separate from the core [K-17]. See [[Eye: ResNet and Memory|EN-Vision-Eye-and-Memory]].
 
 ### 4. Will NRA replace large language models (LLMs)?
 

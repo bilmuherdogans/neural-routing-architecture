@@ -18,7 +18,7 @@ This page uses comparison tables to explain how NRA differs from classical artif
 
 ---
 
-![Figure 7. In an artificial neural network knowledge is spread across the weights; in NRA every concept is a separate node.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.png)
+![Figure 7. In an artificial neural network knowledge is spread across the weights; in NRA every concept is a separate node.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.en.png)
 
 *Figure 7. In an artificial neural network knowledge is spread across the weights; in NRA every concept is a separate node (figure labels in Turkish).*
 

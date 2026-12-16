@@ -22,7 +22,7 @@ This page answers two questions about NRA's camera-based demo setup: (1) Why is 
 
 NRA's camera-based demo setup also contains an artificial neural network: **ResNet-50** [6]. This is a widely used **50-layer** network pre-trained on millions of photographs for image recognition. This is not a contradiction, because the roles of the two components are separate.
 
-![Figure 8. ResNet perceives, NRA learns and recognizes.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
+![Figure 8. ResNet perceives, NRA learns and recognizes.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.en.png)
 
 *Figure 8. ResNet perceives, NRA learns and recognizes (figure labels in Turkish).*
 
@@ -52,7 +52,7 @@ NRA's camera-based demo setup also contains an artificial neural network: **ResN
 
 ## 2. From an image to 64 numbers
 
-According to the comments in `apps/webcam-demo/goz.py`, the processing pipeline is:
+According to the comments in `apps/webcam-demo/eye.py`, the processing pipeline is:
 
 1. The cropped object image is resized to **224×224**.
 2. ResNet-50 (with the classifier layer removed) turns the image into **2048 numbers**.
@@ -91,7 +91,7 @@ Questions that come to mind: If there is no central database, where is this know
 | Counterpart in networks | Routers have memory too; what does not exist is a list of the whole internet kept in a single place | — |
 | Counterpart in NRA | There is stored knowledge; what does not exist is a central record table that matches things in the form **"this picture = mug"** | — |
 
-![Figure 9. What is learned is not a picture but a small summary held inside the mug node itself.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
+![Figure 9. What is learned is not a picture but a small summary held inside the mug node itself.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.en.png)
 
 *Figure 9. What is learned is not a picture but a small summary held inside the mug node itself.*
 

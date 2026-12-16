@@ -61,9 +61,9 @@ Webcam demo (needs `torch`, `torchvision`, `pillow` and the ResNet-50 weights):
 
 ```bash
 python -m pip install -r requirements-demo.txt
-curl -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+curl -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth
 cd apps/webcam-demo
-python goz_server.py              # then open http://localhost:8766
+python eye_server.py              # then open http://localhost:8766
 ```
 
 Details: [Installation and Testing](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Installation-and-Testing).

@@ -13,11 +13,11 @@ This page explains how to re-run the experiments that the reports in the reposit
 
 ## Seed rules
 
-Under specification Section 15.5, parameters are chosen on development seeds, testing is done on separate seeds, and test seeds are run once. The seed sets are fixed in code; several runners reject a seed that does not match the phase (`envelope_dyn_exp._check_seed`, `src/comparison/tohum.py`).
+Under specification Section 15.5, parameters are chosen on development seeds, testing is done on separate seeds, and test seeds are run once. The seed sets are fixed in code; several runners reject a seed that does not match the phase (`envelope_dyn_exp._check_seed`, `src/comparison/seeds.py`).
 
 | Set | Seeds | Used by |
 |---|---|---|
-| Development | 1000–1003 | Parameter selection (`results/dev_tuning/`), `coverage`, `lift_bounds`, `search_arm_exp dev`, `envelope_dyn_exp dev`, the development phase of the comparison, `experiments/v02-measurements/p4_sentetik.py` |
+| Development | 1000–1003 | Parameter selection (`results/dev_tuning/`), `coverage`, `lift_bounds`, `search_arm_exp dev`, `envelope_dyn_exp dev`, the development phase of the comparison, `experiments/v02-measurements/p4_synthetic.py` |
 | Main test | 2000–2004 | `nra.experiments` (`TEST_SEEDS`); the figures in the simulation report |
 | Search-arm test | 3000–3004 | `search_arm_exp test` |
 | Envelope-update test | 4000–4004 | `envelope_dyn_exp test`, `experiments/independent-checks/verify_envdyn_merges.py` |
@@ -102,7 +102,7 @@ python -m nra.envelope_dyn_exp test --out yeniden/envelope_dyn --workers 10
 
 ## Comparison protocol (`src/comparison/`)
 
-Protocol: [`src/comparison/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOKOL.md) (approved on 16 November 2026). Report: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md). Arms: NRA-Ü (the production box envelope, level by level), NRA-D (tight envelope, best 8 branches per round), exhaustive search, COBWEB/CLASSIT, HNSW, COBWEB/CLASSIT + HNSW. Learning streams: 100 categories and 10,000 encounters; 1,000 categories and 40,000 encounters.
+Protocol: [`src/comparison/PROTOCOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOCOL.md) (approved on 16 November 2026). Report: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md). Arms: NRA-Ü (the production box envelope, level by level), NRA-D (tight envelope, best 8 branches per round), exhaustive search, COBWEB/CLASSIT, HNSW, COBWEB/CLASSIT + HNSW. Learning streams: 100 categories and 10,000 encounters; 1,000 categories and 40,000 encounters.
 
 ### Rebuilding the report from stored results
 
@@ -110,40 +110,40 @@ This is the shortest path; it runs no experiments and reads the stored raw files
 
 ```bash
 python -m pytest src/comparison/tests -q   # 22 unit tests
-python -m comparison.analiz                 # results/comparison/sinama/ozet.json and ozet.md
-python -m comparison.denetim                # independent recomputation → sinama/bagimsiz_denetim.json
-python -m comparison.rapor_yaz              # comparison-report.tr.md
+python -m comparison.analysis                 # results/comparison/test/summary.json and summary.md
+python -m comparison.audit                # independent recomputation → test/independent_audit.json
+python -m comparison.write_report              # comparison-report.tr.md
 ```
 
 Caveats:
 
-- These three scripts **overwrite** files in the repository (`ozet.json`, `experiments/independent-checks.json` and the report). To see changes, take a copy first or work in a separate copy of the repository.
+- These three scripts **overwrite** files in the repository (`summary.json`, `experiments/independent-checks.json` and the report). To see changes, take a copy first or work in a separate copy of the repository.
 - `rapor_yaz` writes the report to the repository **root** (`comparison-report.tr.md`), whereas the copy in the repository is under `docs/`.
-- `denetim.py` recomputes the main figures from the raw per-seed files without using the analysis code, and checks the discipline conditions (seeds, failed jobs, freeze time, file hashes). According to the report's record, 276 checks found no discrepancy.
+- `audit.py` recomputes the main figures from the raw per-seed files without using the analysis code, and checks the discipline conditions (seeds, failed jobs, freeze time, file hashes). According to the report's record, 276 checks found no discrepancy.
 - The comparison unit tests gave `22 passed` (about 20 s) while this wiki was being written. `analiz`, `denetim` and `rapor_yaz` were not run for this wiki because they modify repository files.
 
 ### Running the experiments from scratch
 
-Runner: [`src/comparison/kos.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/kos.py) and its continuation [`kos2.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/kos2.py). Each job writes one JSON file; an existing file is not re-run (it resumes where it left off). Outputs are always written under `results/comparison/<phase>/`. The number of workers is set with the `KARS_ISCI` environment variable (default 14).
+Runner: [`src/comparison/run.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/run.py) and its continuation [`run2.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/run2.py). Each job writes one JSON file; an existing file is not re-run (it resumes where it left off). Outputs are always written under `results/comparison/<phase>/`. The number of workers is set with the `KARS_ISCI` environment variable (default 14).
 
 The steps from the docstrings, in protocol order:
 
 ```bash
-python -m comparison.kos dogrula                                  # setup check (seed 2000)
-python -m comparison.kos arama-nra    gelistirme
-python -m comparison.kos arama-hnsw1  gelistirme
-python -m comparison.kos arama-hnsw2  gelistirme
-python -m comparison.kos ogrenme-nra  gelistirme <K> <n_enc>
-python -m comparison.kos cobweb1      gelistirme <K> <n_enc>
-python -m comparison.kos cobweb2      gelistirme <K> <n_enc>
-python -m comparison.kos on-sec
-python -m comparison.kos birlesim     gelistirme <K> <n_enc>
-python -m comparison.kos dondur
-python -m comparison.kos arama-nra    sinama
-python -m comparison.kos sinama-hnsw
-python -m comparison.kos ogrenme-nra  sinama <K> <n_enc>
-python -m comparison.kos birlesim     sinama <K> <n_enc>
-python -m comparison.kos cobweb-ek    sinama <K> <n_enc>
+python -m comparison.run dogrula                                  # setup check (seed 2000)
+python -m comparison.run arama-nra    gelistirme
+python -m comparison.run arama-hnsw1  gelistirme
+python -m comparison.run arama-hnsw2  gelistirme
+python -m comparison.run ogrenme-nra  gelistirme <K> <n_enc>
+python -m comparison.run cobweb1      gelistirme <K> <n_enc>
+python -m comparison.run cobweb2      gelistirme <K> <n_enc>
+python -m comparison.run on-sec
+python -m comparison.run birlesim     gelistirme <K> <n_enc>
+python -m comparison.run dondur
+python -m comparison.run arama-nra    sinama
+python -m comparison.run sinama-hnsw
+python -m comparison.run ogrenme-nra  sinama <K> <n_enc>
+python -m comparison.run birlesim     sinama <K> <n_enc>
+python -m comparison.run cobweb-ek    sinama <K> <n_enc>
 ```
 
 (`gelistirme` = development phase, `sinama` = test phase.) The `<K> <n_enc>` pairs are the protocol's two streams: `100 10000` and `1000 40000`. There is also a `cobweb-ek-izgara` step (an additional COBWEB grid during development).
@@ -151,7 +151,7 @@ python -m comparison.kos cobweb-ek    sinama <K> <n_enc>
 Things to know:
 
 - **The combination step reads NRA's saved states.** The learning job saves these states as `results/comparison/<phase>/durum/*.pkl`; these files are not in the repository. To re-run the combination alongside the stored results, the `ogrenme-nra` step of the same phase must be run first. Because the job is skipped if the learning JSON already exists, you must remove that job's JSON from the copy of the repository to regenerate the state.
-- **`dondur` runs once.** If `results/comparison/donmus_secimler.json` exists, it stops with the error "dondurulmuş seçimler değiştirilemez" ("frozen choices cannot be changed"). The file also contains SHA-256 hashes of the `src/nra/` and `src/comparison/` sources; because the 0.2 extensions were added under `src/nra/` later, the hashes of the current sources may not match those at freeze time. This was not compared for this wiki.
+- **`dondur` runs once.** If `results/comparison/frozen_choices.json` exists, it stops with the error "dondurulmuş seçimler değiştirilemez" ("frozen choices cannot be changed"). The file also contains SHA-256 hashes of the `src/nra/` and `src/comparison/` sources; because the 0.2 extensions were added under `src/nra/` later, the hashes of the current sources may not match those at freeze time. This was not compared for this wiki.
 - **Run time.** The protocol's estimated total run time is about 2.5–4 hours on a machine with 16 cores and 64 GB of memory. According to the stored test logs, with 5 workers, NRA learning jobs took about 70 s per seed at 100 categories and 110–160 s at 1,000 categories; combination jobs took 270–320 s at 100 categories.
 - The cross-check (`src/comparison/crosscheck/`) needs optional packages; see [[Installation and Testing|EN-Installation-and-Testing]].
 
@@ -171,25 +171,25 @@ Scripts that recompute the reports' claims with separately written code. They ar
 | `verify_lift_bounds.py` | `abc` · `D <seed>` | Lift bounds |
 | `lift_coverage.py`, `lift_bounds_preview.py`, `verify_selection.py` | — | Coverage pre-checks, selection |
 | `verify_scene_counts.py` | `<seed>` | Scene counters (measurement for draft 14.9) |
-| `verify_kars_esleme.py` | `[workers] [K] [n_enc] [yalniz_nra]` | The comparison's mapping rule (development seeds only) |
-| `verify_kars_kok_kilidi.py`, `verify_kars_secim.py` | — | The comparison's root lock and selection rule |
+| `verify_comparison_matching.py` | `[workers] [K] [n_enc] [yalniz_nra]` | The comparison's mapping rule (development seeds only) |
+| `verify_comparison_root_lock.py`, `verify_comparison_selection.py` | — | The comparison's root lock and selection rule |
 
 ## 0.2 measurements (`experiments/v02-measurements/`)
 
-Measurements of the 0.2 improvement package (P1–P6). The acceptance criteria and the SHA-256 hashes of the development/test sets were written to [`ASAMA0_dondurma.json`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/experiments/v02-measurements/ASAMA0_dondurma.json) before measurement. The scripts do not touch the live camera memory; they write their results inside the folder. Not run for this wiki.
+Measurements of the 0.2 improvement package (P1–P6). The acceptance criteria and the SHA-256 hashes of the development/test sets were written to [`STAGE0_freeze.json`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/experiments/v02-measurements/STAGE0_freeze.json) before measurement. The scripts do not touch the live camera memory; they write their results inside the folder. Not run for this wiki.
 
 | Script | Arguments | Data required | Output |
 |---|---|---|---|
-| `p4_sentetik.py` | `<K> <n_enc> [seeds]` (1000–1003 only) | None (synthetic world) | `p4_sentetik_<K>.json` |
-| `cok_nesne_uret.py` | `<output.npz> [BASE]` (0: development, 7: test) | ResNet-50 weights | `cok_nesne*.npz` |
-| `cok_nesne_sinav.py` | `<npz> <output>` | `cok_nesne*.npz` | Test result |
-| `olc.py` | `gelistirme\|sinama [arms]` | `phone_regression.npz` and `cok_nesne*.npz` | `olc_<phase>.json` |
-| `olc_duzenek.py` | `<npz>` | `cok_nesne*.npz` | The application's combined answer, 0.1.0 and 0.2 arms |
-| `p1_on_olcum.py`, `nra2048_olcum.py`, `nra2048_ikinci_tur.py`, `ornek_bellegi_olcum.py` | — | `phone_regression.npz` (and some also `cok_nesne*.npz`) | JSON and logs |
-| `kalibrasyon_genis.py` | `<proxy_showings.npz> <output folder>` | Proxy showings | Calibration at 128 and 256 dimensions |
-| `ozet.py` | stdin | Output of `olc.py` | Short lines |
+| `p4_synthetic.py` | `<K> <n_enc> [seeds]` (1000–1003 only) | None (synthetic world) | `p4_sentetik_<K>.json` |
+| `multi_object_generate.py` | `<output.npz> [BASE]` (0: development, 7: test) | ResNet-50 weights | `cok_nesne*.npz` |
+| `multi_object_exam.py` | `<npz> <output>` | `cok_nesne*.npz` | Test result |
+| `measure.py` | `gelistirme\|sinama [arms]` | `phone_regression.npz` and `cok_nesne*.npz` | `olc_<phase>.json` |
+| `measure_demo.py` | `<npz>` | `cok_nesne*.npz` | The application's combined answer, 0.1.0 and 0.2 arms |
+| `p1_pre_measurement.py`, `nra2048_measurement.py`, `nra2048_second_round.py`, `sample_memory_measurement.py` | — | `phone_regression.npz` (and some also `cok_nesne*.npz`) | JSON and logs |
+| `calibration_wide.py` | `<proxy_showings.npz> <output folder>` | Proxy showings | Calibration at 128 and 256 dimensions |
+| `summary.py` | stdin | Output of `measure.py` | Short lines |
 
-The private phone recording (`apps/webcam-demo/test_data/phone_regression.npz`) and `cok_nesne*.npz` are not in the repository. The synthetic object files can be regenerated with `cok_nesne_uret.py` (ResNet weights are required); whether a regenerated file matches the hashes in `ASAMA0_dondurma.json` has not been tested. Measurements that depend on the phone recording cannot be reproduced without it. According to its docstring, the 1,000-category run of `p4_sentetik.py` took 141 s with 0.1.0 and 806 s with P4 on.
+The private phone recording (`apps/webcam-demo/test_data/phone_regression.npz`) and `cok_nesne*.npz` are not in the repository. The synthetic object files can be regenerated with `multi_object_generate.py` (ResNet weights are required); whether a regenerated file matches the hashes in `STAGE0_freeze.json` has not been tested. Measurements that depend on the phone recording cannot be reproduced without it. According to its docstring, the 1,000-category run of `p4_synthetic.py` took 141 s with 0.1.0 and 806 s with P4 on.
 
 ## Summary of outputs
 

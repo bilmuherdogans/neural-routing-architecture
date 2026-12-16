@@ -13,7 +13,7 @@
 - 一个观测（例如摄像头中某个物体的数值特征）进入网络，像数据包一样**逐跳前进**，寻找它所属的概念。
 - 与网络数据包的区别：**识别消息没有目标地址，而是按消息内容路由。**
 
-![图 6：NRA 中的识别——上界低于识别阈值的分支不会被展开。数字仅为示意。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
+![图 6：NRA 中的识别——上界低于识别阈值的分支不会被展开。数字仅为示意。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.zh.png)
 
 *图 6：NRA 中的识别——上界低于识别阈值的分支不会被展开。数字仅为示意（图中标注为土耳其语）。*
 
@@ -358,7 +358,7 @@ G < δ_birleş               → 倾向合并结构
 
 （详见 [结果与局限](ZH-Results-and-Limitations)。）
 
-![图 10：在预先构建的 10,000 个概念的网络中，每个查询访问的平均节点数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
+![图 10：在预先构建的 10,000 个概念的网络中，每个查询访问的平均节点数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.zh.png)
 
 *图 10：在预先构建的 10,000 个概念的网络中，每个查询访问的平均节点数（图中标注为土耳其语）。*
 

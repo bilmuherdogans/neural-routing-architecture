@@ -52,7 +52,7 @@ Ayrıntı ve sayılar: [[Sonuçlar ve Değerlendirme|TR-Sonuclar-ve-Degerlendirm
 
 ### 3.1 Bağımsızlık sınırı
 
-0.2 uzantıları (P1–P6) ve ölçümleri, yönetim değerlendirme raporunu hazırlayan **aynı asistanla aynı gün** (22 Kasım 2026) tasarlandı, uygulandı ve ölçüldü [B-16]. Kabul ölçütleri koşulardan önce yazıldı ve sınama kümesi bir kez kullanıldı (`experiments/v02-measurements/ASAMA0_dondurma.json`); yine de bu, bağımsız bir değerlendirme değildir. Ayrıca:
+0.2 uzantıları (P1–P6) ve ölçümleri, yönetim değerlendirme raporunu hazırlayan **aynı asistanla aynı gün** (22 Kasım 2026) tasarlandı, uygulandı ve ölçüldü [B-16]. Kabul ölçütleri koşulardan önce yazıldı ve sınama kümesi bir kez kullanıldı (`experiments/v02-measurements/STAGE0_freeze.json`); yine de bu, bağımsız bir değerlendirme değildir. Ayrıca:
 
 - 0.2 görüntü sonuçları tek koşudur.
 - Geliştirme ve sınama kümeleri aynı üreteçten gelir; "bağımsız" olan nesne kataloğudur, veri türü değil.

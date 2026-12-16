@@ -242,7 +242,7 @@ Sekiz sayılık göz yalnızca rengi, büyüklüğü ve kaba biçimi görür. Bu
 **Çalıştırmak.** Sekiz sayılık düzenek açık kalabilir; ikisi ayrı çalışır.
 
 ```bash
-python demo_webcam/goz_server.py
+python demo_webcam/eye_server.py
 ```
 
 Açılması beş saniye kadar sürer (model yüklenir). Sonra tarayıcıda `http://localhost:8766` adresini açın. Kullanım aynıdır: kamera, boş arka plan, **Göster ve öğret**, **Bu ne?**, **Sürekli bak**. Farklar:
@@ -313,7 +313,7 @@ Bu adımlardan sonra haber verirseniz, kayıttaki sayılardan iki elin birbirine
 
 **Sıradaki ölçüm: gerçek nesnelerle** (16 Kasım 2026'da "Önce ölçelim" dediniz; ilk denemede yalnızca kalem geldi, yukarıdaki maddeye bakın). En kolay yol: açık olan sayfada, yani sekiz sayılık sayfada da yapabilirsiniz; resimler orada da saklanır, sunucuyu yeniden başlatmanız ve silmeniz gerekmez. Kalemden başka iki şeyi dörder beşer kez kadraja sokup çıkarın ve **nesneyi kameradan uzak tutun**: mavi bölge karenin dörtte birini geçerse kendiliğinden öğrenme o bakışı almaz ve resim saklanmaz. Gerçek göz sayfasında yapmak isterseniz adımlar şunlar:
 
-1. Deneme sunucusunu bir kez kapatıp açın (komut penceresinde `Ctrl+C`, sonra `python demo_webcam/goz_server.py`) ve `http://localhost:8766` sayfasını yenileyin. Resimler ancak bundan sonra saklanır.
+1. Deneme sunucusunu bir kez kapatıp açın (komut penceresinde `Ctrl+C`, sonra `python demo_webcam/eye_server.py`) ve `http://localhost:8766` sayfasını yenileyin. Resimler ancak bundan sonra saklanır.
 2. Sayfanın altındaki **Her şeyi sil ve baştan başla** düğmesine basın. Bu yalnızca denemenin eski 24 gösterimini ve "kalem" kavramını siler; sekiz sayılık düzeneğin belleği (8765) etkilenmez. Neden: bekleme alanı 64 gösterim alır ve 14'ü dolu; dolunca kendiliğinden öğrenme durur ve ders yarıda kalır. Eski 24 gösterimin sayıları incelendi ve bir kopyası saklandı. Silmek istemezseniz beş yerine üç tur yapın.
 3. Kamerayı açın, boş duvarla arka planı kaydedin, **Sürekli bak** ve **Tanımadığını kendiliğinden öğren** kutularını işaretleyin.
 4. Dört şey hazırlayın: aynı lacivert kalem, **ikinci bir kalem** (başka renkte ya da biçimde) ve birbirinden farklı iki şey (örneğin bir kupa ve bir kutu).
@@ -324,15 +324,15 @@ Bu adımlardan sonra haber verirseniz, kayıttaki sayılardan iki elin birbirine
 
 **Hız.** Bu bilgisayar başka ağır bir hesapla meşgulken gözün bir bakışı 0,03 saniye yerine 6–11 saniye sürdü (16 Kasım 2026, 15:50 sularında ölçüldü). O sırada **Sürekli bak** ve kendiliğinden öğrenme çok ağır kalır.
 
-**Bilinmeyenler.** Gerçek kamerada ışığın, gölgenin ve arka planın modele etkisi; iki farklı elin birbirine ne kadar yakın düştüğü; 64 sayının ölçeğinin gerçek veride uygun olup olmadığı. Ölçek örnek görüntülerle ayarlandı (`goz_kalibrasyon_v1.npz`).
+**Bilinmeyenler.** Gerçek kamerada ışığın, gölgenin ve arka planın modele etkisi; iki farklı elin birbirine ne kadar yakın düştüğü; 64 sayının ölçeğinin gerçek veride uygun olup olmadığı. Ölçek örnek görüntülerle ayarlandı (`eye_calibration_v1.npz`).
 
-**Dosyalar.** `goz_server.py` (sunucu), `goz.html` (sayfa), `goz.py` (göz), `goz_core.py` (bellek), `goz_kalibrasyon_v1.npz` (gözün ayarı), `goz_modeli/resnet50-0676ba61.pth` (model; 97,8 MB, 16 Kasım 2026'da onayınızla `download.pytorch.org` adresinden indirildi). Denemeyi tümüyle kaldırmak için bu dosyaları, `goz_durum.pkl` ile `goz_ornekler.*` dosyalarını ve `goz_resimler/` klasörünü silmeniz yeter; sekiz sayılık düzenek etkilenmez.
+**Dosyalar.** `eye_server.py` (sunucu), `eye.html` (sayfa), `eye.py` (göz), `eye_core.py` (bellek), `eye_calibration_v1.npz` (gözün ayarı), `eye_model/resnet50-0676ba61.pth` (model; 97,8 MB, 16 Kasım 2026'da onayınızla `download.pytorch.org` adresinden indirildi). Denemeyi tümüyle kaldırmak için bu dosyaları, `goz_durum.pkl` ile `goz_ornekler.*` dosyalarını ve `goz_resimler/` klasörünü silmeniz yeter; sekiz sayılık düzenek etkilenmez.
 
 ---
 
 ## Klasörde ne var? Hangisini çalıştırmalıyım?
 
-Kamera denemesi için **yalnızca** `demo_webcam/server.py` dosyasını çalıştırmanız yeter. Gerçek göz denemesi ayrıdır ve isteğe bağlıdır (`demo_webcam/goz_server.py`; bir önceki bölüm). Gerisini bilmeniz gerekmez.
+Kamera denemesi için **yalnızca** `demo_webcam/server.py` dosyasını çalıştırmanız yeter. Gerçek göz denemesi ayrıdır ve isteğe bağlıdır (`demo_webcam/eye_server.py`; bir önceki bölüm). Gerisini bilmeniz gerekmez.
 
 | Ad | Ne | Sizin için |
 |---|---|---|

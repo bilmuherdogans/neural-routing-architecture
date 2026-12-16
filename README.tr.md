@@ -61,9 +61,9 @@ Kameralı düzenek (`torch`, `torchvision`, `pillow` ve ResNet-50 ağırlıklar�
 
 ```powershell
 python -m pip install -r requirements-demo.txt
-curl.exe -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+curl.exe -L https://download.pytorch.org/models/resnet50-0676ba61.pth -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth
 cd apps/webcam-demo
-python goz_server.py              # sonra http://localhost:8766 adresini açın
+python eye_server.py              # sonra http://localhost:8766 adresini açın
 ```
 
 Ayrıntı: [Kurulum ve Testler](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Kurulum-ve-Testler).

@@ -98,7 +98,7 @@ Kesinlik ve "daha az ziyaret" sağlandı; doğrusal altı büyüme zayıf, koord
 
 ## 2. COBWEB/CLASSIT ve HNSW ile karşılaştırma
 
-Kaynak: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md); ham sayılar `results/comparison/sinama/ozet.json`; protokol `src/comparison/PROTOKOL.md`.
+Kaynak: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md); ham sayılar `results/comparison/test/summary.json`; protokol `src/comparison/PROTOCOL.md`.
 
 ### 2.1 Protokol
 
@@ -129,7 +129,7 @@ Kaynak: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdoga
 
 ![G3 Yöntem karşılaştırması](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
 
-*G3: kaynak `results/comparison/sinama/ozet.json` (soru1); sınama tohumları 9000–9009.*
+*G3: kaynak `results/comparison/test/summary.json` (soru1); sınama tohumları 9000–9009.*
 
 ![G1 Kategori sayısı ve doğruluk](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g1_category_accuracy.png)
 
@@ -175,7 +175,7 @@ Raporun Bölüm 1'deki sonuç paragrafına göre NRA bu karşılaştırmada var 
 
 ## 3. v0.2 uzantıları (P1–P6)
 
-Kaynak: [`docs/reports/v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md), Bölüm 8; ham sonuçlar `experiments/v02-measurements/olc_sinama.json`, `olc_gelistirme.json`, `olc_duzenek_cok_nesne_sinama.json`, `p4_sentetik_100.json`, `p4_sentetik_1000.json`; önceden yazılmış ölçütler `experiments/v02-measurements/ASAMA0_dondurma.json`.
+Kaynak: [`docs/reports/v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md), Bölüm 8; ham sonuçlar `experiments/v02-measurements/measure_test.json`, `measure_development.json`, `measure_demo_multi_object_test.json`, `p4_synthetic_100.json`, `p4_synthetic_1000.json`; önceden yazılmış ölçütler `experiments/v02-measurements/STAGE0_freeze.json`.
 
 **Nasıl ölçüldü:** 48 sentetik nesne + öğretilmemiş 12 yeni nesne. Görüntüler ResNet-50 gözünden geçirildi; nesneler gerçek değil, üretilmiş biçimlerdir. Sınama kümesi ayrı bir katalogdan üretildi ve **bir kez** koşuldu. Ölçülen yalnızca NRA'dır (örnek belleği yok). Tek koşu, tek akış sırası.
 
@@ -194,7 +194,7 @@ Geliştirme kümesinde: adlı 0,276 → 0,885; adsız 0,276 → 0,234.
 
 ![G4 Sürüm karşılaştırması](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
 
-*G4: kaynak `experiments/v02-measurements/olc_sinama.json`; tek koşu; 0.1.0 adı kullanamaz, "adlı" sütunundaki 0.1.0 değeri adsız ile aynıdır.*
+*G4: kaynak `experiments/v02-measurements/measure_test.json`; tek koşu; 0.1.0 adı kullanamaz, "adlı" sütunundaki 0.1.0 değeri adsız ile aynıdır.*
 
 **Nasıl okunmalı** (`NRA_TECHNICAL_ASSESSMENT.md`, Bölüm 7): 0,33 → 0,88 farkının büyük bölümü, 0.1.0'ın kullanamadığı bir bilginin (adın) kullanılmasından gelir. Bu, "aynı koşulda daha iyi öğrenme" değildir. Aynı koşulda (adsız) 0.2 biraz daha kötüdür. Öğretilmemiş nesneyi reddetme iki sürümde de zayıftır.
 
@@ -227,7 +227,7 @@ Sınama tohumlarıyla doğrulanmadı. Çok nesneli adsız görüntü sınavında
 
 ### 3.3 Uzlaşma kuralı neden kapalı? [D-14]
 
-Kamera uygulamasında ekrandaki cevap örnek belleğinden gelir. `goz_core.py` içindeki `NRA_AGREEMENT_UPGRADE` kuralı açılırsa, örnek belleği ile NRA aynı adı verdiğinde "emin değilim" cevabı "tanıyorum"a yükseltilir. Ölçüm (`olc_duzenek_cok_nesne_sinama.json`, sentetik sınama kümesi, adlı öğretim):
+Kamera uygulamasında ekrandaki cevap örnek belleğinden gelir. `eye_core.py` içindeki `NRA_AGREEMENT_UPGRADE` kuralı açılırsa, örnek belleği ile NRA aynı adı verdiğinde "emin değilim" cevabı "tanıyorum"a yükseltilir. Ölçüm (`measure_demo_multi_object_test.json`, sentetik sınama kümesi, adlı öğretim):
 
 | Ölçü | Kural kapalı (teslim edilen) | Kural açık |
 |---|---|---|

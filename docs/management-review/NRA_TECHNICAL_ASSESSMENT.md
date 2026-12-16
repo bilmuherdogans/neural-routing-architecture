@@ -269,7 +269,7 @@ graph LR
   NRA --> NOTE[NRA notu]
 ```
 
-Çekirdek, okun solundaki hiçbir şeyi bilmez. Kamera uygulamasında ekrandaki cevabı örnek belleği verir; NRA'nın cevabı yalnızca örnek belleği "bilmiyorum" dediğinde ya da ayrı not olarak görünür (`goz_core.py:175`) [B-04].
+Çekirdek, okun solundaki hiçbir şeyi bilmez. Kamera uygulamasında ekrandaki cevabı örnek belleği verir; NRA'nın cevabı yalnızca örnek belleği "bilmiyorum" dediğinde ya da ayrı not olarak görünür (`eye_core.py:175`) [B-04].
 
 ### 3.10 Atomik değişiklik ve doğrulama
 
@@ -427,7 +427,7 @@ Testler bu inceleme sırasında çalıştırıldı; ham çıktılar `test-ciktis
 | D-01 | Kesin rejim eşdeğerliği | 0.1.0 | Kurulmuş graflar 100 / 1.000 / 10.000 kavram; öğrenilmiş graflar | 2000–2004 (sınama) | Tam arama | `results/run_full/*.json` | Betik ve tohum var |
 | D-02 | Sorgu maliyetinin ölçeklenmesi | 0.1.0 | Aynı | Aynı | Tam arama; kahin sınır | Aynı; simülasyon raporu 9.1–9.4 | Var |
 | D-03 | Artımlı öğrenme | 0.1.0 | Sentetik dünya, 100 kategori / 10.000 karşılaşma; 1.000 / 40.000 | 5 ve 3 sınama tohumu | Gerçek hiyerarşiden kurulan graf | `results/run_full/learned_*.json` | Var |
-| D-04, D-05 | Öğrenme karşılaştırması | 0.1.0 | Aynı dünyalar | 9000–9009 (tek kullanım) | COBWEB/CLASSIT (iki eşleme), etiketli referans | `results/karsilastirma/sinama/ozet.json` | Protokol önceden yazılı; seçimler dondurulmuş |
+| D-04, D-05 | Öğrenme karşılaştırması | 0.1.0 | Aynı dünyalar | 9000–9009 (tek kullanım) | COBWEB/CLASSIT (iki eşleme), etiketli referans | `results/karsilastirma/test/summary.json` | Protokol önceden yazılı; seçimler dondurulmuş |
 | D-06 | Arama karşılaştırması | 0.1.0 + deney kolu | 100 / 1.000 / 10.000 kavram | Aynı | HNSW (iki ayar) | Aynı (soru2) | Var |
 | D-07 | Eski bilginin korunması | 0.1.0 | Kategoriler akışın ilk yarısına yayılmış | 3 tohum | — | Simülasyon raporu 9.7 | Ham dosya ayrıca incelenmedi |
 | D-08 | Lift sınırının kapsaması | 0.1.0 | Geliştirme dünyaları | 1000–1003 | Üç sınır yöntemi | `results/coverage/`, `results/lift_bounds/` | Yalnızca geliştirme |
@@ -458,10 +458,10 @@ Hepsi ham dosyalardan üretilmiştir; farklı koşullar aynı grafikte birleşti
 
 | Grafik | Dosya | Kaynak | Uyarı |
 |---|---|---|---|
-| G1 Kategori sayısı / doğruluk | `grafikler/g1_kategori_dogruluk.png` | `ozet.json` soru1 | 1.000 kategoride "aynı bellek" COBWEB ayarı 10 tohumun 8'inde ağaç kuramadı |
+| G1 Kategori sayısı / doğruluk | `grafikler/g1_kategori_dogruluk.png` | `summary.json` soru1 | 1.000 kategoride "aynı bellek" COBWEB ayarı 10 tohumun 8'inde ağaç kuramadı |
 | G2/G7 Kavram sayısı / sorgu maliyeti ve mesaj | `grafikler/g2_g7_kavram_sorgu_maliyeti.png` | `run_full/constructed_*.json` | Kurulmuş graflar; öğrenilmiş graflar bu ölçeğe ulaşmadı |
-| G3 Yöntem karşılaştırması | `grafikler/g3_yontem_karsilastirma.png` | `ozet.json` | — |
-| G4 Sürüm karşılaştırması | `grafikler/g4_surum_karsilastirma.png` | `olc_sinama.json` | Tek koşu; iki panel farklı koşul |
+| G3 Yöntem karşılaştırması | `grafikler/g3_yontem_karsilastirma.png` | `summary.json` | — |
+| G4 Sürüm karşılaştırması | `grafikler/g4_surum_karsilastirma.png` | `measure_test.json` | Tek koşu; iki panel farklı koşul |
 | G5 Bilinen / bilinmeyen | `grafikler/g5_gercek_kamera.png` | Deney kaydı | Tek oturum |
 | G6 Bellek / kavram sayısı | `grafikler/g6_bellek_kavram.png` | `run_full/learned_*.json` | Kayıt sayısı; dar aralık |
 | G8 Öğrenme süreci | `grafikler/g8_ogrenme_sureci.png` | Aynı | Ham kayıtta zaman içinde doğruluk eğrisi yok; kavram sayısı ve ziyaret gösterildi |
@@ -686,7 +686,7 @@ Tek alan, tek ortam, gerçek kullanıcı. Önceden yazılmış doğruluk ve yanl
 | B-01 | Değişmez sayısı | İstekte 13; şartname ve kodda 15 |
 | B-02 | Kod boyutu | Simülasyon raporu "yaklaşık 8.100 satır, 95 sınama" der; 0.2 eklemeleriyle 8.706 satır, 107 test. Rapor güncellenmedi |
 | B-03 | Yürürlükteki şartname ile kod | 0.1.0 dondurulmuş; kod bayrakla açılan, 0.1.0'da tanımlı olmayan altı uzantı içeriyor. 0.2 taslağı dondurulmadı |
-| B-04 | Kamera uygulamasında cevabı kim veriyor | Uygulama "NRA ile nesne öğrenme" olarak sunuluyor; ekrandaki cevap örnek belleğinden geliyor (`goz_core.py:175–193`) |
+| B-04 | Kamera uygulamasında cevabı kim veriyor | Uygulama "NRA ile nesne öğrenme" olarak sunuluyor; ekrandaki cevap örnek belleğinden geliyor (`eye_core.py:175–193`) |
 | B-05 | Sürüm denetimi | Git yok; sürüm geçmişi belgelerde |
 | B-08 | Ad | "Neural" kelimesi yapıyı değil esini anlatır; içinde sinir ağı yok |
 | B-10 | Ölçülmeyen yetenekler | Çağrışım ve olay belleğinin yararı, dağıtık çalışma, mesaj kaybına dayanıklılık |

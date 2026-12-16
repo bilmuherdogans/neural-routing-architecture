@@ -10,7 +10,7 @@ NRA'nın davranışı, kodla birlikte yürüyen yazılı bir teknik şartnameyle
 | [`nra-v0.2-specification-draft.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.2-specification-draft.tr.md) | **0.2.0-rc4, taslak; dondurulmadı** (22 Kasım 2026) | 0.1.0 gövdesi aynen + Bölüm 14'te onaylanmış ve onay bekleyen maddeler |
 | [`v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md) | Onaylandı ve uygulandı (22 Kasım 2026) | P1–P6 önerileri, kabul ölçütleri, final sınama sonuçları |
 | [`v0.1-simulation-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.1-simulation-report.tr.md) | 0.1.0'a göre | Şartnamenin koda çevrilmesi, belirsiz noktalarda verilen kararlar, ölçümler |
-| [`src/comparison/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOKOL.md) | Onaylandı (16 Kasım 2026) | Şartname 15.3'teki karşılaştırma tabanlarının nasıl koşulacağı |
+| [`src/comparison/PROTOCOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOCOL.md) | Onaylandı (16 Kasım 2026) | Şartname 15.3'teki karşılaştırma tabanlarının nasıl koşulacağı |
 
 ## Şartnamenin yapısı (0.1.0)
 
@@ -235,7 +235,7 @@ INV-1 … INV-15'in sınamaları ve öteki 0.1.0 hükümleri için yazılan sın
 
 İyileştirme paketi (P1–P6) belge sahibince 22 Kasım 2026'da onaylandı ve koda işlendi. Taslağa göre hüküm olanlar yalnızca 14.13, 14.14 ve 14.15'tir; 14.16 uygulama seçimlerini, 14.17 kabul edilmeyen deney kollarını, 14.18 bir güvence kaydını yazar. Bu maddelerin taslaktaki hüküm metinleri belge sahibinin son okumasını bekler.
 
-| Öneri | Konu | Taslaktaki yeri | Kodda bayrak (`Config.ext`) | Kabul ölçütü | Kamera düzeneğinde (`goz_core.py`) |
+| Öneri | Konu | Taslaktaki yeri | Kodda bayrak (`Config.ext`) | Kabul ölçütü | Kamera düzeneğinde (`eye_core.py`) |
 |---|---|---|---|---|---|
 | **P1** | Kavram içi örnek kanıtı | 14.17 (kabul edilmeyen kol) | `exemplar`, `ex_veto` | Geçmedi | Kapalı |
 | **P2** | "Aynı şey" işareti (`same_as`) | 14.13 (hüküm) | `links` | Geçti | Açık |

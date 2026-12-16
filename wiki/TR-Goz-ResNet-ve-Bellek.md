@@ -50,7 +50,7 @@ NRA'nın kameralı deneme düzeneğinde bir yapay sinir ağı da bulunur: **ResN
 
 ## 2. Görüntüden 64 sayıya
 
-`apps/webcam-demo/goz.py` dosyasının açıklamasına göre işlem hattı:
+`apps/webcam-demo/eye.py` dosyasının açıklamasına göre işlem hattı:
 
 1. Kırpılmış nesne görüntüsü **224×224** boyutuna getirilir.
 2. ResNet-50 (sınıflandırıcı katmanı çıkarılmış) görüntüyü **2048 sayıya** çevirir.

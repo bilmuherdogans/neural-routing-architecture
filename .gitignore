@@ -9,7 +9,7 @@ venv/
 *.pkl.*
 *.bak
 *.f32
-apps/webcam-demo/goz_modeli/*.pth
+apps/webcam-demo/eye_model/*.pth
 apps/webcam-demo/resimler/
 apps/webcam-demo/goz_resimler/
 apps/webcam-demo/deney_kayitlari/

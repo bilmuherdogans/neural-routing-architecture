@@ -1,0 +1,1820 @@
+{
+ "(0.0.0.0/0) gider; o da yoksa paket düşürülür.": {
+  "en": "(0.0.0.0/0); if absent, the packet is dropped.",
+  "de": "(0.0.0.0/0) geht; fehlt auch die, wird das Paket verworfen.",
+  "fr": "(0.0.0.0/0) ; à défaut, le paquet est abandonné.",
+  "es": "(0.0.0.0/0); si tampoco existe, se descarta.",
+  "zh": "(0.0.0.0/0);若连它也没有,数据包被丢弃。",
+  "ar": "(0.0.0.0/0)؛ وإن لم توجد يُسقَط الحزمة.",
+  "ja": "(0.0.0.0/0)へ送られ、それも無ければ破棄されます。"
+ },
+ "1 · ARP isteği (yerel yayın)": {
+  "en": "1 · ARP request (local broadcast)",
+  "de": "1 · ARP-Anfrage (lokaler Broadcast)",
+  "fr": "1 · Requête ARP (diffusion locale)",
+  "es": "1 · Petición ARP (difusión local)",
+  "zh": "1 · ARP 请求(本地广播)",
+  "ar": "1 · طلب ARP (بث محلي)",
+  "ja": "1 · ARP要求(ローカルブロードキャスト)"
+ },
+ "1 · Hello (224.0.0.5, 10 saniyede bir): “Buradayım”": {
+  "en": "1 · Hello (224.0.0.5, every 10 s): “I'm here”",
+  "de": "1 · Hello (224.0.0.5, alle 10 Sekunden): “Ich bin da”",
+  "fr": "1 · Hello (224.0.0.5, toutes les 10 s) : « Je suis là »",
+  "es": "1 · Hello (224.0.0.5, cada 10 s): “Estoy aquí”",
+  "zh": "1 · Hello(224.0.0.5,每 10 秒):“我在这里”",
+  "ar": "1 · Hello (224.0.0.5، كل 10 ثوانٍ): «أنا هنا»",
+  "ja": "1 · Hello(224.0.0.5、10秒ごと):“ここにいます”"
+ },
+ "10 · HTTP 200 OK + sayfa": {
+  "en": "10 · HTTP 200 OK + page",
+  "de": "10 · HTTP 200 OK + Seite",
+  "fr": "10 · HTTP 200 OK + page",
+  "es": "10 · HTTP 200 OK + página",
+  "zh": "10 · HTTP 200 OK + 页面",
+  "ar": "10 · HTTP 200 OK + الصفحة",
+  "ja": "10 · HTTP 200 OK + ページ"
+ },
+ "10.000 düğüm": {
+  "en": "10,000 nodes",
+  "de": "10.000 Knoten",
+  "fr": "10 000 nœuds",
+  "es": "10.000 nodos",
+  "zh": "10,000 个节点",
+  "ar": "10,000 عقدة",
+  "ja": "10,000ノード"
+ },
+ "10.000 kavramlık ağda bir sorgu kaç düğüme uğruyor?": {
+  "en": "In a 10,000-concept network, how many nodes does a query visit?",
+  "de": "Wie viele Knoten besucht eine Anfrage in einem Netz mit 10.000 Konzepten?",
+  "fr": "Combien de nœuds une requête visite-t-elle dans un réseau de 10 000 concepts ?",
+  "es": "En una red de 10.000 conceptos, ¿por cuántos nodos pasa una consulta?",
+  "zh": "在 10,000 个概念的网络中,一次查询要经过多少节点?",
+  "ar": "في شبكة من 10,000 مفهوم، كم عقدة يزورها الاستعلام؟",
+  "ja": "10,000概念のネットワークで、1回のクエリは何ノードを訪れる?"
+ },
+ "131 düğüm": {
+  "en": "131 nodes",
+  "de": "131 Knoten",
+  "fr": "131 nœuds",
+  "es": "131 nodos",
+  "zh": "131 个节点",
+  "ar": "131 عقدة",
+  "ja": "131ノード"
+ },
+ "192.168.1.1 · NAT": {
+  "en": "192.168.1.1 · NAT",
+  "de": "192.168.1.1 · NAT",
+  "fr": "192.168.1.1 · NAT",
+  "es": "192.168.1.1 · NAT",
+  "zh": "192.168.1.1 · NAT",
+  "ar": "192.168.1.1 · NAT",
+  "ja": "192.168.1.1 · NAT"
+ },
+ "2 · ARP yanıtı: MAC R1": {
+  "en": "2 · ARP reply: MAC R1",
+  "de": "2 · ARP-Antwort: MAC R1",
+  "fr": "2 · Réponse ARP : MAC R1",
+  "es": "2 · Respuesta ARP: MAC R1",
+  "zh": "2 · ARP 应答:MAC R1",
+  "ar": "2 · ردّ ARP: MAC R1",
+  "ja": "2 · ARP応答:MAC R1"
+ },
+ "2 · Hello: “Seni gördüm, ben de buradayım”": {
+  "en": "2 · Hello: “I saw you, I'm here too”",
+  "de": "2 · Hello: “Ich sehe dich, ich bin auch da”",
+  "fr": "2 · Hello : « Je t’ai vu, je suis là aussi »",
+  "es": "2 · Hello: “Te vi, yo también estoy aquí”",
+  "zh": "2 · Hello:“看到你了,我也在这里”",
+  "ar": "2 · Hello: «رأيتك، وأنا هنا أيضًا»",
+  "ja": "2 · Hello:“見えました、私もここにいます”"
+ },
+ "2-Way": {
+  "en": "2-Way",
+  "de": "2-Way",
+  "fr": "2-Way",
+  "es": "2-Way",
+  "zh": "2-Way",
+  "ar": "2-Way",
+  "ja": "2-Way"
+ },
+ "2. katman": {
+  "en": "Layer 2",
+  "de": "Schicht 2",
+  "fr": "Couche 2",
+  "es": "Capa 2",
+  "zh": "第 2 层",
+  "ar": "الطبقة 2",
+  "ja": "レイヤ2"
+ },
+ "2048 → 64 sayı": {
+  "en": "2048 → 64 numbers",
+  "de": "2048 → 64 Zahlen",
+  "fr": "2048 → 64 nombres",
+  "es": "2048 → 64 números",
+  "zh": "2048 → 64 个数",
+  "ar": "2048 → 64 رقمًا",
+  "ja": "2048 → 64個の数値"
+ },
+ "3 · DBD: “Bildiğim bağlantıların özet listesi”": {
+  "en": "3 · DBD: “Summary list of links I know”",
+  "de": "3 · DBD: “Zusammenfassung der mir bekannten Verbindungen”",
+  "fr": "3 · DBD : « Résumé des liens que je connais »",
+  "es": "3 · DBD: “Resumen de los enlaces que conozco”",
+  "zh": "3 · DBD:“我所知链路的摘要列表”",
+  "ar": "3 · DBD: «ملخص الروابط التي أعرفها»",
+  "ja": "3 · DBD:“知っている接続の要約一覧”"
+ },
+ "3 · DNS sorgusu (UDP 53): “abc.com hangi adreste?”": {
+  "en": "3 · DNS query (UDP 53): “Which address is abc.com?”",
+  "de": "3 · DNS-Anfrage (UDP 53): “Welche Adresse hat abc.com?”",
+  "fr": "3 · Requête DNS (UDP 53) : « abc.com, à quelle adresse ? »",
+  "es": "3 · Consulta DNS (UDP 53): “¿Qué dirección tiene abc.com?”",
+  "zh": "3 · DNS 查询(UDP 53):“abc.com 在哪个地址?”",
+  "ar": "3 · استعلام DNS (UDP 53): «ما عنوان abc.com؟»",
+  "ja": "3 · DNSクエリ(UDP 53):“abc.comのアドレスは?”"
+ },
+ "4 · DBD: “Benim özet listem”": {
+  "en": "4 · DBD: “My summary list”",
+  "de": "4 · DBD: “Meine Zusammenfassung”",
+  "fr": "4 · DBD : « Mon résumé »",
+  "es": "4 · DBD: “Mi resumen”",
+  "zh": "4 · DBD:“我的摘要列表”",
+  "ar": "4 · DBD: «ملخصي أنا»",
+  "ja": "4 · DBD:“私の要約一覧”"
+ },
+ "4 · DNS yanıtı: “203.0.113.80”": {
+  "en": "4 · DNS reply: “203.0.113.80”",
+  "de": "4 · DNS-Antwort: “203.0.113.80”",
+  "fr": "4 · Réponse DNS : « 203.0.113.80 »",
+  "es": "4 · Respuesta DNS: “203.0.113.80”",
+  "zh": "4 · DNS 应答:“203.0.113.80”",
+  "ar": "4 · ردّ DNS: «203.0.113.80»",
+  "ja": "4 · DNS応答:“203.0.113.80”"
+ },
+ "5 · LSR: “Şu kayıtlar bende yok, gönderir misin?”": {
+  "en": "5 · LSR: “I lack these records, can you send them?”",
+  "de": "5 · LSR: “Diese Einträge fehlen mir, schickst du sie?”",
+  "fr": "5 · LSR : « Ces entrées me manquent, peux-tu les envoyer ? »",
+  "es": "5 · LSR: “Me faltan estos registros, ¿me los envías?”",
+  "zh": "5 · LSR:“这些记录我没有,能发给我吗?”",
+  "ar": "5 · LSR: «هذه السجلات ليست عندي، أرسلها»",
+  "ja": "5 · LSR:“このレコードがありません、送ってください”"
+ },
+ "5 · TCP SYN (hedef port 443)": {
+  "en": "5 · TCP SYN (destination port 443)",
+  "de": "5 · TCP SYN (Zielport 443)",
+  "fr": "5 · TCP SYN (port de destination 443)",
+  "es": "5 · TCP SYN (puerto destino 443)",
+  "zh": "5 · TCP SYN(目的端口 443)",
+  "ar": "5 · TCP SYN (المنفذ الهدف 443)",
+  "ja": "5 · TCP SYN(宛先ポート443)"
+ },
+ "6 · LSU: “İşte kayıtlar (LSA)”": {
+  "en": "6 · LSU: “Here are the records (LSA)”",
+  "de": "6 · LSU: “Hier die Einträge (LSA)”",
+  "fr": "6 · LSU : « Voici les entrées (LSA) »",
+  "es": "6 · LSU: “Aquí van los registros (LSA)”",
+  "zh": "6 · LSU:“记录在此 (LSA)”",
+  "ar": "6 · LSU: «هذه هي السجلات (LSA)»",
+  "ja": "6 · LSU:“レコードです(LSA)”"
+ },
+ "6 · TCP SYN-ACK": {
+  "en": "6 · TCP SYN-ACK",
+  "de": "6 · TCP SYN-ACK",
+  "fr": "6 · TCP SYN-ACK",
+  "es": "6 · TCP SYN-ACK",
+  "zh": "6 · TCP SYN-ACK",
+  "ar": "6 · TCP SYN-ACK",
+  "ja": "6 · TCP SYN-ACK"
+ },
+ "642 düğüm": {
+  "en": "642 nodes",
+  "de": "642 Knoten",
+  "fr": "642 nœuds",
+  "es": "642 nodos",
+  "zh": "642 个节点",
+  "ar": "642 عقدة",
+  "ja": "642ノード"
+ },
+ "7 · LSAck: “Aldım” — haritalar eşitlendi": {
+  "en": "7 · LSAck: “Received” — maps synchronised",
+  "de": "7 · LSAck: “Erhalten” — Karten abgeglichen",
+  "fr": "7 · LSAck : « Reçu » — cartes synchronisées",
+  "es": "7 · LSAck: “Recibido” — mapas sincronizados",
+  "zh": "7 · LSAck:“已收到”— 地图已同步",
+  "ar": "7 · LSAck: «استلمت» — تطابقت الخرائط",
+  "ja": "7 · LSAck:“受け取りました” — マップが一致"
+ },
+ "7 · TCP ACK — bağlantı kuruldu": {
+  "en": "7 · TCP ACK — connection established",
+  "de": "7 · TCP ACK — Verbindung steht",
+  "fr": "7 · TCP ACK — connexion établie",
+  "es": "7 · TCP ACK — conexión establecida",
+  "zh": "7 · TCP ACK — 连接已建立",
+  "ar": "7 · TCP ACK — تم الاتصال",
+  "ja": "7 · TCP ACK — 接続確立"
+ },
+ "8 · TLS el sıkışması (şifreleme anahtarları)": {
+  "en": "8 · TLS handshake (encryption keys)",
+  "de": "8 · TLS-Handshake (Verschlüsselungsschlüssel)",
+  "fr": "8 · Poignée de main TLS (clés de chiffrement)",
+  "es": "8 · Handshake TLS (claves de cifrado)",
+  "zh": "8 · TLS 握手(加密密钥)",
+  "ar": "8 · مصافحة TLS (مفاتيح التشفير)",
+  "ja": "8 · TLSハンドシェイク(暗号鍵)"
+ },
+ "9 · HTTP GET /": {
+  "en": "9 · HTTP GET /",
+  "de": "9 · HTTP GET /",
+  "fr": "9 · HTTP GET /",
+  "es": "9 · HTTP GET /",
+  "zh": "9 · HTTP GET /",
+  "ar": "9 · HTTP GET /",
+  "ja": "9 · HTTP GET /"
+ },
+ "ALGI · görüntüyü sayıya çevirir; sizin nesnelerinizi öğrenmez": {
+  "en": "PERCEPTION · turns the image into numbers; does not learn your objects",
+  "de": "WAHRNEHMUNG · wandelt das Bild in Zahlen um; lernt deine Objekte nicht",
+  "fr": "PERCEPTION · convertit l’image en nombres ; n’apprend pas vos objets",
+  "es": "PERCEPCIÓN · convierte la imagen en números; no aprende tus objetos",
+  "zh": "感知 · 把图像变成数字;不学习你的物体",
+  "ar": "الإدراك · يحوّل الصورة إلى أرقام؛ ولا يتعلّم أجسامك",
+  "ja": "知覚 · 画像を数値に変換。あなたの物体は学習しない"
+ },
+ "ARABA kavramı": {
+  "en": "CAR concept",
+  "de": "Konzept AUTO",
+  "fr": "concept VOITURE",
+  "es": "Concepto COCHE",
+  "zh": "“汽车”概念",
+  "ar": "مفهوم سيارة",
+  "ja": "「車」概念"
+ },
+ "Adı adrese çevirme (DNS)": {
+  "en": "Name to address (DNS)",
+  "de": "Namen in Adresse umwandeln (DNS)",
+  "fr": "Résolution nom → adresse (DNS)",
+  "es": "Del nombre a la dirección (DNS)",
+  "zh": "把名称解析为地址 (DNS)",
+  "ar": "تحويل الاسم إلى عنوان (DNS)",
+  "ja": "名前をアドレスに変換(DNS)"
+ },
+ "Anahtar (switch)": {
+  "en": "Switch",
+  "de": "Switch",
+  "fr": "Commutateur (switch)",
+  "es": "Conmutador (switch)",
+  "zh": "交换机 (switch)",
+  "ar": "المبدّل (switch)",
+  "ja": "スイッチ"
+ },
+ "Arayüz": {
+  "en": "Interface",
+  "de": "Schnittstelle",
+  "fr": "Interface",
+  "es": "Interfaz",
+  "zh": "接口",
+  "ar": "الواجهة",
+  "ja": "インターフェース"
+ },
+ "Ağ geçidi (R1)": {
+  "en": "Gateway (R1)",
+  "de": "Gateway (R1)",
+  "fr": "Passerelle (R1)",
+  "es": "Puerta de enlace (R1)",
+  "zh": "网关 (R1)",
+  "ar": "البوابة (R1)",
+  "ja": "ゲートウェイ(R1)"
+ },
+ "Ağda: adres yazarsınız, adres bulunur": {
+  "en": "In a network: you type an address, the address is found",
+  "de": "Im Netz: du schreibst die Adresse, die Adresse wird gefunden",
+  "fr": "Réseau : vous écrivez une adresse, l’adresse est trouvée",
+  "es": "En la red: escribes una dirección y se encuentra",
+  "zh": "在网络中:你写地址,按地址查找",
+  "ar": "في الشبكة: تكتب العنوان فيُوجَد العنوان",
+  "ja": "ネットワーク:アドレスを入力し、アドレスで探す"
+ },
+ "BGP": {
+  "en": "BGP",
+  "de": "BGP",
+  "fr": "BGP",
+  "es": "BGP",
+  "zh": "BGP",
+  "ar": "BGP",
+  "ja": "BGP"
+ },
+ "Bağlantı ve sayfa (TCP · TLS · HTTP)": {
+  "en": "Connection and page (TCP · TLS · HTTP)",
+  "de": "Verbindung und Seite (TCP · TLS · HTTP)",
+  "fr": "Connexion et page (TCP · TLS · HTTP)",
+  "es": "Conexión y página (TCP · TLS · HTTP)",
+  "zh": "连接与页面 (TCP · TLS · HTTP)",
+  "ar": "الاتصال والصفحة (TCP · TLS · HTTP)",
+  "ja": "接続とページ(TCP · TLS · HTTP)"
+ },
+ "Bilgi nerede duruyor?": {
+  "en": "Where is the knowledge stored?",
+  "de": "Wo steckt das Wissen?",
+  "fr": "Où est stockée l’information ?",
+  "es": "¿Dónde está guardada la información?",
+  "zh": "信息存放在哪里?",
+  "ar": "أين تُحفظ المعرفة؟",
+  "ja": "情報はどこにある?"
+ },
+ "Bilgisayar": {
+  "en": "Computer",
+  "de": "Computer",
+  "fr": "Ordinateur",
+  "es": "Ordenador",
+  "zh": "计算机",
+  "ar": "الحاسوب",
+  "ja": "コンピュータ"
+ },
+ "Bir kupa öğrenildi: nerede duruyor?": {
+  "en": "A mug was learned: where is it stored?",
+  "de": "Eine Tasse wurde gelernt: wo steckt sie?",
+  "fr": "Une tasse apprise : où est-elle stockée ?",
+  "es": "Se aprendió una taza: ¿dónde queda?",
+  "zh": "学会了一个杯子:它存在哪里?",
+  "ar": "تم تعلّم كوب: أين تُحفظ معرفته؟",
+  "ja": "マグカップを学習:どこにある?"
+ },
+ "Bir paketin yolculuğu": {
+  "en": "A packet's journey",
+  "de": "Die Reise eines Pakets",
+  "fr": "Voyage d’un paquet",
+  "es": "El viaje de un paquete",
+  "zh": "数据包的旅程",
+  "ar": "رحلة حزمة",
+  "ja": "パケットの旅"
+ },
+ "DNS çözümleyici": {
+  "en": "DNS resolver",
+  "de": "DNS-Resolver",
+  "fr": "Résolveur DNS",
+  "es": "Resolutor DNS",
+  "zh": "DNS 解析器",
+  "ar": "مُحلِّل DNS",
+  "ja": "DNSリゾルバ"
+ },
+ "DNS → 203.0.113.80": {
+  "en": "DNS → 203.0.113.80",
+  "de": "DNS → 203.0.113.80",
+  "fr": "DNS → 203.0.113.80",
+  "es": "DNS → 203.0.113.80",
+  "zh": "DNS → 203.0.113.80",
+  "ar": "DNS → 203.0.113.80",
+  "ja": "DNS → 203.0.113.80"
+ },
+ "Değişen: her atlamada yeniden yazılan çerçeve (turuncu) ve azalan TTL sayacı.": {
+  "en": "Changing: the frame rewritten at each hop (orange) and the decreasing TTL counter.",
+  "de": "Ändert sich: der bei jedem Hop neu geschriebene Frame (orange) und der sinkende TTL-Zähler.",
+  "fr": "Ce qui change : la trame réécrite à chaque saut (orange) et le compteur TTL décroissant.",
+  "es": "Cambia: la trama, reescrita en cada salto (naranja), y el TTL, que disminuye.",
+  "zh": "变化的是:每一跳重写的帧(橙色)和递减的 TTL 计数。",
+  "ar": "ما يتغيّر: الإطار يُعاد كتابته عند كل قفزة (برتقالي) وعدّاد TTL يتناقص.",
+  "ja": "変わるもの:ホップごとに書き換わるフレーム(オレンジ)と減っていくTTL。"
+ },
+ "Düğümün özetiyle karşılaştır": {
+  "en": "Compare with the node's summary",
+  "de": "Mit der Zusammenfassung des Knotens vergleichen",
+  "fr": "Comparer au résumé du nœud",
+  "es": "Compara con el resumen del nodo",
+  "zh": "与节点摘要比较",
+  "ar": "قارِن بملخص العقدة",
+  "ja": "ノードの要約と比較"
+ },
+ "ENTRY": {
+  "en": "ENTRY",
+  "de": "ENTRY",
+  "fr": "ENTRY",
+  "es": "ENTRY",
+  "zh": "入口",
+  "ar": "ENTRY",
+  "ja": "ENTRY"
+ },
+ "Eksik ayrıntının istenmesi": {
+  "en": "Requesting missing details",
+  "de": "Fehlendes Detail anfordern",
+  "fr": "Demande du détail manquant",
+  "es": "Petición del detalle que falta",
+  "zh": "请求缺失的细节",
+  "ar": "طلب التفصيل الناقص",
+  "ja": "不足分の要求"
+ },
+ "En uzun önek (en özgül ağ) kazanır. Hiçbir özgül satır uymazsa paket varsayılan rotaya": {
+  "en": "The longest prefix (most specific network) wins. If no specific row matches, the packet takes the default route",
+  "de": "Das längste Präfix (spezifischstes Netz) gewinnt. Passt keine spezifische Zeile, geht das Paket zur Standardroute",
+  "fr": "Le préfixe le plus long (réseau le plus spécifique) l’emporte. Si aucune ligne spécifique ne convient, le paquet prend la route par défaut",
+  "es": "Gana el prefijo más largo (la red más específica). Si ninguna fila coincide, el paquete va a la ruta predeterminada",
+  "zh": "最长前缀(最具体的网络)优先。若无具体条目匹配,数据包走默认路由",
+  "ar": "تفوز أطول بادئة (أخصّ شبكة). وإن لم يطابق أي سطر محدد فالحزمة تذهب إلى المسار الافتراضي",
+  "ja": "最長プレフィックス(最も具体的なネットワーク)が優先。具体的な行が無ければ、パケットはデフォルトルート"
+ },
+ "Exchange": {
+  "en": "Exchange",
+  "de": "Exchange",
+  "fr": "Exchange",
+  "es": "Exchange",
+  "zh": "Exchange",
+  "ar": "Exchange",
+  "ja": "Exchange"
+ },
+ "Eşleşme": {
+  "en": "Match",
+  "de": "Treffer",
+  "fr": "Correspondance",
+  "es": "Coincidencia",
+  "zh": "匹配",
+  "ar": "التطابق",
+  "ja": "一致"
+ },
+ "Full": {
+  "en": "Full",
+  "de": "Full",
+  "fr": "Full",
+  "es": "Full",
+  "zh": "Full",
+  "ar": "Full",
+  "ja": "Full"
+ },
+ "Gelen paket · hedef IP 203.0.113.80": {
+  "en": "Incoming packet · destination IP 203.0.113.80",
+  "de": "Eingehendes Paket · Ziel-IP 203.0.113.80",
+  "fr": "Paquet entrant · IP de destination 203.0.113.80",
+  "es": "Paquete entrante · IP destino 203.0.113.80",
+  "zh": "到达的数据包 · 目的 IP 203.0.113.80",
+  "ar": "الحزمة الواردة · IP الهدف 203.0.113.80",
+  "ja": "着信パケット · 宛先IP 203.0.113.80"
+ },
+ "Gi0/0": {
+  "en": "Gi0/0",
+  "de": "Gi0/0",
+  "fr": "Gi0/0",
+  "es": "Gi0/0",
+  "zh": "Gi0/0",
+  "ar": "Gi0/0",
+  "ja": "Gi0/0"
+ },
+ "Gi0/1": {
+  "en": "Gi0/1",
+  "de": "Gi0/1",
+  "fr": "Gi0/1",
+  "es": "Gi0/1",
+  "zh": "Gi0/1",
+  "ar": "Gi0/1",
+  "ja": "Gi0/1"
+ },
+ "Gi0/2": {
+  "en": "Gi0/2",
+  "de": "Gi0/2",
+  "fr": "Gi0/2",
+  "es": "Gi0/2",
+  "zh": "Gi0/2",
+  "ar": "Gi0/2",
+  "ja": "Gi0/2"
+ },
+ "Gi0/2'den çıkar · sonraki durak 198.51.100.13": {
+  "en": "Exits via Gi0/2 · next hop 198.51.100.13",
+  "de": "Verlässt über Gi0/2 · nächster Hop 198.51.100.13",
+  "fr": "Sort par Gi0/2 · prochain saut 198.51.100.13",
+  "es": "Sale por Gi0/2 · siguiente salto 198.51.100.13",
+  "zh": "从 Gi0/2 发出 · 下一跳 198.51.100.13",
+  "ar": "تخرج من Gi0/2 · المحطة التالية 198.51.100.13",
+  "ja": "Gi0/2から出力 · 次ホップ 198.51.100.13"
+ },
+ "Gi0/3": {
+  "en": "Gi0/3",
+  "de": "Gi0/3",
+  "fr": "Gi0/3",
+  "es": "Gi0/3",
+  "zh": "Gi0/3",
+  "ar": "Gi0/3",
+  "ja": "Gi0/3"
+ },
+ "Göz (ResNet)": {
+  "en": "Eye (ResNet)",
+  "de": "Auge (ResNet)",
+  "fr": "Œil (ResNet)",
+  "es": "Ojo (ResNet)",
+  "zh": "眼睛 (ResNet)",
+  "ar": "العين (ResNet)",
+  "ja": "目(ResNet)"
+ },
+ "Göz değiştirilebilir: ilk düzenekte ResNet yerine sekiz basit ölçüm kullanılıyordu.": {
+  "en": "The eye is replaceable: the first setup used eight simple measurements instead of ResNet.",
+  "de": "Das Auge ist austauschbar: im ersten Aufbau dienten acht einfache Messungen statt ResNet.",
+  "fr": "L’œil est remplaçable : le premier montage utilisait huit mesures simples au lieu de ResNet.",
+  "es": "El ojo es intercambiable: el primer montaje usaba ocho medidas simples en vez de ResNet.",
+  "zh": "眼睛可替换:最初的装置用八个简单测量代替 ResNet。",
+  "ar": "العين قابلة للتبديل: في التجهيز الأول استُخدمت ثمانية قياسات بسيطة بدل ResNet.",
+  "ja": "目は交換可能:最初の構成ではResNetの代わりに8つの簡単な測定を使用。"
+ },
+ "Gözlem (sorgu)": {
+  "en": "Observation (query)",
+  "de": "Beobachtung (Anfrage)",
+  "fr": "Observation (requête)",
+  "es": "Observación (consulta)",
+  "zh": "观察(查询)",
+  "ar": "الملاحظة (استعلام)",
+  "ja": "観測(クエリ)"
+ },
+ "HATIRLARKEN · resim aranmaz; sayılar düğümün özetiyle karşılaştırılır": {
+  "en": "WHEN RECALLING · no image is searched; numbers are compared with the node's summary",
+  "de": "BEIM ERINNERN · kein Bild wird gesucht; Zahlen werden mit der Zusammenfassung des Knotens verglichen",
+  "fr": "SOUVENIR · on ne cherche pas d’image ; les nombres sont comparés au résumé du nœud",
+  "es": "AL RECORDAR · no se busca la imagen; los números se comparan con el resumen del nodo",
+  "zh": "回忆时 · 不搜索图片;把数字与节点摘要比较",
+  "ar": "عند التذكّر · لا يُبحث عن الصورة؛ تُقارَن الأرقام بملخص العقدة",
+  "ja": "想起時 · 画像は探さず、数値をノードの要約と比較"
+ },
+ "Hedef ağ": {
+  "en": "Destination network",
+  "de": "Zielnetz",
+  "fr": "Réseau de destination",
+  "es": "Red destino",
+  "zh": "目的网络",
+  "ar": "الشبكة الهدف",
+  "ja": "宛先ネットワーク"
+ },
+ "Hello 40 saniye gelmezse komşu düşer; değişiklik duyurulur, yollar yeniden hesaplanır.": {
+  "en": "If no Hello arrives for 40 s, the neighbour drops; the change is announced and routes are recomputed.",
+  "de": "Bleibt Hello 40 Sekunden aus, fällt der Nachbar weg; die Änderung wird bekannt gegeben, Wege werden neu berechnet.",
+  "fr": "Sans Hello pendant 40 s, le voisin tombe ; le changement est annoncé, les routes recalculées.",
+  "es": "Sin Hello en 40 s el vecino cae; se anuncia el cambio y se recalculan las rutas.",
+  "zh": "40 秒收不到 Hello,邻居即失效;变化被通告,路由重新计算。",
+  "ar": "إن لم يصل Hello خلال 40 ثانية سقط الجار؛ يُعلَن التغيير وتُعاد حسابات المسارات.",
+  "ja": "Helloが40秒届かないと隣接は切れ、変更が通知され、経路が再計算されます。"
+ },
+ "Her düğüm, altındaki kavramların verebileceği en yüksek puan için güvenli bir üst sınır": {
+  "en": "Each node publishes a safe upper bound on the highest score its concepts below could give",
+  "de": "Jeder Knoten gibt für die höchste Punktzahl seiner Konzepte darunter eine sichere Obergrenze",
+  "fr": "Chaque nœud est une borne supérieure sûre du meilleur score que ses concepts peuvent donner",
+  "es": "Cada nodo publica una cota superior segura de la máxima puntuación que pueden dar sus conceptos",
+  "zh": "每个节点针对其下概念能给出的最高分,给出一个安全上界",
+  "ar": "كل عقدة تنشر حدًّا أعلى آمنًا لأعلى درجة يمكن أن تعطيها المفاهيم تحتها",
+  "ja": "各ノードは、配下の概念が出せる最高スコアの安全な上限を"
+ },
+ "Herkes aynı haritaya sahip → Dijkstra (SPF) en kısa yolları hesaplar": {
+  "en": "Everyone has the same map → Dijkstra (SPF) computes the shortest paths",
+  "de": "Alle haben dieselbe Karte → Dijkstra (SPF) berechnet die kürzesten Wege",
+  "fr": "Tous ont la même carte → Dijkstra (SPF) calcule les plus courts chemins",
+  "es": "Todos tienen el mismo mapa → Dijkstra (SPF) calcula los caminos más cortos",
+  "zh": "人人拥有相同的地图 → Dijkstra (SPF) 计算最短路径",
+  "ar": "الجميع يملك الخريطة نفسها → Dijkstra (SPF) يحسب أقصر المسارات",
+  "ja": "全員が同じマップを持つ → Dijkstra(SPF)が最短経路を計算"
+ },
+ "INDEX (yönlendirir)": {
+  "en": "INDEX (routes)",
+  "de": "INDEX (leitet weiter)",
+  "fr": "INDEX (route)",
+  "es": "INDEX (enruta)",
+  "zh": "索引(负责路由)",
+  "ar": "INDEX (يوجِّه)",
+  "ja": "INDEX(振り分け)"
+ },
+ "IP paketinin hedef adresi (203.0.113.80) yol boyunca değişmez.": {
+  "en": "The IP packet's destination address (203.0.113.80) does not change along the way.",
+  "de": "Die Ziel-Adresse des IP-Pakets (203.0.113.80) ändert sich unterwegs nicht.",
+  "fr": "L’IP de destination du paquet (203.0.113.80) ne change pas en chemin.",
+  "es": "La dirección destino del paquete IP (203.0.113.80) no cambia en el camino.",
+  "zh": "IP 包的目的地址 (203.0.113.80) 沿途不变。",
+  "ar": "عنوان الهدف في حزمة IP (203.0.113.80) لا يتغيّر على طول المسار.",
+  "ja": "IPパケットの宛先アドレス(203.0.113.80)は経路上で変わりません。"
+ },
+ "Init": {
+  "en": "Init",
+  "de": "Init",
+  "fr": "Init",
+  "es": "Init",
+  "zh": "Init",
+  "ar": "Init",
+  "ja": "Init"
+ },
+ "Kamera": {
+  "en": "Camera",
+  "de": "Kamera",
+  "fr": "Caméra",
+  "es": "Cámara",
+  "zh": "摄像头",
+  "ar": "الكاميرا",
+  "ja": "カメラ"
+ },
+ "Kavram: meyve": {
+  "en": "Concept: fruit",
+  "de": "Konzept: Obst",
+  "fr": "Concept : fruit",
+  "es": "Concepto: fruta",
+  "zh": "概念:水果",
+  "ar": "مفهوم: فاكهة",
+  "ja": "概念:果物"
+ },
+ "Kavram: taşıt": {
+  "en": "Concept: vehicle",
+  "de": "Konzept: Fahrzeug",
+  "fr": "Concept : véhicule",
+  "es": "Concepto: vehículo",
+  "zh": "概念:交通工具",
+  "ar": "مفهوم: مركبة",
+  "ja": "概念:乗り物"
+ },
+ "Klasik yapay sinir ağı": {
+  "en": "Classic artificial neural network",
+  "de": "Klassisches neuronales Netz",
+  "fr": "Réseau de neurones classique",
+  "es": "Red neuronal clásica",
+  "zh": "经典人工神经网络",
+  "ar": "الشبكة العصبية الاصطناعية التقليدية",
+  "ja": "従来のニューラルネットワーク"
+ },
+ "Komşuyu bulma (ARP)": {
+  "en": "Finding the neighbour (ARP)",
+  "de": "Nachbarn finden (ARP)",
+  "fr": "Trouver le voisin (ARP)",
+  "es": "Encontrar al vecino (ARP)",
+  "zh": "寻找邻居 (ARP)",
+  "ar": "إيجاد الجار (ARP)",
+  "ja": "隣接の発見(ARP)"
+ },
+ "Komşuyu tanıma": {
+  "en": "Getting to know the neighbour",
+  "de": "Nachbarn kennenlernen",
+  "fr": "Reconnaître le voisin",
+  "es": "Reconocer al vecino",
+  "zh": "认识邻居",
+  "ar": "التعرّف على الجار",
+  "ja": "隣接の認識"
+ },
+ "Kupayı yeniden gösterin": {
+  "en": "Show the mug again",
+  "de": "Zeig die Tasse noch einmal",
+  "fr": "Remontrez la tasse",
+  "es": "Muestra la taza otra vez",
+  "zh": "再次展示杯子",
+  "ar": "اعرض الكوب مجددًا",
+  "ja": "マグカップをもう一度見せる"
+ },
+ "Loading": {
+  "en": "Loading",
+  "de": "Loading",
+  "fr": "Loading",
+  "es": "Loading",
+  "zh": "Loading",
+  "ar": "Loading",
+  "ja": "Loading"
+ },
+ "MAC tablosuna bakar": {
+  "en": "Looks up the MAC table",
+  "de": "Schaut in die MAC-Tabelle",
+  "fr": "Consulte la table MAC",
+  "es": "Consulta la tabla MAC",
+  "zh": "查 MAC 表",
+  "ar": "يراجع جدول MAC",
+  "ja": "MACテーブルを参照"
+ },
+ "MAC: A": {
+  "en": "MAC: A",
+  "de": "MAC: A",
+  "fr": "MAC : A",
+  "es": "MAC: A",
+  "zh": "MAC: A",
+  "ar": "MAC: A",
+  "ja": "MAC: A"
+ },
+ "NRA": {
+  "en": "NRA",
+  "de": "NRA",
+  "fr": "NRA",
+  "es": "NRA",
+  "zh": "NRA",
+  "ar": "NRA",
+  "ja": "NRA"
+ },
+ "NRA 0.1": {
+  "en": "NRA 0.1",
+  "de": "NRA 0.1",
+  "fr": "NRA 0.1",
+  "es": "NRA 0.1",
+  "zh": "NRA 0.1",
+  "ar": "NRA 0.1",
+  "ja": "NRA 0.1"
+ },
+ "NRA deney kolu": {
+  "en": "NRA experiment arm",
+  "de": "NRA-Versuchszweig",
+  "fr": "Branche expérimentale NRA",
+  "es": "Brazo experimental NRA",
+  "zh": "NRA 实验分支",
+  "ar": "ذراع تجربة NRA",
+  "ja": "NRA実験部門"
+ },
+ "NRA kavram ağı": {
+  "en": "NRA concept network",
+  "de": "NRA-Konzeptnetz",
+  "fr": "Réseau de concepts NRA",
+  "es": "Red de conceptos NRA",
+  "zh": "NRA 概念网络",
+  "ar": "شبكة مفاهيم NRA",
+  "ja": "NRA概念ネットワーク"
+ },
+ "NRA simülasyonu sınama sonuçları: 5 tohum × 300 sorgu. Üç yöntem de aynı tanıma sonucunu verir.": {
+  "en": "NRA simulation test results: 5 seeds × 300 queries. All three methods give the same recognition result.",
+  "de": "Testergebnisse der NRA-Simulation: 5 Testseeds × 300 Anfragen. Alle drei Verfahren liefern dasselbe Erkennungsergebnis.",
+  "fr": "Résultats d’essai de la simulation NRA : 5 graines × 300 requêtes. Les trois méthodes donnent le même résultat de reconnaissance.",
+  "es": "Resultados de prueba de la simulación NRA: 5 semillas × 300 consultas. Los tres métodos dan el mismo reconocimiento.",
+  "zh": "NRA 模拟测试结果:5 个种子 × 300 次查询。三种方法的识别结果相同。",
+  "ar": "نتائج اختبار محاكاة NRA: 5 بذور × 300 استعلام. الطرق الثلاث تعطي نتيجة التعرّف نفسها.",
+  "ja": "NRAシミュレーションのテスト結果:5シード × 300クエリ。3方式とも同じ認識結果。"
+ },
+ "NRA'da bir gözlem kavramını nasıl bulur": {
+  "en": "How an observation finds its concept in NRA",
+  "de": "Wie eine Beobachtung in der NRA ihr Konzept findet",
+  "fr": "Comment NRA trouve le concept d’une observation",
+  "es": "Cómo encuentra una observación su concepto en NRA",
+  "zh": "NRA 中一次观察如何找到概念",
+  "ar": "كيف تجد الملاحظة مفهومها في NRA",
+  "ja": "NRAで観測が概念を見つける仕組み"
+ },
+ "OSPF + BGP": {
+  "en": "OSPF + BGP",
+  "de": "OSPF + BGP",
+  "fr": "OSPF + BGP",
+  "es": "OSPF + BGP",
+  "zh": "OSPF + BGP",
+  "ar": "OSPF + BGP",
+  "ja": "OSPF + BGP"
+ },
+ "ResNet nerede durur, NRA nerede başlar": {
+  "en": "Where ResNet ends and NRA begins",
+  "de": "Wo ResNet endet und die NRA beginnt",
+  "fr": "Où s’arrête ResNet, où commence NRA",
+  "es": "Dónde acaba ResNet y dónde empieza NRA",
+  "zh": "ResNet 到哪里为止,NRA 从哪里开始",
+  "ar": "أين يتوقف ResNet وأين يبدأ NRA",
+  "ja": "ResNetはどこまで、NRAはどこから"
+ },
+ "ResNet-50 · “göz”": {
+  "en": "ResNet-50 · “eye”",
+  "de": "ResNet-50 · “Auge”",
+  "fr": "ResNet-50 · « œil »",
+  "es": "ResNet-50 · “ojo”",
+  "zh": "ResNet-50 · “眼睛”",
+  "ar": "ResNet-50 · «العين»",
+  "ja": "ResNet-50 · “目”"
+ },
+ "Sonraki durak": {
+  "en": "Next hop",
+  "de": "Nächster Hop",
+  "fr": "Prochain saut",
+  "es": "Siguiente salto",
+  "zh": "下一跳",
+  "ar": "المحطة التالية",
+  "ja": "次ホップ"
+ },
+ "Sorgu başına ziyaret edilen ortalama düğüm · hazır kurulmuş ağlar · doğrusal ölçek.": {
+  "en": "Average nodes visited per query · pre-built networks · linear scale.",
+  "de": "Durchschnittlich besuchte Knoten pro Anfrage · fertig aufgebaute Netze · lineare Skala.",
+  "fr": "Visites moyennes de nœuds par requête · réseaux préconstruits · échelle linéaire.",
+  "es": "Nodos visitados por consulta (media) · redes ya construidas · escala lineal.",
+  "zh": "每次查询平均访问的节点数 · 预先构建的网络 · 线性刻度。",
+  "ar": "متوسط العقد المزارة لكل استعلام · شبكات مبنية جاهزة · مقياس خطي.",
+  "ja": "クエリあたりの平均訪問ノード数 · 構築済みネットワーク · 線形スケール。"
+ },
+ "TTL 61": {
+  "en": "TTL 61",
+  "de": "TTL 61",
+  "fr": "TTL 61",
+  "es": "TTL 61",
+  "zh": "TTL 61",
+  "ar": "TTL 61",
+  "ja": "TTL 61"
+ },
+ "TTL 62": {
+  "en": "TTL 62",
+  "de": "TTL 62",
+  "fr": "TTL 62",
+  "es": "TTL 62",
+  "zh": "TTL 62",
+  "ar": "TTL 62",
+  "ja": "TTL 62"
+ },
+ "TTL 63  ·  internete çıkış": {
+  "en": "TTL 63  ·  exit to the internet",
+  "de": "TTL 63  ·  Ausgang ins Internet",
+  "fr": "TTL 63  ·  sortie vers Internet",
+  "es": "TTL 63  ·  salida a internet",
+  "zh": "TTL 63  ·  通往互联网的出口",
+  "ar": "TTL 63  ·  الخروج إلى الإنترنت",
+  "ja": "TTL 63  ·  インターネットへ"
+ },
+ "TTL 64": {
+  "en": "TTL 64",
+  "de": "TTL 64",
+  "fr": "TTL 64",
+  "es": "TTL 64",
+  "zh": "TTL 64",
+  "ar": "TTL 64",
+  "ja": "TTL 64"
+ },
+ "Tam arama": {
+  "en": "Full search",
+  "de": "Volle Suche",
+  "fr": "Recherche exhaustive",
+  "es": "Búsqueda completa",
+  "zh": "完全搜索",
+  "ar": "بحث كامل",
+  "ja": "全探索"
+ },
+ "Tanıma eşiği bu örnekte 2,0 · sayılar temsilîdir.": {
+  "en": "The recognition threshold is 2.0 in this example · numbers are illustrative.",
+  "de": "Die Erkennungsschwelle ist in diesem Beispiel 2,0 · Zahlen sind beispielhaft.",
+  "fr": "Seuil de reconnaissance 2,0 dans cet exemple · nombres illustratifs.",
+  "es": "El umbral de reconocimiento aquí es 2,0 · las cifras son ilustrativas.",
+  "zh": "本例中识别阈值为 2.0 · 数字仅为示意。",
+  "ar": "عتبة التعرّف في هذا المثال 2.0 · الأرقام تمثيلية.",
+  "ja": "この例の認識しきい値は2.0 · 数値は例示です。"
+ },
+ "Tarayıcıya abc.com yazdığınızda": {
+  "en": "When you type abc.com in the browser",
+  "de": "Wenn du abc.com in den Browser tippst",
+  "fr": "Quand vous saisissez abc.com dans le navigateur",
+  "es": "Al escribir abc.com en el navegador",
+  "zh": "在浏览器中输入 abc.com 时",
+  "ar": "عندما تكتب abc.com في المتصفح",
+  "ja": "ブラウザにabc.comと入力すると"
+ },
+ "Tutulmayanlar": {
+  "en": "Not stored",
+  "de": "Nicht gespeichert",
+  "fr": "Non conservé",
+  "es": "Lo que no se guarda",
+  "zh": "不保存的内容",
+  "ar": "ما لا يُحفظ",
+  "ja": "保持されないもの"
+ },
+ "Web sunucusu": {
+  "en": "Web server",
+  "de": "Webserver",
+  "fr": "Serveur web",
+  "es": "Servidor web",
+  "zh": "Web 服务器",
+  "ar": "خادم الويب",
+  "ja": "Webサーバ"
+ },
+ "Yönlendirici R1": {
+  "en": "Router R1",
+  "de": "Router R1",
+  "fr": "Routeur R1",
+  "es": "Router R1",
+  "zh": "路由器 R1",
+  "ar": "الموجّه R1",
+  "ja": "ルータR1"
+ },
+ "Yönlendirici R2": {
+  "en": "Router R2",
+  "de": "Router R2",
+  "fr": "Routeur R2",
+  "es": "Router R2",
+  "zh": "路由器 R2",
+  "ar": "الموجّه R2",
+  "ja": "ルータR2"
+ },
+ "Yönlendirici R3": {
+  "en": "Router R3",
+  "de": "Router R3",
+  "fr": "Routeur R3",
+  "es": "Router R3",
+  "zh": "路由器 R3",
+  "ar": "الموجّه R3",
+  "ja": "ルータR3"
+ },
+ "Yönlendirme tablosunda çıkış kapısını bulmak": {
+  "en": "Finding the exit port in the routing table",
+  "de": "Den Ausgang in der Routingtabelle finden",
+  "fr": "Trouver la porte de sortie dans la table de routage",
+  "es": "Buscar la puerta de salida en la tabla de enrutamiento",
+  "zh": "在路由表中找出口",
+  "ar": "إيجاد منفذ الخروج في جدول التوجيه",
+  "ja": "ルーティングテーブルで出口を探す"
+ },
+ "Zihinde: içerik düşünürsünüz, kavram bulunur": {
+  "en": "In the mind: you think of content, the concept is found",
+  "de": "Im Kopf: du denkst an den Inhalt, das Konzept wird gefunden",
+  "fr": "Dans l’esprit : vous pensez au contenu, le concept est trouvé",
+  "es": "En la mente: piensas en el contenido y se encuentra el concepto",
+  "zh": "在头脑中:你想的是内容,概念由此找到",
+  "ar": "في الذهن: تفكّر في المحتوى فيُوجَد المفهوم",
+  "ja": "頭の中:内容を思い浮かべると、概念が見つかる"
+ },
+ "abc.com": {
+  "en": "abc.com",
+  "de": "abc.com",
+  "fr": "abc.com",
+  "es": "abc.com",
+  "zh": "abc.com",
+  "ar": "abc.com",
+  "ja": "abc.com"
+ },
+ "abc.com sunucusu": {
+  "en": "abc.com server",
+  "de": "Server von abc.com",
+  "fr": "serveur abc.com",
+  "es": "Servidor abc.com",
+  "zh": "abc.com 服务器",
+  "ar": "خادم abc.com",
+  "ja": "abc.comのサーバ"
+ },
+ "ad, hedef IP adresine çevrilir": {
+  "en": "the name is translated to the destination IP address",
+  "de": "der Name wird in die Ziel-IP-Adresse umgewandelt",
+  "fr": "le nom est converti en IP de destination",
+  "es": "el nombre se traduce a la IP destino",
+  "zh": "名称被解析为目的 IP 地址",
+  "ar": "يُحوَّل الاسم إلى IP الهدف",
+  "ja": "名前は宛先IPアドレスに変換される"
+ },
+ "aklınıza gelen düşünce": {
+  "en": "the thought that comes to mind",
+  "de": "ein Gedanke, der dir einfällt",
+  "fr": "la pensée qui vous vient",
+  "es": "la idea que se te ocurre",
+  "zh": "你脑中的想法",
+  "ar": "الفكرة التي تخطر ببالك",
+  "ja": "思い浮かべた考え"
+ },
+ "anlam taşımaz": {
+  "en": "carries no meaning",
+  "de": "ohne Bedeutung",
+  "fr": "n’a aucun sens",
+  "es": "no tiene significado",
+  "zh": "没有意义",
+  "ar": "لا يحمل معنى",
+  "ja": "意味を持たない"
+ },
+ "araba": {
+  "en": "car",
+  "de": "Auto",
+  "fr": "voiture",
+  "es": "coche",
+  "zh": "汽车",
+  "ar": "سيارة",
+  "ja": "車"
+ },
+ "bisiklet": {
+  "en": "bicycle",
+  "de": "Fahrrad",
+  "fr": "vélo",
+  "es": "bicicleta",
+  "zh": "自行车",
+  "ar": "دراجة",
+  "ja": "自転車"
+ },
+ "dal açılır": {
+  "en": "branch opened",
+  "de": "Zweig wird geöffnet",
+  "fr": "la branche s’ouvre",
+  "es": "se abre la rama",
+  "zh": "展开分支",
+  "ar": "يُفتح الفرع",
+  "ja": "枝を開く"
+ },
+ "dal budanır": {
+  "en": "branch pruned",
+  "de": "Zweig wird abgeschnitten",
+  "fr": "la branche est élaguée",
+  "es": "se poda la rama",
+  "zh": "剪掉分支",
+  "ar": "يُقلَّم الفرع",
+  "ja": "枝を刈る"
+ },
+ "doğru hedef": {
+  "en": "correct target",
+  "de": "richtiges Ziel",
+  "fr": "bonne destination",
+  "es": "destino correcto",
+  "zh": "正确目标",
+  "ar": "الهدف الصحيح",
+  "ja": "正しい宛先"
+ },
+ "düşüncenin taşıdığı özellikler": {
+  "en": "features the thought carries",
+  "de": "Merkmale, die der Gedanke trägt",
+  "fr": "caractéristiques de la pensée",
+  "es": "rasgos que lleva la idea",
+  "zh": "想法所带的特征",
+  "ar": "الخصائص التي تحملها الفكرة",
+  "ja": "考えが持つ特徴"
+ },
+ "edilmedi": {
+  "en": "not visited",
+  "de": "besucht",
+  "fr": "non effectué",
+  "es": "no guardado",
+  "zh": "未发生",
+  "ar": "لم يُزَر",
+  "ja": "されない"
+ },
+ "elma": {
+  "en": "apple",
+  "de": "Apfel",
+  "fr": "pomme",
+  "es": "manzana",
+  "zh": "苹果",
+  "ar": "تفاحة",
+  "ja": "りんご"
+ },
+ "en iyi aday": {
+  "en": "best candidate",
+  "de": "bester Kandidat",
+  "fr": "meilleur candidat",
+  "es": "mejor candidato",
+  "zh": "最佳候选",
+  "ar": "أفضل مرشّح",
+  "ja": "最良の候補"
+ },
+ "erik": {
+  "en": "plum",
+  "de": "Pflaume",
+  "fr": "prune",
+  "es": "ciruela",
+  "zh": "李子",
+  "ar": "برقوق",
+  "ja": "すもも"
+ },
+ "ev · ağ geçidi": {
+  "en": "home · gateway",
+  "de": "Zuhause · Gateway",
+  "fr": "maison · passerelle",
+  "es": "casa · puerta de enlace",
+  "zh": "家 · 网关",
+  "ar": "المنزل · البوابة",
+  "ja": "家 · ゲートウェイ"
+ },
+ "eşiğin altında": {
+  "en": "below threshold",
+  "de": "unter der Schwelle",
+  "fr": "sous le seuil",
+  "es": "bajo el umbral",
+  "zh": "低于阈值",
+  "ar": "دون العتبة",
+  "ja": "しきい値未満"
+ },
+ "eşleşmiyor": {
+  "en": "no match",
+  "de": "passt nicht",
+  "fr": "ne correspond pas",
+  "es": "no coincide",
+  "zh": "不匹配",
+  "ar": "لا يتطابق",
+  "ja": "不一致"
+ },
+ "gelmez": {
+  "en": "none arrives",
+  "de": "nicht dabei",
+  "fr": "n’arrive pas",
+  "es": "no llega",
+  "zh": "不会到达",
+  "ar": "لا يصل",
+  "ja": "来ない"
+ },
+ "geçiyor: “kupa”": {
+  "en": "passes: “mug”",
+  "de": "bestanden: “Tasse”",
+  "fr": "ça passe : « tasse »",
+  "es": "supera: “taza”",
+  "zh": "通过:“杯子”",
+  "ar": "تجاوز: «كوب»",
+  "ja": "通過:“マグカップ”"
+ },
+ "geçmiyor: “tanımıyorum”": {
+  "en": "fails: “I don't recognise it”",
+  "de": "nicht bestanden: “Erkenne ich nicht”",
+  "fr": "ça ne passe pas : « je ne reconnais pas »",
+  "es": "no supera: “no reconozco”",
+  "zh": "未通过:“无法识别”",
+  "ar": "لم يتجاوز: «لا أتعرّف»",
+  "ja": "不通過:“認識しません”"
+ },
+ "gidilmez": {
+  "en": "not entered",
+  "de": "nicht angesteuert",
+  "fr": "on n’y va pas",
+  "es": "no se visita",
+  "zh": "不会前往",
+  "ar": "لا يُذهب إليه",
+  "ja": "進まない"
+ },
+ "girdi": {
+  "en": "input",
+  "de": "Eingabe",
+  "fr": "entrée",
+  "es": "entrada",
+  "zh": "输入",
+  "ar": "المدخل",
+  "ja": "入力"
+ },
+ "gizli katmanlar": {
+  "en": "hidden layers",
+  "de": "versteckte Schichten",
+  "fr": "couches cachées",
+  "es": "capas ocultas",
+  "zh": "隐藏层",
+  "ar": "طبقات مخفية",
+  "ja": "隠れ層"
+ },
+ "görüntü": {
+  "en": "image",
+  "de": "Bild",
+  "fr": "image",
+  "es": "imagen",
+  "zh": "图像",
+  "ar": "الصورة",
+  "ja": "画像"
+ },
+ "görüntü → 64 sayı": {
+  "en": "image → 64 numbers",
+  "de": "Bild → 64 Zahlen",
+  "fr": "image → 64 nombres",
+  "es": "imagen → 64 números",
+  "zh": "图像 → 64 个数",
+  "ar": "صورة → 64 رقمًا",
+  "ja": "画像 → 64個の数値"
+ },
+ "hazır eğitilmiş, dondurulmuş": {
+  "en": "pre-trained, frozen",
+  "de": "vortrainiert, eingefroren",
+  "fr": "pré-entraîné, figé",
+  "es": "preentrenada, congelada",
+  "zh": "预训练,已冻结",
+  "ar": "مدرَّب مسبقًا، مجمَّد",
+  "ja": "学習済み・固定"
+ },
+ "hedef servis sağlayıcı": {
+  "en": "destination service provider",
+  "de": "Ziel-Dienstanbieter",
+  "fr": "fournisseur d’accès cible",
+  "es": "proveedor destino",
+  "zh": "目标服务商",
+  "ar": "مزوّد خدمة الهدف",
+  "ja": "宛先プロバイダ"
+ },
+ "her adrese uyar": {
+  "en": "matches every address",
+  "de": "passt auf jede Adresse",
+  "fr": "correspond à toute adresse",
+  "es": "coincide con toda dirección",
+  "zh": "匹配所有地址",
+  "ar": "يطابق كل عنوان",
+  "ja": "全アドレスに一致"
+ },
+ "her kavrama tek tek bakar": {
+  "en": "checks every concept one by one",
+  "de": "prüft jedes Konzept einzeln",
+  "fr": "examine chaque concept un par un",
+  "es": "mira cada concepto uno a uno",
+  "zh": "逐个查看每个概念",
+  "ar": "ينظر إلى كل مفهوم على حدة",
+  "ja": "概念を1つずつ調べる"
+ },
+ "ilgili olan etkinleşir": {
+  "en": "the relevant one activates",
+  "de": "Relevantes wird aktiv",
+  "fr": "le concept concerné s’active",
+  "es": "se activa lo relacionado",
+  "zh": "相关的被激活",
+  "ar": "يُفعَّل ما له صلة",
+  "ja": "関係する部分が活性化"
+ },
+ "ilk 24 bit uyuyor  ✓": {
+  "en": "first 24 bits match  ✓",
+  "de": "erste 24 Bit passen  ✓",
+  "fr": "24 premiers bits identiques  ✓",
+  "es": "coinciden los 24 primeros bits  ✓",
+  "zh": "前 24 位匹配  ✓",
+  "ar": "أول 24 بت تطابق  ✓",
+  "ja": "上位24ビット一致  ✓"
+ },
+ "ilk 8 bit uyuyor": {
+  "en": "first 8 bits match",
+  "de": "erste 8 Bit passen",
+  "fr": "8 premiers bits identiques",
+  "es": "coinciden los 8 primeros bits",
+  "zh": "前 8 位匹配",
+  "ar": "أول 8 بت تطابق",
+  "ja": "上位8ビット一致"
+ },
+ "kamyon": {
+  "en": "truck",
+  "de": "Lkw",
+  "fr": "camion",
+  "es": "camión",
+  "zh": "卡车",
+  "ar": "شاحنة",
+  "ja": "トラック"
+ },
+ "kanıt 1,3": {
+  "en": "evidence 1.3",
+  "de": "Evidenz 1,3",
+  "fr": "évidence 1,3",
+  "es": "evidencia 1,3",
+  "zh": "证据 1.3",
+  "ar": "الدليل 1.3",
+  "ja": "証拠 1.3"
+ },
+ "kanıt 5,1": {
+  "en": "evidence 5.1",
+  "de": "Evidenz 5,1",
+  "fr": "évidence 5,1",
+  "es": "evidencia 5,1",
+  "zh": "证据 5.1",
+  "ar": "الدليل 5.1",
+  "ja": "証拠 5.1"
+ },
+ "kanıt 5,8": {
+  "en": "evidence 5.8",
+  "de": "Evidenz 5,8",
+  "fr": "évidence 5,8",
+  "es": "evidencia 5,8",
+  "zh": "证据 5.8",
+  "ar": "الدليل 5.8",
+  "ja": "証拠 5.8"
+ },
+ "kavramı oluşturur, yönlendirir": {
+  "en": "creates the concept, routes",
+  "de": "bildet das Konzept, leitet weiter",
+  "fr": "crée le concept, route",
+  "es": "crea el concepto y enruta",
+  "zh": "构建概念,负责路由",
+  "ar": "يبني المفهوم ويوجِّه",
+  "ja": "概念を作り、振り分ける"
+ },
+ "kupa (yeni)": {
+  "en": "mug (new)",
+  "de": "Tasse (neu)",
+  "fr": "tasse (nouvelle)",
+  "es": "taza (nueva)",
+  "zh": "杯子(新)",
+  "ar": "كوب (جديد)",
+  "ja": "マグカップ(新)"
+ },
+ "kırmızı · tekerlek · cam · yol": {
+  "en": "red · wheel · glass · road",
+  "de": "rot · Rad · Scheibe · Straße",
+  "fr": "rouge · roue · vitre · route",
+  "es": "rojo · rueda · cristal · calle",
+  "zh": "红色 · 车轮 · 玻璃 · 道路",
+  "ar": "أحمر · عجلة · زجاج · طريق",
+  "ja": "赤 · 車輪 · ガラス · 道路"
+ },
+ "kırmızı · tekerlekli · camlı": {
+  "en": "red · wheeled · glazed",
+  "de": "rot · mit Rädern · mit Scheiben",
+  "fr": "rouge · à roues · vitré",
+  "es": "rojo · con ruedas · con cristales",
+  "zh": "红色 · 有轮子 · 有玻璃",
+  "ar": "أحمر · بعجلات · بزجاج",
+  "ja": "赤 · 車輪付き · ガラス付き"
+ },
+ "meyve": {
+  "en": "fruit",
+  "de": "Obst",
+  "fr": "fruit",
+  "es": "fruta",
+  "zh": "水果",
+  "ar": "فاكهة",
+  "ja": "果物"
+ },
+ "ne olduğuna göre yönlenir": {
+  "en": "routes by what it is",
+  "de": "leitet danach, was es ist",
+  "fr": "route selon ce que c’est",
+  "es": "se enruta por lo que es",
+  "zh": "按“是什么”路由",
+  "ar": "يتوجّه بحسب ماهيته",
+  "ja": "何であるかで振り分け"
+ },
+ "nerede olduğuna göre yönlenir": {
+  "en": "routes by where it is",
+  "de": "leitet danach, wo es ist",
+  "fr": "route selon où c’est",
+  "es": "se enruta por dónde está",
+  "zh": "按“在哪里”路由",
+  "ar": "يتوجّه بحسب مكانه",
+  "ja": "どこにあるかで振り分け"
+ },
+ "nöron grubu": {
+  "en": "neuron group",
+  "de": "Neuronengruppe",
+  "fr": "groupe de neurones",
+  "es": "grupo de neuronas",
+  "zh": "神经元组",
+  "ar": "مجموعة عصبونات",
+  "ja": "ニューロン群"
+ },
+ "puan eşiği geçiyor mu?": {
+  "en": "does the score pass the threshold?",
+  "de": "Punktzahl über der Schwelle?",
+  "fr": "le score dépasse-t-il le seuil ?",
+  "es": "¿la puntuación supera el umbral?",
+  "zh": "分数是否超过阈值?",
+  "ar": "هل تتجاوز الدرجة العتبة؟",
+  "ja": "スコアはしきい値を超える?"
+ },
+ "sayaçları güncellenir": {
+  "en": "counters updated",
+  "de": "Zähler werden aktualisiert",
+  "fr": "compteurs mis à jour",
+  "es": "se actualizan los contadores",
+  "zh": "计数器更新",
+  "ar": "تُحدَّث العدّادات",
+  "ja": "カウンタを更新"
+ },
+ "servis sağlayıcı": {
+  "en": "service provider",
+  "de": "Dienstanbieter",
+  "fr": "fournisseur d’accès",
+  "es": "proveedor",
+  "zh": "服务商",
+  "ar": "مزوّد الخدمة",
+  "ja": "プロバイダ"
+ },
+ "sonuç yönlendirme tablosuna “O” satırı olarak yazılır": {
+  "en": "the result is written to the routing table as an “O” row",
+  "de": "das Ergebnis wird als “O”-Zeile in die Routingtabelle geschrieben",
+  "fr": "résultat inscrit dans la table de routage comme ligne « O »",
+  "es": "el resultado se escribe en la tabla de enrutamiento como fila “O”",
+  "zh": "结果以“O”条目写入路由表",
+  "ar": "تُكتب النتيجة في جدول التوجيه كسطر «O»",
+  "ja": "結果は“O”行としてルーティングテーブルに書き込まれる"
+ },
+ "sorguyu başlatır": {
+  "en": "starts the query",
+  "de": "startet die Anfrage",
+  "fr": "lance la requête",
+  "es": "inicia la consulta",
+  "zh": "发起查询",
+  "ar": "يبدأ الاستعلام",
+  "ja": "クエリを開始"
+ },
+ "sıkı özet, önce umutlu dal": {
+  "en": "tight summary, promising branch first",
+  "de": "enge Zusammenfassung, zuerst der aussichtsreiche Zweig",
+  "fr": "résumé serré, branche prometteuse d’abord",
+  "es": "resumen ajustado, primero la rama prometedora",
+  "zh": "紧凑摘要,先走有希望的分支",
+  "ar": "ملخص محكم، الفرع الواعد أولًا",
+  "ja": "厳しい要約、有望な枝から"
+ },
+ "sınıflandırma katmanı çıkarılmış": {
+  "en": "classification layer removed",
+  "de": "Klassifikationsschicht entfernt",
+  "fr": "couche de classification retirée",
+  "es": "sin la capa de clasificación",
+  "zh": "已移除分类层",
+  "ar": "طبقة التصنيف محذوفة",
+  "ja": "分類層は除去済み"
+ },
+ "tablosuna bakar": {
+  "en": "looks up the table",
+  "de": "schaut in die Tabelle",
+  "fr": "consulte la table",
+  "es": "consulta su tabla",
+  "zh": "查表",
+  "ar": "يراجع جدوله",
+  "ja": "テーブルを参照"
+ },
+ "tanır ya da reddeder": {
+  "en": "recognises or rejects",
+  "de": "erkennt oder lehnt ab",
+  "fr": "reconnaît ou rejette",
+  "es": "reconoce o rechaza",
+  "zh": "识别或拒绝",
+  "ar": "يتعرّف أو يرفض",
+  "ja": "認識または拒否"
+ },
+ "taşıt": {
+  "en": "vehicle",
+  "de": "Fahrzeug",
+  "fr": "véhicule",
+  "es": "vehículo",
+  "zh": "交通工具",
+  "ar": "مركبة",
+  "ja": "乗り物"
+ },
+ "xyz.org": {
+  "en": "xyz.org",
+  "de": "xyz.org",
+  "fr": "xyz.org",
+  "es": "xyz.org",
+  "zh": "xyz.org",
+  "ar": "xyz.org",
+  "ja": "xyz.org"
+ },
+ "yakın rakip": {
+  "en": "close rival",
+  "de": "knapper Konkurrent",
+  "fr": "concurrent proche",
+  "es": "rival cercano",
+  "zh": "接近的竞争者",
+  "ar": "منافس قريب",
+  "ja": "僅差の競合"
+ },
+ "yayımlar (ağlardaki rota özetinin karşılığı). Üst sınırı eşiği geçemeyen dala girilmez.": {
+  "en": "(the counterpart of route summaries in networks). A branch whose upper bound cannot pass the threshold is not entered.",
+  "de": "bekannt (wie die Routenzusammenfassung in Netzen). Zweige, deren Obergrenze die Schwelle nicht erreicht, werden nicht betreten.",
+  "fr": "publie (équivalent du résumé de route entre réseaux). On n’entre pas dans une branche dont la borne ne dépasse pas le seuil.",
+  "es": "(equivale al resumen de rutas en redes). No se entra en una rama cuya cota no supera el umbral.",
+  "zh": "并发布(相当于网络中的路由汇总)。上界超不过阈值的分支不进入。",
+  "ar": "(نظير تلخيص المسارات في الشبكات). لا يُدخَل فرع حدّه الأعلى لا يتجاوز العتبة.",
+  "ja": "通知(ネットワークの経路集約に相当)。上限がしきい値に届かない枝には入りません。"
+ },
+ "yazdığınız ad": {
+  "en": "the name you typed",
+  "de": "der Name, den du eintippst",
+  "fr": "nom saisi",
+  "es": "el nombre que escribes",
+  "zh": "你输入的名称",
+  "ar": "الاسم الذي كتبته",
+  "ja": "入力した名前"
+ },
+ "yeni 64 sayı": {
+  "en": "new 64 numbers",
+  "de": "neue 64 Zahlen",
+  "fr": "nouveaux 64 nombres",
+  "es": "64 números nuevos",
+  "zh": "新的 64 个数",
+  "ar": "64 رقمًا جديدًا",
+  "ja": "新しい64個の数値"
+ },
+ "yeşil erik": {
+  "en": "green plum",
+  "de": "grüne Pflaume",
+  "fr": "prune verte",
+  "es": "ciruela verde",
+  "zh": "青李",
+  "ar": "برقوق أخضر",
+  "ja": "青すもも"
+ },
+ "yönlendirici": {
+  "en": "router",
+  "de": "Router",
+  "fr": "routeur",
+  "es": "router",
+  "zh": "路由器",
+  "ar": "موجّه",
+  "ja": "ルータ"
+ },
+ "yürürlükteki ana sürüm": {
+  "en": "current main version",
+  "de": "aktuelle Hauptversion",
+  "fr": "version principale en vigueur",
+  "es": "versión principal vigente",
+  "zh": "当前主版本",
+  "ar": "الإصدار الرئيسي الساري",
+  "ja": "現行の主要バージョン"
+ },
+ "ziyaret": {
+  "en": "visited",
+  "de": "nicht",
+  "fr": "visite",
+  "es": "visita",
+  "zh": "访问",
+  "ar": "زيارة",
+  "ja": "訪問"
+ },
+ "Çerçeve 1 · MAC A → MAC R1": {
+  "en": "Frame 1 · MAC A → MAC R1",
+  "de": "Frame 1 · MAC A → MAC R1",
+  "fr": "Trame 1 · MAC A → MAC R1",
+  "es": "Trama 1 · MAC A → MAC R1",
+  "zh": "帧 1 · MAC A → MAC R1",
+  "ar": "الإطار 1 · MAC A → MAC R1",
+  "ja": "フレーム1 · MAC A → MAC R1"
+ },
+ "Çerçeve 2 · R1 → R2": {
+  "en": "Frame 2 · R1 → R2",
+  "de": "Frame 2 · R1 → R2",
+  "fr": "Trame 2 · R1 → R2",
+  "es": "Trama 2 · R1 → R2",
+  "zh": "帧 2 · R1 → R2",
+  "ar": "الإطار 2 · R1 → R2",
+  "ja": "フレーム2 · R1 → R2"
+ },
+ "Çerçeve 3 · R2 → R3": {
+  "en": "Frame 3 · R2 → R3",
+  "de": "Frame 3 · R2 → R3",
+  "fr": "Trame 3 · R2 → R3",
+  "es": "Trama 3 · R2 → R3",
+  "zh": "帧 3 · R2 → R3",
+  "ar": "الإطار 3 · R2 → R3",
+  "ja": "フレーム3 · R2 → R3"
+ },
+ "Çerçeve 4 · R3 → sunucu": {
+  "en": "Frame 4 · R3 → server",
+  "de": "Frame 4 · R3 → Server",
+  "fr": "Trame 4 · R3 → serveur",
+  "es": "Trama 4 · R3 → servidor",
+  "zh": "帧 4 · R3 → 服务器",
+  "ar": "الإطار 4 · R3 → الخادم",
+  "ja": "フレーム4 · R3 → サーバ"
+ },
+ "Özet alışverişi": {
+  "en": "Summary exchange",
+  "de": "Zusammenfassungsaustausch",
+  "fr": "Échange de résumés",
+  "es": "Intercambio de resúmenes",
+  "zh": "摘要交换",
+  "ar": "تبادل الملخصات",
+  "ja": "要約の交換"
+ },
+ "ÖĞRENME VE HATIRLAMA · NRA": {
+  "en": "LEARNING AND RECALL · NRA",
+  "de": "LERNEN UND ERINNERN · NRA",
+  "fr": "APPRENTISSAGE ET SOUVENIR · NRA",
+  "es": "APRENDER Y RECORDAR · NRA",
+  "zh": "学习与回忆 · NRA",
+  "ar": "التعلّم والتذكّر · NRA",
+  "ja": "学習と想起 · NRA"
+ },
+ "ÖĞRENİRKEN · görüntü sayıya çevrilir, görüntünün kendisi tanımada kullanılmaz": {
+  "en": "WHEN LEARNING · the image becomes numbers; the image itself is not used for recognition",
+  "de": "BEIM LERNEN · das Bild wird in Zahlen umgewandelt, das Bild selbst wird beim Erkennen nicht genutzt",
+  "fr": "APPRENTISSAGE · l’image devient nombres ; l’image elle-même ne sert pas à reconnaître",
+  "es": "AL APRENDER · la imagen se convierte en números; la imagen en sí no se usa para reconocer",
+  "zh": "学习时 · 图像被转成数字,图像本身不用于识别",
+  "ar": "عند التعلّم · تتحوّل الصورة إلى أرقام، ولا تُستخدم الصورة نفسها في التعرّف",
+  "ja": "学習時 · 画像は数値に変換され、画像自体は認識に使わない"
+ },
+ "çıktı": {
+  "en": "output",
+  "de": "Ausgabe",
+  "fr": "sortie",
+  "es": "salida",
+  "zh": "输出",
+  "ar": "المخرج",
+  "ja": "出力"
+ },
+ "özellik vektörü": {
+  "en": "feature vector",
+  "de": "Merkmalsvektor",
+  "fr": "vecteur de caractéristiques",
+  "es": "vector de rasgos",
+  "zh": "特征向量",
+  "ar": "متجه الخصائص",
+  "ja": "特徴ベクトル"
+ },
+ "üst sınır 0,4 < eşik": {
+  "en": "upper bound 0.4 < threshold",
+  "de": "Obergrenze 0,4 < Schwelle",
+  "fr": "borne 0,4 < seuil",
+  "es": "cota 0,4 < umbral",
+  "zh": "上界 0.4 < 阈值",
+  "ar": "الحد الأعلى 0.4 < العتبة",
+  "ja": "上限 0.4 < しきい値"
+ },
+ "üst sınır 3,1 ≥ eşik": {
+  "en": "upper bound 3.1 ≥ threshold",
+  "de": "Obergrenze 3,1 ≥ Schwelle",
+  "fr": "borne 3,1 ≥ seuil",
+  "es": "cota 3,1 ≥ umbral",
+  "zh": "上界 3.1 ≥ 阈值",
+  "ar": "الحد الأعلى 3.1 ≥ العتبة",
+  "ja": "上限 3.1 ≥ しきい値"
+ },
+ "üst sınır 6,2 ≥ eşik": {
+  "en": "upper bound 6.2 ≥ threshold",
+  "de": "Obergrenze 6,2 ≥ Schwelle",
+  "fr": "borne 6,2 ≥ seuil",
+  "es": "cota 6,2 ≥ umbral",
+  "zh": "上界 6.2 ≥ 阈值",
+  "ar": "الحد الأعلى 6.2 ≥ العتبة",
+  "ja": "上限 6.2 ≥ しきい値"
+ },
+ "İki ağ, tek soru: doğru hedefe nasıl varılır?": {
+  "en": "Two networks, one question: how to reach the right destination?",
+  "de": "Zwei Netze, eine Frage: wie kommt man zum richtigen Ziel?",
+  "fr": "Deux réseaux, une question : comment atteindre la bonne destination ?",
+  "es": "Dos redes, una pregunta: ¿cómo llegar al destino correcto?",
+  "zh": "两种网络,一个问题:如何到达正确的目标?",
+  "ar": "شبكتان وسؤال واحد: كيف نصل إلى الهدف الصحيح؟",
+  "ja": "2つのネットワーク、1つの問い:正しい宛先へどう着く?"
+ },
+ "İki yönlendirici nasıl komşu olur? (OSPF)": {
+  "en": "How do two routers become neighbours? (OSPF)",
+  "de": "Wie werden zwei Router Nachbarn? (OSPF)",
+  "fr": "Comment deux routeurs deviennent-ils voisins ? (OSPF)",
+  "es": "¿Cómo se hacen vecinos dos routers? (OSPF)",
+  "zh": "两台路由器如何成为邻居?(OSPF)",
+  "ar": "كيف يصبح موجّهان جارين؟ (OSPF)",
+  "ja": "2台のルータはどう隣接になる?(OSPF)"
+ },
+ "“Bunu tanımıyorum”": {
+  "en": "“I don't recognise this”",
+  "de": "“Das erkenne ich nicht”",
+  "fr": "« Je ne reconnais pas ça »",
+  "es": "“No lo reconozco”",
+  "zh": "“我无法识别这个”",
+  "ar": "«لا أتعرّف على هذا»",
+  "ja": "“これは認識できません”"
+ },
+ "“Bunu tanıyorum: kupa”": {
+  "en": "“I recognise this: mug”",
+  "de": "“Das erkenne ich: Tasse”",
+  "fr": "« Je reconnais : tasse »",
+  "es": "“Lo reconozco: taza”",
+  "zh": "“我识别出了:杯子”",
+  "ar": "«أتعرّف على هذا: كوب»",
+  "ja": "“これは認識しました:マグカップ”"
+ },
+ "“kupa” düğümü": {
+  "en": "“mug” node",
+  "de": "Knoten “Tasse”",
+  "fr": "nœud « tasse »",
+  "es": "Nodo “taza”",
+  "zh": "“杯子”节点",
+  "ar": "عقدة «كوب»",
+  "ja": "“マグカップ”ノード"
+ },
+ "“kupa” düğümünde tutulanlar": {
+  "en": "Stored in the “mug” node",
+  "de": "Im Knoten “Tasse” gespeichert",
+  "fr": "Contenu du nœud « tasse »",
+  "es": "Lo que guarda el nodo “taza”",
+  "zh": "“杯子”节点中保存的内容",
+  "ar": "ما يُحفظ في عقدة «كوب»",
+  "ja": "“マグカップ”ノードの保持内容"
+ },
+ "“kırmızı araba”": {
+  "en": "“red car”",
+  "de": "“rotes Auto”",
+  "fr": "« voiture rouge »",
+  "es": "“coche rojo”",
+  "zh": "“红色汽车”",
+  "ar": "«سيارة حمراء»",
+  "ja": "“赤い車”"
+ },
+ "• Ad: “kupa”": {
+  "en": "• Name: “mug”",
+  "de": "• Name: “Tasse”",
+  "fr": "• Nom : « tasse »",
+  "es": "• Nombre: “taza”",
+  "zh": "• 名称:“杯子”",
+  "ar": "• الاسم: «كوب»",
+  "ja": "• 名前:“マグカップ”"
+ },
+ "• Bağlantı sayaçları: deneme / başarı": {
+  "en": "• Link counters: trials / successes",
+  "de": "• Verbindungszähler: Versuche / Erfolge",
+  "fr": "• Compteurs de lien : essais / succès",
+  "es": "• Contadores de enlace: intentos / aciertos",
+  "zh": "• 连接计数器:尝试 / 成功",
+  "ar": "• عدّادات الروابط: محاولة / نجاح",
+  "ja": "• 接続カウンタ:試行 / 成功"
+ },
+ "• Bilgi bütün ağırlıklara yayılır; “araba” tek bir yerde durmaz.": {
+  "en": "• Knowledge is spread over all weights; “car” is not stored in one place.",
+  "de": "• Wissen verteilt sich auf alle Gewichte; “Auto” steckt nicht an einer Stelle.",
+  "fr": "• L’information est répartie sur tous les poids ; « voiture » n’est nulle part en particulier.",
+  "es": "• La información se reparte entre todos los pesos; “coche” no está en un solo sitio.",
+  "zh": "• 信息分布在所有权重中;“汽车”并不存放在某一处。",
+  "ar": "• المعرفة موزّعة على كل الأوزان؛ «سيارة» ليست في مكان واحد.",
+  "ja": "• 情報は全重みに分散し、“車”は1か所に無い。"
+ },
+ "• En çok 64 örnek gözlem (sayı olarak), 20 olay": {
+  "en": "• At most 64 sample observations (as numbers), 20 events",
+  "de": "• Höchstens 64 Beispielbeobachtungen (als Zahlen), 20 Ereignisse",
+  "fr": "• Au plus 64 observations d’exemple (en nombres), 20 événements",
+  "es": "• Hasta 64 observaciones de ejemplo (como números), 20 eventos",
+  "zh": "• 最多 64 个示例观察(以数字形式),20 个事件",
+  "ar": "• حتى 64 ملاحظة عيّنة (أرقامًا)، و20 حدثًا",
+  "ja": "• 観測サンプル最大64件(数値として)、イベント20件"
+ },
+ "• Her kavram ayrı, kimliği olan bir düğümdür.": {
+  "en": "• Each concept is a separate node with an identity.",
+  "de": "• Jedes Konzept ist ein eigener Knoten mit Identität.",
+  "fr": "• Chaque concept est un nœud distinct, avec une identité.",
+  "es": "• Cada concepto es un nodo aparte, con identidad propia.",
+  "zh": "• 每个概念都是单独的、有身份的节点。",
+  "ar": "• كل مفهوم عقدة مستقلة لها هوية.",
+  "ja": "• 各概念は、IDを持つ独立したノード。"
+ },
+ "• Her özelliğin toplamı ve kareler toplamı": {
+  "en": "• Sum and sum of squares of each feature",
+  "de": "• Summe und Quadratsumme jedes Merkmals",
+  "fr": "• Somme et somme des carrés de chaque caractéristique",
+  "es": "• Suma y suma de cuadrados de cada rasgo",
+  "zh": "• 每个特征的总和与平方和",
+  "ar": "• مجموع كل خاصية ومجموع مربعاتها",
+  "ja": "• 各特徴の合計と二乗和"
+ },
+ "• Kaç kez görüldüğü": {
+  "en": "• How many times it was seen",
+  "de": "• Wie oft es gesehen wurde",
+  "fr": "• Nombre de fois vu",
+  "es": "• Cuántas veces se ha visto",
+  "zh": "• 被见到的次数",
+  "ar": "• عدد مرات رؤيته",
+  "ja": "• 見た回数"
+ },
+ "• Yeni bir sınıf eklemek çoğunlukla yeniden eğitim ister.": {
+  "en": "• Adding a new class mostly requires retraining.",
+  "de": "• Eine neue Klasse erfordert meist erneutes Training.",
+  "fr": "• Ajouter une classe exige souvent un nouvel entraînement.",
+  "es": "• Añadir una clase suele exigir reentrenar.",
+  "zh": "• 新增一个类别通常需要重新训练。",
+  "ar": "• إضافة فئة جديدة تتطلب غالبًا إعادة التدريب.",
+  "ja": "• 新クラスの追加は多くの場合、再学習が必要。"
+ },
+ "• Yeni kavram yeni bir düğümdür; eskiler yerinde kalır.": {
+  "en": "• A new concept is a new node; old ones stay in place.",
+  "de": "• Ein neues Konzept ist ein neuer Knoten; die alten bleiben.",
+  "fr": "• Un nouveau concept est un nouveau nœud ; les anciens restent en place.",
+  "es": "• Un concepto nuevo es un nodo nuevo; los antiguos se quedan.",
+  "zh": "• 新概念就是新节点;旧的原地不动。",
+  "ar": "• المفهوم الجديد عقدة جديدة؛ والقديمة تبقى مكانها.",
+  "ja": "• 新概念は新ノード。既存はそのまま。"
+ },
+ "• Zarf: ebeveyne duyurulan özet": {
+  "en": "• Envelope: summary announced to the parent",
+  "de": "• Hülle: die dem Elternknoten gemeldete Zusammenfassung",
+  "fr": "• Enveloppe : résumé annoncé au parent",
+  "es": "• Envolvente: resumen anunciado al padre",
+  "zh": "• 包络:向父节点通告的摘要",
+  "ar": "• الغلاف: الملخص المعلَن للأب",
+  "ja": "• エンベロープ:親へ通知する要約"
+ },
+ "• Öğrenme: bütün veriyle, geri yayılımla, tur tur eğitim.": {
+  "en": "• Learning: with all the data, by backpropagation, epoch by epoch.",
+  "de": "• Lernen: mit allen Daten, per Backpropagation, Runde für Runde.",
+  "fr": "• Apprentissage : sur toutes les données, par rétropropagation, époque après époque.",
+  "es": "• Aprendizaje: con todos los datos, retropropagación, época tras época.",
+  "zh": "• 学习:使用全部数据,经反向传播,一轮轮训练。",
+  "ar": "• التعلّم: بكل البيانات، بالانتشار الخلفي، جولة بعد جولة.",
+  "ja": "• 学習:全データで、誤差逆伝播により、エポックごとに訓練。"
+ },
+ "• Öğrenme: her karşılaşmada, yalnızca ilgili düğümlerde.": {
+  "en": "• Learning: at every encounter, only in the relevant nodes.",
+  "de": "• Lernen: bei jeder Begegnung, nur in den betroffenen Knoten.",
+  "fr": "• Apprentissage : à chaque rencontre, uniquement dans les nœuds concernés.",
+  "es": "• Aprendizaje: en cada encuentro, solo en los nodos implicados.",
+  "zh": "• 学习:每次遭遇时,仅在相关节点中进行。",
+  "ar": "• التعلّم: عند كل لقاء، وفي العقد المعنية فقط.",
+  "ja": "• 学習:遭遇のたびに、関係するノードだけで。"
+ },
+ "→ ortalama ve yayılım buradan çıkar": {
+  "en": "→ mean and spread come from here",
+  "de": "→ daraus ergeben sich Mittelwert und Streuung",
+  "fr": "→ la moyenne et la dispersion en découlent",
+  "es": "→ de aquí salen la media y la dispersión",
+  "zh": "→ 均值和离散度由此得出",
+  "ar": "→ من هنا يُستخرج المتوسط والانتشار",
+  "ja": "→ ここから平均と分散が得られる"
+ },
+ "✕ Başka kavramların bilgisi": {
+  "en": "✕ Knowledge of other concepts",
+  "de": "✕ Wissen über andere Konzepte",
+  "fr": "✕ Connaissance des autres concepts",
+  "es": "✕ Información de otros conceptos",
+  "zh": "✕ 其他概念的知识",
+  "ar": "✕ معرفة المفاهيم الأخرى",
+  "ja": "✕ 他の概念の情報"
+ },
+ "✕ Eğitilmiş ağırlıklar": {
+  "en": "✕ Trained weights",
+  "de": "✕ Trainierte Gewichte",
+  "fr": "✕ Poids entraînés",
+  "es": "✕ Pesos entrenados",
+  "zh": "✕ 训练好的权重",
+  "ar": "✕ أوزان مدرَّبة",
+  "ja": "✕ 学習済みの重み"
+ },
+ "✕ Kupanın resmi": {
+  "en": "✕ The mug's picture",
+  "de": "✕ Das Bild der Tasse",
+  "fr": "✕ L’image de la tasse",
+  "es": "✕ La imagen de la taza",
+  "zh": "✕ 杯子的图片",
+  "ar": "✕ صورة الكوب",
+  "ja": "✕ マグカップの画像"
+ },
+ "✕ Merkezi bir dizin": {
+  "en": "✕ A central index",
+  "de": "✕ Ein zentrales Verzeichnis",
+  "fr": "✕ Un index central",
+  "es": "✕ Un índice central",
+  "zh": "✕ 中央索引",
+  "ar": "✕ فهرس مركزي",
+  "ja": "✕ 中央のインデックス"
+ },
+ "✕ mesaj gönderilmez": {
+  "en": "✕ no message is sent",
+  "de": "✕ keine Nachricht wird gesendet",
+  "fr": "✕ aucun message envoyé",
+  "es": "✕ no se envía ningún mensaje",
+  "zh": "✕ 不发送消息",
+  "ar": "✕ لا تُرسَل رسالة",
+  "ja": "✕ メッセージは送られない"
+ }
+}

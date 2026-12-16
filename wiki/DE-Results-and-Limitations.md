@@ -52,7 +52,7 @@ Exakter Modus, aufgebaute Graphen, Mittel über 5 Seeds:
 - Mit dem echten Teilnetz-Maximum (Orakelschranke) ergäbe dasselbe Protokoll α ≈ 0,32. Laut Bericht ist der Engpass nicht das Protokoll, sondern die Lockerheit der Kastenhülle.
 - **Versuchsarm** (gestückelte funktionale Hülle, bester Zweig zuerst; im 0.2-Entwurf 14.12, Bestätigung ausstehend): Bei 10.000 Konzepten sinken die Besuche von 640 auf **131**, der Exponent von 0,94 auf 0,74. Preis: 16,5-mal mehr Hüllenspeicher pro Eintrag.
 
-![G2/G7 Konzeptzahl und Anfragekosten](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
+![G2/G7 Konzeptzahl und Anfragekosten](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.de.png)
 
 *G2/G7: aufgebaute Graphen; Quelle `results/run_full/constructed_*.json` (Beschriftungen auf Türkisch).*
 
@@ -85,7 +85,7 @@ Das eigene Urteil des Simulationsberichts: Die Haupthypothese wurde in ihrer sta
 
 ## 3. Vergleich mit COBWEB/CLASSIT und HNSW
 
-Quelle: `docs/reports/comparison-report.tr.md`; Rohzahlen `results/comparison/sinama/ozet.json`; Protokoll `src/comparison/PROTOKOL.md`.
+Quelle: `docs/reports/comparison-report.tr.md`; Rohzahlen `results/comparison/test/summary.json`; Protokoll `src/comparison/PROTOCOL.md`.
 
 ### 3.1 Protokoll
 
@@ -113,9 +113,9 @@ Mittel ± Standardabweichung über 10 Testseeds, strenge Genauigkeit:
 - Ein für diesen Maßstab eigens abgestimmtes COBWEB erreicht 0,424 ± 0,136 – keine gleiche Bedingung, da NRA nicht abgestimmt wurde.
 - Das Urteil ist als „abhängig von der Bewertungsfunktion“ markiert: COBWEBs eigene Klassifikation ergibt 0,116 ± 0,077.
 
-![G3 Methodenvergleich](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
+![G3 Methodenvergleich](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.de.png)
 
-*G3: Quelle `results/comparison/sinama/ozet.json`; Testseeds 9000–9009 (Beschriftungen auf Türkisch).*
+*G3: Quelle `results/comparison/test/summary.json`; Testseeds 9000–9009 (Beschriftungen auf Türkisch).*
 
 ### 3.3 Genauigkeitszahlen hängen von der Zuordnungsregel ab
 
@@ -161,9 +161,9 @@ Bei 100 Kategorien liegt NRA 0,119 unter COBWEB mit gleicher Konzeptzahl; **mind
 
 In der Entwicklungsmenge: mit Namen 0,276 → 0,885; ohne Namen 0,276 → 0,234.
 
-![G4 Versionsvergleich](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
+![G4 Versionsvergleich](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.de.png)
 
-*G4: Quelle `experiments/v02-measurements/olc_sinama.json`; ein Lauf; 0.1.0 kann keine Namen nutzen, daher entspricht ihr Wert in der Spalte „mit Namen“ dem ohne Namen (Beschriftungen auf Türkisch).*
+*G4: Quelle `experiments/v02-measurements/measure_test.json`; ein Lauf; 0.1.0 kann keine Namen nutzen, daher entspricht ihr Wert in der Spalte „mit Namen“ dem ohne Namen (Beschriftungen auf Türkisch).*
 
 **So zu lesen:** Der Großteil des Sprungs 0,33 → 0,88 kommt daher, dass eine Information genutzt wird, die 0.1.0 nicht nutzen kann (der Name). Das ist **kein** „besseres Lernen unter gleichen Bedingungen“; unter gleichen Bedingungen (ohne Namen) ist 0.2 etwas schlechter. Das Zurückweisen nicht gelernter Objekte ist in beiden Versionen schwach.
 
@@ -199,7 +199,7 @@ Echtes Auge (8766), Einstellung 0.2, Lernen mit Namen; 12 gelernte Objekte, 72 L
 | Nicht gelernte Objekte: unsicher | 0 | 3 |
 | Nicht gelernte Objekte: „Ich erkenne das nicht“ (richtiges Verhalten) | 6 | 5 |
 
-![G5 Versuch mit echter Kamera](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
+![G5 Versuch mit echter Kamera](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.de.png)
 
 *G5: eine Sitzung; mindestens ein Verdacht auf einen Platzierungsfehler; geringe statistische Aussagekraft (Beschriftungen auf Türkisch).*
 

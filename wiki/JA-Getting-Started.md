@@ -14,7 +14,7 @@
 | `numpy`、`scipy` | `src/nra/` コア、比較用ベースライン、デモのコア | 必須 |
 | `pytest` | `tests/` と `src/comparison/tests/` | テスト用 |
 | `matplotlib` | 図や論文の生成スクリプト | 図の生成時のみ |
-| `torch`、`torchvision`、`Pillow` | ResNet-50 の目（`apps/webcam-demo/goz.py`、`goz_server.py`、ポート 8766）と画像を生成する測定スクリプト | 「目」のデモのみ。CPU 版で十分（試行時は `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
+| `torch`、`torchvision`、`Pillow` | ResNet-50 の目（`apps/webcam-demo/eye.py`、`eye_server.py`、ポート 8766）と画像を生成する測定スクリプト | 「目」のデモのみ。CPU 版で十分（試行時は `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
 | `resnet50-0676ba61.pth` | ResNet-50 の重み | リポジトリにはない。ダウンロード手順は下記 |
 | `concept_formation==0.3.9`、`faiss-cpu==1.16.0` | 比較用ベースラインのクロスチェックのみ（`src/comparison/crosscheck/`） | 任意。`src/comparison/_vendor/` にインストール |
 
@@ -70,32 +70,32 @@ export PYTHONIOENCODING=utf-8
 
 ### ResNet-50 の重みのダウンロード
 
-「目」のデモは、重みが `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` にあることを前提とします。このファイルは torchvision の ResNet-50 の重みです（約 97.8 MB、入手元 `download.pytorch.org`）。`goz.py` はこれを `torch.load(..., weights_only=True)` で読み込むだけで、ResNet を再学習しません。
+「目」のデモは、重みが `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` にあることを前提とします。このファイルは torchvision の ResNet-50 の重みです（約 97.8 MB、入手元 `download.pytorch.org`）。`eye.py` はこれを `torch.load(..., weights_only=True)` で読み込むだけで、ResNet を再学習しません。
 
 PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\eye_model | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\eye_model\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\eye_model\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash：
 
 ```bash
-mkdir -p apps/webcam-demo/goz_modeli
-curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/eye_model
+curl -L -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/eye_model/resnet50-0676ba61.pth
 ```
 
-torchvision は SHA-256 ダイジェストの先頭 8 文字をファイル名に入れています。ダウンロードしたファイルのダイジェストは `0676ba61` で始まるはずです。較正ファイル `apps/webcam-demo/goz_kalibrasyon_v1.npz`（64×2048 の射影、中心、尺度）はリポジトリにあります。これは実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されたものです。
+torchvision は SHA-256 ダイジェストの先頭 8 文字をファイル名に入れています。ダウンロードしたファイルのダイジェストは `0676ba61` で始まるはずです。較正ファイル `apps/webcam-demo/eye_calibration_v1.npz`（64×2048 の射影、中心、尺度）はリポジトリにあります。これは実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されたものです。
 
 ### 任意：クロスチェック用パッケージ
 
 ```bash
 python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python src/comparison/crosscheck/capraz_cobweb.py
-python src/comparison/crosscheck/capraz_hnsw.py
+python src/comparison/crosscheck/check_cobweb.py
+python src/comparison/crosscheck/check_hnsw.py
 ```
 
 この 2 つの既製パッケージは、プロジェクト内で書かれた COBWEB/CLASSIT と HNSW のベースラインが弱く作られていないことを確かめるためだけに使います。実験の数値はプロジェクト自身のコードから得られています。
@@ -140,7 +140,7 @@ OK (skipped=5)
 
 ```bash
 cd apps/webcam-demo
-python goz_server.py      # ResNet-50 gözü: http://localhost:8766
+python eye_server.py      # ResNet-50 gözü: http://localhost:8766
 python server.py          # sekiz özellikli eski düzenek: http://localhost:8765
 ```
 
@@ -148,16 +148,16 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 | | 8 個の数値の目 | 本物の目（推奨） |
 |---|---|---|
-| サーバ | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
+| サーバ | `apps/webcam-demo/server.py` | `apps/webcam-demo/eye_server.py` |
 | アドレス | `http://localhost:8765` | `http://localhost:8766` |
-| ページ | `index.html` | `goz.html` |
+| ページ | `index.html` | `eye.html` |
 | 目 | ブラウザが物体を 8 個の数値（色、明るさ、大きさ、縦横比、充填度、エッジ密度、色の多様さ）にまとめる | ResNet-50 が切り出し画像を 2048 個の数値にし、デモが 64 個に減らす |
 | 答えを出すのは | NRA | 画面の主な答えは**サンプル記憶**が出す。NRA 自身の答えは `[NRA: …]` という注記として横に表示 |
 | 記憶ファイル | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
 | 同時に検証する候補 | 最大 8 | 最大 64 |
 | 実験モード | なし | あり |
 
-- Windows では `apps/webcam-demo\baslat.cmd` をダブルクリックすると「目」のサーバが起動します（`python goz_server.py` を実行）。
+- Windows では `apps/webcam-demo\start.cmd` をダブルクリックすると「目」のサーバが起動します（`python eye_server.py` を実行）。
 - 2 つのサーバは互いに独立しており、一方で教えたことはもう一方にはありません。ポートが異なるので同時に動かせます。
 - サーバにはこのコンピュータからしかアクセスできません（`127.0.0.1` / `::1`）。ポートは環境変数 `PORT` で変更できます。
 - サーバが準備完了を表示してからブラウザでアドレスを開いてください。本物の目はモデルの読み込みに数秒かかります。サーバのウィンドウは閉じないでください。HTML ファイルを直接（ダブルクリックで）開かず、常に `localhost` のアドレスを使ってください。コードを変更したら `Ctrl+C` でサーバを止めて再起動し、ページを再読み込みします。
@@ -233,8 +233,8 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 | `goz_ornekler.f32`、`goz_ornekler.jsonl` | 提示ごとに保存した 2048 個の生特徴 | 個人のカメラデータ | 使用に伴い再生成される |
 | `resimler/`、`goz_resimler/` | 提示のサムネイル | 個人の写真 | 使用に伴い再生成される |
 | `deney_kayitlari/` | 実験モードの記録 | 個人の実験記録 | なし |
-| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | ResNet-50 の重み | 大きな外部バイナリ | 上記の手順でダウンロード |
-| `experiments/v02-measurements/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 個の合成物体の ResNet 特徴 | 大きな中間データ | 一部の測定スクリプトが動かない。`cok_nesne_uret.py` で再生成可能（重みが必要） |
+| `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50 の重み | 大きな外部バイナリ | 上記の手順でダウンロード |
+| `experiments/v02-measurements/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 個の合成物体の ResNet 特徴 | 大きな中間データ | 一部の測定スクリプトが動かない。`multi_object_generate.py` で再生成可能（重みが必要） |
 | `results/comparison/<段階>/durum/*.pkl` | 比較実験の学習ジョブが保存した NRA の状態 | 大きな中間シミュレーション状態 | 先に学習ジョブを再実行する必要がある |
 | `src/comparison/_vendor/` | `faiss-cpu` と `concept_formation` | 外部からインストールするバイナリパッケージ | クロスチェック用スクリプトだけに影響 |
 

@@ -2,7 +2,7 @@
 
 Bu sayfa, `apps/webcam-demo/` klasöründeki kamera düzeneğiyle NRA'ya nesne öğretmeyi ve öğrendiğini sınamayı adım adım anlatır. Düzenekte iki ayrı sunucu vardır: sekiz renk/şekil sayısıyla çalışan eski deney (kapı 8765) ve hazır eğitilmiş ResNet-50 modelini "göz" olarak kullanan sürüm (kapı 8766). Nesne öğretmek için önerilen sürüm 8766'dır. Her şey yerel bilgisayarda çalışır; kamera görüntüsü bilgisayardan çıkmaz. Düzenek bir araştırma prototipidir: ekrandaki sonuçlar tek kişinin masa başı denemelerinden gelir ve genel bir doğruluk garantisi değildir.
 
-Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/apps/webcam-demo/README.md), [`docs/guides/webcam-trial-guide.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/webcam-trial-guide.tr.md), `apps/webcam-demo/goz.html`, `apps/webcam-demo/index.html`, `apps/webcam-demo/goz_server.py`.
+Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/apps/webcam-demo/README.md), [`docs/guides/webcam-trial-guide.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/webcam-trial-guide.tr.md), `apps/webcam-demo/eye.html`, `apps/webcam-demo/index.html`, `apps/webcam-demo/eye_server.py`.
 
 ---
 
@@ -10,9 +10,9 @@ Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neur
 
 | | Sekiz sayılık göz | Gerçek göz (önerilen) |
 |---|---|---|
-| Sunucu | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
+| Sunucu | `apps/webcam-demo/server.py` | `apps/webcam-demo/eye_server.py` |
 | Adres | `http://localhost:8765` | `http://localhost:8766` |
-| Sayfa | `index.html` | `goz.html` |
+| Sayfa | `index.html` | `eye.html` |
 | Göz | Tarayıcı nesneyi 8 sayıya indirir (renk, parlaklık, büyüklük, uzunluk oranı, doluluk, kenar yoğunluğu, renk çeşitliliği) | ResNet-50 kırpılmış görüntüyü 2048 sayıya çevirir; düzenek bunu 64 sayıya indirir |
 | Cevabı kim verir | NRA | Ekrandaki ana cevabı **örnek belleği** verir; NRA'nın kendi cevabı `[NRA: …]` notu olarak yanında görünür |
 | Bellek dosyası | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
@@ -22,14 +22,14 @@ Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neur
 
 - İki sunucu birbirinden bağımsızdır. Birinde öğrettiğiniz şey ötekinde yoktur.
 - İkisi aynı anda açık kalabilir; kapıları farklıdır.
-- Sunucular yalnızca bu bilgisayardan erişilebilir (`127.0.0.1` / `::1`; `goz_server.py` başka adresten gelen isteği reddeder).
+- Sunucular yalnızca bu bilgisayardan erişilebilir (`127.0.0.1` / `::1`; `eye_server.py` başka adresten gelen isteği reddeder).
 - Gerçek gözde "cevabı örnek belleği verir" ayrıntısı için: [[Göz, ResNet ve Bellek|TR-Goz-ResNet-ve-Bellek]] ve kanıt kaydı [B-04], [K-22] (`docs/management-review/NRA_EVIDENCE_REGISTER.md`).
 
 ## 2. Başlatma
 
-Önce kurulumu yapın: [[Kurulum ve Testler|TR-Kurulum-ve-Testler]]. Gerçek göz için `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` ve üst klasördeki `nra` paketi gerekir. Model ağırlıkları depoda yoktur; `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` yoluna indirmeniz gerekir (kök `README.md` bağlantıyı verir). Kalibrasyon dosyası `goz_kalibrasyon_v1.npz` depodadır.
+Önce kurulumu yapın: [[Kurulum ve Testler|TR-Kurulum-ve-Testler]]. Gerçek göz için `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` ve üst klasördeki `nra` paketi gerekir. Model ağırlıkları depoda yoktur; `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` yoluna indirmeniz gerekir (kök `README.md` bağlantıyı verir). Kalibrasyon dosyası `eye_calibration_v1.npz` depodadır.
 
-**Windows'ta:** `apps/webcam-demo` klasöründeki `baslat.cmd` dosyasını çift tıklayın. Bu dosya `python goz_server.py` komutunu çalıştırır.
+**Windows'ta:** `apps/webcam-demo` klasöründeki `start.cmd` dosyasını çift tıklayın. Bu dosya `python eye_server.py` komutunu çalıştırır.
 
 **Komut satırında:**
 
@@ -37,7 +37,7 @@ Kaynaklar: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neur
 
 **Arayüz dili.** İki sayfanın da sağ üstünde dil seçici vardır: Türkçe, English, Deutsch, Français, Español, 中文, العربية (sağdan sola), 日本語. Seçim tarayıcıda hatırlanır. Yalnızca görünüm değişir: öğrettikleriniz, bellek ve sunucu her dilde aynıdır; yazdığınız adlar yazdığınız gibi gösterilir.
 cd apps/webcam-demo
-python goz_server.py        # gerçek göz  -> http://localhost:8766
+python eye_server.py        # gerçek göz  -> http://localhost:8766
 python server.py            # sekiz sayı  -> http://localhost:8765
 ```
 
@@ -139,7 +139,7 @@ Bilmeniz gerekenler:
 
 ## 9. Deney modu (yalnızca 8766)
 
-Sağ alttaki **Deney modu** düğmesi kılavuzlu bir sınav başlatır. Nesneler adla değil, **grup ve sıra numarasıyla** istenir. Kaynak: `apps/webcam-demo/goz.html`, "deney modu" bölümü.
+Sağ alttaki **Deney modu** düğmesi kılavuzlu bir sınav başlatır. Nesneler adla değil, **grup ve sıra numarasıyla** istenir. Kaynak: `apps/webcam-demo/eye.html`, "deney modu" bölümü.
 
 **Gruplar:**
 
@@ -189,8 +189,8 @@ Bu modla yapılan ilk gerçek kamera oturumunun sonuçları: [[Sonuçlar ve Değ
 
 | Belirti | Ne yapmalı |
 |---|---|
-| "Sunucuya ulaşılamadı" | Sunucu penceresi hâlâ açık mı? `python goz_server.py` (ya da `server.py`) yeniden çalıştırın |
-| Sunucu açılmıyor: model dosyası bulunamadı | `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` dosyasını indirin ([Kurulum ve Testler](TR-Kurulum-ve-Testler)) |
+| "Sunucuya ulaşılamadı" | Sunucu penceresi hâlâ açık mı? `python eye_server.py` (ya da `server.py`) yeniden çalıştırın |
+| Sunucu açılmıyor: model dosyası bulunamadı | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` dosyasını indirin ([Kurulum ve Testler](TR-Kurulum-ve-Testler)) |
 | "Nesneyi göremedim" / "Nesne görünmüyor" yazıyor | Kamera ya da ışık kaydı. Kadrajı boşaltıp arka planı yeniden kaydedin |
 | "Çok büyük bir alan değişti" / "Mavi bölge büyük" | Nesneyi uzaklaştırın ya da arka planı yeniden kaydedin |
 | Otuz gösterimden sonra hâlâ kavram yok (8765) | Gösterimler birbirine benzemiyor olabilir. **Ölçülen sayılar** kutusuna bakın; ışığı ve zemini sabitleyin |

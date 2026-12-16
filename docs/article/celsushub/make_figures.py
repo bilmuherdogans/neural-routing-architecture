@@ -1,8 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Celsus Hub makalesinin çizimlerini üretir: her şekil bir SVG, sonra Chrome ile PNG."""
+"""Celsus Hub makalesinin çizimlerini üretir: her şekil bir SVG, sonra Chrome ile PNG.
+
+Draws the figures of the Celsus Hub article: one SVG per figure, then a PNG through Chrome.
+Turkish is the source; other languages come from ``figure_strings.json`` (Turkish text -> translation):
+
+    python make_figures.py                     # Turkish: figure-NN-name.svg / .png
+    python make_figures.py --lang en,de        # figure-NN-name.en.svg / .png, ...
+    python make_figures.py --lang all          # every language
+"""
+import json
 import pathlib
 import subprocess
 import sys
+import unicodedata
 
 OUT = pathlib.Path(__file__).resolve().parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -21,13 +31,40 @@ LG = "#f3f4f6"
 W = 1000
 
 
+LANGS = ("tr", "en", "de", "fr", "es", "zh", "ar", "ja")
+CATALOG = json.loads((OUT / "figure_strings.json").read_text(encoding="utf-8")) if (OUT / "figure_strings.json").exists() else {}
+LANG = "tr"
+MISSING = set()
+
+
+def L(s):
+    """Turkish figure text in the current language (unchanged in Turkish)."""
+    if LANG == "tr" or not any(c.isalpha() for c in s):
+        return s
+    t = CATALOG.get(s, {}).get(LANG)
+    if not t:
+        MISSING.add(s)
+        return s
+    return t
+
+
+def width(s):
+    """Rough text width in em: wide (CJK) characters count 1, others about half."""
+    return sum(1.0 if unicodedata.east_asian_width(c) in "WF" else 0.56 for c in s)
+
+
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def text(x, y, s, size=20, fill=INK, anchor="middle", weight="400"):
+    t = L(s)
+    if t != s and width(t) > width(s) * 1.04:      # a longer translation keeps the Turkish layout: smaller type
+        size = round(max(size * 0.62, size * width(s) * 1.04 / width(t)), 1)
+    if LANG == "ar" and any("\u0600" <= c <= "\u06ff" for c in t):
+        t = "\u202b" + t + "\u202c"            # right-to-left run inside the left-to-right layout of the figure
     return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
-            f'text-anchor="{anchor}" font-weight="{weight}">{esc(s)}</text>')
+            f'text-anchor="{anchor}" font-weight="{weight}">{esc(t)}</text>')
 
 
 def box(x, y, w, h, title, sub=None, fill=LB, stroke=BLUE, dash=False, tsize=21, tfill=INK, sfill=SEC, ssize=16):
@@ -421,18 +458,33 @@ FIGS = {"figure-03-packet-journey": fig1, "figure-01-domain-name": fig2, "figure
         "figure-08-resnet": fig7, "figure-10-visits": fig8, "figure-09-where-is-the-mug": fig9, "figure-04-ospf-adjacency": fig10}
 
 if __name__ == "__main__":
-    only = sys.argv[1:]
-    for name, fn in FIGS.items():
-        if only and name not in only:
-            continue
-        s = fn()
-        hh = int(s.split('height="')[1].split('"')[0])
-        (OUT / f"{name}.svg").write_text(s, encoding="utf-8")
-        html = OUT / f"{name}.html"
-        html.write_text('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block}</style>' + s, encoding="utf-8")
-        png = OUT / f"{name}.png"
-        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                        "--force-device-scale-factor=2", f"--window-size={W},{hh}",
-                        f"--screenshot={png}", html.as_uri()], check=True, capture_output=True)
-        html.unlink()
-        print(name, png.stat().st_size)
+    args = sys.argv[1:]
+    langs = ["tr"]
+    if "--lang" in args:
+        i = args.index("--lang")
+        v = args[i + 1]
+        langs = list(LANGS) if v == "all" else v.split(",")
+        args = args[:i] + args[i + 2:]
+    only = args
+    for LANG in langs:
+        suffix = "" if LANG == "tr" else "." + LANG
+        for name, fn in FIGS.items():
+            if only and name not in only:
+                continue
+            s = fn()
+            if LANG == "ar":
+                s = s.replace("<svg ", '<svg xml:lang="ar" ', 1)
+            hh = int(s.split('height="')[1].split('"')[0])
+            (OUT / f"{name}{suffix}.svg").write_text(s, encoding="utf-8")
+            html = OUT / f"{name}{suffix}.html"
+            html.write_text('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block}</style>' + s, encoding="utf-8")
+            png = OUT / f"{name}{suffix}.png"
+            subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                            "--force-device-scale-factor=2", f"--window-size={W},{hh}",
+                            f"--screenshot={png}", html.as_uri()], check=True, capture_output=True)
+            html.unlink()
+            print(LANG, name, png.stat().st_size)
+    if MISSING:
+        print("untranslated:", len(MISSING))
+        for m in sorted(MISSING):
+            print("  ", m)

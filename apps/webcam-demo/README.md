@@ -1,17 +1,17 @@
 # Kamerayla nesne öğretme
 
-Bu klasörde **baslat.cmd** dosyasını çift tıklayın veya PowerShell'de çalıştırın:
+Bu klasörde **start.cmd** dosyasını çift tıklayın veya PowerShell'de çalıştırın:
 
 ```powershell
 cd <repo>\apps/webcam-demo
-python goz_server.py
+python eye_server.py
 ```
 
 Sunucu hazır olunca **http://localhost:8766** adresini açın. Sunucu penceresi açık kalmalı.
 HTML dosyasını doğrudan açmayın. Değişikliklerden sonra eski sunucuyu Ctrl+C ile kapatıp yeniden başlatın ve sayfayı yenileyin.
 
 `server.py` → 8765, yalnızca sekiz renk/şekil özelliğini kullanan eski deneydir; belleği ayrıdır.
-Nesne öğretmek için `goz_server.py` → 8766 sürümünü kullanın.
+Nesne öğretmek için `eye_server.py` → 8766 sürümünü kullanın.
 
 ## İlk öğretim
 
@@ -57,7 +57,7 @@ Her iki arayüzde de NRA'nın döner örnek havuzu dolunca otomatik öğretimin 
 
 Sonuç satırının sonundaki `[NRA: …]` notu NRA'nın kendi cevabıdır; asıl cevap yine örnek belleğinden gelir.
 Final sınamada (48 adlı sentetik nesne) NRA tek başına %33'ten %88 doğruluğa çıktı; ad verilmeden öğretimde gelişme yok.
-`goz_core.py` içindeki `NRA_AGREEMENT_UPGRADE` kuralı kapalıdır: açılırsa iki yol aynı adı verdiğinde "emin değilim"
+`eye_core.py` içindeki `NRA_AGREEMENT_UPGRADE` kuralı kapalıdır: açılırsa iki yol aynı adı verdiğinde "emin değilim"
 "tanıyorum"a döner (doğru tanıma %53 → %87, ama hiç öğretilmemiş nesnede yanlış tanıma %3 → %47).
 
 İlk açılışta eski durum `goz_durum.pkl.before-v02-*.bak` olarak yedeklenir ve yerinde yükseltilir; kavramlar,
@@ -73,7 +73,7 @@ Orijinal günlük ve küçük resimler korunur. **Her şeyi sil** mevcut belleğ
 geçiş yedeği ayrı kalır.
 
 Python ortamında `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` ve üst klasörde `nra` paketi gereklidir.
-Yerel model `goz_modeli/resnet50-0676ba61.pth`, kalibrasyon `goz_kalibrasyon_v1.npz` dosyasından yüklenir.
+Yerel model `eye_model/resnet50-0676ba61.pth`, kalibrasyon `eye_calibration_v1.npz` dosyasından yüklenir.
 
 ## Arayüz dili / Interface language
 

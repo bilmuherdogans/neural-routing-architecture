@@ -19,7 +19,7 @@
 
 ## نظرة سريعة: شبكات الحاسوب مقابل NRA
 
-![في الشبكة يحدد العنوانُ الوجهة، وفي الذهن يحددها المحتوى](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.png)
+![في الشبكة يحدد العنوانُ الوجهة، وفي الذهن يحددها المحتوى](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.ar.png)
 
 *في الشبكة يحدد العنوانُ الوجهة، وفي الذهن يحددها المحتوى (تسميات الشكل بالتركية).*
 

@@ -14,7 +14,7 @@ El repositorio es un prototipo de investigación (TRL 3). Las dependencias está
 | `numpy`, `scipy` | Núcleo `src/nra/`, métodos de comparación, núcleo de los montajes con cámara | Obligatorio |
 | `pytest` | `tests/` y `src/comparison/tests/` | Para las pruebas |
 | `matplotlib` | Generadores de figuras y del artículo | Solo para figuras |
-| `torch`, `torchvision`, `Pillow` | Ojo ResNet-50 (`apps/webcam-demo/goz.py`, `goz_server.py`, puerto 8766) y scripts de medición que generan imágenes | Solo para el montaje con ojo; basta la versión para CPU (probado con `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu`) |
+| `torch`, `torchvision`, `Pillow` | Ojo ResNet-50 (`apps/webcam-demo/eye.py`, `eye_server.py`, puerto 8766) y scripts de medición que generan imágenes | Solo para el montaje con ojo; basta la versión para CPU (probado con `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu`) |
 | `resnet50-0676ba61.pth` | Pesos de ResNet-50 | No están en el repositorio; descarga más abajo |
 | `concept_formation==0.3.9`, `faiss-cpu==1.16.0` | Solo la verificación cruzada de los métodos de comparación (`src/comparison/crosscheck/`) | Opcional; se instala en `src/comparison/_vendor/` |
 
@@ -68,25 +68,25 @@ Las ejecuciones de comparación se hicieron con `PYTHONDONTWRITEBYTECODE=1` (par
 
 ### Descargar los pesos de ResNet-50
 
-El montaje espera los pesos en `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth`. Son los pesos de ResNet-50 de torchvision (unos 97,8 MB; origen `download.pytorch.org`). `goz.py` solo los lee con `torch.load(..., weights_only=True)` y no reentrena ResNet.
+El montaje espera los pesos en `apps/webcam-demo/eye_model/resnet50-0676ba61.pth`. Son los pesos de ResNet-50 de torchvision (unos 97,8 MB; origen `download.pytorch.org`). `eye.py` solo los lee con `torch.load(..., weights_only=True)` y no reentrena ResNet.
 
 PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\eye_model | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\eye_model\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\eye_model\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash:
 
 ```bash
-mkdir -p apps/webcam-demo/goz_modeli
-curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/eye_model
+curl -L -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/eye_model/resnet50-0676ba61.pth
 ```
 
-torchvision incluye en el nombre del archivo los ocho primeros caracteres del resumen SHA-256; el resumen del archivo descargado debe empezar por `0676ba61`. El archivo de calibración `apps/webcam-demo/goz_kalibrasyon_v1.npz` (proyección 64×2048, centro y escala) está en el repositorio.
+torchvision incluye en el nombre del archivo los ocho primeros caracteres del resumen SHA-256; el resumen del archivo descargado debe empezar por `0676ba61`. El archivo de calibración `apps/webcam-demo/eye_calibration_v1.npz` (proyección 64×2048, centro y escala) está en el repositorio.
 
 ### Opcional: paquetes de verificación cruzada
 
@@ -94,8 +94,8 @@ Los métodos de comparación (COBWEB/CLASSIT y HNSW) están implementados en el 
 
 ```bash
 python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python src/comparison/crosscheck/capraz_cobweb.py
-python src/comparison/crosscheck/capraz_hnsw.py
+python src/comparison/crosscheck/check_cobweb.py
+python src/comparison/crosscheck/check_hnsw.py
 ```
 
 ## 3. Ejecutar las pruebas
@@ -135,11 +135,11 @@ Cuatro pruebas de `test_learning.py` se omiten sin la grabación privada de cám
 
 ```bash
 cd apps/webcam-demo
-python goz_server.py      # ojo ResNet-50: http://localhost:8766
+python eye_server.py      # ojo ResNet-50: http://localhost:8766
 python server.py          # montaje antiguo de ocho rasgos: http://localhost:8765
 ```
 
-En Windows, `apps/webcam-demo\baslat.cmd` (doble clic) arranca el servidor con ojo. Se recomienda el **puerto 8766**.
+En Windows, `apps/webcam-demo\start.cmd` (doble clic) arranca el servidor con ojo. Se recomienda el **puerto 8766**.
 
 | | Ojo de ocho números | Ojo real (recomendado) |
 |---|---|---|
@@ -222,8 +222,8 @@ Los siguientes archivos **no se distribuyen a propósito** (datos privados de c�
 | `goz_ornekler.f32`, `goz_ornekler.jsonl` | 2048 rasgos brutos guardados por presentación | Se vuelven a crear con el uso |
 | `resimler/`, `goz_resimler/` | Imágenes pequeñas de las presentaciones | Se vuelven a crear con el uso |
 | `deney_kayitlari/` | Registros del modo experimento | — |
-| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | Pesos de ResNet-50 | Se descargan como se indica arriba |
-| `experiments/v02-measurements/cok_nesne.npz`, `cok_nesne_sinama.npz` | Rasgos ResNet de 48 + 12 objetos sintéticos | Algunos scripts de medición no se ejecutan; pueden regenerarse con `cok_nesne_uret.py` (requiere los pesos de ResNet) |
+| `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | Pesos de ResNet-50 | Se descargan como se indica arriba |
+| `experiments/v02-measurements/cok_nesne.npz`, `cok_nesne_sinama.npz` | Rasgos ResNet de 48 + 12 objetos sintéticos | Algunos scripts de medición no se ejecutan; pueden regenerarse con `multi_object_generate.py` (requiere los pesos de ResNet) |
 | `results/comparison/<fase>/durum/*.pkl` | Estados de NRA guardados por las ejecuciones de comparación | Primero hay que volver a ejecutar el trabajo de aprendizaje |
 | `src/comparison/_vendor/` | `faiss-cpu` y `concept_formation` | Solo afecta a la verificación cruzada |
 

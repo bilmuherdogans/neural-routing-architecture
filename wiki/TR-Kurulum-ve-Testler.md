@@ -10,7 +10,7 @@ Bu sayfa NRA deposunu çalıştırmak için gerekenleri, kurulum adımlarını (
 | `numpy`, `scipy` | `src/nra/` çekirdeği, karşılaştırma tabanları, kamera düzeneklerinin çekirdeği | Zorunlu |
 | `pytest` | `tests/` ve `src/comparison/tests/` | Sınamalar için |
 | `matplotlib` | Şekil ve makale üreticileri (`apps/webcam-demo/article/`, `docs/management-review/charts/`) | Yalnızca şekil üretimi için |
-| `torch`, `torchvision`, `Pillow` | ResNet-50 gözü (`apps/webcam-demo/goz.py`, `goz_server.py`, port 8766) ve görüntü üreten ölçüm betikleri (`experiments/v02-measurements/cok_nesne_uret.py`) | Yalnızca göz düzeneği için. Bu sayfadaki denemede `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu` kurulu idi; CPU sürümü yeterlidir |
+| `torch`, `torchvision`, `Pillow` | ResNet-50 gözü (`apps/webcam-demo/eye.py`, `eye_server.py`, port 8766) ve görüntü üreten ölçüm betikleri (`experiments/v02-measurements/multi_object_generate.py`) | Yalnızca göz düzeneği için. Bu sayfadaki denemede `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu` kurulu idi; CPU sürümü yeterlidir |
 | `resnet50-0676ba61.pth` | ResNet-50 ağırlıkları | Depoda yok; aşağıda indirme adımı var |
 | `concept_formation==0.3.9`, `faiss-cpu==1.16.0` | Yalnızca karşılaştırma tabanlarının çapraz denetimi (`src/comparison/crosscheck/`) | İsteğe bağlı; `src/comparison/_vendor/` altına kurulur |
 
@@ -62,39 +62,39 @@ Karşılaştırma koşuları `PYTHONDONTWRITEBYTECODE=1` ile yapılmıştır (pr
 
 ### ResNet-50 ağırlıklarını indirme
 
-Göz düzeneği ağırlıkları `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` yolunda bekler (`goz.py`, `WEIGHTS`). Dosya torchvision'ın ResNet-50 ağırlıklarıdır (yaklaşık 97,8 MB; kaynak `download.pytorch.org`). `goz.py` dosyayı yalnızca `torch.load(..., weights_only=True)` ile okur ve ResNet'i yeniden eğitmez.
+Göz düzeneği ağırlıkları `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` yolunda bekler (`eye.py`, `WEIGHTS`). Dosya torchvision'ın ResNet-50 ağırlıklarıdır (yaklaşık 97,8 MB; kaynak `download.pytorch.org`). `eye.py` dosyayı yalnızca `torch.load(..., weights_only=True)` ile okur ve ResNet'i yeniden eğitmez.
 
 PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\eye_model | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\eye_model\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\eye_model\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash:
 
 ```bash
-mkdir -p apps/webcam-demo/goz_modeli
-curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/eye_model
+curl -L -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/eye_model/resnet50-0676ba61.pth
 ```
 
 torchvision, ağırlık dosyasının adına SHA-256 özetinin ilk sekiz karakterini yazar; indirilen dosyanın özeti `0676ba61` ile başlamalıdır.
 
-Kalibrasyon dosyası (`apps/webcam-demo/goz_kalibrasyon_v1.npz`: 64×2048 izdüşüm, merkez ve ölçek) depodadır. Bu kalibrasyon gerçek kamera verisiyle değil, yerel örnek görüntülerden üretilen vekil gösterimlerle hesaplanmıştır.
+Kalibrasyon dosyası (`apps/webcam-demo/eye_calibration_v1.npz`: 64×2048 izdüşüm, merkez ve ölçek) depodadır. Bu kalibrasyon gerçek kamera verisiyle değil, yerel örnek görüntülerden üretilen vekil gösterimlerle hesaplanmıştır.
 
 ### İsteğe bağlı: çapraz denetim paketleri
 
-Karşılaştırma tabanları (COBWEB/CLASSIT ve HNSW) proje içinde yazılmıştır; deney sayıları bu koddan gelir. İki hazır paket yalnızca bu kodun zayıf kurulmadığını görmek için, `src/comparison/crosscheck/` betiklerinde kullanılır. Protokolün Ek C-1 kaydına göre paketler genel Python ortamına değil, `src/comparison/_vendor/` klasörüne, bağımlılıksız kurulmuştur. `src/comparison/__init__.py` bu klasörü `PAKETLER` adıyla tanımlar ("yalnızca çapraz denetim"); `capraz_cobweb.py` ve `capraz_hnsw.py` onu `sys.path`'in başına ekler. Öteki hiçbir betik bu klasörü kullanmaz.
+Karşılaştırma tabanları (COBWEB/CLASSIT ve HNSW) proje içinde yazılmıştır; deney sayıları bu koddan gelir. İki hazır paket yalnızca bu kodun zayıf kurulmadığını görmek için, `src/comparison/crosscheck/` betiklerinde kullanılır. Protokolün Ek C-1 kaydına göre paketler genel Python ortamına değil, `src/comparison/_vendor/` klasörüne, bağımlılıksız kurulmuştur. `src/comparison/__init__.py` bu klasörü `PAKETLER` adıyla tanımlar ("yalnızca çapraz denetim"); `check_cobweb.py` ve `check_hnsw.py` onu `sys.path`'in başına ekler. Öteki hiçbir betik bu klasörü kullanmaz.
 
 ```bash
 python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python src/comparison/crosscheck/capraz_cobweb.py
-python src/comparison/crosscheck/capraz_hnsw.py
+python src/comparison/crosscheck/check_cobweb.py
+python src/comparison/crosscheck/check_hnsw.py
 ```
 
-`faiss-cpu`, `numpy` ve `packaging` ister; protokole göre `concept_formation`'ın bağımlılıkları (`py-search`, `munkres`) çapraz denetimde gerekmedi ve kurulmadı. Çapraz denetimin saklanan sonuçları `results/comparison/dogrulama/` altındadır (`capraz_cobweb.json`, `capraz_hnsw.json`).
+`faiss-cpu`, `numpy` ve `packaging` ister; protokole göre `concept_formation`'ın bağımlılıkları (`py-search`, `munkres`) çapraz denetimde gerekmedi ve kurulmadı. Çapraz denetimin saklanan sonuçları `results/comparison/verification/` altındadır (`crosscheck_cobweb.json`, `crosscheck_hnsw.json`).
 
 ## Sınamalar
 
@@ -158,11 +158,11 @@ OK (skipped=5)
 
 ```bash
 cd apps/webcam-demo
-python goz_server.py      # ResNet-50 gözü: http://localhost:8766
+python eye_server.py      # ResNet-50 gözü: http://localhost:8766
 python server.py          # sekiz özellikli eski düzenek: http://localhost:8765
 ```
 
-Windows'ta `apps/webcam-demo\baslat.cmd` göz sunucusunu başlatır. Sunucular yalnızca bu bilgisayardan erişilir (`127.0.0.1` ve `::1`); port `PORT` ortam değişkeniyle değiştirilebilir. HTML dosyasını doğrudan açmayın; sayfayı sunucunun adresinden açın. Kullanım: [[Kamera Düzeneği Kullanım Kılavuzu|TR-Kamera-Duzenegi-Kullanim-Kilavuzu]].
+Windows'ta `apps/webcam-demo\start.cmd` göz sunucusunu başlatır. Sunucular yalnızca bu bilgisayardan erişilir (`127.0.0.1` ve `::1`); port `PORT` ortam değişkeniyle değiştirilebilir. HTML dosyasını doğrudan açmayın; sayfayı sunucunun adresinden açın. Kullanım: [[Kamera Düzeneği Kullanım Kılavuzu|TR-Kamera-Duzenegi-Kullanim-Kilavuzu]].
 
 ## Depoda bulunmayan dosyalar
 
@@ -170,14 +170,14 @@ Aşağıdaki dosyalar **bilerek dağıtılmaz**. Bazıları kişisel kamera veri
 
 | Dosya ya da klasör | Ne | Neden yok | Etkisi |
 |---|---|---|---|
-| `apps/webcam-demo/test_data/phone_regression.npz` | Kayıtlı telefon dizisinin ResNet özellikleri (24 öğretim + 1 ayrı sorgu) | Özel kamera verisi | 4 kamera sınaması atlanır; `experiments/v02-measurements/` altındaki telefon ölçümleri (`olc.py`, `nra2048_*.py`, `ornek_bellegi_olcum.py`, `p1_on_olcum.py`) çalışmaz |
+| `apps/webcam-demo/test_data/phone_regression.npz` | Kayıtlı telefon dizisinin ResNet özellikleri (24 öğretim + 1 ayrı sorgu) | Özel kamera verisi | 4 kamera sınaması atlanır; `experiments/v02-measurements/` altındaki telefon ölçümleri (`measure.py`, `nra2048_*.py`, `sample_memory_measurement.py`, `p1_pre_measurement.py`) çalışmaz |
 | `apps/webcam-demo/test_data/phone.jpg` | Tek nesne fotoğrafı | Özel kamera fotoğrafı | `test_api.py` atlanır |
 | `goz_durum.pkl`, `durum.pkl` ve `*.bak` yedekleri | Kamera düzeneklerinin canlı bellek durumları | Kişisel çalışma durumu | Düzenekler ilk açılışta boş bellekle başlar |
 | `goz_ornekler.f32`, `goz_ornekler.jsonl` | Her gösterimin kaydedilmiş 2048 ham özelliği | Kişisel kamera verisi | Yok; kullanımla yeniden oluşur |
 | `resimler/`, `goz_resimler/` | Gösterimlerin küçük resimleri | Kişisel fotoğraflar | Yok; kullanımla yeniden oluşur |
 | `deney_kayitlari/` | Göz sayfasının deney modu kayıtları | Kişisel deney kayıtları | Yok |
-| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | ResNet-50 ağırlıkları | Büyük, dışarıdan gelen ikili dosya | Yukarıdaki adımla indirilir |
-| `experiments/v02-measurements/cok_nesne.npz`, `cok_nesne_sinama.npz` | 48 + 12 sentetik nesnenin ResNet özellikleri (görüntü değil) | Büyük ara veri | `olc.py`, `olc_duzenek.py`, `cok_nesne_sinav.py`, `p1_on_olcum.py` çalışmaz. `cok_nesne_uret.py` ile yeniden üretilebilir (ResNet ağırlıkları gerekir); dondurulmuş özetler `ASAMA0_dondurma.json` içindedir. Yeniden üretilen dosyanın bu özetlerle aynı çıkıp çıkmadığı bu wiki için denenmedi |
+| `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50 ağırlıkları | Büyük, dışarıdan gelen ikili dosya | Yukarıdaki adımla indirilir |
+| `experiments/v02-measurements/cok_nesne.npz`, `cok_nesne_sinama.npz` | 48 + 12 sentetik nesnenin ResNet özellikleri (görüntü değil) | Büyük ara veri | `measure.py`, `measure_demo.py`, `multi_object_exam.py`, `p1_pre_measurement.py` çalışmaz. `multi_object_generate.py` ile yeniden üretilebilir (ResNet ağırlıkları gerekir); dondurulmuş özetler `STAGE0_freeze.json` içindedir. Yeniden üretilen dosyanın bu özetlerle aynı çıkıp çıkmadığı bu wiki için denenmedi |
 | `results/comparison/<aşama>/durum/*.pkl` | Karşılaştırmanın öğrenme işinin kaydettiği NRA durumları | Büyük ara simülasyon durumları | Birleşim işi (`kos birlesim …`) bu durumları okur; önce öğrenme işi yeniden koşulmalıdır |
 | `src/comparison/_vendor/` | `faiss-cpu` ve `concept_formation` | Dışarıdan kurulan ikili paketler | Yalnızca çapraz denetim betikleri etkilenir; yukarıdaki adımla kurulur |
 

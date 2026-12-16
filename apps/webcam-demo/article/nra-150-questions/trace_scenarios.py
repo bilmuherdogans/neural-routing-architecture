@@ -18,7 +18,7 @@ DEMO = HERE.parent.parent
 ROOT = DEMO.parent.parent
 sys.path[:0] = [str(DEMO), str(ROOT / 'src')]
 from core import DEMO_PARAMS, DEMO_IMPL
-from goz_core import GozBrain
+from eye_core import GozBrain
 from nra import Config
 from nra.system import System
 from nra.schema import FeatureSchema, EncounterRecord
@@ -99,7 +99,7 @@ def calls(fn):
     events = []
     def profile(frame, event, arg):
         p = Path(frame.f_code.co_filename)
-        if event == 'call' and (p.parent == ROOT / 'src' / 'nra' or p.name in ('core.py', 'goz_core.py', 'visual_memory.py')):
+        if event == 'call' and (p.parent == ROOT / 'src' / 'nra' or p.name in ('core.py', 'eye_core.py', 'visual_memory.py')):
             events.append(f'{p.name}:{frame.f_code.co_qualname}')
     sys.setprofile(profile)
     try:
@@ -318,7 +318,7 @@ def main():
     for label, instance in [('merge', m), ('child', child), ('dag', dag), ('unresolved', unresolved)]:
         errors = check_structural(instance.state, 'full')
         assert not errors, (label, errors)
-    sources = list((ROOT/'src'/'nra').glob('*.py')) + [DEMO/p for p in ('core.py','goz.py','goz_core.py','goz_server.py','goz.html','visual_memory.py')]
+    sources = list((ROOT/'src'/'nra').glob('*.py')) + [DEMO/p for p in ('core.py','eye.py','eye_core.py','eye_server.py','eye.html','visual_memory.py')]
     manifest = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     output = {'configuration': clean(CFG), 'sources_sha256': manifest, 'scenarios': clean(RESULTS)}
     (HERE/'scenario_traces.json').write_text(json.dumps(output, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')

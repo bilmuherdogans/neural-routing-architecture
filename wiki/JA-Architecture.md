@@ -13,7 +13,7 @@ NRA では：
 - 観測（たとえばカメラに映った物体の数値特徴）はネットワークに入り、パケットのように**ホップごとに進んで**、自分が属する概念を探します。
 - ネットワークのパケットとの違い：**認識メッセージには宛先アドレスがなく、メッセージの内容に従ってルーティングされます。**
 
-![図 6：NRA における認識——上界が認識しきい値を下回る枝は展開されない。数値は例示。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
+![図 6：NRA における認識——上界が認識しきい値を下回る枝は展開されない。数値は例示。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.ja.png)
 
 *図 6：NRA における認識——上界が認識しきい値を下回る枝は展開されない。数値は例示（図中のラベルはトルコ語）。*
 
@@ -358,7 +358,7 @@ G < δ_birleş               → 統合した構造を優先
 
 （詳細は [結果と限界](JA-Results-and-Limitations)。）
 
-![図 10：事前構築した 10,000 概念のネットワークで、クエリあたりに訪問した平均ノード数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
+![図 10：事前構築した 10,000 概念のネットワークで、クエリあたりに訪問した平均ノード数。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.ja.png)
 
 *図 10：事前構築した 10,000 概念のネットワークで、クエリあたりに訪問した平均ノード数（図中のラベルはトルコ語）。*
 

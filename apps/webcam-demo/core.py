@@ -155,7 +155,7 @@ FEATURES = [
 ]
 
 # Şartnamedeki dondurulmuş değerler: κ 4, n_aday 10, n_min 30, pekiştirme tetiği 50, pencere 400, bekleme 1000.
-# κ burada 0,05: sahte verili denemede (deneme_kappa.py) κ = 4 ile dört nesneden 15 kavram doğdu ve
+# κ burada 0,05: sahte verili denemede (kappa_trial.py) κ = 4 ile dört nesneden 15 kavram doğdu ve
 # hiçbiri sonradan tanınmadı; κ = 0,05 ve n_aday = 6 ile dört kavram doğdu ve tanıma %99 oldu.
 DEMO_PARAMS = dict(kappa=0.05, n_candidate=6, n_min=8, consolidation_trigger=4, trial_window=80, cooldown=20,
                    unresolved_timeout=200)

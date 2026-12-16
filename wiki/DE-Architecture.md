@@ -17,7 +17,7 @@ In NRA gilt:
 - Eine Beobachtung (z. B. die Zahlenmerkmale eines Objekts aus der Kamera) betritt das Netz und sucht, **Station für Station** wie ein Paket, das Konzept, zu dem sie gehört.
 - Unterschied zum Netzwerkpaket: **Die Erkennungsnachricht hat keine Zieladresse; sie wird nach ihrem Inhalt geroutet.**
 
-![Abbildung 6. Erkennung in NRA: Ein Zweig, dessen obere Schranke unter der Erkennungsschwelle liegt, wird nicht geöffnet. Die Zahlen sind illustrativ.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.png)
+![Abbildung 6. Erkennung in NRA: Ein Zweig, dessen obere Schranke unter der Erkennungsschwelle liegt, wird nicht geöffnet. Die Zahlen sind illustrativ.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-06-recognition.de.png)
 
 *Abbildung 6. Erkennung in NRA: Ein Zweig, dessen obere Schranke unter der Erkennungsschwelle liegt, wird nicht geöffnet. Die Zahlen sind illustrativ (Beschriftungen auf Türkisch).*
 
@@ -376,7 +376,7 @@ Ausführlicher Code-Leitfaden: [Code Guide](EN-Code-Guide) (Englisch).
 
 ## 16. Gemessener Stand und Grenzen
 
-![Abbildung 10. Durchschnittlich besuchte Knoten pro Anfrage im vorab aufgebauten Netz mit 10.000 Konzepten.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.png)
+![Abbildung 10. Durchschnittlich besuchte Knoten pro Anfrage im vorab aufgebauten Netz mit 10.000 Konzepten.](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-10-visits.de.png)
 
 *Abbildung 10. Durchschnittlich besuchte Knoten pro Anfrage im vorab aufgebauten Netz mit 10.000 Konzepten (Beschriftungen auf Türkisch).*
 

@@ -14,7 +14,7 @@
 | `numpy`、`scipy` | `src/nra/` 核心、比较基线、演示核心 | 必需 |
 | `pytest` | `tests/` 与 `src/comparison/tests/` | 运行测试需要 |
 | `matplotlib` | 图表与论文生成脚本 | 仅生成图表时需要 |
-| `torch`、`torchvision`、`Pillow` | ResNet-50 眼睛（`apps/webcam-demo/goz.py`、`goz_server.py`，端口 8766）及生成图像的测量脚本 | 仅“眼睛”演示需要；CPU 版本即可（试验时为 `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
+| `torch`、`torchvision`、`Pillow` | ResNet-50 眼睛（`apps/webcam-demo/eye.py`、`eye_server.py`，端口 8766）及生成图像的测量脚本 | 仅“眼睛”演示需要；CPU 版本即可（试验时为 `torch 2.10.0+cpu`、`torchvision 0.25.0+cpu`） |
 | `resnet50-0676ba61.pth` | ResNet-50 权重 | 不在仓库中；下载步骤见下文 |
 | `concept_formation==0.3.9`、`faiss-cpu==1.16.0` | 仅用于比较基线的交叉核查（`src/comparison/crosscheck/`） | 可选；安装到 `src/comparison/_vendor/` |
 
@@ -70,32 +70,32 @@ export PYTHONIOENCODING=utf-8
 
 ### 下载 ResNet-50 权重
 
-“眼睛”演示期望权重位于 `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth`。该文件是 torchvision 的 ResNet-50 权重（约 97.8 MB，来源 `download.pytorch.org`）。`goz.py` 只通过 `torch.load(..., weights_only=True)` 读取它，不会重新训练 ResNet。
+“眼睛”演示期望权重位于 `apps/webcam-demo/eye_model/resnet50-0676ba61.pth`。该文件是 torchvision 的 ResNet-50 权重（约 97.8 MB，来源 `download.pytorch.org`）。`eye.py` 只通过 `torch.load(..., weights_only=True)` 读取它，不会重新训练 ResNet。
 
 PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\eye_model | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\eye_model\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\eye_model\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash：
 
 ```bash
-mkdir -p apps/webcam-demo/goz_modeli
-curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/eye_model
+curl -L -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/eye_model/resnet50-0676ba61.pth
 ```
 
-torchvision 会把 SHA-256 摘要的前八个字符写进文件名；下载文件的摘要应以 `0676ba61` 开头。校准文件 `apps/webcam-demo/goz_kalibrasyon_v1.npz`（64×2048 投影、中心和尺度）已在仓库中；它是用本地示例图像生成的替代表示计算的，而非真实摄像头数据。
+torchvision 会把 SHA-256 摘要的前八个字符写进文件名；下载文件的摘要应以 `0676ba61` 开头。校准文件 `apps/webcam-demo/eye_calibration_v1.npz`（64×2048 投影、中心和尺度）已在仓库中；它是用本地示例图像生成的替代表示计算的，而非真实摄像头数据。
 
 ### 可选：交叉核查包
 
 ```bash
 python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python src/comparison/crosscheck/capraz_cobweb.py
-python src/comparison/crosscheck/capraz_hnsw.py
+python src/comparison/crosscheck/check_cobweb.py
+python src/comparison/crosscheck/check_hnsw.py
 ```
 
 这两个现成的包只用来确认项目内自行编写的 COBWEB/CLASSIT 和 HNSW 基线没有写得过弱；实验数字来自项目自己的代码。
@@ -140,7 +140,7 @@ OK (skipped=5)
 
 ```bash
 cd apps/webcam-demo
-python goz_server.py      # ResNet-50 gözü: http://localhost:8766
+python eye_server.py      # ResNet-50 gözü: http://localhost:8766
 python server.py          # sekiz özellikli eski düzenek: http://localhost:8765
 ```
 
@@ -148,16 +148,16 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 
 | | 八个数的眼睛 | 真实眼睛（推荐） |
 |---|---|---|
-| 服务器 | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
+| 服务器 | `apps/webcam-demo/server.py` | `apps/webcam-demo/eye_server.py` |
 | 地址 | `http://localhost:8765` | `http://localhost:8766` |
-| 页面 | `index.html` | `goz.html` |
+| 页面 | `index.html` | `eye.html` |
 | 眼睛 | 浏览器把物体降为 8 个数（颜色、亮度、大小、长宽比、填充度、边缘密度、颜色多样性） | ResNet-50 把裁剪图像转为 2048 个数，再降到 64 个 |
 | 谁给出答案 | NRA | 屏幕上的主答案来自**样本记忆**；NRA 自己的答案以 `[NRA: …]` 注释显示在旁边 |
 | 记忆文件 | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
 | 同时检验的候选 | 最多 8 个 | 最多 64 个 |
 | 实验模式 | 无 | 有 |
 
-- 在 Windows 上，双击 `apps/webcam-demo\baslat.cmd` 即可启动“眼睛”服务器（它运行 `python goz_server.py`）。
+- 在 Windows 上，双击 `apps/webcam-demo\start.cmd` 即可启动“眼睛”服务器（它运行 `python eye_server.py`）。
 - 两个服务器互相独立，在一个里教的东西另一个里没有；端口不同，可同时运行。
 - 服务器只能从本机访问（`127.0.0.1` / `::1`）；端口可用环境变量 `PORT` 修改。
 - 服务器显示“就绪”后再在浏览器中打开地址；真实眼睛需要几秒钟加载模型。不要关闭服务器窗口，也不要直接双击打开 HTML 文件，始终使用 `localhost` 地址。代码改动后用 `Ctrl+C` 停止服务器、重新启动并刷新页面。
@@ -233,8 +233,8 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 | `goz_ornekler.f32`、`goz_ornekler.jsonl` | 每次展示保存的 2048 个原始特征 | 个人摄像头数据 | 使用时重新生成 |
 | `resimler/`、`goz_resimler/` | 展示的缩略图 | 个人照片 | 使用时重新生成 |
 | `deney_kayitlari/` | 实验模式记录 | 个人实验记录 | 无 |
-| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | ResNet-50 权重 | 大型外部二进制文件 | 按上文步骤下载 |
-| `experiments/v02-measurements/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 个合成物体的 ResNet 特征 | 大型中间数据 | 部分测量脚本无法运行；可用 `cok_nesne_uret.py` 重新生成（需要权重） |
+| `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50 权重 | 大型外部二进制文件 | 按上文步骤下载 |
+| `experiments/v02-measurements/cok_nesne.npz`、`cok_nesne_sinama.npz` | 48 + 12 个合成物体的 ResNet 特征 | 大型中间数据 | 部分测量脚本无法运行；可用 `multi_object_generate.py` 重新生成（需要权重） |
 | `results/comparison/<阶段>/durum/*.pkl` | 比较实验学习任务保存的 NRA 状态 | 大型中间模拟状态 | 需先重新运行学习任务 |
 | `src/comparison/_vendor/` | `faiss-cpu` 与 `concept_formation` | 外部安装的二进制包 | 仅影响交叉核查脚本 |
 

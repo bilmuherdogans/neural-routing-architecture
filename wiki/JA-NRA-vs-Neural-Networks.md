@@ -6,7 +6,7 @@
 
 > **名前に惑わされないでください：** 名前に「ニューラル」とありますが、NRA は人工ニューラルネットワークではありません。違いは、知識が**どこにあるか**、そして**どう変わるか**という問いに現れます。
 
-![図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.png)
+![図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-07-ann-vs-nra.ja.png)
 
 *図 7：人工ニューラルネットワークでは知識が重みに分散し、NRA では各概念が独立したノードである（図中のラベルはトルコ語）。*
 
@@ -129,7 +129,7 @@
 
 NRA のカメラデモでは、画像を数値に変換するために、事前学習済みで凍結されたニューラルネットワーク **ResNet-50** を使います（50 層。画像認識のために数百万枚の写真で事前学習されたもので、コードのコメントによれば ImageNet で学習）。これは矛盾ではありません。**ResNet は知覚し、NRA は学習して認識します。**
 
-![図 8：ResNet は知覚し、NRA は学習して認識する。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.png)
+![図 8：ResNet は知覚し、NRA は学習して認識する。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-08-resnet.ja.png)
 
 *図 8：ResNet は知覚し、NRA は学習して認識する（図中のラベルはトルコ語）。*
 
@@ -140,7 +140,7 @@ NRA のカメラデモでは、画像を数値に変換するために、事前�
 
 使用している ResNet の特徴：重みは**凍結**され、デモの動作中に変わりません。最後の分類層は**取り除かれて**おり、物体に名前を付ける層はありません。「これはカップです」とは言わず、見せられた物体から学ぶこともありません。
 
-**画像から 64 個の数値へ**（`apps/webcam-demo/goz.py` のコメントによる）：切り出した物体画像を **224×224** に変換し、ResNet-50（分類層なし）で **2048 個の数値**にし、ベクトルを単位長に正規化し、**固定の射影**（分類器の重みの第一主成分群、64×2048）で **64 個の数値**に減らし、固定の中心と尺度で標準化します。NRA へ送られるのは**この 64 個の数値だけ**で、`nra` パッケージ自体は変わりません。コードのコメントによれば、画像はディスクに書き込まれず、コンピュータの外にも出ません。射影の較正は実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されています。
+**画像から 64 個の数値へ**（`apps/webcam-demo/eye.py` のコメントによる）：切り出した物体画像を **224×224** に変換し、ResNet-50（分類層なし）で **2048 個の数値**にし、ベクトルを単位長に正規化し、**固定の射影**（分類器の重みの第一主成分群、64×2048）で **64 個の数値**に減らし、固定の中心と尺度で標準化します。NRA へ送られるのは**この 64 個の数値だけ**で、`nra` パッケージ自体は変わりません。コードのコメントによれば、画像はディスクに書き込まれず、コンピュータの外にも出ません。射影の較正は実際のカメラデータではなく、ローカルのサンプル画像から生成した代替表現で計算されています。
 
 目は交換可能な部品です。最初の版には ResNet がなく、色の割合、明るさ、大きさ、エッジ密度などの単純な測定値（**8 個の数値**）を使っていました。現在の「本物の目」の試行では、凍結した ResNet-50 と固定射影（**64 個の数値**）を使います。目の質は結果に**直接**影響します：**弱い目が見分けられない物体は、NRA も見分けられません。**
 
@@ -148,7 +148,7 @@ NRA のカメラデモでは、画像を数値に変換するために、事前�
 
 学習されるのは画像ではなく、カップのノードが内部に保持する小さなカウンタと和の要約です。**画像同士を比較しているのではありません。** 「中央テーブルがない」とは、「この画像＝カップ」のように対応付ける中央の登録表がないという意味であり、「何も保存されない」という意味ではありません。
 
-![図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.png)
+![図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である。](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-09-where-is-the-mug.ja.png)
 
 *図 9：学習されるのは画像ではなく、カップのノードが内部に保持する小さな要約である（図中のラベルはトルコ語）。*
 

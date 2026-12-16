@@ -1,0 +1,524 @@
+{
+ "0.2 (düzenek ayarı)": {
+  "en": "0.2 (setup tuning)",
+  "de": "0.2 (Versuchsaufbau)",
+  "fr": "0.2 (réglage du montage)",
+  "es": "0.2 (ajuste del montaje)",
+  "zh": "0.2(装置调整)",
+  "ar": "0.2 (ضبط التجهيز)",
+  "ja": "0.2(構成設定)"
+ },
+ "1.000 kategori": {
+  "en": "1,000 categories",
+  "de": "1.000 Kategorien",
+  "fr": "1 000 catégories",
+  "es": "1.000 categorías",
+  "zh": "1,000 个类别",
+  "ar": "1,000 فئة",
+  "ja": "1,000カテゴリ"
+ },
+ "100 kategori": {
+  "en": "100 categories",
+  "de": "100 Kategorien",
+  "fr": "100 catégories",
+  "es": "100 categorías",
+  "zh": "100 个类别",
+  "ar": "100 فئة",
+  "ja": "100カテゴリ"
+ },
+ "Ad verilerek öğretim": {
+  "en": "Teaching with names",
+  "de": "Lernen mit Namen",
+  "fr": "Apprentissage avec nom",
+  "es": "Enseñanza con nombre",
+  "zh": "带名称教学",
+  "ar": "تعليم مع تسمية",
+  "ja": "名前を付けて教示"
+ },
+ "Ad verilmeden öğretim": {
+  "en": "Teaching without names",
+  "de": "Lernen ohne Namen",
+  "fr": "Apprentissage sans nom",
+  "es": "Enseñanza sin nombre",
+  "zh": "不带名称教学",
+  "ar": "تعليم دون تسمية",
+  "ja": "名前なしで教示"
+ },
+ "Atlama (birleştirmesiz)": {
+  "en": "Skipping (no merging)",
+  "de": "Sprung (ohne Zusammenführung)",
+  "fr": "Saut (sans fusion)",
+  "es": "Salto (sin fusión)",
+  "zh": "跳过(无合并)",
+  "ar": "تخطٍّ (دون دمج)",
+  "ja": "スキップ(統合なし)"
+ },
+ "COBWEB (aynı bellek)": {
+  "en": "COBWEB (same memory)",
+  "de": "COBWEB (gleicher Speicher)",
+  "fr": "COBWEB (même mémoire)",
+  "es": "COBWEB (misma memoria)",
+  "zh": "COBWEB(相同记忆)",
+  "ar": "COBWEB (الذاكرة نفسها)",
+  "ja": "COBWEB(同じメモリ)"
+ },
+ "COBWEB (aynı kavram sayısı)": {
+  "en": "COBWEB (same concept count)",
+  "de": "COBWEB (gleiche Konzeptzahl)",
+  "fr": "COBWEB (même nombre de concepts)",
+  "es": "COBWEB (mismo nº de conceptos)",
+  "zh": "COBWEB(相同概念数)",
+  "ar": "COBWEB (عدد المفاهيم نفسه)",
+  "ja": "COBWEB(同じ概念数)"
+ },
+ "Doğru tanıdı": {
+  "en": "Recognised correctly",
+  "de": "Richtig erkannt",
+  "fr": "Reconnu correctement",
+  "es": "Reconoció bien",
+  "zh": "识别正确",
+  "ar": "تعرّف صحيحًا",
+  "ja": "正しく認識"
+ },
+ "Emin değilim": {
+  "en": "Not sure",
+  "de": "Unsicher",
+  "fr": "Je ne suis pas sûr",
+  "es": "No estoy seguro",
+  "zh": "不确定",
+  "ar": "لست متأكدًا",
+  "ja": "確信なし"
+ },
+ "Etiketleri bilen referans": {
+  "en": "Reference that knows the labels",
+  "de": "Referenz mit Labels",
+  "fr": "Référence connaissant les étiquettes",
+  "es": "Referencia que conoce las etiquetas",
+  "zh": "知道标签的参照",
+  "ar": "مرجع يعرف التسميات",
+  "ja": "ラベルを知る基準"
+ },
+ "G1 · Kategori sayısı ve doğruluk: NRA 0.1.0 ve COBWEB": {
+  "en": "G1 · Category count and accuracy: NRA 0.1.0 and COBWEB",
+  "de": "G1 · Kategorienzahl und Genauigkeit: NRA 0.1.0 und COBWEB",
+  "fr": "G1 · Nombre de catégories et exactitude : NRA 0.1.0 et COBWEB",
+  "es": "G1 · Nº de categorías y exactitud: NRA 0.1.0 y COBWEB",
+  "zh": "G1 · 类别数与准确率:NRA 0.1.0 与 COBWEB",
+  "ar": "G1 · عدد الفئات والدقة: NRA 0.1.0 وCOBWEB",
+  "ja": "G1 · カテゴリ数と精度:NRA 0.1.0とCOBWEB"
+ },
+ "G2/G7 · Kavram sayısı ve sorgu maliyeti (kesin rejim, 0.1.0)": {
+  "en": "G2/G7 · Concept count and query cost (exact regime, 0.1.0)",
+  "de": "G2/G7 · Konzeptzahl und Anfragekosten (strenges Regime, 0.1.0)",
+  "fr": "G2/G7 · Nombre de concepts et coût par requête (régime exact, 0.1.0)",
+  "es": "G2/G7 · Nº de conceptos y coste por consulta (régimen exacto, 0.1.0)",
+  "zh": "G2/G7 · 概念数与查询成本(精确模式,0.1.0)",
+  "ar": "G2/G7 · عدد المفاهيم وكلفة الاستعلام (النظام الدقيق، 0.1.0)",
+  "ja": "G2/G7 · 概念数とクエリコスト(厳密モード、0.1.0)"
+ },
+ "G3 · Yöntem karşılaştırması (aynı veri, önceden yazılmış protokol)": {
+  "en": "G3 · Method comparison (same data, pre-written protocol)",
+  "de": "G3 · Verfahrensvergleich (gleiche Daten, vorab festgelegtes Protokoll)",
+  "fr": "G3 · Comparaison des méthodes (mêmes données, protocole écrit à l’avance)",
+  "es": "G3 · Comparación de métodos (mismos datos, protocolo escrito de antemano)",
+  "zh": "G3 · 方法比较(相同数据,预先写好的协议)",
+  "ar": "G3 · مقارنة الطرق (البيانات نفسها، بروتوكول مكتوب مسبقًا)",
+  "ja": "G3 · 方式の比較(同一データ、事前に定めたプロトコル)"
+ },
+ "G4 · Sürüm karşılaştırması: 48 sentetik nesne, hiç bakılmamış sınama kümesi": {
+  "en": "G4 · Version comparison: 48 synthetic objects, never-seen test set",
+  "de": "G4 · Versionsvergleich: 48 synthetische Objekte, nie angesehene Testmenge",
+  "fr": "G4 · Comparaison des versions : 48 objets synthétiques, jeu d’essai jamais consulté",
+  "es": "G4 · Comparación de versiones: 48 objetos sintéticos, conjunto de prueba nunca visto",
+  "zh": "G4 · 版本比较:48 个合成物体,从未看过的测试集",
+  "ar": "G4 · مقارنة الإصدارات: 48 جسمًا اصطناعيًا، مجموعة اختبار لم يُطَّلع عليها",
+  "ja": "G4 · バージョン比較:合成物体48個、未参照のテストセット"
+ },
+ "G5 · Gerçek kamera deneyi (12 nesne, adlı öğretim, tek oturum)": {
+  "en": "G5 · Real camera experiment (12 objects, named teaching, single session)",
+  "de": "G5 · Echter Kameraversuch (12 Objekte, Lernen mit Namen, eine Sitzung)",
+  "fr": "G5 · Expérience en caméra réelle (12 objets, apprentissage avec nom, une session)",
+  "es": "G5 · Experimento con cámara real (12 objetos, enseñanza con nombre, una sesión)",
+  "zh": "G5 · 真实摄像头实验(12 个物体,带名称教学,单次会话)",
+  "ar": "G5 · تجربة الكاميرا الحقيقية (12 جسمًا، تعليم مسمّى، جلسة واحدة)",
+  "ja": "G5 · 実カメラ実験(物体12個、名前付き教示、1セッション)"
+ },
+ "G6 · Bellek kalemleri ve kavram sayısı (öğrenilmiş graflar, 0.1.0)": {
+  "en": "G6 · Memory items and concept count (learned graphs, 0.1.0)",
+  "de": "G6 · Speicherposten und Konzeptzahl (gelernte Graphen, 0.1.0)",
+  "fr": "G6 · Postes de mémoire et nombre de concepts (graphes appris, 0.1.0)",
+  "es": "G6 · Partidas de memoria y nº de conceptos (grafos aprendidos, 0.1.0)",
+  "zh": "G6 · 记忆条目与概念数(学习得到的图,0.1.0)",
+  "ar": "G6 · بنود الذاكرة وعدد المفاهيم (رسوم متعلَّمة، 0.1.0)",
+  "ja": "G6 · メモリ項目と概念数(学習済みグラフ、0.1.0)"
+ },
+ "G8 · Öğrenme süresince kavram sayısı ve sorgu maliyeti (0.1.0)": {
+  "en": "G8 · Concept count and query cost during learning (0.1.0)",
+  "de": "G8 · Konzeptzahl und Anfragekosten während des Lernens (0.1.0)",
+  "fr": "G8 · Nombre de concepts et coût par requête au cours de l’apprentissage (0.1.0)",
+  "es": "G8 · Nº de conceptos y coste por consulta durante el aprendizaje (0.1.0)",
+  "zh": "G8 · 学习过程中的概念数与查询成本(0.1.0)",
+  "ar": "G8 · عدد المفاهيم وكلفة الاستعلام أثناء التعلّم (0.1.0)",
+  "ja": "G8 · 学習中の概念数とクエリコスト(0.1.0)"
+ },
+ "G9 · Aday kuyruğu (14.15) — yalnızca GELİŞTİRME tohumları": {
+  "en": "G9 · Candidate queue (14.15) — DEVELOPMENT seeds only",
+  "de": "G9 · Kandidatenwarteschlange (14.15) — nur ENTWICKLUNGS-Seeds",
+  "fr": "G9 · File des candidats (14.15) — graines de DÉVELOPPEMENT uniquement",
+  "es": "G9 · Cola de candidatos (14.15) — solo semillas de DESARROLLO",
+  "zh": "G9 · 候选队列 (14.15) — 仅限开发种子",
+  "ar": "G9 · طابور المرشّحين (14.15) — بذور التطوير فقط",
+  "ja": "G9 · 候補キュー(14.15)— 開発シードのみ"
+ },
+ "Gerçek kategori sayısı (sentetik dünya)": {
+  "en": "True category count (synthetic world)",
+  "de": "Tatsächliche Kategorienzahl (synthetische Welt)",
+  "fr": "Nombre réel de catégories (monde synthétique)",
+  "es": "Nº real de categorías (mundo sintético)",
+  "zh": "真实类别数(合成世界)",
+  "ar": "عدد الفئات الحقيقي (عالم اصطناعي)",
+  "ja": "実際のカテゴリ数(合成世界)"
+ },
+ "Karşılaşma": {
+  "en": "Encounter",
+  "de": "Begegnung",
+  "fr": "Rencontre",
+  "es": "Encuentro",
+  "zh": "遭遇",
+  "ar": "لقاء",
+  "ja": "遭遇"
+ },
+ "Katı doğruluk": {
+  "en": "Strict accuracy",
+  "de": "Strikte Genauigkeit",
+  "fr": "Exactitude stricte",
+  "es": "Exactitud estricta",
+  "zh": "严格准确率",
+  "ar": "الدقة الصارمة",
+  "ja": "厳密精度"
+ },
+ "Katı doğruluk (10 sınama tohumu, ort. ± ss)": {
+  "en": "Strict accuracy (10 test seeds, mean ± SD)",
+  "de": "Strikte Genauigkeit (10 Testseeds, Mittel ± Std.)",
+  "fr": "Exactitude stricte (10 graines d’essai, moy. ± éc.-t.)",
+  "es": "Exactitud estricta (10 semillas de prueba, media ± DE)",
+  "zh": "严格准确率(10 个测试种子,均值 ± 标准差)",
+  "ar": "الدقة الصارمة (10 بذور اختبار، المتوسط ± الانحراف)",
+  "ja": "厳密精度(テストシード10個、平均 ± 標準偏差)"
+ },
+ "Kavram sayısı (gerçek hiyerarşiden kurulmuş graf)": {
+  "en": "Concept count (graph built from the true hierarchy)",
+  "de": "Konzeptzahl (aus echter Hierarchie aufgebauter Graph)",
+  "fr": "Nombre de concepts (graphe construit à partir de la vraie hiérarchie)",
+  "es": "Nº de conceptos (grafo construido a partir de la jerarquía real)",
+  "zh": "概念数(由真实层级构建的图)",
+  "ar": "عدد المفاهيم (رسم مبني من تسلسل حقيقي)",
+  "ja": "概念数(実階層から構築したグラフ)"
+ },
+ "Kaynak: apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json. Tek oturum; nesne yerleştirmede en az bir hata şüphesi var; istatistiksel güç düşük. Öğretilmemiş nesnede doğru davranış 'tanımıyorum'dur.": {
+  "en": "Source: apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json. Single session; at least one suspected error in object placement; statistical power is low. For an untaught object the correct behaviour is 'I don't recognise it'.",
+  "de": "Quelle: apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json. Eine Sitzung; bei der Objektplatzierung besteht mindestens ein Fehlerverdacht; geringe statistische Aussagekraft. Bei einem nicht beigebrachten Objekt ist 'erkenne ich nicht' das richtige Verhalten.",
+  "fr": "Source : apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json. Une seule session ; au moins une erreur probable dans le placement des objets ; faible puissance statistique. Face à un objet non enseigné, le bon comportement est « je ne reconnais pas ».",
+  "es": "Fuente: apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json. Una sesión; hay al menos una sospecha de error en la colocación de objetos; potencia estadística baja. Ante un objeto no enseñado, lo correcto es 'no reconozco'.",
+  "zh": "来源:apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json。单次会话;物体摆放中至少有一处疑似失误;统计效力低。对未教过的物体,正确行为是'不识别'。",
+  "ar": "المصدر: apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json. جلسة واحدة؛ يُشتبه بخطأ واحد على الأقل في وضع الأجسام؛ القوة الإحصائية منخفضة. السلوك الصحيح مع جسم لم يُعلَّم هو 'لا أتعرّف'.",
+  "ja": "出典:apps/webcam-demo/deney_kayitlari/deney-20261122-203259.json。1セッション。物体の配置に少なくとも1件の誤りの疑い。統計的検出力は低い。未教示の物体での正しい動作は'認識しません'。"
+ },
+ "Kaynak: experiments/v02-measurements/measure_test.json (tek koşu, tek tohum; örnek belleği YOK, yalnız NRA). 0.1.0 adı kullanamaz; 'adlı' sütununda 0.1.0 değeri adsız ile aynıdır. İki panel farklı koşullardır.": {
+  "en": "Source: experiments/v02-measurements/measure_test.json (single run, single seed; NO sample memory, NRA only). 0.1.0 cannot use names; in the 'named' column the 0.1.0 value equals the unnamed one. The two panels are different conditions.",
+  "de": "Quelle: experiments/v02-measurements/measure_test.json (ein Lauf, ein Seed; KEIN Beispielspeicher, nur NRA). 0.1.0 kann keine Namen nutzen; in der Spalte 'mit Namen' ist der Wert von 0.1.0 gleich dem ohne Namen. Die beiden Panels haben verschiedene Bedingungen.",
+  "fr": "Source : experiments/v02-measurements/measure_test.json (un passage, une graine ; PAS de mémoire d’exemples, NRA seul). 0.1.0 ne peut pas utiliser le nom ; dans la colonne « avec nom », la valeur de 0.1.0 est celle sans nom. Les deux panneaux ont des conditions différentes.",
+  "es": "Fuente: experiments/v02-measurements/measure_test.json (una ejecución, una semilla; SIN memoria de ejemplos, solo NRA). 0.1.0 no puede usar el nombre; en la columna 'con nombre' el valor de 0.1.0 es igual al de sin nombre. Los dos paneles son condiciones distintas.",
+  "zh": "来源:experiments/v02-measurements/measure_test.json(单次运行,单个种子;没有样本记忆,仅 NRA)。0.1.0 无法使用名称;在'带名称'列中 0.1.0 的值与不带名称相同。两个面板条件不同。",
+  "ar": "المصدر: experiments/v02-measurements/measure_test.json (تشغيل واحد، بذرة واحدة؛ لا ذاكرة عيّنات، NRA فقط). 0.1.0 لا يستخدم الاسم؛ في عمود 'مسمّى' قيمة 0.1.0 مثل غير المسمّى. اللوحتان في ظروف مختلفة.",
+  "ja": "出典:experiments/v02-measurements/measure_test.json(1回の実行、1シード。サンプルメモリなし、NRAのみ)。0.1.0は名前を使えず、'名前付き'列の0.1.0の値は名前なしと同じ。2つのパネルは条件が異なる。"
+ },
+ "Kaynak: experiments/v02-measurements/p4_synthetic_100.json ve p4_synthetic_1000.json. Sınama tohumlarıyla doğrulanmadı; 1.000 kategoride tek tohum.": {
+  "en": "Source: experiments/v02-measurements/p4_synthetic_100.json and p4_synthetic_1000.json. Not verified with test seeds; single seed at 1,000 categories.",
+  "de": "Quelle: experiments/v02-measurements/p4_synthetic_100.json und p4_synthetic_1000.json. Nicht mit Testseeds validiert; bei 1.000 Kategorien nur ein Seed.",
+  "fr": "Source : experiments/v02-measurements/p4_synthetic_100.json et p4_synthetic_1000.json. Non validé avec les graines d’essai ; une seule graine pour 1 000 catégories.",
+  "es": "Fuente: experiments/v02-measurements/p4_synthetic_100.json y p4_synthetic_1000.json. No verificado con semillas de prueba; una sola semilla con 1.000 categorías.",
+  "zh": "来源:experiments/v02-measurements/p4_synthetic_100.json 和 p4_synthetic_1000.json。未用测试种子验证;1,000 个类别仅一个种子。",
+  "ar": "المصدر: experiments/v02-measurements/p4_synthetic_100.json وp4_synthetic_1000.json. لم يُتحقَّق منه ببذور الاختبار؛ بذرة واحدة عند 1,000 فئة.",
+  "ja": "出典:experiments/v02-measurements/p4_synthetic_100.json と p4_synthetic_1000.json。テストシードでは未検証。1,000カテゴリは1シードのみ。"
+ },
+ "Kaynak: results/comparison/test/summary.json (soru1). 100 kategori: 10.000, 1.000 kategori: 40.000 karşılaşma. 1.000 kategoride 'aynı bellek' COBWEB ayarı 10 tohumun 8'inde kökte kilitlendi (rapor Bölüm 1).": {
+  "en": "Source: results/comparison/test/summary.json (soru1). 100 categories: 10,000, 1,000 categories: 40,000 encounters. At 1,000 categories the 'same memory' COBWEB setting got stuck at the root in 8 of 10 seeds (report Section 1).",
+  "de": "Quelle: results/comparison/test/summary.json (soru1). 100 Kategorien: 10.000, 1.000 Kategorien: 40.000 Begegnungen. Bei 1.000 Kategorien blieb die COBWEB-Einstellung 'gleicher Speicher' in 8 von 10 Seeds an der Wurzel hängen (Bericht Abschnitt 1).",
+  "fr": "Source : results/comparison/test/summary.json (question 1). 100 catégories : 10 000 rencontres ; 1 000 catégories : 40 000. À 1 000 catégories, le réglage COBWEB « même mémoire » est resté bloqué à la racine dans 8 graines sur 10 (rapport, section 1).",
+  "es": "Fuente: results/comparison/test/summary.json (soru1). 100 categorías: 10.000, 1.000 categorías: 40.000 encuentros. Con 1.000 categorías, el ajuste COBWEB 'misma memoria' se atascó en la raíz en 8 de 10 semillas (informe, sección 1).",
+  "zh": "来源:results/comparison/test/summary.json (soru1)。100 个类别:10,000 次遭遇,1,000 个类别:40,000 次遭遇。在 1,000 个类别上,'相同记忆'的 COBWEB 设置在 10 个种子中有 8 个卡在根节点(报告第 1 节)。",
+  "ar": "المصدر: results/comparison/test/summary.json (soru1). 100 فئة: 10,000، و1,000 فئة: 40,000 لقاء. عند 1,000 فئة علق إعداد COBWEB 'الذاكرة نفسها' في الجذر في 8 من 10 بذور (التقرير، القسم 1).",
+  "ja": "出典:results/comparison/test/summary.json(soru1)。100カテゴリ:10,000回、1,000カテゴリ:40,000回の遭遇。1,000カテゴリでは'同じメモリ'のCOBWEB設定が10シード中8でルートで固まった(報告書 第1章)。"
+ },
+ "Kaynak: results/comparison/test/summary.json (soru1); sınama tohumları 9000–9009, tek kullanım.": {
+  "en": "Source: results/comparison/test/summary.json (soru1); test seeds 9000–9009, single use.",
+  "de": "Quelle: results/comparison/test/summary.json (soru1); Testseeds 9000–9009, einmalige Verwendung.",
+  "fr": "Source : results/comparison/test/summary.json (question 1) ; graines d’essai 9000–9009, usage unique.",
+  "es": "Fuente: results/comparison/test/summary.json (soru1); semillas de prueba 9000–9009, de un solo uso.",
+  "zh": "来源:results/comparison/test/summary.json (soru1);测试种子 9000–9009,仅可使用一次。",
+  "ar": "المصدر: results/comparison/test/summary.json (soru1)؛ بذور الاختبار 9000–9009، استخدام واحد.",
+  "ja": "出典:results/comparison/test/summary.json(soru1)。テストシード9000–9009、1回限りの使用。"
+ },
+ "Kaynak: results/run_full/constructed_*.json (5 sınama tohumu, 2000–2004; exact.V_total / messages / hops ortalamaları). Öğrenilmiş graflar bu ölçeklere ulaşmadı; bu eğri KURULMUŞ graflar içindir.": {
+  "en": "Source: results/run_full/constructed_*.json (5 test seeds, 2000–2004; means of exact.V_total / messages / hops). Learned graphs did not reach these scales; this curve is for BUILT graphs.",
+  "de": "Quelle: results/run_full/constructed_*.json (5 Testseeds, 2000–2004; Mittelwerte von exact.V_total / messages / hops). Gelernte Graphen erreichten diese Größen nicht; diese Kurve gilt für AUFGEBAUTE Graphen.",
+  "fr": "Source : results/run_full/constructed_*.json (5 graines d’essai, 2000–2004 ; moyennes de exact.V_total / messages / hops). Les graphes appris n’ont pas atteint ces échelles ; cette courbe concerne les graphes CONSTRUITS.",
+  "es": "Fuente: results/run_full/constructed_*.json (5 semillas de prueba, 2000–2004; medias de exact.V_total / messages / hops). Los grafos aprendidos no llegaron a estas escalas; esta curva es de grafos CONSTRUIDOS.",
+  "zh": "来源:results/run_full/constructed_*.json(5 个测试种子,2000–2004;exact.V_total / messages / hops 的平均值)。学习得到的图未达到这些规模;此曲线针对构建的图。",
+  "ar": "المصدر: results/run_full/constructed_*.json (5 بذور اختبار، 2000–2004؛ متوسطات exact.V_total / messages / hops). الرسوم المتعلَّمة لم تبلغ هذه الأحجام؛ هذا المنحنى للرسوم المبنية.",
+  "ja": "出典:results/run_full/constructed_*.json(テストシード5個、2000–2004。exact.V_total / messages / hops の平均)。学習済みグラフはこの規模に達していない。この曲線は構築済みグラフのもの。"
+ },
+ "Kaynak: results/run_full/learned_*.json (8 koşu; 100 ve 1.000 kategorili dünyalar karışık). Bayt değil KAYIT sayısıdır; kavram sayısı aralığı dardır.": {
+  "en": "Source: results/run_full/learned_*.json (8 runs; worlds with 100 and 1,000 categories mixed). Counts RECORDS, not bytes; the concept-count range is narrow.",
+  "de": "Quelle: results/run_full/learned_*.json (8 Läufe; Welten mit 100 und 1.000 Kategorien gemischt). Es ist die Zahl der EINTRÄGE, nicht Bytes; der Bereich der Konzeptzahl ist schmal.",
+  "fr": "Source : results/run_full/learned_*.json (8 passages ; mondes de 100 et 1 000 catégories mélangés). Nombre d’ENTRÉES, pas d’octets ; la plage du nombre de concepts est étroite.",
+  "es": "Fuente: results/run_full/learned_*.json (8 ejecuciones; mundos de 100 y 1.000 categorías mezclados). Es nº de REGISTROS, no de bytes; el rango de conceptos es estrecho.",
+  "zh": "来源:results/run_full/learned_*.json(8 次运行;100 与 1,000 类别的世界混合)。单位是记录数而非字节;概念数范围较窄。",
+  "ar": "المصدر: results/run_full/learned_*.json (8 تشغيلات؛ عوالم 100 و1,000 فئة مختلطة). العدد هو عدد السجلات لا البايتات؛ ونطاق عدد المفاهيم ضيّق.",
+  "ja": "出典:results/run_full/learned_*.json(8回の実行。100および1,000カテゴリの世界が混在)。バイト数ではなくレコード数。概念数の範囲は狭い。"
+ },
+ "Kaynak: results/run_full/learned_*.json (curve). Ham kayıtta öğrenme süresince DOĞRULUK eğrisi yoktur; doğruluğun zamanla değişimi için yalnızca simülasyon raporu 9.7'deki tablo vardır.": {
+  "en": "Source: results/run_full/learned_*.json (curve). The raw record has no ACCURACY curve over learning; for accuracy over time there is only the table in simulation report 9.7.",
+  "de": "Quelle: results/run_full/learned_*.json (curve). Im Rohprotokoll gibt es keine GENAUIGKEITSKURVE über die Lerndauer; für die zeitliche Änderung der Genauigkeit gibt es nur die Tabelle in Simulationsbericht 9.7.",
+  "fr": "Source : results/run_full/learned_*.json (curve). Le relevé brut n’a pas de courbe d’EXACTITUDE au cours de l’apprentissage ; pour l’évolution de l’exactitude dans le temps, seul le tableau du rapport de simulation 9.7 existe.",
+  "es": "Fuente: results/run_full/learned_*.json (curve). El registro bruto no tiene curva de EXACTITUD durante el aprendizaje; para su evolución solo existe la tabla del informe de simulación 9.7.",
+  "zh": "来源:results/run_full/learned_*.json (curve)。原始记录中没有学习过程中的准确率曲线;准确率随时间的变化只有模拟报告 9.7 中的表格。",
+  "ar": "المصدر: results/run_full/learned_*.json (curve). لا يوجد في السجل الخام منحنى للدقة أثناء التعلّم؛ وتغيّر الدقة مع الزمن موثّق فقط في جدول تقرير المحاكاة 9.7.",
+  "ja": "出典:results/run_full/learned_*.json(curve)。生の記録には学習中の精度曲線がなく、精度の推移はシミュレーション報告書9.7の表のみ。"
+ },
+ "Kayıt sayısı": {
+  "en": "Record count",
+  "de": "Anzahl Einträge",
+  "fr": "Nombre d’entrées",
+  "es": "Nº de registros",
+  "zh": "条目数",
+  "ar": "عدد السجلات",
+  "ja": "レコード数"
+ },
+ "Mesaj": {
+  "en": "Message",
+  "de": "Nachrichten",
+  "fr": "Messages",
+  "es": "Mensajes",
+  "zh": "消息",
+  "ar": "رسائل",
+  "ja": "メッセージ"
+ },
+ "Olay kaydı": {
+  "en": "Event log",
+  "de": "Ereignisprotokoll",
+  "fr": "Journal d’événements",
+  "es": "Registro de eventos",
+  "zh": "事件记录",
+  "ar": "سجل الأحداث",
+  "ja": "イベント記録"
+ },
+ "Oran": {
+  "en": "Rate",
+  "de": "Anteil",
+  "fr": "Taux",
+  "es": "Proporción",
+  "zh": "比例",
+  "ar": "النسبة",
+  "ja": "割合"
+ },
+ "Saklı örnek (havuz + etkin örnek)": {
+  "en": "Stored samples (pool + active samples)",
+  "de": "Gespeicherte Beispiele (Pool + aktive Beispiele)",
+  "fr": "Exemple conservé (réserve + exemple actif)",
+  "es": "Ejemplos guardados (reserva + activos)",
+  "zh": "已存样本(池 + 活跃样本)",
+  "ar": "العيّنات المخزنة (المجمّع + العيّنة الفعّالة)",
+  "ja": "保存サンプル(プール + 有効サンプル)"
+ },
+ "Sorgu başına ortalama": {
+  "en": "Average per query",
+  "de": "Durchschnitt pro Anfrage",
+  "fr": "Moyenne par requête",
+  "es": "Media por consulta",
+  "zh": "每次查询平均",
+  "ar": "المتوسط لكل استعلام",
+  "ja": "クエリあたりの平均"
+ },
+ "Sorgu başına ziyaret (pencere ort.)": {
+  "en": "Visits per query (window avg.)",
+  "de": "Besuche pro Anfrage (Fensterdurchschnitt)",
+  "fr": "Visites par requête (moy. glissante)",
+  "es": "Visitas por consulta (media móvil)",
+  "zh": "每次查询访问数(窗口均值)",
+  "ar": "الزيارات لكل استعلام (متوسط النافذة)",
+  "ja": "クエリあたりの訪問(窓平均)"
+ },
+ "Soru sayısı": {
+  "en": "Question count",
+  "de": "Anzahl Fragen",
+  "fr": "Nombre de questions",
+  "es": "Nº de preguntas",
+  "zh": "问题数",
+  "ar": "عدد الأسئلة",
+  "ja": "質問数"
+ },
+ "Sınama doğruluğu": {
+  "en": "Test accuracy",
+  "de": "Testgenauigkeit",
+  "fr": "Exactitude d’essai",
+  "es": "Exactitud en prueba",
+  "zh": "测试准确率",
+  "ar": "دقة الاختبار",
+  "ja": "テスト精度"
+ },
+ "Tam arama (her kavrama bakmak)": {
+  "en": "Full search (checking every concept)",
+  "de": "Volle Suche (jedes Konzept prüfen)",
+  "fr": "Recherche exhaustive (examiner chaque concept)",
+  "es": "Búsqueda completa (mirar cada concepto)",
+  "zh": "完全搜索(逐个查看每个概念)",
+  "ar": "بحث كامل (النظر في كل مفهوم)",
+  "ja": "全探索(全概念を調べる)"
+ },
+ "Tanımıyorum": {
+  "en": "I don't recognise it",
+  "de": "Erkenne ich nicht",
+  "fr": "Je ne reconnais pas",
+  "es": "No reconozco",
+  "zh": "不识别",
+  "ar": "لا أتعرّف",
+  "ja": "認識しません"
+ },
+ "Yanlış 'tanıyorum'": {
+  "en": "Wrong 'I recognise it'",
+  "de": "Falsches 'erkenne ich'",
+  "fr": "Faux « je reconnais »",
+  "es": "Falso 'reconozco'",
+  "zh": "错误的'已识别'",
+  "ar": "'أتعرّف' خاطئ",
+  "ja": "誤った'認識しました'"
+ },
+ "Ziyaret edilen düğüm": {
+  "en": "Nodes visited",
+  "de": "Besuchte Knoten",
+  "fr": "Nœuds visités",
+  "es": "Nodos visitados",
+  "zh": "访问的节点",
+  "ar": "العقد المزارة",
+  "ja": "訪問ノード数"
+ },
+ "Çağrışım bağlantısı": {
+  "en": "Association link",
+  "de": "Assoziationsverbindung",
+  "fr": "Lien d’association",
+  "es": "Enlace de asociación",
+  "zh": "联想链接",
+  "ar": "رابط ترابطي",
+  "ja": "連想リンク"
+ },
+ "Çözülmemiş kayıt": {
+  "en": "Unresolved record",
+  "de": "Ungelöster Eintrag",
+  "fr": "Entrées non résolues",
+  "es": "Registro sin resolver",
+  "zh": "未解决记录",
+  "ar": "سجل غير محلول",
+  "ja": "未解決レコード"
+ },
+ "Öğrenilen kavram": {
+  "en": "Learned concept",
+  "de": "Gelerntes Konzept",
+  "fr": "Concept appris",
+  "es": "Concepto aprendido",
+  "zh": "学到的概念",
+  "ar": "مفهوم متعلَّم",
+  "ja": "学習した概念"
+ },
+ "Öğrenilen kavram sayısı": {
+  "en": "Learned concept count",
+  "de": "Zahl gelernter Konzepte",
+  "fr": "Nombre de concepts appris",
+  "es": "Nº de conceptos aprendidos",
+  "zh": "学到的概念数",
+  "ar": "عدد المفاهيم المتعلَّمة",
+  "ja": "学習した概念数"
+ },
+ "Öğretilen nesneler (35 soru)": {
+  "en": "Taught objects (35 questions)",
+  "de": "Beigebrachte Objekte (35 Fragen)",
+  "fr": "Objets enseignés (35 questions)",
+  "es": "Objetos enseñados (35 preguntas)",
+  "zh": "已教的物体(35 个问题)",
+  "ar": "الأجسام المُعلَّمة (35 سؤالًا)",
+  "ja": "教示済みの物体(35問)"
+ },
+ "Öğretilmemiş nesneler (12 soru)": {
+  "en": "Untaught objects (12 questions)",
+  "de": "Nicht beigebrachte Objekte (12 Fragen)",
+  "fr": "Objets non enseignés (12 questions)",
+  "es": "Objetos no enseñados (12 preguntas)",
+  "zh": "未教的物体(12 个问题)",
+  "ar": "الأجسام غير المُعلَّمة (12 سؤالًا)",
+  "ja": "未教示の物体(12問)"
+ },
+ "Nesne başına\ntek kavram": {
+  "en": "One concept\nper object",
+  "de": "Ein Konzept\npro Objekt",
+  "fr": "Un seul concept\npar objet",
+  "es": "Un concepto\npor objeto",
+  "zh": "每个物体\n一个概念",
+  "ar": "مفهوم واحد\nلكل جسم",
+  "ja": "物体ごとに\n1概念"
+ },
+ "Yeni nesnede\nyanlış 'tanıyorum'": {
+  "en": "Wrong 'I recognise it'\non new object",
+  "de": "Falsches 'erkenne ich'\nbei neuem Objekt",
+  "fr": "Faux « je reconnais »\nsur un nouvel objet",
+  "es": "Falso 'reconozco'\nen objeto nuevo",
+  "zh": "新物体上\n错误的'已识别'",
+  "ar": "'أتعرّف' خاطئ\nعلى جسم جديد",
+  "ja": "新しい物体で\n誤った'認識しました'"
+ },
+ "COBWEB\n(aynı bellek)": {
+  "en": "COBWEB\n(same memory)",
+  "de": "COBWEB\n(gleicher Speicher)",
+  "fr": "COBWEB\n(même mémoire)",
+  "es": "COBWEB\n(misma memoria)",
+  "zh": "COBWEB\n(相同记忆)",
+  "ar": "COBWEB\n(الذاكرة نفسها)",
+  "ja": "COBWEB\n(同じメモリ)"
+ },
+ "COBWEB\n(aynı kavram sayısı)": {
+  "en": "COBWEB\n(same concept count)",
+  "de": "COBWEB\n(gleiche Konzeptzahl)",
+  "fr": "COBWEB\n(même nombre de concepts)",
+  "es": "COBWEB\n(mismo nº de conceptos)",
+  "zh": "COBWEB\n(相同概念数)",
+  "ar": "COBWEB\n(عدد المفاهيم نفسه)",
+  "ja": "COBWEB\n(同じ概念数)"
+ },
+ "{n} kategori, tohum {n}": {
+  "en": "{n} categories, seed {n}",
+  "de": "{n} Kategorien, Seed {n}",
+  "fr": "{n} catégories, graine {n}",
+  "es": "{n} categorías, semilla {n}",
+  "zh": "{n} 个类别,种子 {n}",
+  "ar": "{n} فئة، بذرة {n}",
+  "ja": "{n}カテゴリ、シード{n}"
+ },
+ "tohum {n}": {
+  "en": "seed {n}",
+  "de": "Seed {n}",
+  "fr": "graine {n}",
+  "es": "semilla {n}",
+  "zh": "种子 {n}",
+  "ar": "بذرة {n}",
+  "ja": "シード{n}"
+ },
+ "Örnek belleği": {
+  "en": "Sample memory",
+  "de": "Beispielspeicher",
+  "fr": "Mémoire d’exemples",
+  "es": "Memoria de ejemplos",
+  "zh": "样本记忆",
+  "ar": "ذاكرة العيّنات",
+  "ja": "サンプルメモリ"
+ }
+}

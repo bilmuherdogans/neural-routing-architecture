@@ -11,7 +11,7 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent.parent
-MD = HERE / 'NRA_v01_150_Soru_Cevap.md'
+MD = HERE / 'NRA_v01_150_Questions_Answers.md'
 MARKER = '**135–150. Çalıştırılmış uçtan uca senaryolar**'
 
 TITLES = {
@@ -90,7 +90,7 @@ def query_lines(q):
 def assemble(data):
     base=MD.read_text(encoding='utf-8').split(MARKER)[0].rstrip()
     sections=[base, MARKER,
-      'Bu bölümde her deneyin kimlikleri kendi System örneğine aittir; farklı deneylerin CONCEPT_1 kimlikleri aynı kalıcı nesne değildir. Doğal akış ve kurulmuş başlangıç koşulları her yanıtta belirtilmiştir. Tablolar özellik count değerlerini gösterir; boyut başına n/s1/s2 dizileri, tüm sahiplikler, dallar ve tam fonksiyon sırası scenario_traces.json içindedir. Sayaç farkları ayrıca istatistik_farklari.txt dosyasına çıkarılmıştır. Profil, notta belirtilen işlem aralığını kapsar; fixture hazırlığı her zaman profilin parçası değildir.']
+      'Bu bölümde her deneyin kimlikleri kendi System örneğine aittir; farklı deneylerin CONCEPT_1 kimlikleri aynı kalıcı nesne değildir. Doğal akış ve kurulmuş başlangıç koşulları her yanıtta belirtilmiştir. Tablolar özellik count değerlerini gösterir; boyut başına n/s1/s2 dizileri, tüm sahiplikler, dallar ve tam fonksiyon sırası scenario_traces.json içindedir. Sayaç farkları ayrıca statistic_differences.txt dosyasına çıkarılmıştır. Profil, notta belirtilen işlem aralığını kapsar; fixture hazırlığı her zaman profilin parçası değildir.']
     for k in range(135,151):
         v=data['scenarios'][str(k)]
         parts=[f'**{k}. {TITLES[k]}**',NOTES[k]]
@@ -103,7 +103,7 @@ def assemble(data):
         if k==150:
             parts.append(query_lines(v['query']))
         if 'calls' in v:
-            parts.append(f"Kaydedilen fonksiyon girişi: {len(v['calls'])}. Tam sıra: fonksiyon_izleri.txt, Senaryo {k}. Tekrarlar bu dosyada korunmuştur.")
+            parts.append(f"Kaydedilen fonksiyon girişi: {len(v['calls'])}. Tam sıra: function_traces.txt, Senaryo {k}. Tekrarlar bu dosyada korunmuştur.")
         sections.append('\n\n'.join(parts))
     sections += ['**Çekirdeği kameradan bağımsız çağırma örneği**',
 '''Bu örnek başlangıç çağrısını gösterir; tek gözlemle kavram doğacağını iddia etmez. Çalıştırılmış tam akış trace_scenarios.py içindedir.
@@ -128,8 +128,8 @@ answer = system.recognize(system.observation(query))
 
 - `trace_scenarios.py`: 16 senaryonun çalıştırılabilir üreticisi. Kimlik, başarı koşulları, istatistik eşitlikleri ve full yapısal kontroller assert ile doğrulanır.
 - `scenario_traces.json`: kullanılan cfg, kaynak hash'leri, senaryo girdileri, önce/sonra bütün istatistik dizileri, atamalar, bağlantılar ve çağrı sıraları.
-- `fonksiyon_izleri.txt`: gerçek Python fonksiyon girişlerinin senaryo bazında eksiksiz sırası; tekrarlar korunur.
-- `istatistik_farklari.txt`: BACKGROUND ve kavram exclusive/aggregate n/s1/s2 farkları; sorgularda sıfır fark da görünür.
+- `function_traces.txt`: gerçek Python fonksiyon girişlerinin senaryo bazında eksiksiz sırası; tekrarlar korunur.
+- `statistic_differences.txt`: BACKGROUND ve kavram exclusive/aggregate n/s1/s2 farkları; sorgularda sıfır fark da görünür.
 - `isolated_state.pkl`, `isolated_core.pkl`: yalnız bu incelemenin sentetik kalıcılık çıktıları.
 - `build_report.py`: bu metni, PDF'yi ve Word belgesini üretir; kaynak uygulamayı değiştirmez.
 
@@ -175,8 +175,8 @@ python article/nra-150-questions/build_report.py
                     delta=[y-x for x,y in zip(a[key],b[key])]
                     deltas += [f'  {key} önce: {a[key]}',f'  {key} sonra: {b[key]}',f'  {key} delta: {delta}']
         deltas.append('')
-    (HERE/'fonksiyon_izleri.txt').write_text('\n'.join(traces),encoding='utf-8')
-    (HERE/'istatistik_farklari.txt').write_text('\n'.join(deltas),encoding='utf-8')
+    (HERE/'function_traces.txt').write_text('\n'.join(traces),encoding='utf-8')
+    (HERE/'statistic_differences.txt').write_text('\n'.join(deltas),encoding='utf-8')
     return md
 
 
@@ -307,7 +307,7 @@ def render(md):
             doc.add_paragraph(re.sub(r'`([^`]+)`',r'\1',re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',t)))
             story.append(Paragraph(rich(t),styles['body']));continue
         i+=1
-    stem=HERE/'NRA_v01_150_Soru_Cevap'
+    stem=HERE/'NRA_v01_150_Questions_Answers'
     doc.save(stem.with_suffix('.docx'))
     def decor(c,d):
         c.setFont('Body',7.5);c.setFillColor(colors.HexColor('#657185'))
@@ -325,12 +325,12 @@ def main():
     MD.write_text(md,encoding='utf-8')
     render(md)
     import fitz
-    pdf=fitz.open(HERE/'NRA_v01_150_Soru_Cevap.pdf')
+    pdf=fitz.open(HERE/'NRA_v01_150_Questions_Answers.pdf')
     pdftext='\n'.join(p.get_text() for p in pdf)
     missing=[n for n in range(1,151) if not re.search(rf'(?:^|\n){n}\. ',pdftext)]
     assert not missing, missing
     from docx import Document
-    word=Document(HERE/'NRA_v01_150_Soru_Cevap.docx')
+    word=Document(HERE/'NRA_v01_150_Questions_Answers.docx')
     word_numbers=[int(m.group(1)) for p in word.paragraphs if (m:=re.match(r'^(\d+)\. ',p.text))]
     assert word_numbers==list(range(1,151)),word_numbers
     assert '\ufffd' not in md

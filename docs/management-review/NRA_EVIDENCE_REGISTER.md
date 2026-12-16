@@ -36,12 +36,12 @@ Bu dosya, `NRA_EXECUTIVE_REPORT.md`, `NRA_TECHNICAL_ASSESSMENT.md` ve `NRA_MANAG
 | K-14 | Dört bellek deposu, kotalar, kayıp sayaçları | Kaynak | `nra/memory.py:34`, `:84`, `:124`, `:20`; `nra/config.py:97–106` | 0.1.0 | KOD + TEST | Yüksek |
 | K-15 | Çağrışım (DIRECT / SUBTREE), olay hatırlaması, lift alt güven sınırı | Kaynak | `nra/recall.py:30`, `:70`, `:116`, `:149`, `:169` | 0.1.0 | KOD + TEST (mekanizma) | Yüksek (mekanizma) |
 | K-16 | 0.2 uzantıları bayrakla açılır | Kaynak | `nra/config.py:169` `Ext`, `:209` `ext_of`; `nra/extensions.py:264` `post`; `nra/learning.py:139–160`; `nra/system.py:246`, `:269` | 0.2 | KOD + TEST | Yüksek |
-| K-17 | Algılayıcı çekirdekten ayrıdır | Kaynak | `nra/schema.py:68` `EncounterRecord`; `demo_webcam/goz.py:37` `Eye`; `demo_webcam/goz_core.py:268` `_record` | 0.1.0 | KOD | Yüksek |
+| K-17 | Algılayıcı çekirdekten ayrıdır | Kaynak | `nra/schema.py:68` `EncounterRecord`; `demo_webcam/goz.py:37` `Eye`; `demo_webcam/eye_core.py:268` `_record` | 0.1.0 | KOD | Yüksek |
 | K-18 | Rastgelelik tohumludur; istatistikler tam sayıdır | Kaynak | `nra/system.py:34–37`; `nra/schema.py:42` `quantize` | 0.1.0 | KOD + TEST | Yüksek |
 | K-19 | Yalnızca `VISION` duyu türü kabul edilir | Kaynak | `nra/schema.py:99–100` | 0.1.0 | KOD | Yüksek |
 | K-20 | Rapor sayılarını ayrı kodla doğrulayan betikler | Sayım | `bagimsiz_denetim/*.py` (21 dosya, 3.548 satır) | 0.1.0 | KOD | Orta (bu incelemede çalıştırılmadı) |
 | K-21 | Yapısal değişiklik başına tam durum kopyası | Kaynak | `nra/system.py:123` `copy.deepcopy(self.state)` | 0.1.0 | KOD | Yüksek |
-| K-22 | Kamera uygulamasında örnek belleği cevabı belirler | Kaynak | `demo_webcam/goz_core.py:175–193` `_visual_result`; `demo_webcam/visual_memory.py:48` `match` | 0.2 | KOD | Yüksek |
+| K-22 | Kamera uygulamasında örnek belleği cevabı belirler | Kaynak | `demo_webcam/eye_core.py:175–193` `_visual_result`; `demo_webcam/visual_memory.py:48` `match` | 0.2 | KOD | Yüksek |
 
 ## T — Test kanıtları
 
@@ -68,17 +68,17 @@ Bu incelemede çalıştırıldı: `reports/management-review/test-ciktisi-pytest
 | D-01 | Kesin rejim 6.100 sorgunun hepsinde tam aramayla aynı sonucu verdi | Ham sonuç + rapor | `results/run_full/constructed_*.json` (15 dosya; `exact.equivalent_rate = 1.0`, bu incelemede yeniden okundu), `learned_*.json` (8 dosya); `NRA_v0.1_Simulasyon_Raporu.md` Bölüm 8 | 0.1.0 | DENEY | Yüksek |
 | D-02 | Sorgu başına ziyaret 8,8 → 72,4 → 642,1 (100 / 1.000 / 10.000 kavram); atlama 33,9 → 441,7 → 5.819,6; büyüme üssü 0,94 (ziyaret), 1,13 (atlama); bütçeli hedef üretim kolunda tutmadı | Ham sonuç (ortalamalar bu incelemede yeniden hesaplandı) + rapor (üsler) | `results/run_full/constructed_*.json`; simülasyon raporu 9.1, 9.3, 9.10 | 0.1.0 | DENEY | Yüksek (5 sınama tohumu) |
 | D-03 | Artımlı öğrenme, 100 kategori: 79–92 kavram, doğruluk 0,34–0,45 (ort. 0,397); reddedilen yapısal değişiklik 0; çok ebeveynli kavram oluşmadı | Ham sonuç + rapor | `results/run_full/learned_100_*.json`; simülasyon raporu 9.5 | 0.1.0 | DENEY | Yüksek |
-| D-04 | 1.000 kategori: doğruluk 0,069 ± 0,016 (10 tohum); 0,070 (3 tohum); karşılaşmaların yaklaşık yarısı açıklanamayan bölgede | Ham sonuç | `results/karsilastirma/sinama/ozet.json` (`soru1.1000.nra`); `results/run_full/learned_1000_*.json` | 0.1.0 | DENEY | Yüksek |
-| D-05 | 100 kategoride NRA 0,424 ± 0,045; COBWEB 0,543 ± 0,037 (aynı kavram sayısı), 0,639 ± 0,031 (aynı bellek); etiketli referans 0,515. 1.000 kategoride COBWEB 0,115 ± 0,023 ve 0,063 ± 0,076 | Ham sonuç | `results/karsilastirma/sinama/ozet.json` (`soru1`); `NRA_Karsilastirma_Raporu.md` Bölüm 1 | 0.1.0 | DENEY | Yüksek (10 sınama tohumu, tek kullanım, önceden yazılmış protokol) |
-| D-06 | 10.000 kavramda %95 isabette NRA 2.765, HNSW 334 skor hesabı (oran 8,28); deney kolu 403 (oran 1,21); büyüme üsleri 0,93 / 0,57 / 0,33; kavram başına dizin belleği 68 / 1.112 / 50 sayı | Rapor (ham dosyadan türetilmiş) | `NRA_Karsilastirma_Raporu.md` Bölüm 1 madde 5–7; `ozet.json` (`soru2`) | 0.1.0 + deney kolu | DENEY | Yüksek |
+| D-04 | 1.000 kategori: doğruluk 0,069 ± 0,016 (10 tohum); 0,070 (3 tohum); karşılaşmaların yaklaşık yarısı açıklanamayan bölgede | Ham sonuç | `results/karsilastirma/test/summary.json` (`soru1.1000.nra`); `results/run_full/learned_1000_*.json` | 0.1.0 | DENEY | Yüksek |
+| D-05 | 100 kategoride NRA 0,424 ± 0,045; COBWEB 0,543 ± 0,037 (aynı kavram sayısı), 0,639 ± 0,031 (aynı bellek); etiketli referans 0,515. 1.000 kategoride COBWEB 0,115 ± 0,023 ve 0,063 ± 0,076 | Ham sonuç | `results/karsilastirma/test/summary.json` (`soru1`); `NRA_Karsilastirma_Raporu.md` Bölüm 1 | 0.1.0 | DENEY | Yüksek (10 sınama tohumu, tek kullanım, önceden yazılmış protokol) |
+| D-06 | 10.000 kavramda %95 isabette NRA 2.765, HNSW 334 skor hesabı (oran 8,28); deney kolu 403 (oran 1,21); büyüme üsleri 0,93 / 0,57 / 0,33; kavram başına dizin belleği 68 / 1.112 / 50 sayı | Rapor (ham dosyadan türetilmiş) | `NRA_Karsilastirma_Raporu.md` Bölüm 1 madde 5–7; `summary.json` (`soru2`) | 0.1.0 + deney kolu | DENEY | Yüksek |
 | D-07 | Erken kategorilerin doğruluğu yeni kategoriler geldikçe düştü (esnek 0,735 → 0,523) | Rapor | Simülasyon raporu 9.7 | 0.1.0 | DENEY | Orta (3 tohum; ham dosya bu incelemede açılmadı) |
 | D-08 | Lift alt güven sınırının kapsaması nominal %95'in altında (DIRECT 0,71; SUBTREE 0,86) | Rapor | Simülasyon raporu 9.9; `results/coverage/` | 0.1.0 | DENEY | Orta (yalnızca geliştirme dünyaları) |
-| D-09 | 48 nesne, ad verilerek öğretim: doğruluk 0,333 → 0,875; tek kavram oranı 0,333 → 1,00; yeni nesnede yanlış tanıma 0,889 → 0,861; gözlem süresi 2,8 ms → 18,1 ms. Örnek kanıtı ve boyut ağırlığı kolları ölçütü geçmedi | Ham sonuç | `iyilestirme_onerisi/olc_sinama.json`; `ASAMA0_dondurma.json` (önceden yazılmış ölçütler) | 0.1.0 ↔ 0.2 | DENEY | Orta (tek koşu; sentetik biçimler) |
-| D-10 | Ad verilmeden öğretim: 0,333 → 0,281 (sınama); 0,276 → 0,234 (geliştirme) | Ham sonuç | `iyilestirme_onerisi/olc_sinama.json`, `olc_gelistirme.json` | 0.1.0 ↔ 0.2 | DENEY | Orta |
+| D-09 | 48 nesne, ad verilerek öğretim: doğruluk 0,333 → 0,875; tek kavram oranı 0,333 → 1,00; yeni nesnede yanlış tanıma 0,889 → 0,861; gözlem süresi 2,8 ms → 18,1 ms. Örnek kanıtı ve boyut ağırlığı kolları ölçütü geçmedi | Ham sonuç | `iyilestirme_onerisi/olc_sinama.json`; `STAGE0_freeze.json` (önceden yazılmış ölçütler) | 0.1.0 ↔ 0.2 | DENEY | Orta (tek koşu; sentetik biçimler) |
+| D-10 | Ad verilmeden öğretim: 0,333 → 0,281 (sınama); 0,276 → 0,234 (geliştirme) | Ham sonuç | `iyilestirme_onerisi/olc_sinama.json`, `measure_development.json` | 0.1.0 ↔ 0.2 | DENEY | Orta |
 | D-11 | Gerçek kamera: öğretilen 35 soruda NRA 32, örnek belleği 30 doğru; öğretilmemiş 12 soruda yanlış tanıma NRA 6, örnek belleği 4 | Ham kayıt | `demo_webcam/deney_kayitlari/deney-20261122-203259.json` | 0.2 | DENEY | Düşük (tek oturum; yerleştirme hatası şüphesi; kullanıcı gruplandırmanın hatalı olduğunu bildirdi) |
-| D-12 | Aday kuyruğu: 100 kategoride 0,454 → 0,518 ve 0,406 → 0,480; 1.000 kategoride (tohum 1000) açıklanamayan oran 0,613 → 0,057, kavram 94 → 259, doğruluk 0,055 → 0,178, süre 141 sn → 806 sn | Ham sonuç | `iyilestirme_onerisi/p4_sentetik_100.json`, `p4_sentetik_1000.json` | 0.2 kolu | DENEY | Orta-düşük (yalnızca geliştirme tohumları; 1.000'de tek tohum) |
+| D-12 | Aday kuyruğu: 100 kategoride 0,454 → 0,518 ve 0,406 → 0,480; 1.000 kategoride (tohum 1000) açıklanamayan oran 0,613 → 0,057, kavram 94 → 259, doğruluk 0,055 → 0,178, süre 141 sn → 806 sn | Ham sonuç | `iyilestirme_onerisi/p4_sentetik_100.json`, `p4_synthetic_1000.json` | 0.2 kolu | DENEY | Orta-düşük (yalnızca geliştirme tohumları; 1.000'de tek tohum) |
 | D-13 | Telefon dizisi: 0.1.0'da 24 öğretimin 7'si tanındı, ayrı sorgu tanınmadı; 0.2'de (adlı) 24/24 ve sorgu tanındı; 2048 boyutlu ham girdiyle 24 gözlemde kavram doğmadı | Test + ham sonuç | `demo_webcam/test_learning.py::test_existing_phone_regression_…`, `::test_v02_named_phone_…`; `iyilestirme_onerisi/nra2048_olcum.json` | 0.1.0 ↔ 0.2 | TEST + DENEY | Orta (tek kayıtlı dizi; geliştirme verisi) |
-| D-14 | Uzlaşma kuralı açıkken birleşik cevapta doğru tanıma 0,531 → 0,870, yeni nesnede yanlış tanıma 0,028 → 0,472 | Ham sonuç | `iyilestirme_onerisi/olc_duzenek_cok_nesne_sinama.json`; `demo_webcam/goz_core.py:48` (varsayılan kapalı) | 0.2 | DENEY | Orta |
+| D-14 | Uzlaşma kuralı açıkken birleşik cevapta doğru tanıma 0,531 → 0,870, yeni nesnede yanlış tanıma 0,028 → 0,472 | Ham sonuç | `iyilestirme_onerisi/olc_duzenek_cok_nesne_sinama.json`; `demo_webcam/eye_core.py:48` (varsayılan kapalı) | 0.2 | DENEY | Orta |
 | D-15 | Öğretilmemiş benzer nesnede (plastik şişe) örnek belleği yanılırken NRA reddetti | Gözlem | Kayıt dosyası yok; yalnızca oturum notu | 0.2 | YOK | Düşük (D-11 ile çelişen tek gözlem) |
 
 ## B — Belge, tutarlılık ve açık noktalar
@@ -104,16 +104,16 @@ Bu incelemede çalıştırıldı: `reports/management-review/test-ciktisi-pytest
 | ID | İddia | Kanıt türü | Kaynak | Durum | Güven |
 |---|---|---|---|---|---|
 | M-01 | Paketleme, kurulum betiği, API belgesi, sürekli tümleştirme yok | Gözlem | Kökte `pyproject.toml`, `setup.py`, `requirements.txt`, CI yapılandırması bulunmuyor | KOD (yokluk) | Yüksek |
-| M-02 | Durum dosyaları `pickle` biçimindedir | Kaynak | `demo_webcam/goz_core.py:300–311` | KOD | Yüksek |
+| M-02 | Durum dosyaları `pickle` biçimindedir | Kaynak | `demo_webcam/eye_core.py:300–311` | KOD | Yüksek |
 | M-03 | Kapsam ölçümü ve performans regresyon testi yok | Gözlem | `tests/` | KOD (yokluk) | Yüksek |
 
 ## Grafik kaynakları
 
 | Grafik | Dosya | Ham kaynak | Üreten betik |
 |---|---|---|---|
-| G1 | `grafikler/g1_kategori_dogruluk.png` | `results/karsilastirma/sinama/ozet.json` | `grafikler/grafik_uret.py` |
+| G1 | `grafikler/g1_kategori_dogruluk.png` | `results/karsilastirma/test/summary.json` | `grafikler/grafik_uret.py` |
 | G2/G7 | `grafikler/g2_g7_kavram_sorgu_maliyeti.png` | `results/run_full/constructed_*.json` | aynı |
-| G3 | `grafikler/g3_yontem_karsilastirma.png` | `results/karsilastirma/sinama/ozet.json` | aynı |
+| G3 | `grafikler/g3_yontem_karsilastirma.png` | `results/karsilastirma/test/summary.json` | aynı |
 | G4 | `grafikler/g4_surum_karsilastirma.png` | `iyilestirme_onerisi/olc_sinama.json` | aynı |
 | G5 | `grafikler/g5_gercek_kamera.png` | `demo_webcam/deney_kayitlari/deney-20261122-203259.json` | aynı |
 | G6 | `grafikler/g6_bellek_kavram.png` | `results/run_full/learned_*.json` | aynı |

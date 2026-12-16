@@ -52,7 +52,7 @@ Régimen exacto, grafos construidos, media de 5 semillas:
 - Con el máximo real de la subred (cota oráculo), el mismo protocolo daría α ≈ 0,32. Según el informe, el cuello de botella no es el protocolo, sino la holgura de la envolvente en caja.
 - **Rama experimental** (envolvente funcional por tramos, mejor rama primero; 14.12 en el borrador 0.2, pendiente de aprobación): con 10 000 conceptos, las visitas bajan de 640 a **131** y el exponente de 0,94 a 0,74. A cambio: 16,5 veces más memoria de envolvente por entrada.
 
-![G2/G7 Número de conceptos y coste de consulta](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
+![G2/G7 Número de conceptos y coste de consulta](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.es.png)
 
 *G2/G7: grafos construidos; fuente `results/run_full/constructed_*.json` (rótulos en turco).*
 
@@ -85,7 +85,7 @@ Veredicto del propio informe de simulación: la hipótesis principal no se confi
 
 ## 3. Comparación con COBWEB/CLASSIT y HNSW
 
-Fuente: `docs/reports/comparison-report.tr.md`; cifras brutas `results/comparison/sinama/ozet.json`; protocolo `src/comparison/PROTOKOL.md`.
+Fuente: `docs/reports/comparison-report.tr.md`; cifras brutas `results/comparison/test/summary.json`; protocolo `src/comparison/PROTOCOL.md`.
 
 ### 3.1 Protocolo
 
@@ -113,9 +113,9 @@ Media ± desviación típica de 10 semillas de prueba; exactitud estricta.
 - Un COBWEB ajustado específicamente para esta escala da 0,424 ± 0,136 con la misma memoria; no es igualdad de condiciones, porque NRA no se ajustó.
 - El veredicto está marcado como «dependiente de la función de puntuación»: la clasificación propia de COBWEB da 0,116 ± 0,077.
 
-![G3 Comparación de métodos](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
+![G3 Comparación de métodos](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.es.png)
 
-*G3: fuente `results/comparison/sinama/ozet.json`; semillas de prueba 9000–9009 (rótulos en turco).*
+*G3: fuente `results/comparison/test/summary.json`; semillas de prueba 9000–9009 (rótulos en turco).*
 
 ### 3.3 Las cifras de exactitud dependen de la regla de asignación
 
@@ -161,9 +161,9 @@ Con 100 categorías, NRA queda 0,119 por debajo de COBWEB con el mismo número d
 
 En el conjunto de desarrollo: con nombre 0,276 → 0,885; sin nombre 0,276 → 0,234.
 
-![G4 Comparación de versiones](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
+![G4 Comparación de versiones](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.es.png)
 
-*G4: fuente `experiments/v02-measurements/olc_sinama.json`; una ejecución; la 0.1.0 no puede usar el nombre, así que su valor en la columna «con nombre» coincide con el de «sin nombre» (rótulos en turco).*
+*G4: fuente `experiments/v02-measurements/measure_test.json`; una ejecución; la 0.1.0 no puede usar el nombre, así que su valor en la columna «con nombre» coincide con el de «sin nombre» (rótulos en turco).*
 
 **Cómo leerlo:** la mayor parte del salto de 0,33 a 0,88 se debe a que se usa una información que la 0.1.0 no podía usar (el nombre). **No** es «aprender mejor en las mismas condiciones»; en las mismas condiciones (sin nombre), la 0.2 es algo peor. El rechazo de objetos no enseñados es débil en ambas versiones.
 
@@ -199,7 +199,7 @@ Ojo real (8766), ajuste 0.2, enseñanza con nombre; 12 objetos enseñados, 72 ap
 | Objetos no enseñados: no está seguro | 0 | 3 |
 | Objetos no enseñados: «no lo reconozco» (comportamiento correcto) | 6 | 5 |
 
-![G5 Experimento con cámara real](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
+![G5 Experimento con cámara real](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.es.png)
 
 *G5: una sola sesión; sospecha de al menos un error de colocación; baja potencia estadística (rótulos en turco).*
 

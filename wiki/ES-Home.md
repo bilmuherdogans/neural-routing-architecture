@@ -27,7 +27,7 @@ NRA (Neural Routing Architecture, «arquitectura de enrutamiento neuronal») es 
 
 ## NRA de un vistazo
 
-![En una red, la dirección determina el destino; en la mente, lo determina el contenido](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.png)
+![En una red, la dirección determina el destino; en la mente, lo determina el contenido](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.es.png)
 
 *En una red, la dirección determina el destino; en la mente, lo determina el contenido (rótulos de la figura en turco).*
 

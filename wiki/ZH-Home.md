@@ -17,7 +17,7 @@ NRA（Neural Routing Architecture，神经路由架构）是一个研究原型�
 
 ## 一览：计算机网络与 NRA 的对应
 
-![在网络中由地址决定目的地，在心智中由内容决定](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.png)
+![在网络中由地址决定目的地，在心智中由内容决定](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/article/celsushub/figure-05-network-and-mind.zh.png)
 
 *在网络中由地址决定目的地，在心智中由内容决定（图中标注为土耳其语）。*
 

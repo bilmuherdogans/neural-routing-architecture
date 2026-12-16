@@ -6,7 +6,7 @@ This page explains, step by step, how to teach objects to NRA with the webcam de
 
 The demo pages are in Turkish. Below, each button or label is given in its original Turkish in quotes, followed by an English gloss in parentheses.
 
-Sources: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/apps/webcam-demo/README.md), [`docs/guides/webcam-trial-guide.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/webcam-trial-guide.tr.md) (in Turkish), `apps/webcam-demo/goz.html`, `apps/webcam-demo/index.html`, `apps/webcam-demo/goz_server.py`.
+Sources: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/apps/webcam-demo/README.md), [`docs/guides/webcam-trial-guide.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/guides/webcam-trial-guide.tr.md) (in Turkish), `apps/webcam-demo/eye.html`, `apps/webcam-demo/index.html`, `apps/webcam-demo/eye_server.py`.
 
 ---
 
@@ -14,9 +14,9 @@ Sources: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural
 
 | | Eight-number eye | Real eye (recommended) |
 |---|---|---|
-| Server | `apps/webcam-demo/server.py` | `apps/webcam-demo/goz_server.py` |
+| Server | `apps/webcam-demo/server.py` | `apps/webcam-demo/eye_server.py` |
 | Address | `http://localhost:8765` | `http://localhost:8766` |
-| Page | `index.html` | `goz.html` |
+| Page | `index.html` | `eye.html` |
 | Eye | The browser reduces the object to 8 numbers (colour, brightness, size, aspect ratio, fill ratio, edge density, colour variety) | ResNet-50 turns the cropped image into 2048 numbers; the demo reduces these to 64 numbers |
 | Who gives the answer | NRA | The main answer on screen comes from the **exemplar memory**; NRA's own answer appears beside it as an `[NRA: …]` note |
 | Memory file | `apps/webcam-demo/durum.pkl` | `apps/webcam-demo/goz_durum.pkl` |
@@ -26,14 +26,14 @@ Sources: [`apps/webcam-demo/README.md`](https://github.com/bilmuherdogans/neural
 
 - The two servers are independent of each other. Something you teach on one does not exist on the other.
 - Both can stay open at the same time; their ports are different.
-- The servers can be reached only from this computer (`127.0.0.1` / `::1`; `goz_server.py` rejects requests from any other address).
+- The servers can be reached only from this computer (`127.0.0.1` / `::1`; `eye_server.py` rejects requests from any other address).
 - For details on "the answer comes from the exemplar memory" in the real eye, see [[Eye: ResNet and Memory|EN-Vision-Eye-and-Memory]] and evidence-register entries [B-04], [K-22] (`docs/management-review/NRA_EVIDENCE_REGISTER.md`).
 
 ## 2. Starting up
 
-First complete the installation: [[Installation and Testing|EN-Installation-and-Testing]]. The real eye needs `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` and the `nra` package from the parent folder. The model weights are not in the repository; you must download them to `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` (the root `README.md` gives the link). The calibration file `goz_kalibrasyon_v1.npz` is in the repository.
+First complete the installation: [[Installation and Testing|EN-Installation-and-Testing]]. The real eye needs `numpy`, `scipy`, `torch`, `torchvision`, `Pillow` and the `nra` package from the parent folder. The model weights are not in the repository; you must download them to `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` (the root `README.md` gives the link). The calibration file `eye_calibration_v1.npz` is in the repository.
 
-**On Windows:** double-click the `baslat.cmd` file in the `apps/webcam-demo` folder. This file runs the command `python goz_server.py`.
+**On Windows:** double-click the `start.cmd` file in the `apps/webcam-demo` folder. This file runs the command `python eye_server.py`.
 
 **From the command line:**
 
@@ -41,7 +41,7 @@ First complete the installation: [[Installation and Testing|EN-Installation-and-
 
 **Interface language.** Both pages have a language selector at the top right: Türkçe, English, Deutsch, Français, Español, 中文, العربية (right to left), 日本語. The choice is remembered by the browser. Only the display changes: what you teach, the memory and the server are the same in every language, and names you type are shown as you typed them.
 cd apps/webcam-demo
-python goz_server.py        # gerçek göz  -> http://localhost:8766
+python eye_server.py        # gerçek göz  -> http://localhost:8766
 python server.py            # sekiz sayı  -> http://localhost:8765
 ```
 
@@ -145,7 +145,7 @@ What you need to know:
 
 ## 9. Experiment mode (8766 only)
 
-The "Deney modu" (Experiment mode) button at the bottom right starts a guided test. Objects are requested not by name but by **group and sequence number**. Source: `apps/webcam-demo/goz.html`, the "deney modu" (experiment mode) section.
+The "Deney modu" (Experiment mode) button at the bottom right starts a guided test. Objects are requested not by name but by **group and sequence number**. Source: `apps/webcam-demo/eye.html`, the "deney modu" (experiment mode) section.
 
 **Groups:**
 
@@ -195,8 +195,8 @@ Results of the first real-camera session run in this mode: [[Results and Evaluat
 
 | Symptom | What to do |
 |---|---|
-| "Sunucuya ulaşılamadı" (Could not reach the server) | Is the server window still open? Run `python goz_server.py` (or `server.py`) again |
-| Server does not start: model file not found | Download the file `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` ([Installation and Testing](EN-Installation-and-Testing)) |
+| "Sunucuya ulaşılamadı" (Could not reach the server) | Is the server window still open? Run `python eye_server.py` (or `server.py`) again |
+| Server does not start: model file not found | Download the file `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` ([Installation and Testing](EN-Installation-and-Testing)) |
 | "Nesneyi göremedim" (I couldn't see the object) / "Nesne görünmüyor" (Object not visible) appears | The camera or the lighting has shifted. Clear the frame and record the background again |
 | "Çok büyük bir alan değişti" (Too large an area changed) / "Mavi bölge büyük" (Blue region is large) | Move the object farther away or record the background again |
 | Still no concept after thirty showings (8765) | The showings may not resemble each other. Look at the "Ölçülen sayılar" (Measured numbers) box; keep the lighting and the surface steady |

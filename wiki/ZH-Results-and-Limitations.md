@@ -51,7 +51,7 @@ NRA 目前是可运行的研究原型，而不是产品。管理评估包将其�
 - 同一协议若用真实子网最大值（神谕上界）可得 α ≈ 0.32。报告认为瓶颈不在协议，而在盒式包络过于宽松。
 - **实验分支**（分段函数式包络，最佳分支优先；0.2 草案 14.12，待批准）：10,000 个概念时访问量从 640 降至 **131**，指数从 0.94 降至 0.74；代价是每条目 16.5 倍的包络内存。
 
-![G2/G7 概念数与查询开销](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.png)
+![G2/G7 概念数与查询开销](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g2_g7_concept_query_cost.zh.png)
 
 *G2/G7：构建的图；来源 `results/run_full/constructed_*.json`（图中标注为土耳其语）。*
 
@@ -83,7 +83,7 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 
 ## 2. 与 COBWEB/CLASSIT 和 HNSW 的比较
 
-来源：`docs/reports/comparison-report.tr.md`；原始数字 `results/comparison/sinama/ozet.json`；协议 `src/comparison/PROTOKOL.md`。
+来源：`docs/reports/comparison-report.tr.md`；原始数字 `results/comparison/test/summary.json`；协议 `src/comparison/PROTOCOL.md`。
 
 **协议：** 基线为 COBWEB/CLASSIT（增量概念层级）、HNSW（近似最近邻搜索）以及二者组合。两个基线为本项目编写，并在运行前与现成库交叉核查（`cutoff = 0` 时 COBWEB 与 `concept_formation` 0.3.9 建出完全相同的树；HNSW 与 faiss 1.16.0 结果相当）。开发种子 1000–1003；测试种子 9000–9009，**首次且唯一一次使用**。选择于 2026 年 11 月 16 日 16:50:12 冻结，之后未改任何设置，也没有看结果后重跑。**NRA 没有调任何参数。** 阈值事先写定：准确率 ± 0.05；开销比 0.80 与 1.25；增长指数 ± 0.10。条件相同：相同遭遇、相同顺序、相同评分器；学习比较有两种读法：**K1** 概念数相同，**K2** 内存相同。
 
@@ -96,9 +96,9 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 | 100 类别，10,000 次遭遇 | **0.424 ± 0.045**（86 概念） | 0.543 ± 0.037 | 0.639 ± 0.031（1,678 概念） | 0.515 ± 0.036 | **NRA 更差** |
 | 1,000 类别，40,000 次遭遇 | **0.069 ± 0.016**（122 概念） | 0.115 ± 0.023 | 0.063 ± 0.076（557 概念） | 0.497 ± 0.018 | **相当**（见警示） |
 
-![G3 方法比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.png)
+![G3 方法比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g3_method_comparison.zh.png)
 
-*G3：来源 `results/comparison/sinama/ozet.json`；测试种子 9000–9009（图中标注为土耳其语）。*
+*G3：来源 `results/comparison/test/summary.json`；测试种子 9000–9009（图中标注为土耳其语）。*
 
 **1,000 类别中的“相当”并不表示等价：**
 
@@ -140,7 +140,7 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 | 无命名：对新物体误报“认识” | 0.889 | 0.944 |
 | 观测耗时，平均 / 最长（命名） | 3 ms / 38 ms | 18 ms / 155 ms |
 
-![G4 版本比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.png)
+![G4 版本比较](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g4_version_comparison.zh.png)
 
 *G4：单次运行；0.1.0 无法使用名称，“命名”列中的 0.1.0 值与无命名相同（图中标注为土耳其语）。*
 
@@ -174,7 +174,7 @@ lift 下置信界的覆盖率低于名义的 95%（`DIRECT` 0.71、`SUBTREE` 0.8
 | 未教物体：不确定 | 0 | 3 |
 | 未教物体：不认识（正确行为） | 6 | 5 |
 
-![G5 真实摄像头实验](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.png)
+![G5 真实摄像头实验](https://raw.githubusercontent.com/bilmuherdogans/neural-routing-architecture/main/docs/management-review/charts/g5_real_camera.zh.png)
 
 *G5：单次会话；物体摆放至少疑有一处错误；统计效力低（图中标注为土耳其语）。*
 

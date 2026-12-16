@@ -52,8 +52,8 @@ def shown_strings(obj, out):
 def server_messages():
     """Drive both demo cores the way the pages do and collect everything they say."""
     from core import DemoBrain, FEATURES
-    from goz import CALIB, RAW_DIM
-    from goz_core import GozBrain
+    from eye import CALIB, RAW_DIM
+    from eye_core import GozBrain
     from visual_memory import VisualMemory
 
     out = set()

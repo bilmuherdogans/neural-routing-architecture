@@ -11,11 +11,11 @@ Bu sayfa depodaki raporların dayandığı deneylerin nasıl yeniden koşulacağ
 
 ## Tohum kuralları
 
-Şartname Bölüm 15.5'e göre parametreler geliştirme tohumlarında seçilir, sınama ayrı tohumlarda yapılır ve sınama tohumları bir kez koşulur. Kodda tohum kümeleri sabittir; birkaç yürütücü aşamaya uymayan tohumu reddeder (`envelope_dyn_exp._check_seed`, `src/comparison/tohum.py`).
+Şartname Bölüm 15.5'e göre parametreler geliştirme tohumlarında seçilir, sınama ayrı tohumlarda yapılır ve sınama tohumları bir kez koşulur. Kodda tohum kümeleri sabittir; birkaç yürütücü aşamaya uymayan tohumu reddeder (`envelope_dyn_exp._check_seed`, `src/comparison/seeds.py`).
 
 | Küme | Tohumlar | Kullanan |
 |---|---|---|
-| Geliştirme | 1000–1003 | Parametre seçimi (`results/dev_tuning/`), `coverage`, `lift_bounds`, `search_arm_exp dev`, `envelope_dyn_exp dev`, karşılaştırmanın geliştirme aşaması, `experiments/v02-measurements/p4_sentetik.py` |
+| Geliştirme | 1000–1003 | Parametre seçimi (`results/dev_tuning/`), `coverage`, `lift_bounds`, `search_arm_exp dev`, `envelope_dyn_exp dev`, karşılaştırmanın geliştirme aşaması, `experiments/v02-measurements/p4_synthetic.py` |
 | Ana sınama | 2000–2004 | `nra.experiments` (`TEST_SEEDS`); simülasyon raporundaki sayılar |
 | Arama kolu sınaması | 3000–3004 | `search_arm_exp test` |
 | Zarf güncelleme sınaması | 4000–4004 | `envelope_dyn_exp test`, `experiments/independent-checks/verify_envdyn_merges.py` |
@@ -100,7 +100,7 @@ python -m nra.envelope_dyn_exp test --out yeniden/envelope_dyn --workers 10
 
 ## Karşılaştırma protokolü (`src/comparison/`)
 
-Protokol: [`src/comparison/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOKOL.md) (16 Kasım 2026'da onaylandı). Rapor: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md). Kollar: NRA-Ü (üretimdeki kutu zarfı, düzey düzey), NRA-D (sıkı zarf, tur başına en iyi 8 dal), tam arama, COBWEB/CLASSIT, HNSW, COBWEB/CLASSIT + HNSW. Öğrenme akışları: 100 kategori ve 10.000 karşılaşma; 1.000 kategori ve 40.000 karşılaşma.
+Protokol: [`src/comparison/PROTOCOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOCOL.md) (16 Kasım 2026'da onaylandı). Rapor: [`docs/reports/comparison-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/comparison-report.tr.md). Kollar: NRA-Ü (üretimdeki kutu zarfı, düzey düzey), NRA-D (sıkı zarf, tur başına en iyi 8 dal), tam arama, COBWEB/CLASSIT, HNSW, COBWEB/CLASSIT + HNSW. Öğrenme akışları: 100 kategori ve 10.000 karşılaşma; 1.000 kategori ve 40.000 karşılaşma.
 
 ### Raporu saklanan sonuçlardan yeniden kurmak
 
@@ -108,40 +108,40 @@ Bu en kısa yoldur; deney koşmaz, saklanan ham dosyaları okur:
 
 ```bash
 python -m pytest src/comparison/tests -q   # 22 birim sınaması
-python -m comparison.analiz                 # results/comparison/sinama/ozet.json ve ozet.md
-python -m comparison.denetim                # bağımsız yeniden hesap → sinama/bagimsiz_denetim.json
-python -m comparison.rapor_yaz              # comparison-report.tr.md
+python -m comparison.analysis                 # results/comparison/test/summary.json ve summary.md
+python -m comparison.audit                # bağımsız yeniden hesap → test/independent_audit.json
+python -m comparison.write_report              # comparison-report.tr.md
 ```
 
 Uyarılar:
 
-- Bu üç betik depodaki dosyaların **üzerine yazar** (`ozet.json`, `experiments/independent-checks.json` ve rapor). Değişiklik görmek için önce bir kopya alın ya da deponun ayrı bir kopyasında çalışın.
+- Bu üç betik depodaki dosyaların **üzerine yazar** (`summary.json`, `experiments/independent-checks.json` ve rapor). Değişiklik görmek için önce bir kopya alın ya da deponun ayrı bir kopyasında çalışın.
 - `rapor_yaz` raporu depo **köküne** yazar (`comparison-report.tr.md`); depodaki kopya ise `docs/` altındadır.
-- `denetim.py` başlıca sayıları çözümleme kodunu kullanmadan ham tohum dosyalarından yeniden hesaplar ve disiplin koşullarını (tohumlar, başarısız iş, dondurma zamanı, dosya özetleri) sınar. Raporun kaydına göre 276 denetimde fark çıkmamıştır.
+- `audit.py` başlıca sayıları çözümleme kodunu kullanmadan ham tohum dosyalarından yeniden hesaplar ve disiplin koşullarını (tohumlar, başarısız iş, dondurma zamanı, dosya özetleri) sınar. Raporun kaydına göre 276 denetimde fark çıkmamıştır.
 - Sınama birim sınamaları bu wiki yazılırken `22 passed` verdi (yaklaşık 20 s). `analiz`, `denetim` ve `rapor_yaz` depo dosyalarını değiştirdiği için bu wiki için çalıştırılmadı.
 
 ### Koşuları baştan yapmak
 
-Yürütücü: [`src/comparison/kos.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/kos.py) ve devamı [`kos2.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/kos2.py). Her iş bir JSON dosyası yazar; var olan dosya yeniden koşulmaz (kaldığı yerden sürer). Çıktılar sabit olarak `results/comparison/<aşama>/` altına yazılır. İşçi sayısı `KARS_ISCI` ortam değişkeniyle verilir (varsayılan 14).
+Yürütücü: [`src/comparison/run.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/run.py) ve devamı [`run2.py`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/run2.py). Her iş bir JSON dosyası yazar; var olan dosya yeniden koşulmaz (kaldığı yerden sürer). Çıktılar sabit olarak `results/comparison/<aşama>/` altına yazılır. İşçi sayısı `KARS_ISCI` ortam değişkeniyle verilir (varsayılan 14).
 
 Belge dizelerindeki adımlar, protokoldeki sırayla:
 
 ```bash
-python -m comparison.kos dogrula                                  # düzenek doğrulaması (tohum 2000)
-python -m comparison.kos arama-nra    gelistirme
-python -m comparison.kos arama-hnsw1  gelistirme
-python -m comparison.kos arama-hnsw2  gelistirme
-python -m comparison.kos ogrenme-nra  gelistirme <K> <n_enc>
-python -m comparison.kos cobweb1      gelistirme <K> <n_enc>
-python -m comparison.kos cobweb2      gelistirme <K> <n_enc>
-python -m comparison.kos on-sec
-python -m comparison.kos birlesim     gelistirme <K> <n_enc>
-python -m comparison.kos dondur
-python -m comparison.kos arama-nra    sinama
-python -m comparison.kos sinama-hnsw
-python -m comparison.kos ogrenme-nra  sinama <K> <n_enc>
-python -m comparison.kos birlesim     sinama <K> <n_enc>
-python -m comparison.kos cobweb-ek    sinama <K> <n_enc>
+python -m comparison.run dogrula                                  # düzenek doğrulaması (tohum 2000)
+python -m comparison.run arama-nra    gelistirme
+python -m comparison.run arama-hnsw1  gelistirme
+python -m comparison.run arama-hnsw2  gelistirme
+python -m comparison.run ogrenme-nra  gelistirme <K> <n_enc>
+python -m comparison.run cobweb1      gelistirme <K> <n_enc>
+python -m comparison.run cobweb2      gelistirme <K> <n_enc>
+python -m comparison.run on-sec
+python -m comparison.run birlesim     gelistirme <K> <n_enc>
+python -m comparison.run dondur
+python -m comparison.run arama-nra    sinama
+python -m comparison.run sinama-hnsw
+python -m comparison.run ogrenme-nra  sinama <K> <n_enc>
+python -m comparison.run birlesim     sinama <K> <n_enc>
+python -m comparison.run cobweb-ek    sinama <K> <n_enc>
 ```
 
 `<K> <n_enc>` çiftleri protokoldeki iki akıştır: `100 10000` ve `1000 40000`. Ek olarak `cobweb-ek-izgara` adımı vardır (geliştirmede ek COBWEB ızgarası).
@@ -149,7 +149,7 @@ python -m comparison.kos cobweb-ek    sinama <K> <n_enc>
 Bilinmesi gerekenler:
 
 - **Birleşim adımı NRA'nın kaydedilmiş durumlarını okur.** Öğrenme işi bu durumları `results/comparison/<aşama>/durum/*.pkl` olarak kaydeder; bu dosyalar depoda yoktur. Saklanan sonuçların yanında birleşimi yeniden koşmak için önce aynı aşamanın `ogrenme-nra` adımı koşulmalıdır. Öğrenme JSON'u zaten varsa iş atlanacağından, durumu yeniden üretmek için o işin JSON'unu kopya depodan kaldırmanız gerekir.
-- **`dondur` bir kez çalışır.** `results/comparison/donmus_secimler.json` varken "dondurulmuş seçimler değiştirilemez" hatasıyla durur. Dosya `src/nra/` ve `src/comparison/` kaynaklarının SHA-256 özetlerini de içerir; 0.2 uzantıları sonradan `src/nra/` altına eklendiği için şimdiki kaynakların özetleri dondurma anındakilerle aynı olmayabilir. Bu wiki için karşılaştırılmadı.
+- **`dondur` bir kez çalışır.** `results/comparison/frozen_choices.json` varken "dondurulmuş seçimler değiştirilemez" hatasıyla durur. Dosya `src/nra/` ve `src/comparison/` kaynaklarının SHA-256 özetlerini de içerir; 0.2 uzantıları sonradan `src/nra/` altına eklendiği için şimdiki kaynakların özetleri dondurma anındakilerle aynı olmayabilir. Bu wiki için karşılaştırılmadı.
 - **Süre.** Protokolün tahmini toplam koşu süresi 16 çekirdek ve 64 GB bellekli bir makinede yaklaşık 2,5–4 saattir. Saklanan sınama günlüklerine göre 5 işçiyle NRA öğrenme işleri tohum başına 100 kategoride yaklaşık 70 s, 1.000 kategoride 110–160 s; birleşim işleri 100 kategoride 270–320 s sürmüştür.
 - Çapraz denetim (`src/comparison/crosscheck/`) isteğe bağlı paketlere ihtiyaç duyar; bkz. [[Kurulum ve Testler|TR-Kurulum-ve-Testler]].
 
@@ -169,25 +169,25 @@ Rapordaki iddiaları ayrı yazılmış kodla yeniden hesaplayan betikler. Doğru
 | `verify_lift_bounds.py` | `abc` · `D <seed>` | Lift sınırları |
 | `lift_coverage.py`, `lift_bounds_preview.py`, `verify_selection.py` | — | Kapsama ön denetimleri, seçim |
 | `verify_scene_counts.py` | `<seed>` | Sahne sayaçları (taslak 14.9 için ölçüm) |
-| `verify_kars_esleme.py` | `[işçi] [K] [n_enc] [yalniz_nra]` | Karşılaştırmanın eşleme kuralı (yalnızca geliştirme tohumları) |
-| `verify_kars_kok_kilidi.py`, `verify_kars_secim.py` | — | Karşılaştırmanın kök kilidi ve seçim kuralı |
+| `verify_comparison_matching.py` | `[işçi] [K] [n_enc] [yalniz_nra]` | Karşılaştırmanın eşleme kuralı (yalnızca geliştirme tohumları) |
+| `verify_comparison_root_lock.py`, `verify_comparison_selection.py` | — | Karşılaştırmanın kök kilidi ve seçim kuralı |
 
 ## 0.2 ölçümleri (`experiments/v02-measurements/`)
 
-0.2 iyileştirme paketinin (P1–P6) ölçümleri. Kabul ölçütleri ve geliştirme/sınama kümelerinin SHA-256 özetleri ölçümden önce [`ASAMA0_dondurma.json`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/experiments/v02-measurements/ASAMA0_dondurma.json) dosyasına yazılmıştır. Betikler canlı kamera belleğine dokunmaz; sonuçlarını klasörün içine yazar. Bu wiki için çalıştırılmadı.
+0.2 iyileştirme paketinin (P1–P6) ölçümleri. Kabul ölçütleri ve geliştirme/sınama kümelerinin SHA-256 özetleri ölçümden önce [`STAGE0_freeze.json`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/experiments/v02-measurements/STAGE0_freeze.json) dosyasına yazılmıştır. Betikler canlı kamera belleğine dokunmaz; sonuçlarını klasörün içine yazar. Bu wiki için çalıştırılmadı.
 
 | Betik | Argümanlar | Gereken veri | Çıktı |
 |---|---|---|---|
-| `p4_sentetik.py` | `<K> <n_enc> [tohumlar]` (yalnızca 1000–1003) | Yok (sentetik dünya) | `p4_sentetik_<K>.json` |
-| `cok_nesne_uret.py` | `<çıktı.npz> [BASE]` (0: geliştirme, 7: sınama) | ResNet-50 ağırlıkları | `cok_nesne*.npz` |
-| `cok_nesne_sinav.py` | `<npz> <çıktı>` | `cok_nesne*.npz` | Sınav sonucu |
-| `olc.py` | `gelistirme\|sinama [kollar]` | `phone_regression.npz` ve `cok_nesne*.npz` | `olc_<aşama>.json` |
-| `olc_duzenek.py` | `<npz>` | `cok_nesne*.npz` | Uygulamanın birleşik cevabı, 0.1.0 ve 0.2 kolları |
-| `p1_on_olcum.py`, `nra2048_olcum.py`, `nra2048_ikinci_tur.py`, `ornek_bellegi_olcum.py` | — | `phone_regression.npz` (ve bazıları `cok_nesne*.npz`) | JSON ve günlükler |
-| `kalibrasyon_genis.py` | `<vekil_gösterimler.npz> <çıktı klasörü>` | Vekil gösterimler | 128 ve 256 boyutlu kalibrasyon |
-| `ozet.py` | stdin | `olc.py` çıktısı | Kısa satırlar |
+| `p4_synthetic.py` | `<K> <n_enc> [tohumlar]` (yalnızca 1000–1003) | Yok (sentetik dünya) | `p4_sentetik_<K>.json` |
+| `multi_object_generate.py` | `<çıktı.npz> [BASE]` (0: geliştirme, 7: sınama) | ResNet-50 ağırlıkları | `cok_nesne*.npz` |
+| `multi_object_exam.py` | `<npz> <çıktı>` | `cok_nesne*.npz` | Sınav sonucu |
+| `measure.py` | `gelistirme\|sinama [kollar]` | `phone_regression.npz` ve `cok_nesne*.npz` | `olc_<aşama>.json` |
+| `measure_demo.py` | `<npz>` | `cok_nesne*.npz` | Uygulamanın birleşik cevabı, 0.1.0 ve 0.2 kolları |
+| `p1_pre_measurement.py`, `nra2048_measurement.py`, `nra2048_second_round.py`, `sample_memory_measurement.py` | — | `phone_regression.npz` (ve bazıları `cok_nesne*.npz`) | JSON ve günlükler |
+| `calibration_wide.py` | `<vekil_gösterimler.npz> <çıktı klasörü>` | Vekil gösterimler | 128 ve 256 boyutlu kalibrasyon |
+| `summary.py` | stdin | `measure.py` çıktısı | Kısa satırlar |
 
-Özel telefon kaydı (`apps/webcam-demo/test_data/phone_regression.npz`) ve `cok_nesne*.npz` depoda yoktur. Sentetik nesne dosyaları `cok_nesne_uret.py` ile yeniden üretilebilir (ResNet ağırlıkları gerekir); yeniden üretilen dosyanın `ASAMA0_dondurma.json`'daki özetlerle aynı çıkıp çıkmadığı denenmedi. Telefon kaydına dayanan ölçümler kayıt olmadan yeniden üretilemez. Belge dizesine göre `p4_sentetik.py`'nin 1.000 kategorilik koşusu 0.1.0'da 141 s, P4 açıkken 806 s sürmüştür.
+Özel telefon kaydı (`apps/webcam-demo/test_data/phone_regression.npz`) ve `cok_nesne*.npz` depoda yoktur. Sentetik nesne dosyaları `multi_object_generate.py` ile yeniden üretilebilir (ResNet ağırlıkları gerekir); yeniden üretilen dosyanın `STAGE0_freeze.json`'daki özetlerle aynı çıkıp çıkmadığı denenmedi. Telefon kaydına dayanan ölçümler kayıt olmadan yeniden üretilemez. Belge dizesine göre `p4_synthetic.py`'nin 1.000 kategorilik koşusu 0.1.0'da 141 s, P4 açıkken 806 s sürmüştür.
 
 ## Çıktıların özeti
 

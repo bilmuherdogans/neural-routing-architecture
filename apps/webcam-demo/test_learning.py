@@ -7,8 +7,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from goz import CALIB, RAW_DIM
-from goz_core import GozBrain
+from eye import CALIB, RAW_DIM
+from eye_core import GozBrain
 from visual_memory import VisualMemory
 
 
@@ -115,7 +115,7 @@ class LearningTests(unittest.TestCase):
             binary, index = str(Path(tmp) / 'samples.f32'), str(Path(tmp) / 'samples.jsonl')
             rows.astype('<f4').tofile(binary)
             Path(index).write_text('\n'.join(json.dumps(r) for r in records), encoding='utf-8')
-            with patch('goz_core.SAMPLES_BIN', binary), patch('goz_core.SAMPLES_IDX', index):
+            with patch('eye_core.SAMPLES_BIN', binary), patch('eye_core.SAMPLES_IDX', index):
                 self.assertEqual(b.import_visual_samples(eye), 7)
         self.assertEqual(b.recognize_image(eye.reduce(emb), emb)["object_label"], "cep telefonu")
         self.assertEqual(b.recognize_image(eye.reduce(emb), emb)["tone"], "known")

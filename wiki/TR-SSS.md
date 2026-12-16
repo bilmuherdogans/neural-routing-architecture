@@ -16,7 +16,7 @@ Hayır. Adındaki "Neural" esin kaynağını anlatır; mimarinin içinde sinir a
 
 ### 3. Kamera düzeneğinde ResNet-50 var; o zaman sinir ağı kullanılmıyor mu?
 
-Kullanılıyor, ama "göz" olarak. Hazır eğitilmiş ResNet-50 görüntüyü sayılara çevirir; ağırlıkları yeniden eğitilmez. NRA görmeyi öğrenmez; modelin verdiği 64 sayının üstünde kavram kurar (`apps/webcam-demo/goz.py`). Algılayıcı çekirdekten ayrıdır [K-17]. Bkz. [[Göz, ResNet ve Bellek|TR-Goz-ResNet-ve-Bellek]].
+Kullanılıyor, ama "göz" olarak. Hazır eğitilmiş ResNet-50 görüntüyü sayılara çevirir; ağırlıkları yeniden eğitilmez. NRA görmeyi öğrenmez; modelin verdiği 64 sayının üstünde kavram kurar (`apps/webcam-demo/eye.py`). Algılayıcı çekirdekten ayrıdır [K-17]. Bkz. [[Göz, ResNet ve Bellek|TR-Goz-ResNet-ve-Bellek]].
 
 ### 4. NRA büyük dil modellerinin (LLM) yerini alır mı?
 

@@ -12,7 +12,7 @@ NRA's behaviour is defined by a written technical specification (a contract) tha
 | [`nra-v0.2-specification-draft.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/spec/nra-v0.2-specification-draft.tr.md) ("v0.2 Contract, draft") | **0.2.0-rc4, draft; not frozen** (22 November 2026) | The 0.1.0 body unchanged + approved and pending items in Section 14 |
 | [`v0.2-improvement-proposal.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.2-improvement-proposal.tr.md) ("Improvement Proposal") | Approved and implemented (22 November 2026) | Proposals P1–P6, acceptance criteria, final test results |
 | [`v0.1-simulation-report.tr.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/docs/reports/v0.1-simulation-report.tr.md) ("v0.1 Simulation Report") | Against 0.1.0 | Translation of the specification into code, decisions taken where it was ambiguous, measurements |
-| [`src/comparison/PROTOKOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOKOL.md) ("Protocol") | Approved (16 November 2026) | How the comparison baselines in Specification 15.3 are to be run |
+| [`src/comparison/PROTOCOL.md`](https://github.com/bilmuherdogans/neural-routing-architecture/blob/main/src/comparison/PROTOCOL.md) ("Protocol") | Approved (16 November 2026) | How the comparison baselines in Specification 15.3 are to be run |
 
 All of these documents are in Turkish.
 
@@ -243,7 +243,7 @@ The code for 14.12 is ready in separate experiment arms (`src/nra/search_arm.py`
 
 The improvement package (P1–P6) was approved by the document owner on 22 November 2026 and implemented in code. According to the draft, only 14.13, 14.14 and 14.15 are provisions; 14.16 records implementation choices, 14.17 the experiment arms that were not accepted, and 14.18 a guarantee record. The provision texts of these items in the draft await the document owner's final reading.
 
-| Proposal | Topic | Place in the draft | Flag in code (`Config.ext`) | Acceptance criterion | In the webcam demo (`goz_core.py`) |
+| Proposal | Topic | Place in the draft | Flag in code (`Config.ext`) | Acceptance criterion | In the webcam demo (`eye_core.py`) |
 |---|---|---|---|---|---|
 | **P1** | Within-concept exemplar evidence | 14.17 (arm not accepted) | `exemplar`, `ex_veto` | Not met | Off |
 | **P2** | "Same thing" signal (`same_as`) | 14.13 (provision) | `links` | Met | On |

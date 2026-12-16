@@ -14,7 +14,7 @@ Le dépôt est un prototype de recherche (TRL 3). Les dépendances figurent dans
 | `numpy`, `scipy` | Cœur `src/nra/`, méthodes de comparaison, cœur des dispositifs caméra | Obligatoire |
 | `pytest` | `tests/` et `src/comparison/tests/` | Pour les tests |
 | `matplotlib` | Générateurs de figures et d’article | Uniquement pour les figures |
-| `torch`, `torchvision`, `Pillow` | Œil ResNet-50 (`apps/webcam-demo/goz.py`, `goz_server.py`, port 8766) et scripts de mesure produisant des images | Uniquement pour le dispositif avec œil ; la version CPU suffit (essayé avec `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu`) |
+| `torch`, `torchvision`, `Pillow` | Œil ResNet-50 (`apps/webcam-demo/eye.py`, `eye_server.py`, port 8766) et scripts de mesure produisant des images | Uniquement pour le dispositif avec œil ; la version CPU suffit (essayé avec `torch 2.10.0+cpu`, `torchvision 0.25.0+cpu`) |
 | `resnet50-0676ba61.pth` | Poids de ResNet-50 | Absent du dépôt ; téléchargement ci-dessous |
 | `concept_formation==0.3.9`, `faiss-cpu==1.16.0` | Uniquement la vérification croisée des méthodes de comparaison (`src/comparison/crosscheck/`) | Facultatif ; installé dans `src/comparison/_vendor/` |
 
@@ -68,25 +68,25 @@ Les exécutions de comparaison ont été faites avec `PYTHONDONTWRITEBYTECODE=1`
 
 ### Télécharger les poids de ResNet-50
 
-Le dispositif attend les poids dans `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth`. Il s’agit des poids ResNet-50 de torchvision (environ 97,8 Mo ; source `download.pytorch.org`). `goz.py` les lit uniquement avec `torch.load(..., weights_only=True)` et ne réentraîne pas ResNet.
+Le dispositif attend les poids dans `apps/webcam-demo/eye_model/resnet50-0676ba61.pth`. Il s’agit des poids ResNet-50 de torchvision (environ 97,8 Mo ; source `download.pytorch.org`). `eye.py` les lit uniquement avec `torch.load(..., weights_only=True)` et ne réentraîne pas ResNet.
 
 PowerShell :
 
 ```powershell
-New-Item -ItemType Directory -Force apps/webcam-demo\goz_modeli | Out-Null
-Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth
-Get-FileHash apps/webcam-demo\goz_modeli\resnet50-0676ba61.pth -Algorithm SHA256
+New-Item -ItemType Directory -Force apps/webcam-demo\eye_model | Out-Null
+Invoke-WebRequest -Uri https://download.pytorch.org/models/resnet50-0676ba61.pth -OutFile apps/webcam-demo\eye_model\resnet50-0676ba61.pth
+Get-FileHash apps/webcam-demo\eye_model\resnet50-0676ba61.pth -Algorithm SHA256
 ```
 
 bash :
 
 ```bash
-mkdir -p apps/webcam-demo/goz_modeli
-curl -L -o apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
-sha256sum apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth
+mkdir -p apps/webcam-demo/eye_model
+curl -L -o apps/webcam-demo/eye_model/resnet50-0676ba61.pth https://download.pytorch.org/models/resnet50-0676ba61.pth
+sha256sum apps/webcam-demo/eye_model/resnet50-0676ba61.pth
 ```
 
-torchvision inscrit les huit premiers caractères de l’empreinte SHA-256 dans le nom du fichier ; l’empreinte du fichier téléchargé doit commencer par `0676ba61`. Le fichier de calibration `apps/webcam-demo/goz_kalibrasyon_v1.npz` (projection 64×2048, centre et échelle) se trouve dans le dépôt.
+torchvision inscrit les huit premiers caractères de l’empreinte SHA-256 dans le nom du fichier ; l’empreinte du fichier téléchargé doit commencer par `0676ba61`. Le fichier de calibration `apps/webcam-demo/eye_calibration_v1.npz` (projection 64×2048, centre et échelle) se trouve dans le dépôt.
 
 ### Facultatif : paquets de vérification croisée
 
@@ -94,8 +94,8 @@ Les méthodes de comparaison (COBWEB/CLASSIT et HNSW) sont implémentées dans l
 
 ```bash
 python -m pip install --target src/comparison/_vendor --no-deps concept_formation==0.3.9 faiss-cpu==1.16.0
-python src/comparison/crosscheck/capraz_cobweb.py
-python src/comparison/crosscheck/capraz_hnsw.py
+python src/comparison/crosscheck/check_cobweb.py
+python src/comparison/crosscheck/check_hnsw.py
 ```
 
 ## 3. Lancer les tests
@@ -135,11 +135,11 @@ Quatre tests de `test_learning.py` sont ignorés sans l’enregistrement caméra
 
 ```bash
 cd apps/webcam-demo
-python goz_server.py      # œil ResNet-50 : http://localhost:8766
+python eye_server.py      # œil ResNet-50 : http://localhost:8766
 python server.py          # ancien dispositif à huit caractéristiques : http://localhost:8765
 ```
 
-Sous Windows, `apps/webcam-demo\baslat.cmd` (double-clic) lance le serveur avec œil. Le **port 8766** est recommandé.
+Sous Windows, `apps/webcam-demo\start.cmd` (double-clic) lance le serveur avec œil. Le **port 8766** est recommandé.
 
 | | Œil à huit nombres | Vrai œil (recommandé) |
 |---|---|---|
@@ -222,8 +222,8 @@ Les fichiers suivants **ne sont volontairement pas distribués** (données camé
 | `goz_ornekler.f32`, `goz_ornekler.jsonl` | 2048 caractéristiques brutes enregistrées par présentation | Se recréent à l’usage |
 | `resimler/`, `goz_resimler/` | Petites images des présentations | Se recréent à l’usage |
 | `deney_kayitlari/` | Journaux du mode expérience | — |
-| `apps/webcam-demo/goz_modeli/resnet50-0676ba61.pth` | Poids de ResNet-50 | Téléchargement comme ci-dessus |
-| `experiments/v02-measurements/cok_nesne.npz`, `cok_nesne_sinama.npz` | Caractéristiques ResNet de 48 + 12 objets synthétiques | Certains scripts de mesure ne s’exécutent pas ; régénérables avec `cok_nesne_uret.py` (poids ResNet requis) |
+| `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | Poids de ResNet-50 | Téléchargement comme ci-dessus |
+| `experiments/v02-measurements/cok_nesne.npz`, `cok_nesne_sinama.npz` | Caractéristiques ResNet de 48 + 12 objets synthétiques | Certains scripts de mesure ne s’exécutent pas ; régénérables avec `multi_object_generate.py` (poids ResNet requis) |
 | `results/comparison/<étape>/durum/*.pkl` | États NRA enregistrés par les exécutions de comparaison | Il faut d’abord relancer le travail d’apprentissage |
 | `src/comparison/_vendor/` | `faiss-cpu` et `concept_formation` | Seule la vérification croisée est concernée |
 
