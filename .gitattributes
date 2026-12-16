@@ -1,0 +1,3 @@
+# Keep source files byte-identical: the comparison protocol records SHA-256
+# hashes of these files (results/karsilastirma/donmus_secimler.json).
+* -text
