@@ -45,8 +45,9 @@ class VisualMemory:
             ranked.append((float(scores[0]), float(np.mean(scores[:3])), oid))
         return sorted(ranked, key=lambda row: (-row[0], row[2]))
 
-    def match(self, embedding):
-        ranked = self.ranked(embedding)
+    def match(self, embedding, *, ranked=None):
+        if ranked is None:
+            ranked = self.ranked(embedding)
         if not ranked or ranked[0][0] < self.MIN_SIMILARITY:
             return {"tone": "unknown", "object": None, "similarity": None}
         score, support, oid = ranked[0]
@@ -86,6 +87,7 @@ class VisualMemory:
             self.next_id += 1
             self.objects[target] = {"name": name, "concept": concept, "vectors": [], "observations": [], "count": 0}
         obj = self.objects[target]
+        obj.setdefault("all_obs", list(obj["observations"])).append(int(obs))
         obj["vectors"].append(v)
         obj["observations"].append(int(obs))
         obj["count"] += 1

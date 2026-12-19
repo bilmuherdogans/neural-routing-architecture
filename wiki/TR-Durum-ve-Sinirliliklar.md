@@ -41,6 +41,7 @@ Ayrıntı ve sayılar: [[Sonuçlar ve Değerlendirme|TR-Sonuclar-ve-Degerlendirm
 |---|---|---|
 | **Ad verilmeden öğrenme zayıf** | Sentetik dünyada 100 kategoride 0,40–0,42, 1.000 kategoride 0,07; görüntü sınavında adsız 0,333 (0.1.0) ve 0,281 (0.2) | [D-03, D-04, D-10] |
 | **Yerleşik yöntemlere karşı üstünlük yok** | 100 kategoride COBWEB 0,543/0,639, NRA 0,424; 10.000 kavramda NRA 2.765, HNSW 334 skor hesabı | [D-05, D-06] |
+| **Standart veri kümelerinde klasik yöntemlerin gerisinde** | Adlı öğretimde (k = 10) CORe50 NC, CORe50 NI ve OpenLORIS'te Gelişmemiş NRA 0,25 / 0,40 / 0,63, deneysel Gelişmiş NRA 0,73 / 0,73 / 0,61; Streaming LDA 0,82 / 0,82 / 0,98. Adsız öğrenmede Gelişmiş NRA, DP-means'in 12–16 puan gerisinde | [[Kıyaslama Testleri|TR-Kiyaslama-Testleri]] |
 | **Ölçekleme açık** | Ziyaret üssü 0,94 (neredeyse doğrusal); atlama üssü 1,13 (doğrusalın üstünde); bütçeli rejim hedefi tutmadı | [D-02] |
 | **Bilinmeyeni reddetme zayıf** | Sentetik sınamada öğretilmemiş nesneye yanlış "tanıyorum" 0,86–0,94; gerçek kamerada 12 sorunun 6'sı | [D-09, D-11] |
 | **Eski bilginin korunması kanıtlanmadı** | Erken kategorilerin esnek doğruluğu 0,74 → 0,52 | [D-07] |

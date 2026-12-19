@@ -177,7 +177,7 @@ The following files are **intentionally not distributed**. Some are personal cam
 | `apps/webcam-demo/test_data/phone_regression.npz` | ResNet features of the recorded phone sequence (24 teachings + 1 separate query) | Private camera data | 4 webcam tests are skipped; the phone measurements under `experiments/v02-measurements/` (`measure.py`, `nra2048_*.py`, `sample_memory_measurement.py`, `p1_pre_measurement.py`) do not run |
 | `apps/webcam-demo/test_data/phone.jpg` | Single-object photo | Private camera photo | `test_api.py` is skipped |
 | `goz_durum.pkl`, `durum.pkl` and `*.bak` backups | Live memory states of the webcam demos | Personal working state | The demos start with an empty memory on first launch |
-| `goz_ornekler.f32`, `goz_ornekler.jsonl` | The 2048 raw features saved for each showing | Personal camera data | None; recreated through use |
+| `goz_ornekler.f32`, `goz_ornekler.jsonl` | Separate logging of 2048 features is off by default. | Personal camera data | `NRA_LOG_SAMPLES=1` |
 | `resimler/`, `goz_resimler/` | Thumbnails of the showings | Personal photos | None; recreated through use |
 | `deney_kayitlari/` | Experiment-mode logs of the eye page | Personal experiment logs | None |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50 weights | Large external binary file | Downloaded with the step above |

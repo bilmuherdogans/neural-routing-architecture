@@ -1,0 +1,22 @@
+CORe50-NI-run0 gelismis batch 1/8: gelismis 0.478, gelismis-best 0.569, gelismis-nra 0.087
+CORe50-NI-run0 gelismis batch 2/8: gelismis 0.576, gelismis-best 0.650, gelismis-nra 0.164
+CORe50-NI-run0 gelismis batch 3/8: gelismis 0.684, gelismis-best 0.715, gelismis-nra 0.412
+CORe50-NI-run0 gelismis batch 4/8: gelismis 0.701, gelismis-best 0.727, gelismis-nra 0.415
+CORe50-NI-run0 gelismis batch 5/8: gelismis 0.713, gelismis-best 0.735, gelismis-nra 0.427
+CORe50-NI-run0 gelismis batch 6/8: gelismis 0.719, gelismis-best 0.743, gelismis-nra 0.404
+CORe50-NI-run0 gelismis batch 7/8: gelismis 0.721, gelismis-best 0.745, gelismis-nra 0.374
+CORe50-NI-run0 gelismis batch 8/8: gelismis 0.731, gelismis-best 0.753, gelismis-nra 0.410
+CORe50-NI-run0 gelismis: final accuracy 0.7296, answered 0.939
+CORe50-NI-run0 gelismis-best: final accuracy 0.7488, answered 1.000
+CORe50-NI-run0 gelismis-nra: final accuracy 0.4031, answered 0.480
+Traceback (most recent call last):
+  File "experiments\experience-layer\big_test.py", line 115, in <module>
+    bench_run.main()
+    ~~~~~~~~~~~~~~^^
+  File "benchmarks\run.py", line 128, in main
+    preds = L.predict_all(xt[curve_idx]) if hasattr(L, "predict_all") else {m: L.predict(xt[curve_idx])}
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "experiments\experience-layer\big_test.py", line 76, in predict_all
+    b, L = self.b, self.b.experience
+                   ^^^^^^^^^^^^^^^^^
+AttributeError: 'GozBrain' object has no attribute 'experience'

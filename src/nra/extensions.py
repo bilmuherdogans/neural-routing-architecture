@@ -65,6 +65,16 @@ def token_of(state: State, cid: str) -> str | None:
     return None
 
 
+def link_free(state: State, cid: str) -> bool:
+    """Kavram yeni bir işaret alabilir mi? Kendisi bağlıysa hayır. ``Ext.link_exclusive`` açıksa ataları ya da
+    torunları bağlıyken de hayır: alt kavram üstündeki nesneye, üst kavram altındaki nesnelere aittir; yeni bir ad
+    oraya bağlanırsa iki nesne aynı dalda karışır."""
+    family = {cid}
+    if ext_of(state.cfg).link_exclusive:
+        family |= state.ancestors(cid) | state.descendants(cid)
+    return not any(resolve_link(state, t) in family for t in sorted(links_of(state)))
+
+
 # ---------------------------------------------------------------------------
 # P4 yardımcıları: kota ve küme sayısı
 # ---------------------------------------------------------------------------
@@ -234,7 +244,7 @@ def weighted_evidence(state: State, c: ConceptNode, snap) -> float:
 # ---------------------------------------------------------------------------
 def _scope(state: State, res: QueryResult) -> list[ConceptNode]:
     ext = ext_of(state.cfg)
-    cs = state.concepts()
+    cs = [c for c in state.concepts() if c.id not in getattr(state, "inactive_concepts", ())]
     if len(cs) <= ext.rescore_limit:
         return sorted(cs, key=lambda c: id_key(c.id))
     return [state.concept(c) for c in sorted_ids(res.evidences) if c in state.nodes]
@@ -325,7 +335,7 @@ def post(state: State, obs: Observation, res: QueryResult, cost=None) -> QueryRe
     # -- P3: geçici kavram -----------------------------------------------------------------
     if ext.provisional and res.status == NO_MATCH and state.candidates:
         base = float(snap.logp0_c.sum() + snap.logp0_b.sum())
-        top = None
+        scores = {}
         for cid in sorted(state.candidates, key=id_key):
             cand = state.candidates[cid]
             if cand.c_cand < ext.provisional_min_members:
@@ -333,10 +343,15 @@ def post(state: State, obs: Observation, res: QueryResult, cost=None) -> QueryRe
             if cost is not None:
                 cost["ext_provisional_evals"] += 1     # 14.18: mesaj sayımının dışında, ayrı sayaç
             E = logpdf(cand.cand.pred, snap.ov) - base
-            if E >= T and (top is None or E > top[1]):
-                top = (cid, E)
-        if top is not None:
-            res.provisional, res.provisional_evidence = top
+            key = getattr(cand, "link", None) or cid
+            if key not in scores or E > scores[key][1]:
+                scores[key] = (cid, E)
+        ranked = sorted(scores.values(), key=lambda item: -item[1])
+        if ranked and ranked[0][1] >= T:
+            if len(ranked) == 1 or ranked[0][1] - ranked[1][1] >= state.cfg.params.s_min:
+                res.provisional, res.provisional_evidence = ranked[0]
+            else:
+                res.via = "provisional_tie"
     return res
 
 

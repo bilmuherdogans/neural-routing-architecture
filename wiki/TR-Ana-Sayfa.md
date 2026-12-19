@@ -36,7 +36,7 @@ NRA (Neural Routing Architecture), bilgisayar ağlarının merkezsiz yönlendirm
 **Kanıt ve durum**
 
 11. [[Şartname ve Değişmezler|TR-Sartname-ve-Degismezler]]
-12. [[Sonuçlar ve Değerlendirme|TR-Sonuclar-ve-Degerlendirme]]
+12. [[Sonuçlar ve Değerlendirme|TR-Sonuclar-ve-Degerlendirme]] · [[Standart Veri Kümelerinde Kıyaslama|TR-Kiyaslama-Testleri]]
 13. [[Durum ve Sınırlılıklar|TR-Durum-ve-Sinirliliklar]]
 14. [[Yol Haritası ve Katkı|TR-Yol-Haritasi-ve-Katki]]
 

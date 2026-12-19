@@ -175,7 +175,7 @@ Aşağıdaki dosyalar **bilerek dağıtılmaz**. Bazıları kişisel kamera veri
 | `apps/webcam-demo/test_data/phone_regression.npz` | Kayıtlı telefon dizisinin ResNet özellikleri (24 öğretim + 1 ayrı sorgu) | Özel kamera verisi | 4 kamera sınaması atlanır; `experiments/v02-measurements/` altındaki telefon ölçümleri (`measure.py`, `nra2048_*.py`, `sample_memory_measurement.py`, `p1_pre_measurement.py`) çalışmaz |
 | `apps/webcam-demo/test_data/phone.jpg` | Tek nesne fotoğrafı | Özel kamera fotoğrafı | `test_api.py` atlanır |
 | `goz_durum.pkl`, `durum.pkl` ve `*.bak` yedekleri | Kamera düzeneklerinin canlı bellek durumları | Kişisel çalışma durumu | Düzenekler ilk açılışta boş bellekle başlar |
-| `goz_ornekler.f32`, `goz_ornekler.jsonl` | Her gösterimin kaydedilmiş 2048 ham özelliği | Kişisel kamera verisi | Yok; kullanımla yeniden oluşur |
+| `goz_ornekler.f32`, `goz_ornekler.jsonl` | 2048 özellikli ayrı ölçüm kaydı varsayılan olarak kapalı. | Kişisel kamera verisi | `NRA_LOG_SAMPLES=1` |
 | `resimler/`, `goz_resimler/` | Gösterimlerin küçük resimleri | Kişisel fotoğraflar | Yok; kullanımla yeniden oluşur |
 | `deney_kayitlari/` | Göz sayfasının deney modu kayıtları | Kişisel deney kayıtları | Yok |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50 ağırlıkları | Büyük, dışarıdan gelen ikili dosya | Yukarıdaki adımla indirilir |

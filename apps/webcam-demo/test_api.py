@@ -39,11 +39,13 @@ class ImageApiTests(unittest.TestCase):
                 thread = threading.Thread(target=http.serve_forever, daemon=True)
                 thread.start()
                 try:
-                    with patch.object(server, 'ALLOWED_HOSTS', {host}):
+                    with (patch.object(server, 'ALLOWED_HOSTS', {host}),
+                          patch.object(server, 'ALLOWED_ORIGINS', {'http://' + host}),
+                          patch.dict('os.environ', {'NRA_LOG_SAMPLES': '1'})):
                         def request(path, body=None):
                             data = None if body is None else json.dumps(body).encode()
                             req = urllib.request.Request('http://' + host + path, data=data,
-                                                         headers={'Content-Type': 'application/json'})
+                                                         headers={'Content-Type': 'application/json', 'Origin': 'http://' + host})
                             with urllib.request.urlopen(req, timeout=30) as response:
                                 return json.load(response)
 

@@ -1,0 +1,7 @@
+no-reject
+{"order": "blocked", "layer": "off", "concepts": 56, "owned_objects": 3, "of": 50, "q_right%": 18.2, "q_wrong%": 57.2, "q_silent%": 24.6, "taught_frames": 1200, "answers": {}, "layer_links": null, "pool": 63}
+{"order": "blocked", "layer": "auto", "concepts": 53, "owned_objects": 3, "of": 50, "q_right%": 17.9, "q_wrong%": 58.8, "q_silent%": 23.3, "taught_frames": 1200, "answers": {}, "layer_links": 44, "pool": 52}
+{"order": "blocked", "layer": "oracle", "concepts": 54, "owned_objects": 2, "of": 50, "q_right%": 17.7, "q_wrong%": 56.8, "q_silent%": 25.5, "taught_frames": 1200, "answers": {"no": 36, "yes": 4}, "layer_links": 49, "pool": 67}
+{"order": "mixed", "layer": "off", "concepts": 55, "owned_objects": 8, "of": 50, "q_right%": 22.8, "q_wrong%": 53.7, "q_silent%": 23.5, "taught_frames": 1200, "answers": {}, "layer_links": null, "pool": 60}
+{"order": "mixed", "layer": "auto", "concepts": 60, "owned_objects": 5, "of": 50, "q_right%": 21.2, "q_wrong%": 57.4, "q_silent%": 21.3, "taught_frames": 1200, "answers": {}, "layer_links": 64, "pool": 63}
+{"order": "mixed", "layer": "oracle", "concepts": 54, "owned_objects": 8, "of": 50, "q_right%": 21.9, "q_wrong%": 53.9, "q_silent%": 24.2, "taught_frames": 1200, "answers": {"yes": 9, "no": 31}, "layer_links": 4, "pool": 89}

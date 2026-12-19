@@ -166,6 +166,12 @@
   .stepper output { min-width:2ch; text-align:right; font-size:20px; font-weight:700; }
   .setting-foot { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .setting .check { margin-top:10px; color:var(--ink); }
+  .exp-item { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+  .exp-item .thumbs { margin-top:0; }
+  .exp-item .thumbs figure, .exp-item .thumbs img { width:72px; } .exp-item .thumbs img { height:72px; }
+  .exp-item .exp-text { flex:1 1 180px; }
+  .exp-item .exp-actions { display:flex; flex-wrap:wrap; gap:6px; }
+  #expCard h3 + div { margin-bottom:16px; } #expCard > h3:first-child + p { margin-bottom:8px; }
   @media (max-width:860px) { main { grid-template-columns:1fr; } }
   @media (max-width:560px) { .runbar { flex-direction:column; align-items:stretch; text-align:center; } .run-state strong { justify-content:center; } .modes { grid-template-columns:1fr; } .mode { flex-direction:row; align-items:center; flex-wrap:wrap; } .mode span { flex-basis:100%; } }
   @media (max-width:480px) { header { padding-top:18px; } section { padding:14px; } h1 span { display:block; margin-top:3px; } .steps li { padding:9px 6px; text-align:center; font-size:12px; } .camera-actions { gap:6px; } .camera-actions button { flex-basis:40%; } .header-row { align-items:start; } }
@@ -273,6 +279,15 @@
       <div><strong>Baştan başla</strong><p class="muted">Tüm nesneler, örnekler ve resimler silinir. Tek bir nesneyi silmek için o nesnenin kartındaki sil düğmesini kullan.</p></div>
       <button id="btnReset" class="danger" type="button">Tüm öğrenilenleri sil</button>
     </div>
+    <div id="expCard" class="setting" hidden>
+      <h3>Kendi kendine bağ kurma (deneysel)</h3>
+      <p class="muted">Sistem, ad vermediğin gösterimlerin daha önce gördüğü bir nesneyle aynı olup olmadığına kendi karar vermeye çalışır. Emin olamadığında sorar; yanıtın sonraki kararlarını düzeltir. Yanıtlamak zorunda değilsin.</p>
+      <p id="expSummary" class="muted"></p>
+      <h3>Sistemin soruları</h3>
+      <div id="expQuestions" class="muted">Şu an soru yok.</div>
+      <h3>Sormadan kurduğu bağlar</h3>
+      <div id="expLinks" class="muted">Henüz bağ kurulmadı.</div>
+    </div>
     <h2>Son kaydedilen örnekler</h2>
     <div id="recent" class="muted">Henüz resim yok.</div>
     <details>
@@ -281,6 +296,11 @@
       <div class="row"><button type="button" id="btnExport" disabled>Öğrettiklerimi indir (JSON)</button></div>
       <p class="muted">Önce nesnelere ad ver; programın o adları görür. Yüz ya da kişi öğrettiysen dosyayı paylaşma: o sayılarla kişi tanınabilir.</p>
       <p class="muted"><a id="exportGuide" href="https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Integration-Guide" target="_blank" rel="noopener">Entegrasyon kılavuzunu aç</a></p>
+    </details>
+    <details>
+      <summary>Standart veri setlerinde sonuçlar</summary>
+      <p class="muted">Bu sistem, sürekli öğrenme araştırmalarında herkesin kullandığı CORe50 ve OpenLORIS-Object veri setlerinde bilinen yöntemlerle yan yana sınandı. Doğruluk, unutma, bellek ve hız sayıları ile deneyi kendi bilgisayarında tekrarlama yolu bu sayfada.</p>
+      <p class="muted"><a id="benchGuide" href="https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Benchmarks" target="_blank" rel="noopener">Sonuçları aç</a></p>
     </details>
     <details>
     <summary>Teknik ayrıntılar ve bellek</summary>
@@ -724,10 +744,52 @@ function thumbRow(list) {
   return row;
 }
 
+// Deneyim katmanı (araştırma uzantısı; sunucu NRA_EXPERIENCE=1 ile başlatıldıysa görünür): katmanın soruları ve
+// sormadan kurduğu bağlar. Yanıt ve geri alma sunucuya gider; sayfa yalnızca dönen durumu gösterir.
+let expBusy = false;
+function expPair(obs, targetObs, targetName) {
+  return thumbRow([{ obs, caption: "Yeni gösterim" }, { obs: targetObs, caption: targetName ? "“" + targetName + "”" : "Önceki gösterim" }]);
+}
+async function expSend(path, body, failText) {
+  if (expBusy) return;
+  expBusy = true;
+  try { const r = await api(path, body); render(r); say(r.message, r.ok ? "good" : "warn"); }
+  catch (e) { say(failText, "warn"); }
+  finally { expBusy = false; }
+}
+function expItem(box, obs, targetObs, targetName, text, buttons) {
+  const div = document.createElement("div"), t = document.createElement("div"), acts = document.createElement("div");
+  div.className = "exp-item"; t.className = "exp-text"; t.textContent = text; acts.className = "exp-actions";
+  buttons.forEach(([label, fn, cls]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "small" + (cls ? " " + cls : ""); b.textContent = label;
+    b.addEventListener("click", fn); acts.appendChild(b);
+  });
+  div.append(expPair(obs, targetObs, targetName), t, acts); box.appendChild(div);
+}
+function renderExperience(e) {
+  $("expCard").hidden = !e;
+  if (!e) return;
+  $("expSummary").textContent = "Şimdiye kadar: " + e.traces_seen + " iz, " + e.identities + " kimlik, " + e.hypotheses_open +
+    " bekleyen karar, " + e.question_budget + " soru hakkı.";
+  const qs = $("expQuestions"), ls = $("expLinks"); qs.replaceChildren(); ls.replaceChildren();
+  const open = (e.questions || []).filter(q => q.obs != null && q.target_obs != null);
+  qs.className = open.length ? "" : "muted"; if (!open.length) qs.textContent = "Şu an soru yok.";
+  open.forEach(q => {
+    const send = yes => expSend("/api/experience_answer", { question: q.id, yes }, "Yanıt gönderilemedi; sunucu bağlantısını kontrol edin.");
+    expItem(qs, q.obs, q.target_obs, q.target_name, "Bu ikisi aynı nesne mi?",
+            [["Evet, aynı", () => send(true)], ["Hayır, farklı", () => send(false)], ["Bilmiyorum", () => send(null)]]);
+  });
+  const links = e.links || [];
+  ls.className = links.length ? "" : "muted"; if (!links.length) ls.textContent = "Henüz bağ kurulmadı.";
+  links.forEach(l => expItem(ls, l.obs, l.target_obs, l.target_name, "Sistem bu ikisini aynı nesne saydı.",
+    [["Yanlış, geri al", () => expSend("/api/experience_undo", { event: l.event }, "Geri alınamadı; sunucu bağlantısını kontrol edin."), "danger"]]));
+}
+
 function render(s) {
   if (!s || !s.concepts) return;
   featMeta = s.features || featMeta;
   renderObjects(s.objects || []);
+  renderExperience(s.experience || null);
   const st = $("stats"); st.replaceChildren();
   $("resetArea").hidden = !s.encounters;
   [["Kaydedilen örnek", (s.objects || []).reduce((a, o) => a + o.samples, 0)], ["Saklama", "Bu bilgisayar"]]
@@ -872,10 +934,12 @@ function renderMemory(s) {
     const when = m.saved ? ", son kayıt " + new Date(m.saved * 1000).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" }) : "";
     add(m.bytes ? "Diskte: " + sizeText(m.bytes) + when : "Diskte: henüz kayıt yok; ilk gösterimde oluşur.", "where");
     add(m.file, "path");
-    if (m.samples_bytes) add("Ölçüm kaydı (her bakışın 2048 ham sayısı; görüntü değil): " + sizeText(m.samples_bytes), "path");
+    if (m.samples_bytes) add("Ölçüm dosyaları " + sizeText(m.samples_bytes), "path");
     if (m.thumbs) add("Resimler: " + m.thumbs.count + " adet" + (m.thumbs.bytes ? ", " + sizeText(m.thumbs.bytes) : "") + " (en çok " + m.thumbs.max + "; dolunca en eski, gösterilmeyenler silinir)", "path");
   } else add("Diskteki yeri: bu bilgisayarda, demo_webcam klasöründeki durum.pkl dosyası (ilk gösterimde oluşur). Boyutunu burada görmek için sunucuyu bir kez kapatıp aç.", "where");
-  add("Her gösterimden sonra diske yazılır; sunucu kapanıp açılınca geri okunur. NRA'nın belleğine her gösterimden 64 sayı yazılır; nesnenin küçük resmi ayrı bir klasörde, modelin 2048 ham sayısı da ölçüm için ayrı bir dosyada durur.", "muted");
+  add("Örnek belleği ve küçük resimler yerel olarak saklanır.", "muted");
+  add(s.log_samples ? "2048 özellikli ayrı ölçüm kaydı açık." :
+    "2048 özellikli ayrı ölçüm kaydı varsayılan olarak kapalı.", "muted");
 }
 
 // ---------------------------------------------------------------- kamera
@@ -1090,6 +1154,10 @@ $("btnExport").addEventListener("click", () => {
 $("exportGuide").addEventListener("click", e => {
   e.currentTarget.href = "https://github.com/bilmuherdogans/neural-routing-architecture/wiki/" +
     (document.documentElement.lang === "tr" ? "TR-Entegrasyon-Kilavuzu" : "EN-Integration-Guide");
+});
+$("benchGuide").addEventListener("click", e => {
+  e.currentTarget.href = "https://github.com/bilmuherdogans/neural-routing-architecture/wiki/" +
+    (document.documentElement.lang === "tr" ? "TR-Kiyaslama-Sonuclari" : "EN-Benchmarks");
 });
 syncAuto();
 document.addEventListener("keydown", e => {

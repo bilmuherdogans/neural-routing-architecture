@@ -123,7 +123,8 @@ Kendiliğinden öğrenme gerçek kamerada çalıştı (8765, bir kalem, 32 göst
 - Resimler **yalnızca bu bilgisayarda** durur: 8765 için `apps/webcam-demo/resimler/` (96×96 piksel, en çok 400 resim), 8766 için `apps/webcam-demo/goz_resimler/` (en çok 160 piksel, 20 kB JPEG).
 - Resimler yalnızca sayfanın yardımıdır. NRA resmi görmez; yalnızca sayıları görür.
 - Mavi bölgeye yüzünüz ya da başka bir şey girdiyse o da resimde olur. Silmek için tüm belleği silin ya da klasörü boşaltın.
-- 8766'da ayrıca her gösterimin 2048 ham sayısı ölçüm için `apps/webcam-demo/goz_ornekler.f32` dosyasına yazılır. Bu bir görüntü değildir.
+- 2048 özellikli ayrı ölçüm kaydı varsayılan olarak kapalı. `NRA_LOG_SAMPLES=1` → `apps/webcam-demo/goz_ornekler.f32`, `goz_ornekler.jsonl`
+  Sunucuyu başlatmadan önce PowerShell’de `$env:NRA_LOG_SAMPLES="1"` ile açılır. Tekil sorgular ve öğretimler kaydedilir. Canlı sorgular kaydedilmez. Nesne silme bu günlükleri silmez. Örnek belleği ve küçük resimler ayrıca saklanır.
 
 ## 8. Bellek bölümü
 

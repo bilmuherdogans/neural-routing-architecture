@@ -76,6 +76,14 @@ if brain.upgrade():
     brain.save()
     print("NRA 0.2 ayarına geçildi (P2, P3, P4, P6); eski bellek korundu ve yedeklendi.", flush=True)
 
+if os.environ.get("NRA_EXPERIENCE") == "1" and brain.enable_experience():
+    # Araştırma uzantısı; varsayılan kapalı. Önce yedek, sonra açma (eski bellek değişmez).
+    had = os.path.exists(STATE_FILE)
+    if had:
+        shutil.copy2(STATE_FILE, STATE_FILE + ".before-experience-" + time.strftime("%Y%m%d-%H%M%S") + ".bak")
+    brain.save()
+    print("Deneyim katmanı açıldı (NRA_EXPERIENCE=1)" + ("; eski bellek yedeklendi." if had else "."), flush=True)
+
 _THUMB_PREFIX = "data:image/jpeg;base64,"
 
 
@@ -130,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": False, "message": "yalnızca localhost"}, 403)
             return False
         origin = self.headers.get("Origin")
-        if origin is not None and origin not in ALLOWED_ORIGINS:
+        if (origin is not None or self.command == "POST") and origin not in ALLOWED_ORIGINS:
             self._json({"ok": False, "message": "yabancı kaynak"}, 403)
             return False
         return True
@@ -213,7 +221,9 @@ class Handler(BaseHTTPRequestHandler):
                         obs = None
                         out = brain.recognize_image(vec.tolist(), emb)
                         kind = "surekli" if data.get("live") else "sor"
-                    if kind != "surekli" and out.get("ok"):  # başarısız öğretim ileride geri yüklenmez
+                    # Per-object deletion cannot reliably identify historical query rows.
+                    # Persist diagnostic features only when explicitly requested.
+                    if os.environ.get("NRA_LOG_SAMPLES") == "1" and kind != "surekli" and out.get("ok"):  # başarısız öğretim ileride geri yüklenmez
                         _log_sample(emb, {"t": round(time.time(), 2), "kind": kind, "obs": obs, "scene": brain.scene_id,
                                           "tone": out.get("tone"), "best": out.get("best"), "reported": out.get("reported"),
                                           "area": area})
@@ -237,6 +247,15 @@ class Handler(BaseHTTPRequestHandler):
                         out = brain.forget_object(str(data.get("object", "")))
                         brain.save()
                         out["memory"] = brain.memory()
+                    elif path == "/api/experience_answer":      # deneyim katmanının sorusuna yanıt (evet / hayır / yanıt yok)
+                        yes = data.get("yes")
+                        out = brain.experience_answer(data.get("question", -1), yes if isinstance(yes, bool) else None)
+                        brain.save()
+                        out["memory"] = brain.memory()
+                    elif path == "/api/experience_undo":        # bir bağ kararını geri al
+                        out = brain.experience_undo(data.get("event", -1))
+                        brain.save()
+                        out["memory"] = brain.memory()
                     elif path == "/api/exam_log":           # deney modunun sonuç kaydı (yalnızca sayılar ve adlar)
                         folder = os.path.join(HERE, "deney_kayitlari")
                         os.makedirs(folder, exist_ok=True)
@@ -245,7 +264,10 @@ class Handler(BaseHTTPRequestHandler):
                             json.dump(data, f, ensure_ascii=False, indent=1)
                         out = {"ok": True, "file": "deney_kayitlari/" + fname}
                     elif path == "/api/reset":
+                        was_on = getattr(brain, "experience", None) is not None
                         brain = GozBrain(eye.dim, eye.calib_id, seed=1)
+                        if was_on:
+                            brain.enable_experience()
                         for p in (STATE_FILE, SAMPLES_BIN, SAMPLES_IDX):
                             if os.path.exists(p):
                                 os.remove(p)

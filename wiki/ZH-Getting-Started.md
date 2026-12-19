@@ -233,7 +233,7 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 | `apps/webcam-demo/test_data/phone_regression.npz` | 记录的手机序列的 ResNet 特征 | 私有摄像头数据 | 4 个摄像头测试被跳过；部分手机测量脚本无法运行 |
 | `apps/webcam-demo/test_data/phone.jpg` | 单个物体照片 | 私有照片 | `test_api.py` 被跳过 |
 | `goz_durum.pkl`、`durum.pkl` 及 `*.bak` 备份 | 演示的实时记忆状态 | 个人工作状态 | 演示首次启动时记忆为空 |
-| `goz_ornekler.f32`、`goz_ornekler.jsonl` | 每次展示保存的 2048 个原始特征 | 个人摄像头数据 | 使用时重新生成 |
+| `goz_ornekler.f32`、`goz_ornekler.jsonl` | 默认不单独记录2048个特征。 | 个人摄像头数据 | `NRA_LOG_SAMPLES=1` |
 | `resimler/`、`goz_resimler/` | 展示的缩略图 | 个人照片 | 使用时重新生成 |
 | `deney_kayitlari/` | 实验模式记录 | 个人实验记录 | 无 |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50 权重 | 大型外部二进制文件 | 按上文步骤下载 |

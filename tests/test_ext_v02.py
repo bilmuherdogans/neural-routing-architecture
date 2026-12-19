@@ -248,3 +248,64 @@ def test_hepsi_acikken_degismezler_ve_kayit():
     f2.rng = copy.deepcopy(f.rng)
     assert [o.zone for _, o in f.scene_of(0, "a")] == [o.zone for _, o in f2.scene_of(0, "a")]
     assert s.n_concepts() == s2.n_concepts() >= 2
+
+
+def test_p2_isaret_sayac_degiskeniyle_ezilmez(monkeypatch):
+    """Kısayol sayacı gözlemin "aynı şey" işaretinin yerine geçmemeli.
+
+    Eskiden ``learning.learn`` aynı ``link`` adını sayaçlar için de kullanıyordu: kısayolun kullanıldığı
+    bir adımda açıklanamayan, henüz bağlanmamış işaretli gözlem havuza işaret yerine sayaçla giriyor,
+    o havuzdan doğan kavram ``state.links`` tablosuna sayacı anahtar olarak yazıyordu (CORe50
+    kıyaslamasında Göz'ü yaklaşık 9 bin gözlemden sonra çökerten hata).
+    """
+    import nra.system as system_mod
+    s = make(ext=dict(P4, links=True, provisional=True))
+    f = Feed(s, k=8, noise=0.6, spread=3.0)
+    rng = np.random.default_rng(7)
+    for _ in range(150):
+        c = int(rng.integers(8))
+        f.scene_of(c, link=f"n{c}")
+    st = s.state
+    assert st.entry.shortcuts                 # kısayol oluştu; yoksa test hiçbir şey sınamaz
+    real = system_mod.learn
+
+    def with_shortcut(state, obs, res, *a, **k):
+        res.shortcut_uses = list(res.shortcut_uses) + [next(iter(state.entry.shortcuts))]
+        return real(state, obs, res, *a, **k)
+
+    monkeypatch.setattr(system_mod, "learn", with_shortcut)
+    far = f.centers.mean(0) + 40.0
+    for j in range(12):
+        s.observe(f.rec(far + 0.3 * rng.standard_normal(D), 9000 + j // 3, "yeni"))
+        f.n += 1
+    st = s.state
+    assert all(isinstance(it.link, (str, type(None))) for it in st.entry.pool.items)
+    assert all(isinstance(getattr(c, "link", None), (str, type(None))) for c in st.candidates.values())
+    assert all(isinstance(t, str) for t in X.links_of(st))
+
+
+@pytest.mark.parametrize("exclusive", [False, True])
+def test_p2_yeni_ad_baska_nesnenin_alt_kavramina_baglanmaz(exclusive):
+    """Yeni bir nesnenin ilk gösterimi, adlı bir kavramın adsız alt kavramı diye tanınırsa yeni ad oraya
+    bağlanmamalı (CORe50 NC'de 50 addan 42'si böyle yanlış dala bağlanmıştı)."""
+    from nra.structure import new_concept, place_in_routing
+    from nra.messages import Cost
+    s = make(ext=dict(P4, links=True, provisional=True, link_exclusive=exclusive))
+    f = Feed(s, k=1, noise=0.4)
+    for _ in range(10):
+        f.scene_of(0, link="kupa")
+    st = s.state
+    kupa = X.resolve_link(st, "kupa")
+    cid = st.ids.new_concept_id("test")
+    st.ids.activate(cid, "test")
+    child = new_concept(st, cid, st.concept(kupa).birth_prior.copy(), [kupa])
+    x = f.centers[0] + 0.5
+    for j in range(8):                                     # kupanın dar bir alt görünümü
+        r = s.observation(f.rec(x + 0.05 * f.rng.standard_normal(D), oid=-1))
+        child.exclusive_stats.add(r.xq, r.mask)
+        child.aggregate_stats.add(r.xq, r.mask)
+    place_in_routing(st, cid, Cost())
+    res, _ = s.observe(f.rec(x, 999, "bardak"))
+    assert res.best == cid and not res.rivals              # senaryo gerçekten kuruldu
+    assert X.resolve_link(s.state, "bardak") == (None if exclusive else cid)
+    assert X.resolve_link(s.state, "kupa") == kupa

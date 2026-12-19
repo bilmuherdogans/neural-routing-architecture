@@ -278,9 +278,9 @@ class System:
             raise KeyError(cid)
         other = ext_mod.resolve_link(st, token)
         old = ext_mod.token_of(st, cid)
-        if old is not None and old != token:
-            del ext_mod.links_of(st)[old]            # kavramın işareti değişti
-        if other is not None and other != cid and merge_mod.eligible_now(st, cid, other):
+        if other is not None and other != cid:
+            if not merge_mod.eligible_now(st, cid, other, explicit=True):
+                raise ValueError("Bağlı kavramlar birleştirilemiyor.")
             c = self.cost_consolidation
 
             def _merge(s):
@@ -289,6 +289,8 @@ class System:
                 return merge_mod.apply_merge(s, cid, other, c,
                                              lambda cand, why: cand_mod.retire(s, cand, c, why))
             cid = self.transaction(f"link-merge {cid}+{other}", _merge)
+        if old is not None and old != token:
+            ext_mod.links_of(self.state).pop(old, None)
         ext_mod.links_of(self.state)[token] = cid
         return cid
 

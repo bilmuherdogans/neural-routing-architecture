@@ -1,0 +1,96 @@
+{"order": "blocked", "layer": "off", "concepts": 56, "owned_objects": 3, "of": 50, "q_right%": 18.2, "q_right_learned%": 18.2, "q_wrong%": 57.2, "q_silent%": 24.6, "taught_frames": 1200, "answers": {}, "layer_links": null, "pool": 63}
+{"order": "blocked", "layer": "auto", "concepts": 53, "owned_objects": 3, "of": 50, "q_right%": 17.9, "q_right_learned%": 17.8, "q_wrong%": 58.8, "q_silent%": 23.3, "taught_frames": 1200, "answers": {}, "layer_links": 44, "pool": 52, "adv_owned_objects": 22, "adv_q_right_learned%": 15.9, "adv_q_right%": 74.7, "adv_q_wrong%": 24.9, "adv_q_silent%": 0.4, "adv_identities": 356}
+{"order": "blocked", "layer": "oracle", "concepts": 54, "owned_objects": 2, "of": 50, "q_right%": 17.7, "q_right_learned%": 17.5, "q_wrong%": 56.8, "q_silent%": 25.5, "taught_frames": 1200, "answers": {"no": 36, "yes": 4}, "layer_links": 49, "pool": 67, "adv_owned_objects": 26, "adv_q_right_learned%": 17.9, "adv_q_right%": 74.7, "adv_q_wrong%": 24.8, "adv_q_silent%": 0.5, "adv_identities": 347}
+core50 blocked done
+{"order": "mixed", "layer": "off", "concepts": 55, "owned_objects": 8, "of": 50, "q_right%": 22.8, "q_right_learned%": 22.8, "q_wrong%": 53.7, "q_silent%": 23.5, "taught_frames": 1200, "answers": {}, "layer_links": null, "pool": 60}
+{"order": "mixed", "layer": "auto", "concepts": 60, "owned_objects": 5, "of": 50, "q_right%": 21.2, "q_right_learned%": 21.0, "q_wrong%": 57.4, "q_silent%": 21.3, "taught_frames": 1200, "answers": {}, "layer_links": 64, "pool": 63, "adv_owned_objects": 19, "adv_q_right_learned%": 17.7, "adv_q_right%": 71.4, "adv_q_wrong%": 28.2, "adv_q_silent%": 0.4, "adv_identities": 336}
+{"order": "mixed", "layer": "oracle", "concepts": 54, "owned_objects": 8, "of": 50, "q_right%": 21.9, "q_right_learned%": 21.9, "q_wrong%": 53.9, "q_silent%": 24.2, "taught_frames": 1200, "answers": {"yes": 9, "no": 31}, "layer_links": 4, "pool": 89, "adv_owned_objects": 11, "adv_q_right_learned%": 4.9, "adv_q_right%": 74.9, "adv_q_wrong%": 24.6, "adv_q_silent%": 0.5, "adv_identities": 387}
+core50 mixed done
+{"order": "blocked", "layer": "off", "concepts": 62, "owned_objects": 9, "of": 50, "q_right%": 33.8, "q_right_learned%": 33.4, "q_wrong%": 50.8, "q_silent%": 15.4, "taught_frames": 1200, "answers": {}, "layer_links": null, "pool": 75}
+{"order": "blocked", "layer": "auto", "concepts": 58, "owned_objects": 12, "of": 50, "q_right%": 36.4, "q_right_learned%": 36.2, "q_wrong%": 47.7, "q_silent%": 15.9, "taught_frames": 1200, "answers": {}, "layer_links": 101, "pool": 112, "adv_owned_objects": 38, "adv_q_right_learned%": 34.5, "adv_q_right%": 94.3, "adv_q_wrong%": 5.3, "adv_q_silent%": 0.3, "adv_identities": 299}
+{"order": "blocked", "layer": "oracle", "concepts": 62, "owned_objects": 12, "of": 50, "q_right%": 35.2, "q_right_learned%": 35.1, "q_wrong%": 47.3, "q_silent%": 17.4, "taught_frames": 1200, "answers": {"no": 37, "yes": 3}, "layer_links": 119, "pool": 120, "adv_owned_objects": 42, "adv_q_right_learned%": 41.8, "adv_q_right%": 93.4, "adv_q_wrong%": 6.2, "adv_q_silent%": 0.3, "adv_identities": 278}
+openloris blocked done
+{"order": "mixed", "layer": "off", "concepts": 61, "owned_objects": 14, "of": 50, "q_right%": 37.0, "q_right_learned%": 36.9, "q_wrong%": 47.4, "q_silent%": 15.6, "taught_frames": 1200, "answers": {}, "layer_links": null, "pool": 62}
+{"order": "mixed", "layer": "auto", "concepts": 62, "owned_objects": 16, "of": 50, "q_right%": 38.2, "q_right_learned%": 38.2, "q_wrong%": 46.2, "q_silent%": 15.5, "taught_frames": 1200, "answers": {}, "layer_links": 145, "pool": 97, "adv_owned_objects": 34, "adv_q_right_learned%": 38.3, "adv_q_right%": 84.5, "adv_q_wrong%": 15.2, "adv_q_silent%": 0.2, "adv_identities": 255}
+{"order": "mixed", "layer": "oracle", "concepts": 57, "owned_objects": 17, "of": 50, "q_right%": 37.7, "q_right_learned%": 37.7, "q_wrong%": 46.1, "q_silent%": 16.2, "taught_frames": 1200, "answers": {"no": 26, "yes": 14}, "layer_links": 59, "pool": 91, "adv_owned_objects": 27, "adv_q_right_learned%": 22.0, "adv_q_right%": 89.8, "adv_q_wrong%": 9.8, "adv_q_silent%": 0.3, "adv_identities": 327}
+openloris mixed done
+
+core50/blocked
+  Geliþmemiþ NRA                                             küme   56  nesne  3  öðrenilmiþ kümeyle doðru  18.2  doðru  18.2  yanlýþ  57.2  sustu  24.6
+  Geliþmiþ NRA                                               küme  356  nesne 22  öðrenilmiþ kümeyle doðru  15.9  doðru  74.7  yanlýþ  24.9  sustu   0.4
+  Geliþmiþ NRA + 40 doðru yanýt                              küme  347  nesne 26  öðrenilmiþ kümeyle doðru  17.9  doðru  74.7  yanlýþ  24.8  sustu   0.5
+  Ardýþýk k-ortalamalar (K=50 verilir)                       küme   50  nesne 23  öðrenilmiþ kümeyle doðru  33.2  doðru  36.8  yanlýþ  63.2  sustu   0.0
+  Hiyerarþik, K=50 verilir (toplu)                           küme   50  nesne 13  öðrenilmiþ kümeyle doðru  28.1  doðru  30.2  yanlýþ  69.8  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K1 ayarý)                      küme    1  nesne  0  öðrenilmiþ kümeyle doðru   2.0  doðru   2.0  yanlýþ  98.0  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K2 ayarý)                      küme  101  nesne  0  öðrenilmiþ kümeyle doðru   0.0  doðru  21.1  yanlýþ  78.9  sustu   0.0
+  NCM (adlý)                                                 küme   50  nesne 50  öðrenilmiþ kümeyle doðru  74.4  doðru  74.4  yanlýþ  25.6  sustu   0.0
+  1-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  74.5  doðru  74.5  yanlýþ  25.5  sustu   0.0
+  5-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  73.9  doðru  73.9  yanlýþ  26.1  sustu   0.0
+  Gauss naive Bayes (adlý)                                   küme   50  nesne 50  öðrenilmiþ kümeyle doðru  78.4  doðru  78.4  yanlýþ  21.6  sustu   0.0
+  SLDA (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  84.1  doðru  84.1  yanlýþ  15.9  sustu   0.0
+  Lider-izleyici (eþik öteki kümeden: 0.86)                  küme   24  nesne  5  öðrenilmiþ kümeyle doðru  11.8  doðru  13.0  yanlýþ  45.8  sustu  41.2
+  Lider-izleyici (ayný kümede en iyi eþik: 0.88)             küme   64  nesne 15  öðrenilmiþ kümeyle doðru  17.7  doðru  21.6  yanlýþ  24.9  sustu  53.5
+  DP-means (eþik öteki kümeden: 0.86)                        küme   88  nesne 22  öðrenilmiþ kümeyle doðru  30.8  doðru  34.4  yanlýþ  45.2  sustu  20.4
+  DP-means (ayný kümede en iyi eþik: 0.86)                   küme   88  nesne 22  öðrenilmiþ kümeyle doðru  30.8  doðru  34.4  yanlýþ  45.2  sustu  20.4
+  Hiyerarþik, eþikli (toplu) (eþik öteki kümeden: 0.86)      küme   93  nesne 26  öðrenilmiþ kümeyle doðru  31.2  doðru  36.0  yanlýþ  44.8  sustu  19.2
+  Hiyerarþik, eþikli (toplu) (ayný kümede en iyi eþik: 0.86) küme   93  nesne 26  öðrenilmiþ kümeyle doðru  31.2  doðru  36.0  yanlýþ  44.8  sustu  19.2
+
+core50/mixed
+  Geliþmemiþ NRA                                             küme   55  nesne  8  öðrenilmiþ kümeyle doðru  22.8  doðru  22.8  yanlýþ  53.7  sustu  23.5
+  Geliþmiþ NRA                                               küme  336  nesne 19  öðrenilmiþ kümeyle doðru  17.7  doðru  71.4  yanlýþ  28.2  sustu   0.4
+  Geliþmiþ NRA + 40 doðru yanýt                              küme  387  nesne 11  öðrenilmiþ kümeyle doðru   4.9  doðru  74.9  yanlýþ  24.6  sustu   0.5
+  Ardýþýk k-ortalamalar (K=50 verilir)                       küme   50  nesne 10  öðrenilmiþ kümeyle doðru  24.4  doðru  27.1  yanlýþ  72.9  sustu   0.0
+  Hiyerarþik, K=50 verilir (toplu)                           küme   50  nesne 13  öðrenilmiþ kümeyle doðru  27.8  doðru  30.0  yanlýþ  70.0  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K1 ayarý)                      küme    1  nesne  0  öðrenilmiþ kümeyle doðru   2.0  doðru   2.0  yanlýþ  98.0  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K2 ayarý)                      küme  101  nesne  0  öðrenilmiþ kümeyle doðru   0.0  doðru  16.7  yanlýþ  83.3  sustu   0.0
+  NCM (adlý)                                                 küme   50  nesne 50  öðrenilmiþ kümeyle doðru  74.4  doðru  74.4  yanlýþ  25.6  sustu   0.0
+  1-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  74.5  doðru  74.5  yanlýþ  25.5  sustu   0.0
+  5-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  73.9  doðru  73.9  yanlýþ  26.1  sustu   0.0
+  Gauss naive Bayes (adlý)                                   küme   50  nesne 50  öðrenilmiþ kümeyle doðru  78.4  doðru  78.4  yanlýþ  21.6  sustu   0.0
+  SLDA (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  84.1  doðru  84.1  yanlýþ  15.9  sustu   0.0
+  Lider-izleyici (eþik öteki kümeden: 0.88)                  küme   82  nesne 18  öðrenilmiþ kümeyle doðru  19.3  doðru  23.3  yanlýþ  26.3  sustu  50.3
+  Lider-izleyici (ayný kümede en iyi eþik: 0.88)             küme   82  nesne 18  öðrenilmiþ kümeyle doðru  19.3  doðru  23.3  yanlýþ  26.3  sustu  50.3
+  DP-means (eþik öteki kümeden: 0.84)                        küme   49  nesne 14  öðrenilmiþ kümeyle doðru  27.3  doðru  28.2  yanlýþ  59.8  sustu  12.1
+  DP-means (ayný kümede en iyi eþik: 0.86)                   küme   87  nesne 21  öðrenilmiþ kümeyle doðru  31.1  doðru  34.3  yanlýþ  45.2  sustu  20.4
+  Hiyerarþik, eþikli (toplu) (eþik öteki kümeden: 0.86)      küme   93  nesne 26  öðrenilmiþ kümeyle doðru  31.7  doðru  36.5  yanlýþ  44.2  sustu  19.2
+  Hiyerarþik, eþikli (toplu) (ayný kümede en iyi eþik: 0.86) küme   93  nesne 26  öðrenilmiþ kümeyle doðru  31.7  doðru  36.5  yanlýþ  44.2  sustu  19.2
+
+openloris/blocked
+  Geliþmemiþ NRA                                             küme   62  nesne  9  öðrenilmiþ kümeyle doðru  33.4  doðru  33.8  yanlýþ  50.8  sustu  15.4
+  Geliþmiþ NRA                                               küme  299  nesne 38  öðrenilmiþ kümeyle doðru  34.5  doðru  94.3  yanlýþ   5.3  sustu   0.3
+  Geliþmiþ NRA + 40 doðru yanýt                              küme  278  nesne 42  öðrenilmiþ kümeyle doðru  41.8  doðru  93.4  yanlýþ   6.2  sustu   0.3
+  Ardýþýk k-ortalamalar (K=50 verilir)                       küme   50  nesne 32  öðrenilmiþ kümeyle doðru  54.4  doðru  56.7  yanlýþ  43.3  sustu   0.0
+  Hiyerarþik, K=50 verilir (toplu)                           küme   50  nesne 12  öðrenilmiþ kümeyle doðru  42.5  doðru  43.4  yanlýþ  56.6  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K1 ayarý)                      küme    1  nesne  0  öðrenilmiþ kümeyle doðru   2.0  doðru   2.0  yanlýþ  98.0  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K2 ayarý)                      küme  101  nesne  0  öðrenilmiþ kümeyle doðru   0.0  doðru  32.7  yanlýþ  67.3  sustu   0.0
+  NCM (adlý)                                                 küme   50  nesne 50  öðrenilmiþ kümeyle doðru  83.4  doðru  83.4  yanlýþ  16.6  sustu   0.0
+  1-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  96.3  doðru  96.3  yanlýþ   3.7  sustu   0.0
+  5-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  90.8  doðru  90.8  yanlýþ   9.2  sustu   0.0
+  Gauss naive Bayes (adlý)                                   küme   50  nesne 50  öðrenilmiþ kümeyle doðru  92.1  doðru  92.1  yanlýþ   7.9  sustu   0.0
+  SLDA (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  97.9  doðru  97.9  yanlýþ   2.1  sustu   0.0
+  Lider-izleyici (eþik öteki kümeden: 0.88)                  küme   95  nesne 27  öðrenilmiþ kümeyle doðru  37.1  doðru  43.1  yanlýþ  20.2  sustu  36.8
+  Lider-izleyici (ayný kümede en iyi eþik: 0.86)             küme   63  nesne 20  öðrenilmiþ kümeyle doðru  37.2  doðru  41.1  yanlýþ  30.8  sustu  28.1
+  DP-means (eþik öteki kümeden: 0.86)                        küme  100  nesne 38  öðrenilmiþ kümeyle doðru  50.9  doðru  55.4  yanlýþ  28.2  sustu  16.3
+  DP-means (ayný kümede en iyi eþik: 0.86)                   küme  100  nesne 38  öðrenilmiþ kümeyle doðru  50.9  doðru  55.4  yanlýþ  28.2  sustu  16.3
+  Hiyerarþik, eþikli (toplu) (eþik öteki kümeden: 0.86)      küme   98  nesne 35  öðrenilmiþ kümeyle doðru  51.1  doðru  55.5  yanlýþ  29.5  sustu  15.0
+  Hiyerarþik, eþikli (toplu) (ayný kümede en iyi eþik: 0.86) küme   98  nesne 35  öðrenilmiþ kümeyle doðru  51.1  doðru  55.5  yanlýþ  29.5  sustu  15.0
+
+openloris/mixed
+  Geliþmemiþ NRA                                             küme   61  nesne 14  öðrenilmiþ kümeyle doðru  36.9  doðru  37.0  yanlýþ  47.4  sustu  15.6
+  Geliþmiþ NRA                                               küme  255  nesne 34  öðrenilmiþ kümeyle doðru  38.3  doðru  84.5  yanlýþ  15.2  sustu   0.2
+  Geliþmiþ NRA + 40 doðru yanýt                              küme  327  nesne 27  öðrenilmiþ kümeyle doðru  22.0  doðru  89.8  yanlýþ   9.8  sustu   0.3
+  Ardýþýk k-ortalamalar (K=50 verilir)                       küme   50  nesne 18  öðrenilmiþ kümeyle doðru  43.2  doðru  45.6  yanlýþ  54.4  sustu   0.0
+  Hiyerarþik, K=50 verilir (toplu)                           küme   50  nesne 12  öðrenilmiþ kümeyle doðru  42.2  doðru  43.1  yanlýþ  56.9  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K1 ayarý)                      küme    1  nesne  0  öðrenilmiþ kümeyle doðru   2.0  doðru   2.0  yanlýþ  98.0  sustu   0.0
+  COBWEB/CLASSIT (dondurulmuþ K2 ayarý)                      küme  101  nesne  0  öðrenilmiþ kümeyle doðru   0.0  doðru  24.1  yanlýþ  75.9  sustu   0.0
+  NCM (adlý)                                                 küme   50  nesne 50  öðrenilmiþ kümeyle doðru  83.4  doðru  83.4  yanlýþ  16.6  sustu   0.0
+  1-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  96.3  doðru  96.3  yanlýþ   3.7  sustu   0.0
+  5-NN (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  90.8  doðru  90.8  yanlýþ   9.2  sustu   0.0
+  Gauss naive Bayes (adlý)                                   küme   50  nesne 50  öðrenilmiþ kümeyle doðru  92.1  doðru  92.1  yanlýþ   7.9  sustu   0.0
+  SLDA (adlý)                                                küme   50  nesne 50  öðrenilmiþ kümeyle doðru  97.9  doðru  97.9  yanlýþ   2.1  sustu   0.0
+  Lider-izleyici (eþik öteki kümeden: 0.88)                  küme  108  nesne 27  öðrenilmiþ kümeyle doðru  38.2  doðru  45.7  yanlýþ  21.2  sustu  33.1
+  Lider-izleyici (ayný kümede en iyi eþik: 0.88)             küme  108  nesne 27  öðrenilmiþ kümeyle doðru  38.2  doðru  45.7  yanlýþ  21.2  sustu  33.1
+  DP-means (eþik öteki kümeden: 0.86)                        küme   99  nesne 36  öðrenilmiþ kümeyle doðru  49.7  doðru  54.8  yanlýþ  29.0  sustu  16.2
+  DP-means (ayný kümede en iyi eþik: 0.84)                   küme   83  nesne 29  öðrenilmiþ kümeyle doðru  51.1  doðru  54.7  yanlýþ  37.2  sustu   8.2
+  Hiyerarþik, eþikli (toplu) (eþik öteki kümeden: 0.86)      küme   98  nesne 35  öðrenilmiþ kümeyle doðru  50.2  doðru  54.6  yanlýþ  30.4  sustu  15.0
+  Hiyerarþik, eþikli (toplu) (ayný kümede en iyi eþik: 0.86) küme   98  nesne 35  öðrenilmiþ kümeyle doðru  50.2  doðru  54.6  yanlýþ  30.4  sustu  15.0

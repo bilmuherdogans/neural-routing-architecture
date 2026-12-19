@@ -1,0 +1,402 @@
+{
+ "protocol": "CORe50-NC-run0",
+ "notes": [
+  "NC_inc run0: 9 batches, file lists from batches_filelists.zip"
+ ],
+ "stride": 1,
+ "per_showing": 10,
+ "curve_stride": 10,
+ "train_images": 4000,
+ "test_images": 44972,
+ "n_classes": 50,
+ "batches": [
+  800,
+  400,
+  400,
+  400,
+  400,
+  400,
+  400,
+  400,
+  400
+ ],
+ "methods": {
+  "nra": {
+   "accuracy": 0.2531130481188295,
+   "answered": 0.42250733789913725,
+   "accuracy_when_answered": 0.5990737329614231,
+   "forgetting": 0.14133999167707031,
+   "curve": [
+    {
+     "accuracy": 0.1004891062694531,
+     "answered": 0.2799021787461094,
+     "accuracy_when_answered": 0.35901509134233517,
+     "batch": 0
+    },
+    {
+     "accuracy": 0.12272120942641174,
+     "answered": 0.3074699866607381,
+     "accuracy_when_answered": 0.39913232104121477,
+     "batch": 1
+    },
+    {
+     "accuracy": 0.15562472209871053,
+     "answered": 0.38683859493108047,
+     "accuracy_when_answered": 0.40229885057471265,
+     "batch": 2
+    },
+    {
+     "accuracy": 0.18430413517118718,
+     "answered": 0.41196087149844374,
+     "accuracy_when_answered": 0.4473826227738802,
+     "batch": 3
+    },
+    {
+     "accuracy": 0.20164517563361495,
+     "answered": 0.4092930191196087,
+     "accuracy_when_answered": 0.4926670287887018,
+     "batch": 4
+    },
+    {
+     "accuracy": 0.2089817696754113,
+     "answered": 0.4046242774566474,
+     "accuracy_when_answered": 0.5164835164835165,
+     "batch": 5
+    },
+    {
+     "accuracy": 0.22143174744330812,
+     "answered": 0.39928857269897733,
+     "accuracy_when_answered": 0.5545657015590201,
+     "batch": 6
+    },
+    {
+     "accuracy": 0.24277456647398843,
+     "answered": 0.4110715873721654,
+     "accuracy_when_answered": 0.5905895078420768,
+     "batch": 7
+    },
+    {
+     "accuracy": 0.2545575811471765,
+     "answered": 0.4244108492663406,
+     "accuracy_when_answered": 0.5997904662126768,
+     "batch": 8
+    }
+   ],
+   "learn_seconds": 87.45640707015991,
+   "learn_ms_per_image": 21.864101767539978,
+   "test_ms_per_image": 14.47518403808131,
+   "cost": {
+    "stored_vectors": 2400,
+    "comparisons_per_query": 2400,
+    "nra_concepts": 206,
+    "nra_visited_per_query": 43.4398389776956,
+    "object_limit": 64,
+    "page_object_limit": 64
+   },
+   "learner": "eye"
+  },
+  "nra-best": {
+   "accuracy": 0.3308725429155919,
+   "answered": 0.6808013875300187,
+   "accuracy_when_answered": 0.4860045072998661,
+   "forgetting": 0.17642114024136493,
+   "curve": [
+    {
+     "accuracy": 0.13272565584704313,
+     "answered": 0.8208092485549133,
+     "accuracy_when_answered": 0.16170097508125678,
+     "batch": 0
+    },
+    {
+     "accuracy": 0.17007558915073365,
+     "answered": 0.8363717207647844,
+     "accuracy_when_answered": 0.20334928229665072,
+     "batch": 1
+    },
+    {
+     "accuracy": 0.21076033792796797,
+     "answered": 0.8292574477545576,
+     "accuracy_when_answered": 0.2541554959785523,
+     "batch": 2
+    },
+    {
+     "accuracy": 0.24566473988439305,
+     "answered": 0.8092485549132948,
+     "accuracy_when_answered": 0.30357142857142855,
+     "batch": 3
+    },
+    {
+     "accuracy": 0.26567363272565586,
+     "answered": 0.7369942196531792,
+     "accuracy_when_answered": 0.36048265460030166,
+     "batch": 4
+    },
+    {
+     "accuracy": 0.27367718986216094,
+     "answered": 0.7156514006224989,
+     "accuracy_when_answered": 0.38241689965827896,
+     "batch": 5
+    },
+    {
+     "accuracy": 0.2876834148510449,
+     "answered": 0.6991996442863495,
+     "accuracy_when_answered": 0.4114467408585056,
+     "batch": 6
+    },
+    {
+     "accuracy": 0.3181413961760783,
+     "answered": 0.6929746554024011,
+     "accuracy_when_answered": 0.4590952839268527,
+     "batch": 7
+    },
+    {
+     "accuracy": 0.33148065807025345,
+     "answered": 0.6783014673188084,
+     "accuracy_when_answered": 0.4886922320550639,
+     "batch": 8
+    }
+   ],
+   "learn_seconds": 87.45640707015991,
+   "learn_ms_per_image": 21.864101767539978,
+   "test_ms_per_image": 14.47518403808131,
+   "cost": {
+    "stored_vectors": 2400,
+    "comparisons_per_query": 2400,
+    "nra_concepts": 206,
+    "nra_visited_per_query": 43.4398389776956,
+    "object_limit": 64,
+    "page_object_limit": 64
+   },
+   "learner": "eye"
+  },
+  "memory": {
+   "accuracy": 0.2046162056390643,
+   "answered": 0.2095970826291915,
+   "accuracy_when_answered": 0.9762359431360068,
+   "forgetting": 0.1639728117630739,
+   "curve": [
+    {
+     "accuracy": 0.11783014673188083,
+     "answered": 0.2436638506002668,
+     "accuracy_when_answered": 0.4835766423357664,
+     "batch": 0
+    },
+    {
+     "accuracy": 0.13872832369942195,
+     "answered": 0.21965317919075145,
+     "accuracy_when_answered": 0.631578947368421,
+     "batch": 1
+    },
+    {
+     "accuracy": 0.15495775900400177,
+     "answered": 0.22899066251667408,
+     "accuracy_when_answered": 0.6766990291262136,
+     "batch": 2
+    },
+    {
+     "accuracy": 0.18008003557136504,
+     "answered": 0.2272120942641174,
+     "accuracy_when_answered": 0.7925636007827789,
+     "batch": 3
+    },
+    {
+     "accuracy": 0.17874610938194754,
+     "answered": 0.20675855935971543,
+     "accuracy_when_answered": 0.864516129032258,
+     "batch": 4
+    },
+    {
+     "accuracy": 0.17785682525566918,
+     "answered": 0.2025344597598933,
+     "accuracy_when_answered": 0.8781558726673985,
+     "batch": 5
+    },
+    {
+     "accuracy": 0.17785682525566918,
+     "answered": 0.19430858159181857,
+     "accuracy_when_answered": 0.9153318077803204,
+     "batch": 6
+    },
+    {
+     "accuracy": 0.1956425077812361,
+     "answered": 0.20297910182303247,
+     "accuracy_when_answered": 0.963855421686747,
+     "batch": 7
+    },
+    {
+     "accuracy": 0.20631391729657625,
+     "answered": 0.2105380168963984,
+     "accuracy_when_answered": 0.9799366420274551,
+     "batch": 8
+    }
+   ],
+   "learn_seconds": 87.45640707015991,
+   "learn_ms_per_image": 21.864101767539978,
+   "test_ms_per_image": 14.47518403808131,
+   "cost": {
+    "stored_vectors": 2400,
+    "comparisons_per_query": 2400,
+    "nra_concepts": 206,
+    "nra_visited_per_query": 43.4398389776956,
+    "object_limit": 64,
+    "page_object_limit": 64
+   },
+   "learner": "eye"
+  },
+  "memory-best": {
+   "accuracy": 0.668326958996709,
+   "answered": 1.0,
+   "accuracy_when_answered": 0.668326958996709,
+   "forgetting": 0.10371480094326538,
+   "curve": [
+    {
+     "accuracy": 0.18185860382392174,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.18185860382392174,
+     "batch": 0
+    },
+    {
+     "accuracy": 0.25477990217874613,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.25477990217874613,
+     "batch": 1
+    },
+    {
+     "accuracy": 0.32392174299688753,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.32392174299688753,
+     "batch": 2
+    },
+    {
+     "accuracy": 0.3903957314361939,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.3903957314361939,
+     "batch": 3
+    },
+    {
+     "accuracy": 0.4404179635393508,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.4404179635393508,
+     "batch": 4
+    },
+    {
+     "accuracy": 0.4933303690529124,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.4933303690529124,
+     "batch": 5
+    },
+    {
+     "accuracy": 0.5435749221876389,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.5435749221876389,
+     "batch": 6
+    },
+    {
+     "accuracy": 0.6111605157847932,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.6111605157847932,
+     "batch": 7
+    },
+    {
+     "accuracy": 0.668297020898177,
+     "answered": 1.0,
+     "accuracy_when_answered": 0.668297020898177,
+     "batch": 8
+    }
+   ],
+   "learn_seconds": 87.45640707015991,
+   "learn_ms_per_image": 21.864101767539978,
+   "test_ms_per_image": 14.47518403808131,
+   "cost": {
+    "stored_vectors": 2400,
+    "comparisons_per_query": 2400,
+    "nra_concepts": 206,
+    "nra_visited_per_query": 43.4398389776956,
+    "object_limit": 64,
+    "page_object_limit": 64
+   },
+   "learner": "eye"
+  },
+  "page": {
+   "accuracy": 0.2187138664057636,
+   "answered": 0.23216668149070532,
+   "accuracy_when_answered": 0.9420553586821185,
+   "forgetting": 0.17187404633097517,
+   "curve": [
+    {
+     "accuracy": 0.1265006669630947,
+     "answered": 0.2812361049355269,
+     "accuracy_when_answered": 0.449802371541502,
+     "batch": 0
+    },
+    {
+     "accuracy": 0.1498443752779013,
+     "answered": 0.2518897287683415,
+     "accuracy_when_answered": 0.5948808473080318,
+     "batch": 1
+    },
+    {
+     "accuracy": 0.16540684748777235,
+     "answered": 0.2670075589150734,
+     "accuracy_when_answered": 0.6194837635303914,
+     "batch": 2
+    },
+    {
+     "accuracy": 0.18963983992885727,
+     "answered": 0.2550022232103157,
+     "accuracy_when_answered": 0.7436791630340017,
+     "batch": 3
+    },
+    {
+     "accuracy": 0.1894175188972877,
+     "answered": 0.23299244108492664,
+     "accuracy_when_answered": 0.8129770992366412,
+     "batch": 4
+    },
+    {
+     "accuracy": 0.18986216096042685,
+     "answered": 0.23054690973766118,
+     "accuracy_when_answered": 0.8235294117647058,
+     "batch": 5
+    },
+    {
+     "accuracy": 0.19008448199199643,
+     "answered": 0.2218763895064473,
+     "accuracy_when_answered": 0.8567134268537074,
+     "batch": 6
+    },
+    {
+     "accuracy": 0.2089817696754113,
+     "answered": 0.22810137839039574,
+     "accuracy_when_answered": 0.9161793372319688,
+     "batch": 7
+    },
+    {
+     "accuracy": 0.22054246331702979,
+     "answered": 0.23232547799021788,
+     "accuracy_when_answered": 0.9492822966507177,
+     "batch": 8
+    }
+   ],
+   "learn_seconds": 87.45640707015991,
+   "learn_ms_per_image": 21.864101767539978,
+   "test_ms_per_image": 14.47518403808131,
+   "cost": {
+    "stored_vectors": 2400,
+    "comparisons_per_query": 2400,
+    "nra_concepts": 206,
+    "nra_visited_per_query": 43.4398389776956,
+    "object_limit": 64,
+    "page_object_limit": 64
+   },
+   "learner": "eye"
+  }
+ },
+ "machine": {
+  "python": "3.13.7",
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+ },
+ "started": "2026-12-17 17:34:31",
+ "commit": "6342132",
+ "finished": "2026-12-17 17:52:44"
+}

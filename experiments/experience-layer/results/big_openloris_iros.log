@@ -1,0 +1,26 @@
+OpenLORIS-iros gelismis batch 1/12: gelismis 0.620, gelismis-best 0.635, gelismis-nra 0.225
+OpenLORIS-iros gelismis batch 2/12: gelismis 0.674, gelismis-best 0.684, gelismis-nra 0.358
+OpenLORIS-iros gelismis batch 3/12: gelismis 0.655, gelismis-best 0.667, gelismis-nra 0.439
+OpenLORIS-iros gelismis batch 4/12: gelismis 0.672, gelismis-best 0.687, gelismis-nra 0.500
+OpenLORIS-iros gelismis batch 5/12: gelismis 0.715, gelismis-best 0.726, gelismis-nra 0.514
+OpenLORIS-iros gelismis batch 6/12: gelismis 0.642, gelismis-best 0.675, gelismis-nra 0.535
+OpenLORIS-iros gelismis batch 7/12: gelismis 0.683, gelismis-best 0.701, gelismis-nra 0.553
+OpenLORIS-iros gelismis batch 8/12: gelismis 0.690, gelismis-best 0.703, gelismis-nra 0.571
+OpenLORIS-iros gelismis batch 9/12: gelismis 0.673, gelismis-best 0.692, gelismis-nra 0.584
+OpenLORIS-iros gelismis batch 10/12: gelismis 0.669, gelismis-best 0.690, gelismis-nra 0.591
+OpenLORIS-iros gelismis batch 11/12: gelismis 0.686, gelismis-best 0.706, gelismis-nra 0.600
+OpenLORIS-iros gelismis batch 12/12: gelismis 0.587, gelismis-best 0.618, gelismis-nra 0.608
+OpenLORIS-iros gelismis: final accuracy 0.6098, answered 0.902
+OpenLORIS-iros gelismis-best: final accuracy 0.6344, answered 1.000
+OpenLORIS-iros gelismis-nra: final accuracy 0.6275, answered 0.704
+Traceback (most recent call last):
+  File "experiments\experience-layer\big_test.py", line 115, in <module>
+    bench_run.main()
+    ~~~~~~~~~~~~~~^^
+  File "benchmarks\run.py", line 128, in main
+    preds = L.predict_all(xt[curve_idx]) if hasattr(L, "predict_all") else {m: L.predict(xt[curve_idx])}
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "experiments\experience-layer\big_test.py", line 76, in predict_all
+    b, L = self.b, getattr(self.b, "experience", None)
+                   ^^^^^^^^^^^^^^^^^
+AttributeError: 'GozBrain' object has no attribute 'experience'

@@ -235,7 +235,7 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 | `apps/webcam-demo/test_data/phone_regression.npz` | خصائص ResNet لتسلسل الهاتف المسجَّل | بيانات كاميرا خاصة | تُتخطّى 4 اختبارات كاميرا؛ بعض سكربتات قياس الهاتف لا تعمل |
 | `apps/webcam-demo/test_data/phone.jpg` | صورة جسم واحد | صورة خاصة | يُتخطّى `test_api.py` |
 | `goz_durum.pkl` و`durum.pkl` ونسخ `*.bak` | حالات الذاكرة الحيّة للعروض | حالة عمل شخصية | يبدأ العرض بذاكرة فارغة في أول تشغيل |
-| `goz_ornekler.f32` و`goz_ornekler.jsonl` | الخصائص الخام الـ2048 المحفوظة لكل عرض | بيانات كاميرا شخصية | تُنشأ من جديد بالاستخدام |
+| `goz_ornekler.f32` و`goz_ornekler.jsonl` | التسجيل المنفصل للخصائص البالغ عددها 2048 معطّل افتراضيًا. | بيانات كاميرا شخصية | `NRA_LOG_SAMPLES=1` |
 | `resimler/` و`goz_resimler/` | صور مصغّرة للعروض | صور شخصية | تُنشأ من جديد بالاستخدام |
 | `deney_kayitlari/` | سجلات نمط التجربة | سجلات تجارب شخصية | — |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | أوزان ResNet-50 | ملف ثنائي كبير خارجي | يُنزَّل بالخطوة أعلاه |

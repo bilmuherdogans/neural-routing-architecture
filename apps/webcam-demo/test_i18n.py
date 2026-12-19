@@ -157,3 +157,13 @@ class CatalogTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+@unittest.skipUnless(NODE, "Node.js required")
+def test_new_messages_in_every_language():
+    messages = [e["tr"] for e in catalog() if e["tr"].startswith((
+        "Emin değilim. Birden", "geçici adayları", "Bu ad başka bir kavram", "Bağlı kavramlar",
+        "2048 özellikli", "Örnek belleği ve", "Emin değilim. Öğrenilen"))]
+    assert len(messages) == 8
+    result = translate_all(messages)
+    for lang in LANGS[1:]:
+        assert all(t != src for src, t in zip(messages, result[lang]))

@@ -225,6 +225,8 @@ class DemoBrain:
     def _sentence(self, res, zone: str | None) -> tuple[str, str]:
         """(ton, cümle). Ton: "known" tanıdı, "unsure" emin değil, "unknown" tanımadı."""
         prov = getattr(res, "provisional", None)
+        if getattr(res, "via", None) == "provisional_tie":
+            return "unsure", "Emin değilim. Birden fazla geçici aday birbirine çok yakın."
         if res.status == NO_MATCH and prov is not None:      # 0.2 (P3): deneme süresindeki aday eşiği geçti
             return "known", f"Bunu tanıyorum (geçici): {self.label(prov)}. Birkaç gösterim daha kalıcı yapar."
         if res.status == NO_MATCH or res.best is None or zone == "unexplained":
@@ -237,7 +239,7 @@ class DemoBrain:
             return "unsure", f"Emin değilim: {self.label(res.best)} olabilir, ama {others} de yakın."
         target = res.reported or res.best
         s = f"Bunu tanıyorum: {self.label(target)}."
-        if res.best != target:
+        if self.label(res.best) != self.label(target):
             s += f" Daha özel olarak {self.label(res.best)} olabilir."
         return "known", s
 
@@ -413,7 +415,7 @@ class DemoBrain:
         except OSError:                      # henüz hiç kaydedilmedi ya da silindi
             size, saved = 0, None
         p = self.cfg.params
-        out = {"file": STATE_FILE, "bytes": size, "saved": saved, "pool_max": int(p.reservoir_quota),
+        out = {"file": STATE_FILE, "bytes": size, "saved": saved, "pool_max": int(self.system.state.entry.pool.quota),
                "candidates_max": int(p.candidate_quota), "trial_window": int(p.trial_window)}
         if self.thumb_store is not None:
             n, total = self.thumb_store.total()

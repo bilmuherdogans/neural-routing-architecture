@@ -211,7 +211,8 @@ Límites conocidos: no hay un botón de «incorrecto» para corregir; lo aprendi
 - La imagen de la cámara **no sale de su ordenador**; no se envía nada a Internet.
 - Los servidores solo son accesibles a través de `localhost`.
 - Con el ojo real, el recorte de 224×224 que va al modelo no se escribe en disco.
-- Se escriben en disco: el archivo de memoria (números), las imágenes de los conceptos (pequeños recortes; `apps/webcam-demo/resimler/` o `apps/webcam-demo/goz_resimler/`), en 8766 los 2048 rasgos brutos de cada presentación (`apps/webcam-demo/goz_ornekler.f32`, no es una imagen) y los registros de experimentos; todo en local, bajo `apps/webcam-demo/`.
+- Se escriben en disco: el archivo de memoria (números), las imágenes de los conceptos (pequeños recortes; `apps/webcam-demo/resimler/` o `apps/webcam-demo/goz_resimler/`) y los registros de experimentos; todo en local, bajo `apps/webcam-demo/`.
+- El registro separado de 2048 características está desactivado por defecto. `NRA_LOG_SAMPLES=1` → `apps/webcam-demo/goz_ornekler.f32`, `goz_ornekler.jsonl`
 - Si su cara entró en la zona azul, también aparece en la imagen del concepto. Revise `resimler/`, `goz_resimler/`, `deney_kayitlari/` y los archivos `*.pkl` antes de compartir nada.
 
 ## 9. Archivos que no están en el repositorio
@@ -223,7 +224,7 @@ Los siguientes archivos **no se distribuyen a propósito** (datos privados de c�
 | `apps/webcam-demo/test_data/phone_regression.npz` | Rasgos ResNet de una secuencia grabada de un teléfono (24 aprendizajes + 1 consulta) | Se omiten 4 pruebas de cámara; algunas mediciones del teléfono en `experiments/v02-measurements/` no se ejecutan |
 | `apps/webcam-demo/test_data/phone.jpg` | Foto de un único objeto | Se omite `test_api.py` |
 | `goz_durum.pkl`, `durum.pkl`, `*.bak` | Estados de memoria en uso | Los montajes arrancan con la memoria vacía |
-| `goz_ornekler.f32`, `goz_ornekler.jsonl` | 2048 rasgos brutos guardados por presentación | Se vuelven a crear con el uso |
+| `goz_ornekler.f32`, `goz_ornekler.jsonl` | El registro separado de 2048 características está desactivado por defecto. | `NRA_LOG_SAMPLES=1` |
 | `resimler/`, `goz_resimler/` | Imágenes pequeñas de las presentaciones | Se vuelven a crear con el uso |
 | `deney_kayitlari/` | Registros del modo experimento | — |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | Pesos de ResNet-50 | Se descargan como se indica arriba |

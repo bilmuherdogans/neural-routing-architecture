@@ -43,9 +43,10 @@ NRA is a **research prototype (TRL 3)**: a working Python simulation, automated 
 | Does named teaching work? | In a synthetic test where the user names objects, accuracy rose from 33 % to 88 % with the v0.2 extensions. A first real-camera session learned a bottle and a mug. |
 | Does unsupervised learning work? | **Weak so far:** about 40 % at 100 categories and about 7 % at 1,000 categories in synthetic worlds. |
 | Is it better than established methods? | **Not shown.** In a pre-registered comparison, COBWEB/CLASSIT scored higher at 100 categories (0.543 vs 0.424 with equal concept count). |
+| How does it do on standard datasets? | **Behind the classical methods.** On CORe50 and OpenLORIS with frozen ResNet-50 features and names given, NRA scores 0.25 / 0.40 / 0.63 (CORe50 NC, CORe50 NI, OpenLORIS); Streaming LDA scores 0.82 / 0.82 / 0.98. The experimental **Advanced NRA** extension (off by default) reaches 0.73 / 0.73 / 0.61: level with nearest class mean on CORe50, worse on OpenLORIS. Without names it is 12–16 points behind DP-means. |
 | Does cost scale sub-linearly? | **Open.** Visits are far fewer than exhaustive search but still grow almost proportionally with the number of concepts. |
 
-Full numbers, protocols and caveats: [Results and Evaluation](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Results-and-Evaluation) · [Status and Limitations](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Status-and-Limitations).
+Full numbers, protocols and caveats: [Benchmarks](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Benchmarks) · [Results and Evaluation](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Results-and-Evaluation) · [Status and Limitations](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/EN-Status-and-Limitations).
 
 ## Quick start
 
@@ -77,9 +78,12 @@ Details: [Installation and Testing](https://github.com/bilmuherdogans/neural-rou
 | [`src/nra/`](src/nra/) | The NRA core: graph, envelopes, recognition, learning, candidates, invariants, simulation harness |
 | [`tests/`](tests/) | Core test suite (invariants, exact equivalence, reproducibility, v0.2 extensions) |
 | [`apps/webcam-demo/`](apps/webcam-demo/) | Webcam demos: eight-feature demo (port 8765) and ResNet-50 eye demo (port 8766) |
+| [`src/nra/experience/`](src/nra/experience/) | Experimental "Advanced NRA" extension (traces, identity hypotheses, undoable links, questions); off by default |
+| [`benchmarks/`](benchmarks/) | CORe50 and OpenLORIS benchmarks against Streaming LDA, NCM, 1-NN and fine-tuning |
 | [`src/comparison/`](src/comparison/) | Pre-registered comparison with COBWEB/CLASSIT and HNSW (protocol, implementations, scoring) |
 | [`experiments/independent-checks/`](experiments/independent-checks/) | Independent verification scripts that re-derive reported numbers |
 | [`experiments/v02-measurements/`](experiments/v02-measurements/) | v0.2 extension measurements |
+| [`experiments/experience-layer/`](experiments/experience-layer/) | Advanced NRA measurements and the comparison with classical clustering |
 | [`results/`](results/) | Numerical results (JSON / logs) behind the reports |
 | [`docs/management-review/`](docs/management-review/) | Evidence-based assessment, evidence register, charts |
 | [`docs/`](docs/) | Specification (v0.1 frozen, v0.2 draft), reports and the published article (Turkish) |

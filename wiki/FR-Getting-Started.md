@@ -211,7 +211,8 @@ Limites connues : il n’existe pas de bouton « faux » pour corriger ; une err
 - L’image de la caméra **ne quitte pas votre ordinateur** ; rien n’est envoyé sur Internet.
 - Les serveurs ne sont accessibles que via `localhost`.
 - Avec le vrai œil, le recadrage 224×224 transmis au modèle n’est pas écrit sur le disque.
-- Sont écrits sur le disque : le fichier de mémoire (des nombres), les images de concepts (petits recadrages ; `apps/webcam-demo/resimler/` ou `apps/webcam-demo/goz_resimler/`), sur 8766 les 2048 caractéristiques brutes de chaque présentation (`apps/webcam-demo/goz_ornekler.f32`, pas une image) et les journaux d’expérience – le tout en local sous `apps/webcam-demo/`.
+- Sont écrits sur le disque : le fichier de mémoire (des nombres), les images de concepts (petits recadrages ; `apps/webcam-demo/resimler/` ou `apps/webcam-demo/goz_resimler/`) et les journaux d’expérience – le tout en local sous `apps/webcam-demo/`.
+- Le journal distinct des 2048 caractéristiques est désactivé par défaut. `NRA_LOG_SAMPLES=1` → `apps/webcam-demo/goz_ornekler.f32`, `goz_ornekler.jsonl`
 - Si votre visage est entré dans la zone bleue, il figure aussi sur l’image du concept. Vérifiez `resimler/`, `goz_resimler/`, `deney_kayitlari/` et les fichiers `*.pkl` avant tout partage.
 
 ## 9. Fichiers absents du dépôt
@@ -223,7 +224,7 @@ Les fichiers suivants **ne sont volontairement pas distribués** (données camé
 | `apps/webcam-demo/test_data/phone_regression.npz` | Caractéristiques ResNet d’une séquence de téléphone enregistrée (24 apprentissages + 1 requête) | 4 tests caméra ignorés ; certaines mesures « téléphone » de `experiments/v02-measurements/` ne s’exécutent pas |
 | `apps/webcam-demo/test_data/phone.jpg` | Photo d’un objet unique | `test_api.py` ignoré |
 | `goz_durum.pkl`, `durum.pkl`, `*.bak` | États de mémoire en cours | Les dispositifs démarrent avec une mémoire vide |
-| `goz_ornekler.f32`, `goz_ornekler.jsonl` | 2048 caractéristiques brutes enregistrées par présentation | Se recréent à l’usage |
+| `goz_ornekler.f32`, `goz_ornekler.jsonl` | Le journal distinct des 2048 caractéristiques est désactivé par défaut. | `NRA_LOG_SAMPLES=1` |
 | `resimler/`, `goz_resimler/` | Petites images des présentations | Se recréent à l’usage |
 | `deney_kayitlari/` | Journaux du mode expérience | — |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | Poids de ResNet-50 | Téléchargement comme ci-dessus |

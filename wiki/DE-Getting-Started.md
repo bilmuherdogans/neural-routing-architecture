@@ -211,7 +211,8 @@ Bekannte Grenzen: Es gibt keine Schaltfläche „falsch“ zum Korrigieren; fals
 - Das Kamerabild **verlässt Ihren Rechner nicht**; nichts wird ins Internet gesendet.
 - Die Server sind nur über `localhost` erreichbar.
 - Beim echten Auge wird der 224×224-Ausschnitt für das Modell nicht gespeichert.
-- Auf die Festplatte geschrieben werden: Gedächtnisdatei (Zahlen), Konzeptbilder (kleine Ausschnitte; `apps/webcam-demo/resimler/` bzw. `apps/webcam-demo/goz_resimler/`), auf 8766 die 2048 Rohmerkmale je Vorführung (`apps/webcam-demo/goz_ornekler.f32`, kein Bild) und Versuchsprotokolle – alles lokal unter `apps/webcam-demo/`.
+- Auf die Festplatte geschrieben werden: Gedächtnisdatei (Zahlen), Konzeptbilder (kleine Ausschnitte; `apps/webcam-demo/resimler/` bzw. `apps/webcam-demo/goz_resimler/`) und Versuchsprotokolle – alles lokal unter `apps/webcam-demo/`.
+- Die separate Protokollierung von 2048 Merkmalen ist standardmäßig deaktiviert. `NRA_LOG_SAMPLES=1` → `apps/webcam-demo/goz_ornekler.f32`, `goz_ornekler.jsonl`
 - Ist Ihr Gesicht in den blauen Bereich geraten, ist es auch im Konzeptbild. Prüfen Sie `resimler/`, `goz_resimler/`, `deney_kayitlari/` und `*.pkl`, bevor Sie etwas weitergeben.
 
 ## 9. Dateien, die nicht im Repository sind
@@ -223,7 +224,7 @@ Folgende Dateien werden **absichtlich nicht verteilt** (private Kameradaten, lau
 | `apps/webcam-demo/test_data/phone_regression.npz` | ResNet-Merkmale einer aufgezeichneten Telefonsequenz (24 Lernvorgänge + 1 Abfrage) | 4 Kameratests werden übersprungen; einige Telefonmessungen unter `experiments/v02-measurements/` laufen nicht |
 | `apps/webcam-demo/test_data/phone.jpg` | Foto eines einzelnen Objekts | `test_api.py` wird übersprungen |
 | `goz_durum.pkl`, `durum.pkl`, `*.bak` | Laufende Gedächtniszustände | Die Aufbauten starten mit leerem Gedächtnis |
-| `goz_ornekler.f32`, `goz_ornekler.jsonl` | Gespeicherte 2048 Rohmerkmale je Vorführung | Entstehen bei Benutzung neu |
+| `goz_ornekler.f32`, `goz_ornekler.jsonl` | Die separate Protokollierung von 2048 Merkmalen ist standardmäßig deaktiviert. | `NRA_LOG_SAMPLES=1` |
 | `resimler/`, `goz_resimler/` | Kleine Bilder der Vorführungen | Entstehen bei Benutzung neu |
 | `deney_kayitlari/` | Protokolle des Versuchsmodus | — |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50-Gewichte | Download wie oben |

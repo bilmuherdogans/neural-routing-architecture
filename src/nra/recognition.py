@@ -151,6 +151,8 @@ class QueryState:
         self.ids = ids
         self.cost = cost
         self.known: dict[str, Known] = {}
+        # Inactive nodes may still route messages, but cannot win or prune active branches.
+        self.inactive = getattr(state, "inactive_concepts", ())
         self.S_best: float | None = None
         self.visits = 0
         self.outstanding = 0
@@ -299,7 +301,7 @@ class QueryState:
 
     def _end_level(self) -> list[Message]:
         for nid, k in self.known.items():
-            if k.kind == "CONCEPT" and k.evidence is not None:
+            if k.kind == "CONCEPT" and k.evidence is not None and nid not in self.inactive:
                 if self.S_best is None or k.evidence > self.S_best:
                     self.S_best = k.evidence
         branches, self.next_branches = self.next_branches, []
@@ -311,7 +313,7 @@ class QueryState:
 
     def _finish_search(self) -> list[Message]:
         self.phase = "evaluate"
-        concepts = [n for n, k in self.known.items() if k.kind == "CONCEPT"]
+        concepts = [n for n, k in self.known.items() if k.kind == "CONCEPT" and n not in self.inactive]
         if concepts:
             self.best = min(concepts, key=lambda c: (-self.known[c].evidence, id_key(c)))
             self.entry_best = self.best
@@ -340,7 +342,7 @@ class QueryState:
 
     def result(self) -> QueryResult:
         st, thr, above = status_from(self.S_best, self.unopened, self.cfg)
-        ev = {n: k.evidence for n, k in self.known.items() if k.kind == "CONCEPT"}
+        ev = {n: k.evidence for n, k in self.known.items() if k.kind == "CONCEPT" and n not in self.inactive}
         res = QueryResult(self.qid, self.snap.version, st, None, None, None)
         res.evidences = ev
         res.parents = {n: k.parents for n, k in self.known.items() if k.kind == "CONCEPT"}
@@ -430,7 +432,7 @@ def exhaustive(state: State, obs: Observation) -> QueryResult:
     snap = Snapshot(state, obs)
     cfg = state.cfg
     res = QueryResult(-1, state.version, COMPLETED, None, None, None)
-    concepts = state.concepts()
+    concepts = [c for c in state.concepts() if c.id not in getattr(state, "inactive_concepts", ())]
     res.evidences = {c.id: node_evidence(state, c, snap) for c in concepts}
     res.parents = {c.id: tuple(sorted_ids(c.semantic_parents)) for c in concepts}
     res.counts = {c.id: c.aggregate_stats.count for c in concepts}

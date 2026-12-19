@@ -56,6 +56,27 @@ class LearningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             memory.learn(feature(0, .05), 10)
 
+    def test_child_concept_answers_with_the_name_of_its_object(self):
+        from types import SimpleNamespace
+        from nra.structure import new_concept
+        b = GozBrain(64, "test")
+        st = b.system.state
+        prior = st.background.base_prior
+        ids = [st.ids.new_concept_id("test") for _ in range(5)]
+        cup, side, pen, both, group = ids
+        for cid, parents in ((cup, []), (pen, []), (side, [cup]), (both, [cup, pen]), (group, [])):
+            st.ids.activate(cid, "test")
+            new_concept(st, cid, prior, parents)
+        b.names.update({cup: "kupa", pen: "kalem"})
+        self.assertEqual([b.name_of(c) for c in ids], ["kupa", "kupa", "kalem", "", ""])
+        self.assertEqual(b.name_of(None), "")
+        out = b._nra_answer({"tone": "known", "reported": side, "best": side, "status": "COMPLETED"})
+        self.assertEqual(out["name"], "kupa")
+        res = SimpleNamespace(status="COMPLETED", best=side, reported=side, rivals=[cup], provisional=None)
+        self.assertEqual(b._sentence(res, None)[0], "known")       # same object: not a rival
+        res.rivals = [pen]
+        self.assertEqual(b._sentence(res, None)[0], "unsure")
+
     def test_named_teaching_adopts_unnamed_object_and_limits_examples(self):
         memory = VisualMemory()
         oid = memory.learn(feature(0), 1)

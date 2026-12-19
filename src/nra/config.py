@@ -184,6 +184,9 @@ class Ext:
     provisional_min_scenes: int = 1
     # P2 — "aynı şey" işareti
     links: bool = False
+    # P2 düzeltmesi (öneri, 17 Aralık 2026; şartname hükmü olarak onay bekliyor): bağlı olmayan işaret, tanınan
+    # kavrama ancak o kavramın hiçbir atası ya da torunu başka bir işarete bağlı değilse bağlanır.
+    link_exclusive: bool = False
     # P1 — kavram içi örnek kanıtı
     exemplar: bool = False
     ex_k: int = 3                            # en yakın kaç örneğin ortalaması

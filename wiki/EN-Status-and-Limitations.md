@@ -43,6 +43,7 @@ Details and numbers: [[Results and Evaluation|EN-Results-and-Evaluation]].
 |---|---|---|
 | **Learning without names is weak** | In the synthetic world 0.40–0.42 at 100 categories, 0.07 at 1,000 categories; in the image test, unnamed 0.333 (0.1.0) and 0.281 (0.2) | [D-03, D-04, D-10] |
 | **No advantage over established methods** | At 100 categories COBWEB 0.543/0.639, NRA 0.424; at 10,000 concepts NRA 2,765 and HNSW 334 score computations | [D-05, D-06] |
+| **Behind classical methods on standard datasets** | With names, k = 10: basic NRA 0.25 / 0.40 / 0.63 and the experimental Advanced NRA 0.73 / 0.73 / 0.61 on CORe50 NC, CORe50 NI and OpenLORIS; Streaming LDA 0.82 / 0.82 / 0.98. Without names Advanced NRA is 12–16 points behind DP-means | [[Benchmarks|EN-Benchmarks]] |
 | **Scaling is open** | Visit exponent 0.94 (almost linear); skip exponent 1.13 (above linear); the budgeted regime missed its target | [D-02] |
 | **Rejecting the unknown is weak** | In synthetic testing, false "I recognise it" for untaught objects 0.86–0.94; with a real camera, 6 of 12 questions | [D-09, D-11] |
 | **Retention of old knowledge not proven** | Lenient accuracy of early categories 0.74 → 0.52 | [D-07] |

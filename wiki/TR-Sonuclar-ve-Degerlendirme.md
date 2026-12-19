@@ -306,6 +306,7 @@ Bu ölçümlerin bir bölümü (0.2 uzantıları ve ölçümleri) yönetim değe
 
 ## Ayrıca bakınız
 
+- [[Standart Veri Kümelerinde Kıyaslama|TR-Kiyaslama-Testleri]]: CORe50 ve OpenLORIS'te klasik yöntemlerle kıyas ve Gelişmiş NRA uzantısı (Aralık 2026)
 - [[Durum ve Sınırlılıklar|TR-Durum-ve-Sinirliliklar]]
 - [[Deneyleri Yeniden Üretme|TR-Deneyleri-Yeniden-Uretme]]
 - [[Kamera Düzeneği Kullanım Kılavuzu|TR-Kamera-Duzenegi-Kullanim-Kilavuzu]]

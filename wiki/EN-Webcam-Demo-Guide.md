@@ -129,7 +129,8 @@ Self-learning worked with a real camera (8765, one pen, 32 showings), but two co
 - The images stay **only on this computer**: in `apps/webcam-demo/resimler/` for 8765 (96×96 pixels, at most 400 images) and in `apps/webcam-demo/goz_resimler/` for 8766 (at most 160 pixels, 20 kB JPEG).
 - The images are only an aid for the page. NRA does not see the image; it sees only the numbers.
 - If your face or anything else got into the blue region, it will be in the image too. To delete it, delete the entire memory or empty the folder.
-- On 8766, the 2048 raw numbers of each showing are also written to the file `apps/webcam-demo/goz_ornekler.f32` for measurement. This is not an image.
+- Separate logging of 2048 features is off by default. `NRA_LOG_SAMPLES=1` → `apps/webcam-demo/goz_ornekler.f32`, `goz_ornekler.jsonl`
+  Set `$env:NRA_LOG_SAMPLES="1"` in PowerShell before starting the server. Logging covers teaching and individual queries, excludes live queries, and survives single-object deletion. Sample memory and thumbnails are stored separately.
 
 ## 8. Memory section
 

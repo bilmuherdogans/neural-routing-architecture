@@ -43,9 +43,10 @@ NRA bir **araştırma prototipidir (TRL 3)**: çalışan bir Python simülasyonu
 | Ad vererek öğretme işe yarıyor mu? | Yapay sınamada doğruluk 0.2 uzantılarıyla %33'ten %88'e çıktı. Gerçek kamerayla ilk denemede sistem bir şişeyi ve bir kupayı öğrendi. |
 | Ad vermeden öğrenme? | **Henüz zayıf:** yapay dünyalarda 100 kategoride yaklaşık %40, 1.000 kategoride yaklaşık %7. |
 | Yerleşik yöntemlerden iyi mi? | **Gösterilmedi.** Önceden kayda alınmış karşılaştırmada 100 kategoride COBWEB/CLASSIT daha yüksek puan aldı (aynı kavram sayısında 0,543'e karşı 0,424). |
+| Standart veri kümelerinde durum? | **Klasik yöntemlerin gerisinde.** Dondurulmuş ResNet-50 özellikleriyle ve ad verilerek CORe50 NC, CORe50 NI ve OpenLORIS'te NRA 0,25 / 0,40 / 0,63 alıyor; Streaming LDA 0,82 / 0,82 / 0,98. Deneysel **Gelişmiş NRA** uzantısı (varsayılan kapalı) 0,73 / 0,73 / 0,61'e ulaşıyor: CORe50'de sınıf ortalamasıyla başa baş, OpenLORIS'te daha kötü. Ad verilmediğinde DP-means'in 12–16 puan gerisinde. |
 | Maliyet doğrusal altı mı büyüyor? | **Açık soru.** Ziyaret sayısı tam aramadan çok düşük, ama kavram sayısıyla neredeyse aynı oranda artıyor. |
 
-Ayrıntılar: [Sonuçlar ve Değerlendirme](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Sonuclar-ve-Degerlendirme) · [Durum ve Sınırlılıklar](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Durum-ve-Sinirliliklar).
+Ayrıntılar: [Kıyaslama Testleri](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Kiyaslama-Testleri) · [Sonuçlar ve Değerlendirme](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Sonuclar-ve-Degerlendirme) · [Durum ve Sınırlılıklar](https://github.com/bilmuherdogans/neural-routing-architecture/wiki/TR-Durum-ve-Sinirliliklar).
 
 ## Hızlı başlangıç
 
@@ -77,9 +78,12 @@ Ayrıntı: [Kurulum ve Testler](https://github.com/bilmuherdogans/neural-routing
 | [`src/nra/`](src/nra/) | NRA çekirdeği: graf, zarflar, tanıma, öğrenme, adaylar, değişmezler, simülasyon düzeneği |
 | [`tests/`](tests/) | Çekirdek testleri |
 | [`apps/webcam-demo/`](apps/webcam-demo/) | Kameralı düzenekler: sekiz özellikli (8765) ve ResNet-50 gözlü (8766) |
+| [`src/nra/experience/`](src/nra/experience/) | Deneysel "Gelişmiş NRA" uzantısı (izler, kimlik hipotezleri, geri alınabilir bağlar, sorular); varsayılan kapalı |
+| [`benchmarks/`](benchmarks/) | CORe50 ve OpenLORIS'te Streaming LDA, NCM, 1-NN ve ince ayarla kıyaslama |
 | [`src/comparison/`](src/comparison/) | COBWEB/CLASSIT ve HNSW ile önceden kayda alınmış karşılaştırma |
 | [`experiments/independent-checks/`](experiments/independent-checks/) | Raporlanan sayıları yeniden türeten bağımsız denetim betikleri |
 | [`experiments/v02-measurements/`](experiments/v02-measurements/) | 0.2 uzantılarının ölçümleri |
+| [`experiments/experience-layer/`](experiments/experience-layer/) | Gelişmiş NRA ölçümleri ve klasik kümelemeyle kıyas |
 | [`results/`](results/) | Raporların dayandığı sayısal sonuçlar |
 | [`docs/management-review/`](docs/management-review/) | Kanıta dayalı değerlendirme, kanıt defteri, grafikler |
 | [`docs/`](docs/) | Şartname (v0.1 dondurulmuş, v0.2 taslak), raporlar ve yayımlanan makale |

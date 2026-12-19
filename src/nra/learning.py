@@ -142,9 +142,9 @@ def learn(state: State, obs: Observation, res: QueryResult, snap: Snapshot, rng,
     from .config import ext_of
     link = getattr(obs, "link", None) if ext_of(cfg).links else None
     if link is not None:
-        from .extensions import links_of, resolve_link, token_of
+        from .extensions import link_free, links_of, resolve_link
         bound = resolve_link(state, link)
-        if bound is None and zone == STRONG and token_of(state, assignment) is None:
+        if bound is None and zone == STRONG and link_free(state, assignment):
             links_of(state)[link] = assignment
             bound = assignment
         if bound is not None:
@@ -170,18 +170,18 @@ def learn(state: State, obs: Observation, res: QueryResult, snap: Snapshot, rng,
             if aid not in Uset:
                 continue
             A = state.concept(aid)
-            link = A.spec_out.setdefault(bid, LinkCounter())
-            link.trials += 1
+            counter = A.spec_out.setdefault(bid, LinkCounter())
+            counter.trials += 1
             if _spec_success(state, A, B, snap):
-                link.successes += 1
+                counter.successes += 1
 
     # Kısayol sayaçları: kullanımda deneme, arama alt ağında sonuçlandıysa başarı.
     for sc in res.shortcut_uses:
         if sc in entry.shortcuts:
-            link = entry.shortcuts[sc]
-            link.trials += 1
+            counter = entry.shortcuts[sc]  # not "link": that name holds the observation's 0.2 token
+            counter.trials += 1
             if res.best is not None and (res.best == sc or sc in res.ancestors_best):
-                link.successes += 1
+                counter.successes += 1
     if res.best is not None and res.evidence_score is not None and res.evidence_score >= p.T_recog:
         _space_saving(entry.hit_tracker, res.best, im.shortcut_tracker_size)
 

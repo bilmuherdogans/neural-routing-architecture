@@ -72,9 +72,7 @@ def survivor_of(state: State, a: str, b: str) -> tuple[str, str]:
 
 
 def eligible(state: State, a: str, b: str) -> bool:
-    if a not in state.nodes or b not in state.nodes or a == b:
-        return False
-    if a in state.ancestors(b) or b in state.ancestors(a):
+    if not eligible_now(state, a, b):
         return False
     cd = state.cfg.params.cooldown
     for x in (a, b):
@@ -83,10 +81,19 @@ def eligible(state: State, a: str, b: str) -> bool:
     return True
 
 
-def eligible_now(state: State, a: str, b: str) -> bool:
+def eligible_now(state: State, a: str, b: str, *, explicit=False) -> bool:
     """Uygulama anındaki yapısal uygunluk (ata-torun ilişkisi yok)."""
     if a not in state.nodes or b not in state.nodes or a == b:
         return False
+    inactive = getattr(state, "inactive_concepts", ())
+    if a in inactive or b in inactive:
+        return False
+    from .config import ext_of
+    from .extensions import links_of, resolve_link
+    if ext_of(state.cfg).link_exclusive and not explicit:
+        family = {a, b} | state.ancestors(a) | state.ancestors(b) | state.descendants(a) | state.descendants(b)
+        if sum(resolve_link(state, t) in family for t in list(links_of(state))) > 1:
+            return False
     return not (a in state.ancestors(b) or b in state.ancestors(a))
 
 

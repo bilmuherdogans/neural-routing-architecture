@@ -310,6 +310,7 @@ Some of these measurements (the 0.2 extensions and their measurements) were writ
 
 ## See also
 
+- [[Benchmarks on Standard Datasets|EN-Benchmarks]]: CORe50 and OpenLORIS next to classical methods, and the Advanced NRA extension (December 2026)
 - [[Status and Limitations|EN-Status-and-Limitations]]
 - [[Reproducing Experiments|EN-Reproducing-Experiments]]
 - [[Webcam Demo Guide|EN-Webcam-Demo-Guide]]

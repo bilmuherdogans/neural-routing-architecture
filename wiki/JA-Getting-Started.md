@@ -233,7 +233,7 @@ python server.py          # sekiz özellikli eski düzenek: http://localhost:876
 | `apps/webcam-demo/test_data/phone_regression.npz` | 記録した電話の系列の ResNet 特徴 | 非公開のカメラデータ | カメラテスト 4 個がスキップ。電話関連の測定スクリプトの一部が動かない |
 | `apps/webcam-demo/test_data/phone.jpg` | 単一物体の写真 | 非公開の写真 | `test_api.py` がスキップ |
 | `goz_durum.pkl`、`durum.pkl` と `*.bak` バックアップ | デモの現在の記憶状態 | 個人の作業状態 | 初回起動時は空の記憶で始まる |
-| `goz_ornekler.f32`、`goz_ornekler.jsonl` | 提示ごとに保存した 2048 個の生特徴 | 個人のカメラデータ | 使用に伴い再生成される |
+| `goz_ornekler.f32`、`goz_ornekler.jsonl` | 2048個の特徴量の個別記録は既定で無効です。 | 個人のカメラデータ | `NRA_LOG_SAMPLES=1` |
 | `resimler/`、`goz_resimler/` | 提示のサムネイル | 個人の写真 | 使用に伴い再生成される |
 | `deney_kayitlari/` | 実験モードの記録 | 個人の実験記録 | なし |
 | `apps/webcam-demo/eye_model/resnet50-0676ba61.pth` | ResNet-50 の重み | 大きな外部バイナリ | 上記の手順でダウンロード |
